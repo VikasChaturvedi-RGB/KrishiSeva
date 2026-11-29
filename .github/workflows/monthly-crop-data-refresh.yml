@@ -1,0 +1,163 @@
+name: Monthly Crop-Variety & Soil Data Refresh
+
+# 06:00 IST on the 1st of every month (00:30 UTC). Can also be run by hand.
+on:
+  schedule:
+    - cron: '30 0 1 * *'
+  workflow_dispatch:
+    inputs:
+      review_date:
+        description: 'Override review date (YYYY-MM-DD), blank = today IST'
+        required: false
+
+permissions:
+  contents: write       # commit refreshed datasets
+  actions: write        # dispatch the deploy workflows afterwards
+  pull-requests: write  # open the monthly variety-research review PR
+
+concurrency:
+  group: monthly-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh area-intelligence datasets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install backend dependencies
+        run: cd backend && npm ci
+
+      # Optional inputs (Settings → Secrets and variables → Actions):
+      #   vars.ALMANAC_OVERRIDES_URL   JSON feed of agronomist-curated variety / suitability / soil updates
+      #   secrets.DATA_GOV_IN_API_KEY  free data.gov.in key for the monthly mandi price signal
+      #   secrets.GEMINI_API_KEY       free Google AI Studio key for the variety research job below
+      - name: Refresh datasets
+        env:
+          ALMANAC_OVERRIDES_URL: ${{ vars.ALMANAC_OVERRIDES_URL }}
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: |
+          if [ -n "${{ github.event.inputs.review_date }}" ]; then
+            node scripts/refresh_crop_variety_almanac.mjs --date="${{ github.event.inputs.review_date }}"
+          else
+            node scripts/refresh_crop_variety_almanac.mjs
+          fi
+
+      - name: Publish datasets into the PWA bundle
+        run: npm run build
+
+      - name: Gate — area-intelligence, parity & leaf-vision tests
+        run: cd backend && npm run test:area
+
+      - name: Commit refreshed data
+        id: commit
+        run: |
+          git config user.name "krishi-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/src/data web_simulator web_app public android_app/app/src/main/assets/pwa
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No dataset changes this month."
+          else
+            git commit -m "data(monthly): refresh crop-variety almanac & soil atlas $(date -u +%Y-%m)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made with GITHUB_TOKEN do not trigger push workflows, so redeploy explicitly
+      - name: Redeploy web & API with the new month's data
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy-free-github-pages.yml --ref main || echo "::warning::GitHub Pages redeploy not dispatched"
+          gh workflow run deploy-google-cloud-india.yml --ref main || echo "::warning::Firebase/Cloud Run redeploy not dispatched"
+
+  # ---------------------------------------------------------------------------
+  # Monthly AI-assisted research for newly notified public-sector varieties.
+  # Gemini Flash (vars.GEMINI_MODEL, default gemini-flash-latest) + Google Search grounding finds candidates; guardrails in
+  # scripts/research_variety_updates.mjs keep only ones backed by an official
+  # (gov.in / ICAR / agri-university) page. Results NEVER go straight to farmers:
+  # they land in a pull request for an agronomist to verify and merge.
+  # Requires repo setting: Actions → General → "Allow GitHub Actions to create
+  # and approve pull requests".
+  # ---------------------------------------------------------------------------
+  research:
+    name: Research new crop varieties (review PR)
+    needs: refresh
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Gemini key
+        id: key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "### Variety research skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "Add a free \`GEMINI_API_KEY\` secret (https://aistudio.google.com/apikey) to enable monthly variety research." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout latest main (includes this month's refresh commit)
+        if: steps.key.outputs.ok == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js 22
+        if: steps.key.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install backend dependencies
+        if: steps.key.outputs.ok == 'true'
+        run: cd backend && npm ci
+
+      - name: Pipeline tests (offline)
+        if: steps.key.outputs.ok == 'true'
+        run: npm run test:data
+
+      - name: Research candidates with Gemini + Google Search
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: node scripts/research_variety_updates.mjs --out="$RUNNER_TEMP/variety-research.json"
+
+      - name: Apply candidates, rebuild and test
+        id: apply
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          n=$(node -e "console.log(require(process.argv[1]).varietyUpserts.length)" "$RUNNER_TEMP/variety-research.json")
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/variety-research.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$n" = "0" ]; then exit 0; fi
+          node scripts/refresh_crop_variety_almanac.mjs --overrides="$RUNNER_TEMP/variety-research.json"
+          npm run build
+          cd backend && npm run test:area
+
+      - name: Open review pull request
+        if: steps.key.outputs.ok == 'true' && steps.apply.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="data/variety-research-$(date -u +%Y-%m)"
+          git config user.name "krishi-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add backend/src/data web_simulator web_app public android_app/app/src/main/assets/pwa
+          git commit -m "data(research): ${{ steps.apply.outputs.count }} candidate public-sector varieties $(date -u +%Y-%m) — needs agronomist review"
+          git push --force -u origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base main --head "$branch" \
+            --title "Monthly variety research $(date -u +%Y-%m): ${{ steps.apply.outputs.count }} candidates for review" \
+            --body-file "$RUNNER_TEMP/variety-research.md"

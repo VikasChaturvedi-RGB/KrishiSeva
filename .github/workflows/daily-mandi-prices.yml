@@ -1,0 +1,78 @@
+name: Daily Mandi Prices (Agmarknet)
+
+# Run this in the PUBLIC repo (VikasChaturvedi-RGB/KrishiSeva): the app fetches
+# raw.githubusercontent.com/VikasChaturvedi-RGB/KrishiSeva/main/backend/src/data/mandi/<state>.json
+# Agmarknet arrivals are reported through the day, so refresh twice:
+# 11:00 IST (05:30 UTC) and 18:00 IST (12:30 UTC). Can also be run by hand.
+on:
+  schedule:
+    - cron: '30 5 * * *'
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the day's price files
+
+concurrency:
+  group: daily-mandi-prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    name: Fetch today's mandi prices & publish
+    runs-on: ubuntu-latest
+    steps:
+      # Needs: secrets.DATA_GOV_IN_API_KEY — free key from https://data.gov.in (sign in → My Account → API key)
+      - name: Check data.gov.in key
+        id: key
+        env:
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: |
+          if [ -z "$DATA_GOV_IN_API_KEY" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "### Daily mandi prices skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "Add a free \`DATA_GOV_IN_API_KEY\` repository secret (https://data.gov.in → My Account → API key). Until then the app shows its built-in reference rates, clearly labelled." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.key.outputs.ok == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js 22
+        if: steps.key.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pipeline tests (offline)
+        if: steps.key.outputs.ok == 'true'
+        run: npm run test:data
+
+      - name: Fetch Agmarknet prices
+        if: steps.key.outputs.ok == 'true'
+        env:
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: node scripts/refresh_mandi_prices.mjs
+
+      # The app reads these files straight from this (public) repo on GitHub, so a
+      # commit is all it takes — no website redeploy, no cloud account needed.
+      # Website builds (npm run build) also bundle the latest copy as an offline fallback.
+      - name: Commit price files
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          git config user.name "krishi-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/src/data/mandi
+          if git diff --cached --quiet; then
+            echo "No new prices since the last run."
+          else
+            git commit -m "data(mandi): Agmarknet prices $(TZ=Asia/Kolkata date +%Y-%m-%d\ %H:%M) IST"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "### Mandi prices published" >> "$GITHUB_STEP_SUMMARY"
+            node -e "const i=require('./backend/src/data/mandi/index.json');console.log('Latest arrival:',i.meta.asOf,'| states:',Object.keys(i.states).length)" >> "$GITHUB_STEP_SUMMARY"
+          fi

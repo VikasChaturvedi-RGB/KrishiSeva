@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Allow: /privacy.html
 Allow: /.well-known/assetlinks.json
+
+Sitemap: https://mridak.com/sitemap.xml
