@@ -4,7 +4,7 @@
 //
 //   GEMINI_API_KEY=... node scripts/research_variety_updates.mjs [--crops=WHEAT,PADDY] [--out=path.json]
 //
-// For every crop in the almanac, asks Gemini 2.5 Flash *with Google Search
+// For every crop in the almanac, asks Gemini Flash (GEMINI_MODEL, default gemini-flash-latest) *with Google Search
 // grounding* for public-sector varieties notified/released in India in the last
 // ~24 months that the almanac does not list yet. Output is an overrides file in
 // the format scripts/refresh_crop_variety_almanac.mjs already applies
@@ -26,7 +26,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ALMANAC = path.join(root, 'backend/src/data/crop-variety-almanac.json');
-const MODEL = 'gemini-2.5-flash';
+// gemini-2.5-flash is closed to new API keys (Nov 2026). Default to the rolling
+// "latest Flash" alias; fall back to a pinned model if Google retires one again.
+const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash'];
 const MAX_NEW_PER_CROP = 3;
 
 const OFFICIAL_DOMAIN = /(^|\.)(gov\.in|nic\.in|icar\.org\.in|icar\.gov\.in|ac\.in|edu\.in|icrisat\.org|irri\.org|cimmyt\.org)$/i;
@@ -85,17 +88,41 @@ function buildPrompt(cropCode, crop, knownStates, allowedTraits, today) {
   ].join('\n');
 }
 
+let activeModel = MODEL;
+
 async function askGemini(apiKey, prompt) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const models = [activeModel, ...FALLBACK_MODELS.filter((m) => m !== activeModel)];
+  let lastErr = null;
+  for (const model of models) {
+    try {
+      const out = await askGeminiModel(apiKey, prompt, model);
+      activeModel = model; // stick with the first model that works
+      return out;
+    } catch (e) {
+      lastErr = e;
+      // Retired (404/400) or overloaded (503) models move to the next one; quota (429) is per key, so stop.
+      if (!/HTTP (404|400|503)/.test(e.message)) throw e;
+      console.warn(`   model ${model} unavailable (${e.message.slice(0, 80)}) — trying next`);
+    }
+  }
+  throw lastErr;
+}
+
+async function askGeminiModel(apiKey, prompt, model) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const body = {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
     tools: [{ google_search: {} }],
     generationConfig: { temperature: 0.1 }
   };
+  let last = '';
   for (let attempt = 0; attempt < 3; attempt++) {
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    // Key in a header, not the URL, so it never appears in logs
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify(body) });
     if (res.status === 429 || res.status >= 500) {
-      await new Promise((r) => setTimeout(r, 15000 * (attempt + 1)));
+      const err = await res.json().catch(() => ({}));
+      last = `HTTP ${res.status}: ${String((err.error && err.error.message) || '').slice(0, 120)}`;
+      await new Promise((r) => setTimeout(r, 20000 * (attempt + 1)));
       continue;
     }
     if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
@@ -107,7 +134,10 @@ async function askGemini(apiKey, prompt) {
     const groundedDomains = chunks.map((c) => String((c.web && (c.web.domain || c.web.title)) || '').toLowerCase()).filter(Boolean);
     return { text, groundedDomains };
   }
-  throw new Error('Gemini rate-limited after 3 attempts');
+  if (/HTTP 429/.test(last)) {
+    throw new Error(`Gemini ${last} — Google Search grounding quota exhausted for this key (check https://ai.dev/rate-limit; grounding may need a billed project)`);
+  }
+  throw new Error(`Gemini ${last || 'no response'} after 3 attempts`);
 }
 
 // Pure validator — exported for tests.
@@ -188,6 +218,7 @@ async function main() {
     await new Promise((r) => setTimeout(r, 4000)); // stay well inside the free-tier rate limit
   }
   overrides.research.accepted = overrides.varietyUpserts.length;
+  overrides.research.model = activeModel;
   overrides.notesHi = overrides.varietyUpserts.length
     ? `${overrides.varietyUpserts.length} नई सरकारी किस्में जोड़ी गईं (कृषि विशेषज्ञ समीक्षा के बाद)।`
     : '';
@@ -198,7 +229,7 @@ async function main() {
   const md = [
     `## Monthly variety research — ${today.slice(0, 7)}`,
     '',
-    `Model: \`${MODEL}\` with Google Search grounding. **${overrides.varietyUpserts.length}** candidate(s) passed the official-source checks.`,
+    `Model: \`${activeModel}\` with Google Search grounding. **${overrides.varietyUpserts.length}** candidate(s) passed the official-source checks.`,
     '',
     overrides.varietyUpserts.length ? '| Crop | Variety | Released by | States | Source |\n|---|---|---|---|---|' : '_No new verifiable public-sector varieties found this month._',
     ...overrides.varietyUpserts.map((u) => `| ${u.crop} | ${u.variety.name} | ${u.variety.releasedBy} | ${u.variety.states.join(', ')} | [${hostOf(u.variety.sourceUrl)}](${u.variety.sourceUrl}) |`),

@@ -82,7 +82,7 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # Monthly AI-assisted research for newly notified public-sector varieties.
-  # Gemini 2.5 Flash + Google Search grounding finds candidates; guardrails in
+  # Gemini Flash (vars.GEMINI_MODEL, default gemini-flash-latest) + Google Search grounding finds candidates; guardrails in
   # scripts/research_variety_updates.mjs keep only ones backed by an official
   # (gov.in / ICAR / agri-university) page. Results NEVER go straight to farmers:
   # they land in a pull request for an agronomist to verify and merge.
@@ -131,6 +131,7 @@ jobs:
         if: steps.key.outputs.ok == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: node scripts/research_variety_updates.mjs --out="$RUNNER_TEMP/variety-research.json"
 
       - name: Apply candidates, rebuild and test
