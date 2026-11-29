@@ -1,5 +1,7 @@
 name: Daily Mandi Prices (Agmarknet)
 
+# Run this in the PUBLIC repo (VikasChaturvedi-RGB/KrishiSeva): the app fetches
+# raw.githubusercontent.com/VikasChaturvedi-RGB/KrishiSeva/main/backend/src/data/mandi/<state>.json
 # Agmarknet arrivals are reported through the day, so refresh twice:
 # 11:00 IST (05:30 UTC) and 18:00 IST (12:30 UTC). Can also be run by hand.
 on:
@@ -56,49 +58,21 @@ jobs:
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
         run: node scripts/refresh_mandi_prices.mjs
 
-      - name: Publish into the PWA bundle
-        if: steps.key.outputs.ok == 'true'
-        run: npm run build
-
+      # The app reads these files straight from this (public) repo on GitHub, so a
+      # commit is all it takes — no website redeploy, no cloud account needed.
+      # Website builds (npm run build) also bundle the latest copy as an offline fallback.
       - name: Commit price files
-        id: commit
         if: steps.key.outputs.ok == 'true'
         run: |
           git config user.name "krishi-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add backend/src/data/mandi web_simulator/data/mandi web_app/data/mandi public/data/mandi android_app/app/src/main/assets/pwa/data/mandi
+          git add backend/src/data/mandi
           if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No new prices since the last run."
           else
             git commit -m "data(mandi): Agmarknet prices $(TZ=Asia/Kolkata date +%Y-%m-%d\ %H:%M) IST"
             git pull --rebase origin main
             git push origin HEAD:main
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "### Mandi prices published" >> "$GITHUB_STEP_SUMMARY"
+            node -e "const i=require('./backend/src/data/mandi/index.json');console.log('Latest arrival:',i.meta.asOf,'| states:',Object.keys(i.states).length)" >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      # Hosting-only deploy (fast, free) — no Cloud Run rebuild for a data refresh.
-      - name: Check deploy credentials
-        id: creds
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
-        run: |
-          if [ -z "$GCP_SA_KEY" ]; then
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Prices committed but not deployed — add the GCP_SA_KEY secret to publish to mridak.com automatically."
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Authenticate to Google Cloud
-        if: steps.creds.outputs.ok == 'true'
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-
-      - name: Deploy Firebase Hosting
-        if: steps.creds.outputs.ok == 'true'
-        env:
-          PROJECT_ID: ${{ secrets.GCP_PROJECT_ID || 'kris-seva' }}
-        run: npx -y firebase-tools@latest deploy --only hosting --project "$PROJECT_ID" --non-interactive

@@ -9,6 +9,25 @@
 (function () {
   'use strict';
   var cache = {};
+  // The daily GitHub Action commits fresh files to the public repo; reading them
+  // straight from GitHub (CORS-enabled, ~5 min cache) means prices update every
+  // day without redeploying the website. Override with window.KRISHI_MANDI_REMOTE_BASE.
+  var REMOTE_BASE = window.KRISHI_MANDI_REMOTE_BASE ||
+    'https://raw.githubusercontent.com/VikasChaturvedi-RGB/KrishiSeva/main/backend/src/data/mandi/';
+
+  function fetchJson(url, ms) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+    return fetch(url, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function newer(a, b) {
+    if (!a) return b; if (!b) return a;
+    return String((b.meta && b.meta.asOf) || '') > String((a.meta && a.meta.asOf) || '') ? b : a;
+  }
 
   function slug(state) {
     return String(state || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -36,13 +55,16 @@
     var key = slug(state);
     if (!key) return Promise.resolve(null);
     if (cache[key]) return Promise.resolve(cache[key]);
-    var p = (location.protocol === 'file:' || typeof fetch !== 'function')
-      ? loadViaScript(key)
-      : fetch('data/mandi/' + key + '.json', { cache: 'no-cache' }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      }).catch(function () { return loadViaScript(key); });
-    return p.then(function (d) { cache[key] = d; return d; }).catch(function () { return null; });
+    if (typeof fetch !== 'function') return loadViaScript(key).catch(function () { return null; });
+    // 1) today's file from GitHub, 2) the copy bundled with this build — use whichever is newer
+    var remote = fetchJson(REMOTE_BASE + key + '.json', 7000).catch(function () { return null; });
+    var local = (location.protocol === 'file:' ? loadViaScript(key) : fetchJson('data/mandi/' + key + '.json', 5000)
+      .catch(function () { return loadViaScript(key); })).catch(function () { return null; });
+    return Promise.all([remote, local]).then(function (r) {
+      var d = newer(r[0], r[1]);
+      if (d) cache[key] = d;
+      return d;
+    });
   }
 
   function daysOld(iso) {
