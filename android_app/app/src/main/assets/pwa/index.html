@@ -7,11 +7,11 @@
   <meta name="description" content="मृदक (mridak.com) — 100% निःशुल्क, निष्पक्ष बहुभाषी किसान मार्गदर्शक (22 भारतीय भाषाएं) — फसल रोग जांच, घरेलू जीवामृत/नीमास्त्र, नकली खाद पहचान, मौसम एवं मंडी मार्गदर्शन।">
   
   <!-- ================================================================== -->
-  <!-- Google Tag Manager (GTM-M9S2B335) + GA4 dataLayer bootstrap         -->
+  <!-- Google Tag Manager (GTM-MBCCK936) + GA4 dataLayer bootstrap         -->
   <!-- Privacy-first: no ad personalisation, no Google Signals, IP masked  -->
   <!-- ================================================================== -->
   <script>
-    window.KRISHI_GTM_CONTAINER_ID = 'GTM-M9S2B335';
+    window.KRISHI_GTM_CONTAINER_ID = 'GTM-MBCCK936';
     window.dataLayer = window.dataLayer || [];
     function gtag(){ window.dataLayer.push(arguments); }
     window.gtag = gtag;
@@ -27,7 +27,7 @@
       event: 'gtm.js'
     });
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M9S2B335"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBCCK936"></script>
 
   <!-- Progressive Web App (PWA) & OpenGraph / WhatsApp Rich Preview Meta -->
   <link rel="manifest" href="manifest.json">
@@ -54,7 +54,7 @@
 <body class="farmer-portal-body">
 
   <!-- Google Tag Manager (noscript fallback for low-end / JS-restricted devices) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M9S2B335"
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MBCCK936"
     height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 
   <!-- Main Farmer Mobile Application Wrapper (Centered on Desktop, Fullscreen on Mobile) -->
@@ -205,9 +205,18 @@
               <div class="login-zero-otp-pill">
                 <i class="fa-solid fa-shield-heart"></i> <span>100% निःशुल्क ग्राहक लॉगिन • कोई OTP प्रतीक्षा नहीं</span>
               </div>
+              <!-- Sign in / Sign up switch -->
+              <div class="auth-mode-tabs" role="tablist" aria-label="लॉगिन या नया खाता">
+                <button type="button" role="tab" id="authTabSignin" class="auth-mode-tab active" aria-selected="true" onclick="window.KrishiGoogleCloud.setAuthMode('signin')">
+                  <i class="fa-solid fa-right-to-bracket"></i> लॉगिन (Sign in)
+                </button>
+                <button type="button" role="tab" id="authTabSignup" class="auth-mode-tab" aria-selected="false" onclick="window.KrishiGoogleCloud.setAuthMode('signup')">
+                  <i class="fa-solid fa-user-plus"></i> नया खाता (Sign up)
+                </button>
+              </div>
               <h3 class="login-gate-heading" id="loginGateTitle">मोबाइल नंबर एवं जन्मतिथि से लॉगिन करें</h3>
               <p class="auth-sub" id="loginGateSubtitle" style="margin-bottom:14px;">
-                अपना 10-अंकों का मोबाइल नंबर और जन्मतिथि (DOB) चुनें। पहली बार आने पर आपका खाता स्वतः बन जाएगा और इस फोन में हमेशा लॉगिन रहेगा।
+                पहले से खाता है? केवल मोबाइल नंबर और जन्मतिथि डालें — आपका खेत व क्षेत्र अपने आप खुल जाएगा।
               </p>
 
               <form id="mobileDobLoginForm" onsubmit="window.KrishiGoogleCloud.submitMobileDobLogin(event)" novalidate>
@@ -263,52 +272,49 @@
                   </div>
                 </div>
 
-                <!-- 3. Farmer State & Primary Crop (Prominent so e-NAM Mandi, Weather, Soil & Schemes match 100%) -->
-                <div class="form-row-2" style="text-align:left; margin-top:12px;">
-                  <div class="form-group">
-                    <label for="loginStateSelect" class="login-field-label">
-                      <i class="fa-solid fa-location-dot text-green"></i> राज्य / क्षेत्र (State) *
-                    </label>
-                    <select id="loginStateSelect" class="form-select" onchange="window.KrishiGoogleCloud.onLoginStateChanged(this.value)" required>
-                      <option value="">-- राज्य चुनें --</option>
-                      <option value="Uttar Pradesh & Bihar">उ.प्र. एवं बिहार (UP & Bihar)</option>
-                      <option value="Madhya Pradesh">मध्य प्रदेश (MP)</option>
-                      <option value="Maharashtra">महाराष्ट्र (MH)</option>
-                      <option value="Punjab & Haryana">पंजाब एवं हरियाणा</option>
-                      <option value="Gujarat & Rajasthan">गुजरात एवं राजस्थान</option>
-                      <option value="Andhra, Telangana & Karnataka">आंध्र, तेलंगाना व कर्नाटक</option>
-                      <option value="West Bengal, Odisha & Assam">बंगाल, ओडिशा व असम</option>
-                      <option value="Kerala & Himachal">केरल एवं हिमाचल</option>
-                    </select>
+                <!-- 3. SIGN-UP ONLY: farm location (GPS or pincode) — no state lists -->
+                <div class="signup-only hidden" id="signupLocationBlock" style="text-align:left; margin-top:12px;">
+                  <label class="login-field-label">
+                    <i class="fa-solid fa-location-dot text-green"></i> आपके खेत का स्थान *
+                  </label>
+                  <button type="button" id="signupGpsBtn" class="btn btn-secondary btn-block location-gps-btn" onclick="window.KrishiGoogleCloud.detectSignupLocationByGps()">
+                    <i class="fa-solid fa-location-crosshairs"></i> <span>मेरी लोकेशन से पता लगाएं (GPS)</span>
+                  </button>
+                  <div class="location-or-divider"><span>या पिन कोड डालें</span></div>
+                  <div class="pincode-input-row">
+                    <input type="text" id="signupPincodeInput" class="form-control" inputmode="numeric" maxlength="6" autocomplete="postal-code"
+                      placeholder="6 अंकों का पिन कोड (उदा. 221005)"
+                      oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6); if (this.value.length === 6) window.KrishiGoogleCloud.lookupSignupPincode(this.value)">
                   </div>
-                  <div class="form-group">
-                    <label for="loginCropSelect" class="login-field-label">
-                      <i class="fa-solid fa-wheat-awn text-green"></i> मुख्य फसल *
-                    </label>
-                    <select id="loginCropSelect" class="form-select">
-                      <option value="WHEAT">गेहूँ (Wheat)</option>
-                      <option value="PADDY">धान (Paddy)</option>
-                      <option value="SOYBEAN">सोयाबीन (Soybean)</option>
-                      <option value="POTATO">आलू (Potato)</option>
-                      <option value="SUGARCANE">गन्ना (Sugarcane)</option>
-                      <option value="MAIZE">मक्का (Maize)</option>
-                      <option value="COTTON">कपास (Cotton)</option>
-                      <option value="TOMATO">टमाटर (Tomato)</option>
-                      <option value="CHILLI">मिर्च (Chilli)</option>
-                      <option value="BANANA">केला (Banana)</option>
-                    </select>
-                  </div>
+                  <div id="signupLocationResult" class="location-result-box hidden" role="status" aria-live="polite"></div>
+                  <small class="location-privacy-note">GPS से केवल आपका जिला/राज्य पता किया जाता है — सटीक लोकेशन सेव नहीं होती।</small>
                 </div>
 
-                <!-- 4. Optional Farmer Name -->
-                <details class="new-customer-opt-details">
+                <!-- 4. SIGN-UP ONLY: optional name & main crop -->
+                <details class="new-customer-opt-details signup-only hidden">
                   <summary>
-                    <i class="fa-solid fa-user-plus text-green"></i> अपना नाम जोड़ें (वैकल्पिक)
+                    <i class="fa-solid fa-user-plus text-green"></i> नाम व मुख्य फसल (वैकल्पिक)
                   </summary>
                   <div class="opt-details-body">
                     <div class="form-group">
                       <label style="font-size:11.5px; font-weight:700; color:#1e293b;">आपका नाम (Full Name):</label>
                       <input type="text" id="loginNameInput" class="form-control" maxlength="80" placeholder="उदा. रामेश्वर प्रसाद">
+                    </div>
+                    <div class="form-group" style="margin-top:8px;">
+                      <label for="loginCropSelect" style="font-size:11.5px; font-weight:700; color:#1e293b;">मुख्य फसल (खाली छोड़ें तो क्षेत्र की प्रमुख फसल चुनी जाएगी):</label>
+                      <select id="loginCropSelect" class="form-select">
+                        <option value="">-- क्षेत्र के अनुसार --</option>
+                        <option value="WHEAT">गेहूँ (Wheat)</option>
+                        <option value="PADDY">धान (Paddy)</option>
+                        <option value="SOYBEAN">सोयाबीन (Soybean)</option>
+                        <option value="POTATO">आलू (Potato)</option>
+                        <option value="SUGARCANE">गन्ना (Sugarcane)</option>
+                        <option value="MAIZE">मक्का (Maize)</option>
+                        <option value="COTTON">कपास (Cotton)</option>
+                        <option value="BANANA">केला (Banana)</option>
+                        <option value="TOMATO">टमाटर (Tomato)</option>
+                        <option value="CHILLI">मिर्च (Chilli)</option>
+                      </select>
                     </div>
                   </div>
                 </details>
@@ -317,7 +323,7 @@
                 <div id="mobileDobErrorBox" class="mobile-dob-alert hidden" role="alert"></div>
 
                 <button type="submit" id="mobileDobSubmitBtn" class="btn btn-primary btn-block login-submit-btn">
-                  <i class="fa-solid fa-right-to-bracket"></i> <span>लॉगिन करें / खाता खोलें</span>
+                  <i class="fa-solid fa-right-to-bracket"></i> <span id="mobileDobSubmitLabel">लॉगिन करें</span>
                 </button>
               </form>
 
@@ -361,17 +367,17 @@
               </div>
 
               <div class="form-group mb-2" style="text-align:left;">
-                <label style="font-size:12px; font-weight:700; color:#1e293b;">राज्य / कृषि क्षेत्र (State):</label>
-                <select id="profileStateSelect" class="form-select">
-                  <option value="Madhya Pradesh">मध्य प्रदेश (Madhya Pradesh)</option>
-                  <option value="Punjab & Haryana">पंजाब एवं हरियाणा (Punjab & Haryana)</option>
-                  <option value="Maharashtra">महाराष्ट्र (Maharashtra)</option>
-                  <option value="Uttar Pradesh & Bihar">उत्तर प्रदेश एवं बिहार (UP & Bihar)</option>
-                  <option value="Andhra, Telangana & Karnataka">आंध्र, तेलंगाना व कर्नाटक</option>
-                  <option value="Gujarat & Rajasthan">गुजरात एवं राजस्थान</option>
-                  <option value="West Bengal, Odisha & Assam">बंगाल, ओडिशा व असम</option>
-                  <option value="Kerala & Himachal">केरल एवं हिमाचल प्रदेश</option>
-                </select>
+                <label style="font-size:12px; font-weight:700; color:#1e293b;"><i class="fa-solid fa-location-dot text-green"></i> खेत का स्थान:</label>
+                <div id="profileLocationCurrent" class="location-result-box">—</div>
+                <button type="button" class="btn btn-secondary btn-block location-gps-btn" onclick="window.KrishiGoogleCloud.detectProfileLocationByGps()">
+                  <i class="fa-solid fa-location-crosshairs"></i> <span>लोकेशन बदलें (GPS)</span>
+                </button>
+                <div class="location-or-divider"><span>या नया पिन कोड</span></div>
+                <div class="pincode-input-row">
+                  <input type="text" id="profilePincodeInput" class="form-control" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 अंकों का पिन कोड"
+                    oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6); if (this.value.length === 6) window.KrishiGoogleCloud.lookupProfilePincode(this.value)">
+                </div>
+                <div id="profileLocationResult" class="location-result-box hidden" role="status" aria-live="polite"></div>
               </div>
 
               <div class="form-row-2" style="text-align:left; margin-bottom:10px;">
@@ -507,12 +513,12 @@
                 <div class="weather-left">
                   <div class="weather-icon-temp">
                     <i class="fa-solid fa-cloud-sun text-harvest"></i>
-                    <span id="homeTempText">29°C</span>
+                    <span id="homeTempText">—</span>
                   </div>
-                  <p class="weather-desc" id="homeWeatherSub">नमी: 76% | हवा: 9.5 km/h • <strong>स्प्रे स्कोर: 92/100</strong></p>
+                  <p class="weather-desc" id="homeWeatherSub">मौसम लोड हो रहा है...</p>
                 </div>
                 <div class="weather-risk-badge">
-                  <span class="badge-risk-warning" id="homeSprayBadge"><i class="fa-solid fa-spray-can-sparkles"></i> छिड़काव हेतु उत्तम समय ( सुबह 6:30-9:30 ) &rarr;</span>
+                  <span class="badge-risk-warning" id="homeSprayBadge"><i class="fa-solid fa-spray-can-sparkles"></i> मौसम देखकर ही स्प्रे करें &rarr;</span>
                 </div>
               </div>
 
@@ -702,7 +708,7 @@
                 <video id="liveCameraFeed" class="camera-live-stream" autoplay playsinline muted></video>
                 
                 <!-- Captured Photo Preview Image -->
-                <img id="leafPreviewImg" src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=600&auto=format&fit=crop&q=80" alt="Plant Leaf" class="camera-feed-img hidden">
+                <img id="leafPreviewImg" src="icons/icon-192.png" alt="Plant Leaf" class="camera-feed-img hidden">
                 
                 <!-- Recorded / Selected Video Preview Player -->
                 <video id="leafPreviewVideo" class="camera-feed-video hidden" controls playsinline loop></video>
@@ -1775,6 +1781,8 @@
   <script src="google-cloud-client.js"></script>
   <script src="b2c-consumer.js"></script>
   <script src="ga4-analytics.js"></script>
+  <script src="location-resolver.js"></script>
+  <script src="weather-live.js"></script>
   <script src="leaf-vision-engine.js"></script>
   <script src="ai-diagnosis-pipeline.js"></script>
   <script src="area-intelligence-engine.js"></script>

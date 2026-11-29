@@ -11,13 +11,13 @@
 window.KRISHI_GA4_MEASUREMENT_ID =
   window.KRISHI_GA4_MEASUREMENT_ID ||
   localStorage.getItem('krishi_ga4_id') ||
-  'G-KRISHIFREE'; // Auto-overridden by /v1/google-free/status or Firebase web config when linked
+  'G-0J2G9DJDY1'; // GA4 property behind GTM-MBCCK936 (used directly only if no GTM container is set)
 
 // Google Tag Manager container (server-side taggable; GA4 tag is configured inside GTM)
 window.KRISHI_GTM_CONTAINER_ID =
   window.KRISHI_GTM_CONTAINER_ID ||
   localStorage.getItem('krishi_gtm_id') ||
-  'GTM-M9S2B335';
+  'GTM-MBCCK936';
 
 window.dataLayer = window.dataLayer || [];
 function gtag() {
@@ -119,14 +119,17 @@ window.KrishiAnalytics = {
       } catch (e) {}
     }
 
-    // 2. Google Tag Manager dataLayer (named event so GTM triggers can fire,
-    //    and GTM forwards it to the GA4 configuration tag inside the container)
+    // 2. Google Tag Manager dataLayer (named event so GTM triggers can fire)
     try {
       window.dataLayer.push(Object.assign({ event: eventName }, safeParams));
     } catch (e) {}
 
-    // 3. Direct GA4 only in non-GTM mode (GTM forwards dataLayer events to GA4 itself)
-    if (!this.usesGtm() && this.isRealMeasurementId()) {
+    // 3. GA4 event command. With GTM, the container's Google tag (G-0J2G9DJDY1)
+    //    picks up gtag('event') commands from the dataLayer and sends them to GA4;
+    //    plain {event: ...} pushes above are NOT forwarded unless a GA4 Event tag
+    //    exists in GTM. Verified 2026-11-29. If you ever add a GA4 Event tag on
+    //    custom events in GTM, remove this call to avoid double counting.
+    if (this.usesGtm() || this.isRealMeasurementId()) {
       try {
         gtag('event', eventName, safeParams);
       } catch (e) {}

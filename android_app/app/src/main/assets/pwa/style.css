@@ -5017,3 +5017,19 @@ body.farmer-portal-body {
 @media (max-width: 360px) {
   .area-intel-home-row, .ai-row, .rx-ev-list, .ai-soil-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Sign in / Sign up tabs + GPS / pincode location (2026-11) ---------- */
+.auth-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 4px; margin: 4px 0 12px; }
+.auth-mode-tab { border: 0; background: transparent; padding: 10px 6px; border-radius: 9px; font-weight: 700; font-size: 13.5px; color: #166534; cursor: pointer; min-height: 44px; }
+.auth-mode-tab.active { background: #15803d; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.auth-mode-tab:focus-visible { outline: 3px solid #86efac; outline-offset: 2px; }
+.location-gps-btn { margin-top: 6px; min-height: 46px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; background: #ecfdf5; color: #14532d; border: 1.5px solid #22c55e; border-radius: 10px; }
+.location-or-divider { display: flex; align-items: center; gap: 8px; margin: 10px 0 8px; color: #64748b; font-size: 12px; }
+.location-or-divider::before, .location-or-divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+.pincode-input-row .form-control { font-size: 18px; letter-spacing: 3px; text-align: center; min-height: 46px; }
+.location-result-box { margin-top: 8px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; background: #f0fdf4; border: 1px solid #86efac; color: #14532d; }
+.location-result-box.is-error { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+.location-result-box.is-loading { background: #f8fafc; border-color: #cbd5e1; color: #334155; }
+.location-privacy-note { display: block; margin-top: 6px; font-size: 11px; color: #64748b; }
+.auth-switch-link { background: none; border: 0; color: #15803d; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; font-size: inherit; }
+.badge-risk-warning.badge-risk-danger { background: #fee2e2 !important; color: #991b1b !important; border-color: #fca5a5 !important; }

@@ -82,6 +82,6 @@ GEMINI_API_KEY="your_free_ai_studio_key" ./scripts/deploy_google_free.sh your-gc
 - Health: the app self-tests on start-up and daily (the camera-screen pill shows the status). Uptime monitors can poll `GET /v1/diagnosis/engine-health` (200 HEALTHY / 503 DEGRADED).
 - Tests: `cd backend && npm run test:area` (runs on any Node; parity, scale and noise checks). `npm test` needs Node 22 for `node:sqlite`. CI runs both: `.github/workflows/ci-tests.yml`.
 
-### Google Tag Manager (GTM-M9S2B335)
+### Google Tag Manager (GTM-MBCCK936)
 - The container is installed in `web_simulator/index.html` (and the root redirect page) with consent defaults that deny ads storage. Every app event goes to `dataLayer` as `{event: '<name>', ...params}`. No phone numbers or names are sent.
 - **Set up GA4 inside GTM** (in the GTM web UI): add a *Google Tag* with your GA4 Measurement ID, and a *GA4 Event* tag with event name `{{Event}}` on a Custom Event trigger matching `^(b2c_|ai_diagnosis_|crop_fit_|soil_atlas_|area_|screen_view|language_selected|guidance_)`. Direct gtag.js is used only when no GTM container is configured, which avoids double counting.

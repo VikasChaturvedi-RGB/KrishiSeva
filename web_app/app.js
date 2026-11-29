@@ -2399,51 +2399,37 @@ const LANG_VOICE_MAP = {
   ml: 'ml-IN'
 };
 
-// Sample reference crops for instant preview & fallback testing
+// Sample reference leaves for instant preview & testing.
+// Images are drawn on-device by the leaf-vision engine (synthesizeTestLeaf), so each
+// sample really shows its labelled symptom, works offline, and never depends on a
+// third-party photo host. They are clearly marked as simulated samples in the UI.
 const sampleCrops = [
-  {
-    crop: 'BANANA',
-    name: 'केला (Banana Grand Naine / G9)',
-    img: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&auto=format&fit=crop&q=80',
-    disorder: 'सिगाटोका पर्ण धब्बा रोग (Sigatoka Leaf Spot)'
-  },
-  {
-    crop: 'SOYBEAN',
-    name: 'सोयाबीन (Soybean JS 20-34)',
-    img: 'https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=600&auto=format&fit=crop&q=80',
-    disorder: 'जिंक की कमी (Zinc Chlorosis)'
-  },
-  {
-    crop: 'PADDY',
-    name: 'धान (Paddy - PB 1121)',
-    img: 'https://images.unsplash.com/photo-1536657464919-892534f60d6e?w=600&auto=format&fit=crop&q=80',
-    disorder: 'खैरा रोग (Khaira Disease - Zn Deficit)'
-  },
-  {
-    crop: 'COTTON',
-    name: 'कपास (Bt Cotton RCH-2)',
-    img: 'https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=600&auto=format&fit=crop&q=80',
-    disorder: 'मैग्नीशियम व जिंक विकार (Lal Patti)'
-  },
-  {
-    crop: 'TOMATO',
-    name: 'टमाटर (Tomato Hybrid Abhinav)',
-    img: 'https://images.unsplash.com/photo-1592417817098-8f3d6eb22509?w=600&auto=format&fit=crop&q=80',
-    disorder: 'प्रारंभिक पर्ण पीलापन व पोषण असंतुलन'
-  },
-  {
-    crop: 'CHILLI',
-    name: 'मिर्च (Chilli G4)',
-    img: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=600&auto=format&fit=crop&q=80',
-    disorder: 'पत्ती मरोड़ व सूक्ष्म पोषक तत्व तनाव'
-  },
-  {
-    crop: 'SUGARCANE',
-    name: 'गन्ना (Sugarcane Co 0238)',
-    img: 'https://images.unsplash.com/photo-1543083477-4f785aeafaa9?w=600&auto=format&fit=crop&q=80',
-    disorder: 'लाल सड़न व तना छेदक (Red Rot)'
-  }
+  { crop: 'WHEAT', name: 'गेहूँ (Wheat HD-2967)', kind: 'rust', disorder: 'पीला/भूरा रतुआ (Rust) — नमूना' },
+  { crop: 'BANANA', name: 'केला (Banana Grand Naine / G9)', kind: 'leafspot', disorder: 'सिगाटोका पर्ण धब्बा (Leaf Spot) — नमूना' },
+  { crop: 'SOYBEAN', name: 'सोयाबीन (Soybean JS 20-34)', kind: 'interveinal', disorder: 'जिंक/आयरन कमी (शिराओं के बीच पीलापन) — नमूना' },
+  { crop: 'PADDY', name: 'धान (Paddy - PB 1121)', kind: 'uniform', disorder: 'नाइट्रोजन कमी (पूरी पत्ती पीली) — नमूना' },
+  { crop: 'COTTON', name: 'कपास (Bt Cotton RCH-2)', kind: 'purple', disorder: 'लाल पत्ती (मैग्नीशियम/फॉस्फोरस) — नमूना' },
+  { crop: 'TOMATO', name: 'टमाटर (Tomato)', kind: 'powdery', disorder: 'चूर्णिल आसिता (Powdery Mildew) — नमूना' },
+  { crop: 'CHILLI', name: 'मिर्च (Chilli G4)', kind: 'mosaic', disorder: 'मोज़ेक / वायरस जैसे लक्षण — नमूना' },
+  { crop: 'POTATO', name: 'आलू (Potato Kufri)', kind: 'marginal', disorder: 'पोटाश कमी (किनारा झुलसना) — नमूना' }
 ];
+
+const _sampleLeafCache = {};
+function getSampleLeafImage(sample) {
+  if (!sample) return 'icons/icon-192.png';
+  if (_sampleLeafCache[sample.kind]) return _sampleLeafCache[sample.kind];
+  try {
+    const engine = window.KrishiLeafVision;
+    const img = engine.synthesizeTestLeaf(sample.kind, 480);
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    c.getContext('2d').putImageData(new ImageData(img.data, img.width, img.height), 0, 0);
+    _sampleLeafCache[sample.kind] = c.toDataURL('image/jpeg', 0.92);
+  } catch (e) {
+    _sampleLeafCache[sample.kind] = 'icons/icon-192.png';
+  }
+  return _sampleLeafCache[sample.kind];
+}
 
 let sampleCropIndex = 0;
 let currentMediaMode = 'photo'; // 'photo', 'video', 'upload', 'samples'
@@ -3124,8 +3110,8 @@ function applyLanguageStrings(langCode) {
   // Screen 2: Home Screen
   setText('homeGreetingSub', l.welcomeFarmer);
   setText('homeFarmerName', l.farmerName);
-  setText('homeWeatherSub', l.weatherAlert);
-  setText('homeSprayBadge', l.weatherAlert);
+  // Weather line is live data (weather-live.js) — re-render it in the new language
+  if (window.KrishiWeather) window.KrishiWeather.render(window.KRISHI_LIVE_WEATHER || null);
   setText('homeMitraTitle', l.homeMitraTitle);
   setText('homeMitraSub', l.homeMitraSub);
   setText('homeStateMatrixTitle', l.homeStateMatrixTitle);
@@ -3327,9 +3313,8 @@ async function startLiveCameraStream(facingMode = 'environment') {
   const leafVideo = document.getElementById('leafPreviewVideo');
 
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    console.warn('[AgriScan Camera] getUserMedia is not supported in this browser. Using high-res fallback image.');
-    if (liveVideo) liveVideo.classList.add('hidden');
-    if (leafImg) leafImg.classList.remove('hidden');
+    console.warn('[AgriScan Camera] getUserMedia is not supported in this browser.');
+    showCameraUnavailableFallback(liveVideo, leafImg);
     return;
   }
 
@@ -3364,12 +3349,25 @@ async function startLiveCameraStream(facingMode = 'environment') {
     });
   } catch (err) {
     console.warn('[AgriScan Camera] Access denied or camera unavailable:', err.message);
-    // Fallback gracefully to demo sample photo
-    if (liveVideo) liveVideo.classList.add('hidden');
-    if (leafImg) {
-      leafImg.classList.remove('hidden');
-      leafImg.src = sampleCrops[sampleCropIndex].img;
-    }
+    showCameraUnavailableFallback(liveVideo, leafImg);
+  }
+}
+
+// Camera blocked / missing: say so plainly, point to Gallery upload, and show a
+// clearly-labelled simulated sample leaf (never an unrelated stock photo).
+function showCameraUnavailableFallback(liveVideo, leafImg) {
+  if (liveVideo) liveVideo.classList.add('hidden');
+  const sample = sampleCrops[sampleCropIndex];
+  if (leafImg) {
+    leafImg.src = getSampleLeafImage(sample);
+    leafImg.classList.remove('hidden');
+  }
+  currentUploadedFileName = `${sample.crop.toLowerCase()}_leaf_sample.jpg`;
+  const caption = document.getElementById('captureCaptionText');
+  if (caption) {
+    caption.innerText = currentLanguage === 'en'
+      ? `Camera unavailable — use "Gallery" to upload your leaf photo. Showing sample: ${sample.disorder}`
+      : `कैमरा उपलब्ध नहीं — अपनी पत्ती की फोटो "गैलरी" से चुनें। अभी नमूना दिख रहा है: ${sample.disorder}`;
   }
 }
 
@@ -3780,7 +3778,7 @@ function toggleSampleCropsBar() {
   const liveVideo = document.getElementById('liveCameraFeed');
   if (liveVideo) liveVideo.classList.add('hidden');
   if (leafImg) {
-    leafImg.src = sample.img;
+    leafImg.src = getSampleLeafImage(sample);
     leafImg.classList.remove('hidden');
   }
   
@@ -3885,12 +3883,9 @@ async function startPhysiologicalAnalysis() {
     }
   };
 
-  let humidity = null;
-  try {
-    const hText = (document.getElementById('homeWeatherSub') || {}).innerText || '';
-    const m = hText.match(/(\d{2,3})\s*%/);
-    if (m) humidity = Number(m[1]);
-  } catch (e) {}
+  // Real humidity only (Open-Meteo via weather-live.js); null when unknown
+  let humidity = (window.KRISHI_LIVE_WEATHER && typeof window.KRISHI_LIVE_WEATHER.humidity === 'number')
+    ? window.KRISHI_LIVE_WEATHER.humidity : null;
 
   const savedProfile = (() => { try { return JSON.parse(localStorage.getItem('krishi_farmer_profile_v2') || 'null'); } catch (e) { return null; } })();
 
@@ -4854,9 +4849,11 @@ async function loadMandiIntelligence() {
     if (!res.ok) throw new Error('Mandi API error');
     const data = await res.json();
     lastMandiPayload = data;
+    setMandiDataFreshness(true);
     renderMandiCards(data.mandis || data.records || [], data.bestMandiRecommendation || data.bestRealizationMandi);
     updateJsonConsole(data);
   } catch (err) {
+    setMandiDataFreshness(false);
     const fallbackRecords = typeof window.getRegionalOfflineMandis === 'function'
       ? window.getRegionalOfflineMandis(ctx.state, currentMandiCropFilter, currentMandiLotQuintals)
       : [];
@@ -4869,6 +4866,28 @@ async function loadMandiIntelligence() {
       summaryHi: `${currentMandiLotQuintals} क्विंटल हेतु ${bestRec.mandi_name} सर्वोत्तम है — भाड़ा घटाकर ₹${bestRec.lotCalculation.netRealizationInr.toLocaleString('en-IN')} शुद्ध प्राप्त होंगे।`
     } : null);
   }
+}
+
+// Never let offline reference rates pass as "live" prices.
+function setMandiDataFreshness(isLive) {
+  const listEl = document.getElementById('mandiCardsList');
+  if (!listEl || !listEl.parentNode) return;
+  let note = document.getElementById('mandiFreshnessNote');
+  if (!note) {
+    note = document.createElement('div');
+    note.id = 'mandiFreshnessNote';
+    note.setAttribute('role', 'status');
+    note.style.cssText = 'margin:8px 0;padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.4;background:#fef3c7;color:#78350f;border:1px solid #fcd34d;';
+    listEl.parentNode.insertBefore(note, listEl);
+  }
+  if (isLive) {
+    note.style.display = 'none';
+    return;
+  }
+  note.style.display = '';
+  note.innerHTML = currentLanguage === 'en'
+    ? '<i class="fa-solid fa-circle-info"></i> Live prices are unavailable right now. These are <strong>reference rates</strong>, not today\'s price — check e-NAM / Agmarknet before selling.'
+    : '<i class="fa-solid fa-circle-info"></i> लाइव भाव अभी उपलब्ध नहीं हैं। नीचे <strong>संदर्भ भाव</strong> हैं, आज का भाव नहीं — बेचने से पहले e-NAM / एगमार्कनेट पर जांचें।';
 }
 
 function renderMandiCards(records, bestMandi) {
@@ -5325,6 +5344,7 @@ async function submitInstantPmfbyClaim() {
       })
     });
     if (!res.ok) throw new Error('Claim offline');
+    if (!res.ok) throw new Error('Outbreak report rejected');
     const data = await res.json();
     if (data && data.messageHi) {
       speakHindiText(data.messageHi);
@@ -5362,6 +5382,7 @@ async function applyForScheme(schemeCode, schemeName, estimatedBenefitInr) {
       })
     });
     if (!res.ok) throw new Error('Scheme offline');
+    if (!res.ok) throw new Error('Outbreak report rejected');
     const data = await res.json();
     if (data && data.messageHi) {
       speakHindiText(data.messageHi);
@@ -5401,11 +5422,13 @@ async function loadOutbreakRadar() {
     if (!res.ok) throw new Error('Outbreaks API error');
     const data = await res.json();
     const items = data.outbreaks || data.alerts || [];
-    renderOutbreakRadar(items.length ? items : (ctx.region?.offlineOutbreak ? [ctx.region.offlineOutbreak] : []));
+    renderOutbreakRadar(items.length ? items : (ctx.region?.offlineOutbreak ? [Object.assign({}, ctx.region.offlineOutbreak, { _seasonal: true })] : []));
     updateJsonConsole(data);
   } catch (err) {
+    // No live community reports: show the region's seasonal risk as a watch-list,
+    // without invented distances or farm counts.
     if (ctx.region?.offlineOutbreak) {
-      renderOutbreakRadar([ctx.region.offlineOutbreak]);
+      renderOutbreakRadar([Object.assign({}, ctx.region.offlineOutbreak, { _seasonal: true })]);
     }
   }
 }
@@ -5419,6 +5442,22 @@ function renderOutbreakRadar(alerts) {
     const dist = a.distance_km ?? a.radius_km ?? 8.5;
     const stepHi = a.preventive_step_hi || a.preventive_action_hi;
     const isMedium = a.severity === 'MODERATE_WATCH' || a.severity === 'MEDIUM';
+    if (a._seasonal) {
+      return `
+      <div class="outbreak-item-card medium">
+        <div class="outbreak-top-row">
+          <div>
+            <div class="outbreak-title">${a.disease_name_hi}</div>
+            <div class="outbreak-meta"><i class="fa-solid fa-location-dot"></i> ${a.district} क्षेत्र • मौसमी जोखिम (लाइव किसान रिपोर्ट अभी उपलब्ध नहीं)</div>
+          </div>
+          <span class="badge-72h">मौसमी निगरानी</span>
+        </div>
+        <div class="outbreak-advisory">
+          <strong><i class="fa-solid fa-shield-halved"></i> बचाव सलाह:</strong> ${stepHi} <br><small>अपने क्षेत्र की ताज़ा स्थिति हेतु नजदीकी KVK या 1800-180-1551 से पुष्टि करें।</small>
+        </div>
+      </div>
+    `;
+    }
     return `
       <div class="outbreak-item-card ${isMedium ? 'medium' : ''}">
         <div class="outbreak-top-row">
@@ -5457,6 +5496,7 @@ async function reportNewVillageOutbreak() {
         diseaseNameHi
       })
     });
+    if (!res.ok) throw new Error('Outbreak report rejected');
     const data = await res.json();
     if (data && data.messageHi) {
       speakHindiText(data.messageHi);
@@ -5464,7 +5504,7 @@ async function reportNewVillageOutbreak() {
       loadOutbreakRadar();
     }
   } catch (err) {
-    alert(`आपकी क्षेत्रीय रोग चेतावनी (${ctx.stateLabelHi || ctx.state}) 15 किमी के किसानों को भेज दी गई है।`);
+    alert('आपकी रिपोर्ट अभी नहीं भेजी जा सकी (सर्वर/नेटवर्क उपलब्ध नहीं)। कृपया नजदीकी KVK या किसान कॉल सेंटर 1800-180-1551 पर सूचित करें।');
   }
 }
 
@@ -5480,10 +5520,30 @@ async function askMitraQuestion(queryText) {
 function buildOfflineMitraReply(query, ctx) {
   const q = String(query || '').toLowerCase();
   const isEn = currentLanguage === 'en';
+  const OFFLINE_TAG_HI = '(ऑफ़लाइन सलाह) ';
+  const OFFLINE_TAG_EN = '(Offline guidance) ';
+
+  // 1. Disease / deficiency questions → answer from the same ICAR/CIB&RC knowledge
+  //    base the leaf-scan engine uses, never from the crop's default zinc card.
+  const diseaseHit = matchOfflineDiseaseQuery(q);
+  if (diseaseHit) {
+    const k = diseaseHit;
+    const steps = [k.step1, k.step2, k.step3].filter(s => s && s.actionHi && s.isRecommended !== false);
+    if (isEn) {
+      return `${OFFLINE_TAG_EN}${k.nameEn}: confirm the symptom first — ${k.seenHi} Then follow the 3 steps shown in Hindi below, or scan a leaf photo for a crop-specific plan. Free expert help: Kisan Call Centre 1800-180-1551.\n\n` +
+        steps.map(s => `• ${s.titleHi} — ${s.actionHi}`).join('\n');
+    }
+    return `${OFFLINE_TAG_HI}${k.nameHi}\nपहचान: ${k.seenHi}\n\n` +
+      steps.map(s => `• ${s.titleHi} — ${s.actionHi}`).join('\n') +
+      (k.escalateHi ? `\n\n⚠️ ${k.escalateHi}` : '') +
+      '\n\nपक्की पहचान हेतु पत्ती की फोटो से जांच करें या निःशुल्क किसान कॉल सेंटर 1800-180-1551 पर कॉल करें।';
+  }
+
+  // 2. Spray / weather timing — we have no live weather offline, so never claim "today is ideal".
   if (q.includes('मौसम') || q.includes('बारिश') || q.includes('स्प्रे') || q.includes('छिड़काव') || q.includes('सिंचाई') || q.includes('weather') || q.includes('spray')) {
     return isEn
-      ? `${ctx.stateLabelEn} (${ctx.hubDistrictEn}): Optimal Spray Window (Score 92/100). Low wind drift; best foliar spray hours are 6:30–9:30 AM and 4:30–6:30 PM.`
-      : `${ctx.stateLabelHi} (${ctx.hubDistrictHi}): आज छिड़काव हेतु उत्तम समय (स्प्रे स्कोर 92/100) है। सुबह 6:30 से 9:30 बजे या शाम 4:30 से 6:30 बजे स्प्रे करें।`;
+      ? `${OFFLINE_TAG_EN}Live weather for ${ctx.stateLabelEn} is not available right now. General rule: spray only when no rain is expected for 6 hours and wind is calm, ideally 6:30–9:30 AM or 4:30–6:30 PM. Check IMD/Meghdoot or call 1800-180-1551.`
+      : `${OFFLINE_TAG_HI}${ctx.stateLabelHi} का लाइव मौसम अभी उपलब्ध नहीं है। सामान्य नियम: अगले 6 घंटे बारिश की संभावना न हो और हवा शांत हो तभी स्प्रे करें — सुबह 6:30–9:30 या शाम 4:30–6:30 सबसे उपयुक्त। ताज़ा पूर्वानुमान हेतु मेघदूत ऐप देखें या 1800-180-1551 पर कॉल करें।`;
   }
   if (q.includes('खाद') || q.includes('यूरिया') || q.includes('डीएपी') || q.includes('पोटाश') || q.includes('जिंक') || q.includes('npk') || q.includes('urea') || q.includes('dap')) {
     const dap = Number((ctx.areaAcres * 0.9).toFixed(1));
@@ -5504,11 +5564,40 @@ function buildOfflineMitraReply(query, ctx) {
   const offM = typeof window.getRegionalOfflineMandis === 'function' ? window.getRegionalOfflineMandis(ctx.state, ctx.crop, 25)[0] : null;
   if (offM && (q.includes('मंडी') || q.includes('भाव') || q.includes('रेट') || q.includes('कीमत') || q.includes('बेच') || q.includes('mandi') || q.includes('price') || q.includes('rate'))) {
     return isEn
-      ? `Today at ${offM.mandi_name}, ${offM.crop_name_en} modal rate is ₹${offM.modal_price_qtl}/qtl (+₹${offM.mspDiffInr} vs MSP ₹${offM.msp_price_qtl}). ${offM.advisory_en}`
-      : `आज ${offM.mandi_name} में ${offM.crop_name_hi} का मॉडल भाव ₹${offM.modal_price_qtl.toLocaleString('en-IN')}/क्विंटल है, जो सरकारी MSP (₹${offM.msp_price_qtl.toLocaleString('en-IN')}) से ₹${offM.mspDiffInr} अधिक है। ${offM.advisory_hi}`;
+      ? `${OFFLINE_TAG_EN}Reference rate (not today's live price) at ${offM.mandi_name}: ${offM.crop_name_en} ≈ ₹${offM.modal_price_qtl}/qtl vs MSP ₹${offM.msp_price_qtl}. Check today's rate on e-NAM / Agmarknet before selling. ${offM.advisory_en}`
+      : `${OFFLINE_TAG_HI}${offM.mandi_name} में ${offM.crop_name_hi} का संदर्भ भाव (आज का लाइव भाव नहीं) लगभग ₹${offM.modal_price_qtl.toLocaleString('en-IN')}/क्विंटल है; सरकारी MSP ₹${offM.msp_price_qtl.toLocaleString('en-IN')}। बेचने से पहले e-NAM/एगमार्कनेट पर आज का भाव अवश्य देखें। ${offM.advisory_hi}`;
   }
-  const rep = buildCropPrescriptionReport(ctx.crop, ctx.areaAcres);
-  return `${ctx.stateLabelHi} (${ctx.cropLabelHi}) सलाह: ${rep.step1.action} निःशुल्क विशेषज्ञ सहायता हेतु 1800-180-1551 पर कॉल करें।`;
+  // 3. Anything else: be honest instead of returning an unrelated prescription.
+  return isEn
+    ? `${OFFLINE_TAG_EN}The AI assistant is offline, so I could not answer this question reliably. For a leaf problem, use the Leaf Scan tab. For anything else, call the free Kisan Call Centre 1800-180-1551 (22 languages) or your nearest KVK.`
+    : `${OFFLINE_TAG_HI}AI सहायक अभी ऑफ़लाइन है, इसलिए इस प्रश्न का भरोसेमंद उत्तर नहीं दे सकता। पत्ती/फसल की समस्या हो तो "पत्ती जांच" से फोटो लें। अन्य प्रश्नों हेतु निःशुल्क किसान कॉल सेंटर 1800-180-1551 (22 भाषाएं) या नजदीकी KVK से संपर्क करें।`;
+}
+
+// Keyword → leaf-vision knowledge-base entry (works fully offline).
+const OFFLINE_DISEASE_KEYWORDS = [
+  ['RUST', ['रतुआ', 'गेरुई', 'गेरूई', 'rust']],
+  ['BLAST', ['झोंका', 'ब्लास्ट', 'blast', 'गर्दन तोड़']],
+  ['BLIGHT', ['झुलसा', 'blight', 'पछेती', 'अगेती']],
+  ['POWDERY_MILDEW', ['भभूतिया', 'चूर्णिल', 'powdery', 'mildew', 'सफेद पाउडर']],
+  ['SIGATOKA', ['सिगाटोका', 'sigatoka']],
+  ['MOSAIC_VIRUS', ['मोज़ेक', 'मोजेक', 'mosaic', 'वायरस', 'virus', 'पत्ती मरोड़', 'leaf curl']],
+  ['LEAF_SPOT', ['पत्ती धब्बा', 'धब्बे', 'leaf spot', 'spots']],
+  ['ZN_DEF', ['खैरा', 'जिंक की कमी', 'zinc deficiency']],
+  ['FE_DEF', ['आयरन की कमी', 'लोहे की कमी', 'iron deficiency']],
+  ['N_DEF', ['नाइट्रोजन की कमी', 'nitrogen deficiency']],
+  ['K_DEF', ['पोटाश की कमी', 'potash deficiency', 'potassium deficiency']],
+  ['P_DEF', ['फॉस्फोरस की कमी', 'phosphorus deficiency', 'बैंगनी पत्ती']],
+  ['MG_DEF', ['मैग्नीशियम', 'magnesium', 'लाल पत्ती']],
+  ['S_DEF', ['सल्फर की कमी', 'गंधक की कमी', 'sulphur deficiency', 'sulfur deficiency']]
+];
+
+function matchOfflineDiseaseQuery(q) {
+  const kb = window.KrishiLeafVision && window.KrishiLeafVision.KNOWLEDGE;
+  if (!kb) return null;
+  for (const [code, words] of OFFLINE_DISEASE_KEYWORDS) {
+    if (kb[code] && words.some(w => q.includes(w))) return kb[code];
+  }
+  return null;
 }
 
 async function submitMitraInput() {
@@ -5568,21 +5657,12 @@ function startMitraVoiceRecognition() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-    // Simulate voice capture on browsers without Web Speech Recognition
-    if (micBtn) micBtn.classList.add('listening');
-    setTimeout(() => {
-      if (micBtn) micBtn.classList.remove('listening');
-      const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { stateLabelHi: 'मेरे राज्य', cropLabelHi: 'मेरी फसल', areaAcres: 3 };
-      const sampleQuestions = [
-        `आज ${ctx.stateLabelHi} में ${ctx.cropLabelHi} का मंडी भाव क्या है और कहाँ बेचें?`,
-        'क्या आज खेत में स्प्रे करने का सही मौसम है?',
-        `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} में कितनी डीएपी, यूरिया व जिंक खाद डालें?`,
-        'पीएम किसान, KCC लोन और राज्य योजना का लाभ कैसे मिलेगा?'
-      ];
-      const picked = sampleQuestions[Math.floor(Math.random() * sampleQuestions.length)];
-      if (input) input.value = picked;
-      submitMitraInput();
-    }, 1200);
+    // No Web Speech Recognition (e.g. Firefox, some WebViews): tell the farmer
+    // honestly and let them type — never invent a question on their behalf.
+    const msg = 'इस ब्राउज़र में बोलकर पूछने की सुविधा उपलब्ध नहीं है — कृपया प्रश्न टाइप करें या Chrome/मृदक Android ऐप इस्तेमाल करें।';
+    if (window.KrishiB2C && typeof window.KrishiB2C.showToast === 'function') window.KrishiB2C.showToast(msg);
+    else alert(msg);
+    if (input) input.focus();
     return;
   }
 
@@ -6511,7 +6591,7 @@ const DEFAULT_SEED_DIAGNOSES = [
     scientificName: 'Zinc (Zn) Mineral Deficiency • Glycine max',
     confidence: '94% AI Confidence',
     accuracyPct: 94.0,
-    imageUrl: 'https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=600&auto=format&fit=crop&q=80',
+    imageUrl: 'icons/icon-192.png',
     date: '2026-10-18T09:30:00Z',
     symptoms: 'पत्तियों की मध्य शिराओं के बीच पीलापन (Interveinal Chlorosis) और पत्तियों का मुड़ना।',
     report: {
@@ -6544,7 +6624,7 @@ const DEFAULT_SEED_DIAGNOSES = [
     scientificName: 'Mungbean yellow mosaic India virus (MYMIV)',
     confidence: '91% AI Confidence',
     accuracyPct: 91.0,
-    imageUrl: 'https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=600&auto=format&fit=crop&q=80',
+    imageUrl: 'icons/icon-192.png',
     date: '2026-10-17T11:15:00Z',
     symptoms: 'पत्तियों पर पीले और हरे रंग के चितकबरे धब्बे, सफेद मक्खी (Whitefly) वाहक द्वारा तीव्र प्रसार।',
     report: {
@@ -6577,7 +6657,7 @@ const DEFAULT_SEED_DIAGNOSES = [
     scientificName: 'Pseudocercospora fijiensis • Grand Naine (G9)',
     confidence: '95.4% AI Confidence',
     accuracyPct: 95.4,
-    imageUrl: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&auto=format&fit=crop&q=80',
+    imageUrl: 'icons/icon-192.png',
     date: '2026-10-16T16:40:00Z',
     symptoms: 'केले की निचली पत्तियों पर भूरे-काले धब्बे और किनारों से पत्ती का सूखना।',
     report: {
@@ -6610,7 +6690,7 @@ const DEFAULT_SEED_DIAGNOSES = [
     scientificName: 'Zinc Deficiency & Magnaporthe oryzae • PB 1121',
     confidence: '93.8% AI Confidence',
     accuracyPct: 93.8,
-    imageUrl: 'https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=600&auto=format&fit=crop&q=80',
+    imageUrl: 'icons/icon-192.png',
     date: '2026-10-14T14:10:00Z',
     symptoms: 'निचली पत्तियों पर कत्थई/तांबई रंग के धब्बे और पौधों का बौनापन।',
     report: {
@@ -6665,9 +6745,10 @@ async function loadDiagnosisHistory() {
       cropName: rep.crop,
       diseaseTitle: rep.diseaseTitle,
       scientificName: rep.scientificName,
-      confidence: rep.confidence,
-      accuracyPct: 94.4,
-      imageUrl: 'https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=600&auto=format&fit=crop&q=80',
+      confidence: currentLanguage === 'en' ? 'Crop guide (not a scan)' : 'फसल मार्गदर्शिका (स्कैन नहीं)',
+      accuracyPct: null,
+      isStarterGuide: true,
+      imageUrl: 'icons/icon-192.png',
       date: new Date().toISOString(),
       symptoms: rep.step1.action,
       report: rep
@@ -6710,11 +6791,11 @@ function renderRecentDiagnosesList() {
   container.innerHTML = topItems.map(item => `
     <div class="history-item-row" onclick="viewPastDiagnosis('${item.id}')" title="पर्चा व समाधान देखें">
       <div class="history-thumb">
-        <img src="${item.imageUrl}" alt="${item.cropName}" onerror="this.src='https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=100&auto=format&fit=crop&q=80'">
+        <img src="${item.imageUrl}" alt="${item.cropName}" onerror="this.src='icons/icon-192.png'">
       </div>
       <div class="history-details">
         <h6>${item.cropName || item.cropSpecies}</h6>
-        <p>${item.diseaseTitle} • <strong class="text-green">${item.confidence || '94%'}</strong></p>
+        <p>${item.diseaseTitle} • <strong class="text-green">${item.confidence || ''}</strong></p>
         <span style="font-size:9.5px; color:#94a3b8;"><i class="fa-regular fa-clock"></i> ${formatHistoryDate(item.date)}</span>
       </div>
       <span class="badge-rx-step">पर्चा देखें</span>
@@ -6755,8 +6836,10 @@ function renderSearchHistoryScreen() {
     activeCropsEl.innerText = uniqueCrops.size;
   }
   if (avgAccEl && allDiagnosisHistory.length > 0) {
-    const total = allDiagnosisHistory.reduce((acc, d) => acc + (d.accuracyPct || 94), 0);
-    avgAccEl.innerText = `${(total / allDiagnosisHistory.length).toFixed(1)}%`;
+    const scored = allDiagnosisHistory.filter(d => typeof d.accuracyPct === 'number' && d.accuracyPct > 0);
+    avgAccEl.innerText = scored.length
+      ? `${(scored.reduce((acc, d) => acc + d.accuracyPct, 0) / scored.length).toFixed(1)}%`
+      : '—';
   }
 
   if (filtered.length === 0) {
@@ -6777,7 +6860,7 @@ function renderSearchHistoryScreen() {
   container.innerHTML = filtered.map(item => `
     <div class="diagnosis-history-card">
       <div class="dhc-top">
-        <img src="${item.imageUrl}" alt="${item.cropName}" class="dhc-thumb" onerror="this.src='https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=120&auto=format&fit=crop&q=80'">
+        <img src="${item.imageUrl}" alt="${item.cropName}" class="dhc-thumb" onerror="this.src='icons/icon-192.png'">
         <div class="dhc-body">
           <div class="dhc-badge-row">
             <span class="dhc-crop-tag">${item.cropName || item.cropSpecies}</span>
@@ -6792,7 +6875,7 @@ function renderSearchHistoryScreen() {
 
       <div class="dhc-footer">
         <span class="dhc-accuracy-tag">
-          <i class="fa-solid fa-circle-check"></i> ${item.confidence || '94% सटीकता'}
+          <i class="fa-solid fa-circle-check"></i> ${item.confidence || ''}
         </span>
         <button class="btn-view-rx-pill" onclick="viewPastDiagnosis('${item.id}')">
           <i class="fa-solid fa-clipboard-prescription"></i> ${t('viewRxBtn', 'पर्चा व किट देखें')}

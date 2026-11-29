@@ -72,9 +72,9 @@
     try { fc = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : null; } catch (e) { fc = null; }
     return {
       // Explicit choice on the area screens wins, then the farmer's profile/context
-      state: ctx.state || stateFromRegionLabel(fc && fc.state) || stateFromRegionLabel(profile.state) || 'Madhya Pradesh',
-      district: ctx.district || '',
-      pincode: ctx.pincode || '',
+      state: ctx.state || (fc && fc.exactState ? stateFromRegionLabel(fc.exactState) : null) || stateFromRegionLabel(fc && fc.state) || stateFromRegionLabel(profile.state) || 'Madhya Pradesh',
+      district: ctx.district || (fc && fc.district) || '',
+      pincode: ctx.pincode || (fc && fc.pincode) || '',
       irrigation: ctx.irrigation || 'LIMITED',
       crop: ctx.crop || (fc && fc.crop) || profile.crop || (typeof currentCrop !== 'undefined' ? currentCrop : 'SOYBEAN'),
       acres: Number(ctx.acres || (fc && fc.areaAcres) || profile.areaAcres || 1) || 1,
@@ -425,7 +425,11 @@
     var pin = pinEl ? String(pinEl.value || '').trim() : '';
     if (!/^\d{6}$/.test(pin)) { if (pinEl) pinEl.classList.add('ai-invalid'); return; }
     if (pinEl) pinEl.classList.remove('ai-invalid');
-    fetchJson(apiBase() + '/auth/pincode/' + pin, 6000).then(function (r) {
+    // India Post (free, works on static hosting) → backend → offline PIN-prefix table
+    var resolver = window.KrishiLocation
+      ? window.KrishiLocation.lookupPincode(pin)
+      : fetchJson(apiBase() + '/auth/pincode/' + pin, 6000);
+    resolver.then(function (r) {
       if (!r || !r.state) throw new Error('no state');
       var state = window.KrishiAreaEngine ? window.KrishiAreaEngine.normaliseStateName(r.state) : r.state;
       var known = STATES.some(function (s) { return s[0] === state; });
@@ -434,7 +438,7 @@
       if (prefix === 'cf') renderCropFit(); else renderSoilAtlas();
     }).catch(function () {
       saveContext({ pincode: pin });
-      alert('पिन कोड से क्षेत्र नहीं मिला (इंटरनेट/सर्वर). कृपया राज्य व जिला स्वयं चुनें।');
+      alert('यह पिन कोड नहीं मिला। कृपया पिन कोड दोबारा जांचें।');
     });
   }
 

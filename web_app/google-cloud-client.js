@@ -307,6 +307,13 @@ window.resolveMridakRegion = function(stateInput) {
   if (s.includes('gujarat') || s.includes('rajasthan') || s === 'gj_rj') return window.MRIDAK_REGIONS.GJ_RJ;
   if (s.includes('bengal') || s.includes('odisha') || s.includes('assam') || s === 'east') return window.MRIDAK_REGIONS.EAST;
   if (s.includes('kerala') || s.includes('himachal') || s === 'hills') return window.MRIDAK_REGIONS.HILLS;
+  // Nearest agro-climatic region for states without their own pack yet
+  if (s.includes('jharkhand')) return window.MRIDAK_REGIONS.UP_BR;
+  if (s.includes('delhi') || s.includes('chandigarh')) return window.MRIDAK_REGIONS.PB_HR;
+  if (s.includes('tamil') || s.includes('puducherry')) return window.MRIDAK_REGIONS.SOUTH;
+  if (s.includes('goa')) return window.MRIDAK_REGIONS.MH;
+  if (s.includes('uttarakhand') || s.includes('jammu') || s.includes('kashmir') || s.includes('ladakh') || s.includes('sikkim')) return window.MRIDAK_REGIONS.HILLS;
+  if (s.includes('tripura') || s.includes('meghalaya') || s.includes('manipur') || s.includes('mizoram') || s.includes('nagaland') || s.includes('arunachal')) return window.MRIDAK_REGIONS.EAST;
   return window.MRIDAK_REGIONS.MP;
 };
 
@@ -331,6 +338,9 @@ window.getFarmerContext = function() {
     : Object.assign({}, stored || {}, sessionUser || {});
 
   const region = window.resolveMridakRegion(base.state || 'Madhya Pradesh');
+  // base.state is an exact state for GPS/pincode profiles, or a legacy region label ("A & B")
+  const exactState = base.state && !/&/.test(base.state) ? base.state : '';
+  const exactStateHi = exactState && window.KrishiLocation ? (window.KrishiLocation.STATE_HI[exactState] || exactState) : '';
   const cropCode = String(base.crop || region.defaultCrop || 'WHEAT').replace(/^CROP_/, '').toUpperCase();
   const cropMeta = window.MRIDAK_CROP_META[cropCode] || window.MRIDAK_CROP_META.WHEAT;
   const rawCrops = Array.isArray(base.crops) && base.crops.length > 0 ? base.crops : [cropCode];
@@ -345,10 +355,15 @@ window.getFarmerContext = function() {
     mobileMasked: base.mobileMasked || '',
     state: region.uiValue,
     stateCode: region.stateCode,
-    stateLabelHi: region.labelHi,
-    stateLabelEn: region.labelEn,
-    hubDistrictHi: region.hubHi,
-    hubDistrictEn: region.hubEn,
+    // The farmer's own location (from GPS / pincode) wins over the regional pack's labels
+    exactState: exactState || '',
+    district: base.district || '',
+    pincode: base.pincode || '',
+    locationSource: base.locationSource || '',
+    stateLabelHi: exactStateHi || region.labelHi,
+    stateLabelEn: exactState || region.labelEn,
+    hubDistrictHi: base.district || region.hubHi,
+    hubDistrictEn: base.district || region.hubEn,
     sampleVillageHi: region.sampleVillageHi,
     crop: cropCode,
     cropLabelHi: cropMeta.hi,
@@ -432,7 +447,11 @@ window.syncAllModulesToFarmerContext = function() {
   // 2. Sync Form Inputs Across Auth, Profile, Onboarding, Calendar, Mandi & Rx
   const setVal = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined && val !== null) el.value = val; };
   setVal('nameInput', ctx.name);
-  setVal('profileStateSelect', ctx.state);
+  const curLoc = document.getElementById('profileLocationCurrent');
+  if (curLoc) {
+    const parts = [ctx.district, ctx.stateLabelHi, ctx.pincode ? `पिन ${ctx.pincode}` : ''].filter(Boolean);
+    curLoc.innerText = parts.join(', ') || 'स्थान अभी सेट नहीं — GPS या पिन कोड से जोड़ें';
+  }
   setVal('profileCropSelect', ctx.crop);
   setVal('profileAreaInput', ctx.areaAcres);
   setVal('profileUnitSelect', ctx.landUnit);
@@ -495,8 +514,8 @@ window.syncAllModulesToFarmerContext = function() {
   const tileMitraSub = document.getElementById('homeTileMitraSub');
   if (tileMitraSub && offOut) {
     tileMitraSub.innerText = isEn
-      ? `${ctx.hubDistrictEn.split('/')[0].trim()}: ${offOut.affected_farms_count} farms alert`
-      : `${offOut.district.split(' ')[0]}: ${offOut.affected_farms_count} खेतों में अलर्ट`;
+      ? `Seasonal risk: ${ctx.hubDistrictEn.split('/')[0].trim()}`
+      : `मौसमी जोखिम: ${offOut.disease_name_hi.split(/[ (]/)[0]}…`;
   }
 
   const tileSoilSub = document.getElementById('homeTileSoilSub');
@@ -644,16 +663,11 @@ window.KrishiGoogleCloud = {
     }
     this.anonymousFarmerId = (this.customerSession && this.customerSession.user && this.customerSession.user.uid) || fid;
 
-    // Pre-fill login state/crop if previously saved on this device
+    // Returning device → Sign in tab; brand-new device → Sign up tab
     try {
-      const prev = JSON.parse(localStorage.getItem('krishi_farmer_profile_v2') || 'null');
-      if (prev && prev.state) {
-        const stEl = document.getElementById('loginStateSelect');
-        if (stEl && !stEl.value) stEl.value = prev.state;
-        const crEl = document.getElementById('loginCropSelect');
-        if (crEl && prev.crop) crEl.value = prev.crop;
-      }
-    } catch {}
+      const vault = JSON.parse(localStorage.getItem(MRIDAK_DEVICE_VAULT_KEY) || '{}');
+      this.setAuthMode(Object.keys(vault).length ? 'signin' : 'signup');
+    } catch { this.setAuthMode('signin'); }
 
     // Auto-discover Firebase Hosting Web Config (served automatically at /__/firebase/init.json on mridak.com)
     fetch('/__/firebase/init.json')
@@ -693,6 +707,114 @@ window.KrishiGoogleCloud = {
     const cropSel = document.getElementById('loginCropSelect');
     if (cropSel && !cropSel.dataset.userTouched) {
       cropSel.value = reg.defaultCrop;
+    }
+  },
+
+  // ---------------------------------------------------------------- sign in / sign up
+  setAuthMode(mode) {
+    this.authMode = mode === 'signup' ? 'signup' : 'signin';
+    const isUp = this.authMode === 'signup';
+    document.querySelectorAll('#authLoginGateBox .signup-only').forEach((el) => el.classList.toggle('hidden', !isUp));
+    const tIn = document.getElementById('authTabSignin');
+    const tUp = document.getElementById('authTabSignup');
+    if (tIn) { tIn.classList.toggle('active', !isUp); tIn.setAttribute('aria-selected', String(!isUp)); }
+    if (tUp) { tUp.classList.toggle('active', isUp); tUp.setAttribute('aria-selected', String(isUp)); }
+    const title = document.getElementById('loginGateTitle');
+    const sub = document.getElementById('loginGateSubtitle');
+    const lbl = document.getElementById('mobileDobSubmitLabel');
+    if (title) title.innerText = isUp ? 'नया खाता बनाएं (Sign up)' : 'मोबाइल नंबर एवं जन्मतिथि से लॉगिन करें';
+    if (sub) {
+      sub.innerText = isUp
+        ? 'मोबाइल नंबर, जन्मतिथि और अपने खेत का स्थान (GPS या पिन कोड) दें — आपके क्षेत्र की फसल, किस्म, मिट्टी व मंडी सलाह अपने आप दिखेगी।'
+        : 'पहले से खाता है? केवल मोबाइल नंबर और जन्मतिथि डालें — आपका खेत व क्षेत्र अपने आप खुल जाएगा।';
+    }
+    if (lbl) lbl.innerText = isUp ? 'खाता बनाएं' : 'लॉगिन करें';
+    this.showLoginMessage('', false);
+  },
+
+  renderSignupLocation(state, loc, msg) {
+    this.renderLocationBox('signupLocationResult', state, loc, msg);
+  },
+
+  renderLocationBox(boxId, state, loc, msg) {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    box.classList.remove('hidden', 'is-error', 'is-loading');
+    if (state === 'loading') { box.classList.add('is-loading'); box.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${msg}`; return; }
+    if (state === 'error') { box.classList.add('is-error'); box.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${msg}`; return; }
+    const desc = window.KrishiLocation ? window.KrishiLocation.describe(loc, window.currentLanguage) : loc.state;
+    const offlineNote = loc.source === 'OFFLINE_PREFIX'
+      ? '<br><small>नेटवर्क न होने से केवल राज्य पता चला — जिला बाद में प्रोफ़ाइल में जुड़ जाएगा।</small>' : '';
+    const gpsNote = loc.source === 'GPS' && !loc.pincode
+      ? '<br><small>पिन कोड भी डाल दें तो और सटीक सलाह मिलेगी (वैकल्पिक)।</small>' : '';
+    box.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>${desc}</strong>${offlineNote}${gpsNote}`;
+  },
+
+  async detectSignupLocationByGps() {
+    if (!window.KrishiLocation) return;
+    this.renderSignupLocation('loading', null, 'आपकी लोकेशन पता की जा रही है...');
+    try {
+      const loc = await window.KrishiLocation.detectFromGps();
+      // Keep a pincode the farmer already typed; GPS often has none
+      const typed = document.getElementById('signupPincodeInput')?.value || '';
+      if (!loc.pincode && window.KrishiLocation.isValidPincode(typed)) loc.pincode = typed;
+      if (loc.pincode) { const pinEl = document.getElementById('signupPincodeInput'); if (pinEl) pinEl.value = loc.pincode; }
+      this.pendingLocation = loc;
+      this.renderSignupLocation('ok', loc);
+    } catch (e) {
+      const code = e && e.message;
+      const msg = code === 'GPS_DENIED'
+        ? 'लोकेशन की अनुमति नहीं मिली। कृपया नीचे अपना 6 अंकों का पिन कोड डालें।'
+        : code === 'OUTSIDE_INDIA'
+          ? 'लोकेशन भारत के बाहर दिख रही है। कृपया अपने खेत का पिन कोड डालें।'
+          : 'लोकेशन पता नहीं चल सकी (GPS/इंटरनेट)। कृपया नीचे पिन कोड डालें।';
+      this.renderSignupLocation('error', null, msg);
+      document.getElementById('signupPincodeInput')?.focus();
+    }
+  },
+
+  async lookupSignupPincode(pin) {
+    if (!window.KrishiLocation) return;
+    if (!window.KrishiLocation.isValidPincode(pin)) {
+      this.renderSignupLocation('error', null, 'पिन कोड 6 अंकों का होना चाहिए और 0 से शुरू नहीं होता।');
+      return;
+    }
+    this.renderSignupLocation('loading', null, `पिन कोड ${pin} से क्षेत्र खोजा जा रहा है...`);
+    try {
+      const loc = await window.KrishiLocation.lookupPincode(pin);
+      if (!loc.state) throw new Error('PINCODE_NOT_FOUND');
+      this.pendingLocation = loc;
+      this.renderSignupLocation('ok', loc);
+    } catch (e) {
+      this.pendingLocation = null;
+      this.renderSignupLocation('error', null, `पिन कोड ${pin} नहीं मिला। कृपया दोबारा जांचें।`);
+    }
+  },
+
+  // Profile screen: change farm location by GPS or pincode
+  async detectProfileLocationByGps() {
+    if (!window.KrishiLocation) return;
+    this.renderLocationBox('profileLocationResult', 'loading', null, 'लोकेशन पता की जा रही है...');
+    try {
+      const loc = await window.KrishiLocation.detectFromGps();
+      this.profilePendingLocation = loc;
+      this.renderLocationBox('profileLocationResult', 'ok', loc);
+    } catch (e) {
+      this.renderLocationBox('profileLocationResult', 'error', null, 'लोकेशन पता नहीं चल सकी — कृपया पिन कोड डालें।');
+    }
+  },
+
+  async lookupProfilePincode(pin) {
+    if (!window.KrishiLocation) return;
+    this.renderLocationBox('profileLocationResult', 'loading', null, `पिन कोड ${pin} खोजा जा रहा है...`);
+    try {
+      const loc = await window.KrishiLocation.lookupPincode(pin);
+      if (!loc.state) throw new Error('PINCODE_NOT_FOUND');
+      this.profilePendingLocation = loc;
+      this.renderLocationBox('profileLocationResult', 'ok', loc);
+    } catch (e) {
+      this.profilePendingLocation = null;
+      this.renderLocationBox('profileLocationResult', 'error', null, `पिन कोड ${pin} नहीं मिला। कृपया दोबारा जांचें।`);
     }
   },
 
@@ -763,7 +885,10 @@ window.KrishiGoogleCloud = {
         name: parsed.user.name || parsed.user.fullName,
         mobileNumber: parsed.user.mobileNumber,
         mobileMasked: parsed.user.mobileMasked,
-        state: reg.uiValue,
+        state: parsed.user.state || reg.uiValue,
+        district: parsed.user.district || '',
+        pincode: parsed.user.pincode || '',
+        locationSource: parsed.user.locationSource || '',
         crop: primaryCrop,
         crops: parsed.user.crops || [primaryCrop],
         areaAcres: parsed.user.areaAcres || 3.5,
@@ -834,6 +959,11 @@ window.KrishiGoogleCloud = {
       body: JSON.stringify({ email: syntheticEmail, password: derivedPassword, returnSecureToken: true })
     });
 
+    if (signInRes.ok && extraProfile.mode === 'signup') {
+      // Same mobile + DOB already registered: treat as a normal sign-in but keep the
+      // new location they just gave us.
+      extraProfile.mode = 'signin';
+    }
     if (signInRes.ok) {
       const authData = await signInRes.json();
       const uid = authData.localId;
@@ -846,6 +976,8 @@ window.KrishiGoogleCloud = {
         name: extraProfile.fullName || `किसान मित्र (+91-${cleanMobile.slice(-4)})`,
         fullName: extraProfile.fullName || `किसान मित्र (+91-${cleanMobile.slice(-4)})`,
         state: extraProfile.state || reg.uiValue,
+        district: extraProfile.district || '',
+        pincode: extraProfile.pincode || '',
         crop: extraProfile.crop || reg.defaultCrop,
         crops: [extraProfile.crop || reg.defaultCrop],
         areaAcres: 3.5,
@@ -863,6 +995,9 @@ window.KrishiGoogleCloud = {
           const f = doc.fields || {};
           if (f.name?.stringValue && !extraProfile.fullName) { profile.name = f.name.stringValue; profile.fullName = f.name.stringValue; }
           if (f.state?.stringValue && !extraProfile.state) profile.state = f.state.stringValue;
+          if (f.district?.stringValue && !extraProfile.district) profile.district = f.district.stringValue;
+          if (f.pincode?.stringValue && !extraProfile.pincode) profile.pincode = f.pincode.stringValue;
+          if (f.locationSource?.stringValue) profile.locationSource = f.locationSource.stringValue;
           if (f.crop?.stringValue && !extraProfile.crop) { profile.crop = f.crop.stringValue; profile.crops = [f.crop.stringValue]; }
           if (f.areaAcres?.doubleValue || f.areaAcres?.integerValue) {
             profile.areaAcres = Number(f.areaAcres.doubleValue ?? f.areaAcres.integerValue);
@@ -872,17 +1007,19 @@ window.KrishiGoogleCloud = {
         }
         // If user explicitly chose a new state/crop on login, persist update back to Firestore
         if (extraProfile.state || extraProfile.crop) {
+          const locMask = ['district', 'pincode', 'locationSource'].filter((k) => profile[k] || extraProfile[k]);
+          if (extraProfile.locationSource) profile.locationSource = extraProfile.locationSource;
           await fetch(
-            `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/farmers/${encodeURIComponent(uid)}?updateMask.fieldPaths=state&updateMask.fieldPaths=crop&updateMask.fieldPaths=updatedAt`,
+            `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/farmers/${encodeURIComponent(uid)}?updateMask.fieldPaths=state&updateMask.fieldPaths=crop&updateMask.fieldPaths=updatedAt${locMask.map((k) => `&updateMask.fieldPaths=${k}`).join('')}`,
             {
               method: 'PATCH',
               headers: { Authorization: `Bearer ${authData.idToken}`, 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                fields: {
+                fields: Object.assign({
                   state: { stringValue: profile.state },
                   crop: { stringValue: profile.crop },
                   updatedAt: { stringValue: profile.updatedAt }
-                }
+                }, Object.fromEntries(locMask.map((k) => [k, { stringValue: String(profile[k] || '') }])))
               })
             }
           ).catch(() => {});
@@ -906,8 +1043,15 @@ window.KrishiGoogleCloud = {
     if (errMsg.includes('OPERATION_NOT_ALLOWED') || errMsg.includes('CONFIGURATION_NOT_FOUND')) {
       return null;
     }
+    if (extraProfile.mode !== 'signup') {
+      // Sign in never creates an account. (Firebase returns the same error for an
+      // unknown number and a wrong DOB, by design, so we cannot say which.)
+      const e = new Error('मोबाइल नंबर या जन्मतिथि मेल नहीं खाती, या यह नंबर अभी पंजीकृत नहीं है। नए किसान "नया खाता (Sign up)" से खाता बनाएं।');
+      e.code = 'SIGNIN_FAILED';
+      throw e;
+    }
 
-    // 2. Open Self-Registration via accounts:signUp
+    // 2. Self-Registration via accounts:signUp (Sign up tab only)
     const signUpRes = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(apiKey)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -938,6 +1082,9 @@ window.KrishiGoogleCloud = {
               dobHash: { stringValue: dobSha256 },
               authMethod: { stringValue: 'MOBILE_DOB' },
               state: { stringValue: chosenState },
+              ...(extraProfile.district ? { district: { stringValue: extraProfile.district } } : {}),
+              ...(extraProfile.pincode ? { pincode: { stringValue: extraProfile.pincode } } : {}),
+              ...(extraProfile.locationSource ? { locationSource: { stringValue: extraProfile.locationSource } } : {}),
               crop: { stringValue: chosenCrop },
               areaAcres: { doubleValue: 3.5 },
               landUnit: { stringValue: 'ACRE' },
@@ -962,6 +1109,9 @@ window.KrishiGoogleCloud = {
           name: chosenName,
           fullName: chosenName,
           state: chosenState,
+          district: extraProfile.district || '',
+          pincode: extraProfile.pincode || '',
+          locationSource: extraProfile.locationSource || '',
           crop: chosenCrop,
           crops: [chosenCrop],
           areaAcres: 3.5,
@@ -975,7 +1125,9 @@ window.KrishiGoogleCloud = {
     const signUpErr = await signUpRes.json().catch(() => ({}));
     const upErrMsg = signUpErr?.error?.message || '';
     if (upErrMsg.includes('EMAIL_EXISTS')) {
-      throw new Error('यह मोबाइल नंबर पहले से पंजीकृत है, लेकिन जन्मतिथि (DOB) मेल नहीं खाती! कृपया अपनी सही जन्मतिथि चुनें। (Incorrect Date of Birth for this mobile number.)');
+      const e = new Error('यह मोबाइल नंबर पहले से पंजीकृत है। कृपया "लॉगिन" टैब से अपनी सही जन्मतिथि के साथ लॉगिन करें।');
+      e.code = 'ALREADY_REGISTERED';
+      throw e;
     }
     if (upErrMsg.includes('OPERATION_NOT_ALLOWED') || upErrMsg.includes('CONFIGURATION_NOT_FOUND')) {
       return null;
@@ -1034,18 +1186,36 @@ window.KrishiGoogleCloud = {
     const normalizedDob = `${String(yNum).padStart(4, '0')}-${String(mNum).padStart(2, '0')}-${String(dNum).padStart(2, '0')}`;
 
     const deviceVault = JSON.parse(localStorage.getItem(MRIDAK_DEVICE_VAULT_KEY) || '{}');
-    const rawSelectedState = document.getElementById('loginStateSelect')?.value || '';
-    if (!rawSelectedState && !deviceVault[cleanMobile]?.user?.state) {
-      this.showLoginMessage('कृपया अपना राज्य / क्षेत्र (जैसे उ.प्र. एवं बिहार) चुनें ताकि आपके क्षेत्र के सटीक मंडी भाव और सलाह दिखें।', true);
-      document.getElementById('loginStateSelect')?.focus();
-      return;
+    const isSignup = this.authMode === 'signup';
+
+    // Sign up needs the farm location (GPS or pincode). Sign in needs nothing else —
+    // the saved profile (state, district, pincode, crop) comes back from the database.
+    let loc = null;
+    if (isSignup) {
+      loc = this.pendingLocation;
+      const typedPin = document.getElementById('signupPincodeInput')?.value || '';
+      if ((!loc || !loc.state) && window.KrishiLocation && window.KrishiLocation.isValidPincode(typedPin)) {
+        await this.lookupSignupPincode(typedPin);
+        loc = this.pendingLocation;
+      }
+      if (!loc || !loc.state) {
+        this.showLoginMessage('कृपया "मेरी लोकेशन से पता लगाएं" दबाएं या अपने खेत का 6 अंकों का पिन कोड डालें।', true);
+        document.getElementById('signupPincodeInput')?.focus();
+        return;
+      }
     }
 
-    const optState = rawSelectedState || deviceVault[cleanMobile]?.user?.state || 'Madhya Pradesh';
-    const reg = window.resolveMridakRegion(optState);
-    const optCrop = document.getElementById('loginCropSelect')?.value || reg.defaultCrop;
-    const optName = document.getElementById('loginNameInput')?.value?.trim() || '';
+    const rawSelectedState = isSignup ? loc.state : '';
+    const optState = rawSelectedState || deviceVault[cleanMobile]?.user?.state || '';
+    const reg = window.resolveMridakRegion(optState || 'Madhya Pradesh');
+    const optCrop = (isSignup && document.getElementById('loginCropSelect')?.value) || (isSignup ? reg.defaultCrop : '');
+    const optName = isSignup ? (document.getElementById('loginNameInput')?.value?.trim() || '') : '';
     const lang = window.currentLanguage || 'hi';
+    const locFields = isSignup ? {
+      district: loc.district || '',
+      pincode: loc.pincode || '',
+      locationSource: loc.source === 'GPS' ? 'GPS' : 'PINCODE'
+    } : {};
 
     const btn = document.getElementById('mobileDobSubmitBtn');
     const origHtml = btn ? btn.innerHTML : '';
@@ -1059,12 +1229,20 @@ window.KrishiGoogleCloud = {
 
       // Path 1: Firebase Authentication (50,000 MAU Always-Free) if active on domain
       if (this.firebaseConfig && this.firebaseConfig.apiKey) {
-        authOutcome = await this.authenticateWithFirebaseRest(cleanMobile, normalizedDob, {
-          fullName: optName || undefined,
-          state: rawSelectedState || undefined,
-          crop: rawSelectedState ? optCrop : undefined,
-          preferredLanguage: lang
-        });
+        try {
+          authOutcome = await this.authenticateWithFirebaseRest(cleanMobile, normalizedDob, Object.assign({
+            mode: isSignup ? 'signup' : 'signin',
+            fullName: optName || undefined,
+            state: rawSelectedState || undefined,
+            crop: isSignup ? optCrop : undefined,
+            preferredLanguage: lang
+          }, locFields));
+        } catch (fbErr) {
+          // An account created on this phone while offline is not in Firebase yet:
+          // let the on-device vault verify it instead of blocking the farmer.
+          const localHash = await sha256Hex(`mridak-offline-v1:${cleanMobile}:${normalizedDob}`);
+          if (!(fbErr && fbErr.code === 'SIGNIN_FAILED' && deviceVault[cleanMobile]?.saltedDobHash === localHash)) throw fbErr;
+        }
       }
 
       // Path 2: Cloud Run / Express Backend API (/v1/auth/mobile-dob)
@@ -1077,9 +1255,12 @@ window.KrishiGoogleCloud = {
             body: JSON.stringify({
               mobileNumber: cleanMobile,
               dob: normalizedDob,
+              mode: isSignup ? 'signup' : 'signin',
               fullName: optName || undefined,
               state: rawSelectedState || undefined,
-              crop: optCrop,
+              crop: optCrop || undefined,
+              district: locFields.district || undefined,
+              pincode: locFields.pincode || undefined,
               preferredLanguage: lang
             })
           });
@@ -1108,12 +1289,20 @@ window.KrishiGoogleCloud = {
 
       if (!authOutcome) {
         const cachedAcct = deviceVault[cleanMobile];
+        if (!cachedAcct && !isSignup) {
+          throw new Error('इस मोबाइल नंबर का खाता नहीं मिला (सर्वर अभी उपलब्ध नहीं, और इस फ़ोन पर भी पंजीकृत नहीं)। नया खाता बनाने हेतु "नया खाता (Sign up)" चुनें।');
+        }
+        if (cachedAcct && isSignup && cachedAcct.saltedDobHash !== offlineDobHash) {
+          const dupErr = new Error('यह मोबाइल नंबर इस फ़ोन पर पहले से पंजीकृत है। कृपया "लॉगिन" टैब से सही जन्मतिथि के साथ लॉगिन करें।');
+          dupErr.code = 'ALREADY_REGISTERED';
+          throw dupErr;
+        }
         if (cachedAcct) {
           if (cachedAcct.saltedDobHash !== offlineDobHash) {
             throw new Error('यह मोबाइल नंबर इस फोन में पंजीकृत है, लेकिन जन्मतिथि (DOB) मेल नहीं खाती! कृपया सही जन्मतिथि चुनें।');
           }
           const updatedUser = Object.assign({}, cachedAcct.user);
-          if (rawSelectedState) updatedUser.state = rawSelectedState;
+          if (rawSelectedState) Object.assign(updatedUser, { state: rawSelectedState }, locFields);
           if (optCrop) {
             updatedUser.crop = optCrop;
             updatedUser.crops = [optCrop, ...(updatedUser.crops || []).filter((c) => c !== optCrop)];
@@ -1144,6 +1333,9 @@ window.KrishiGoogleCloud = {
               name: chosenName,
               fullName: chosenName,
               state: optState,
+              district: locFields.district || '',
+              pincode: locFields.pincode || '',
+              locationSource: locFields.locationSource || '',
               crop: optCrop,
               crops: [optCrop],
               areaAcres: 3.5,
@@ -1172,6 +1364,17 @@ window.KrishiGoogleCloud = {
       };
       localStorage.setItem(MRIDAK_SESSION_KEY, JSON.stringify(sessionObj));
       localStorage.setItem('krishi_b2c_crops', JSON.stringify(authOutcome.user.crops || [authOutcome.user.crop || optCrop]));
+      // Hand the farmer's exact area to the area-intelligence screens (crop/variety fit, soil)
+      try {
+        const u = authOutcome.user;
+        const ai = JSON.parse(localStorage.getItem('krishi_area_ctx_v1') || '{}');
+        if (u.state) ai.state = u.state;
+        if (u.district) ai.district = u.district;
+        if (u.pincode) ai.pincode = u.pincode;
+        if (u.crop) ai.crop = u.crop;
+        localStorage.setItem('krishi_area_ctx_v1', JSON.stringify(ai));
+      } catch {}
+      this.pendingLocation = null;
 
       // Reset Mitra live-answer flag so new customer's regional summary renders cleanly
       const mitraAns = document.getElementById('mitraAnswerText');
@@ -1188,6 +1391,7 @@ window.KrishiGoogleCloud = {
       if (typeof pendingProtectedView !== 'undefined') pendingProtectedView = null;
       if (typeof switchView === 'function') switchView(targetView);
     } catch (err) {
+      if (err && err.code === 'ALREADY_REGISTERED') this.setAuthMode('signin');
       this.showLoginMessage(err?.message || 'लॉगिन विफल रहा, कृपया पुनः प्रयास करें।', true);
     } finally {
       if (btn) {
@@ -1218,9 +1422,15 @@ window.KrishiGoogleCloud = {
     const isOnline = navigator.onLine;
     const masked = this.customerSession?.user?.mobileMasked;
     if (masked) {
-      el.innerHTML = isOnline
+      // Only claim "Cloud Sync" when the session really holds a server/Firebase token;
+      // the offline-fallback login keeps data on this phone only.
+      const tok = this.customerSession?.token;
+      const hasCloud = Boolean(this.customerSession?.firebaseIdToken || (tok && tok !== 'mridak-offline-verified'));
+      el.innerHTML = isOnline && hasCloud
         ? `<i class="fa-solid fa-mobile-screen-button"></i> ${masked} • Cloud Sync`
-        : `<i class="fa-solid fa-bolt"></i> ${masked} • Offline`;
+        : !isOnline
+        ? `<i class="fa-solid fa-bolt"></i> ${masked} • Offline`
+        : `<i class="fa-solid fa-mobile-screen-button"></i> ${masked} • इस फ़ोन पर सुरक्षित`;
       return;
     }
     el.innerHTML = isOnline
@@ -1230,7 +1440,12 @@ window.KrishiGoogleCloud = {
 
   async saveFarmProfilePreference() {
     const name = document.getElementById('nameInput')?.value?.trim() || 'किसान मित्र';
-    const state = document.getElementById('profileStateSelect')?.value || 'Madhya Pradesh';
+    const prevCtx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : {};
+    const newLoc = this.profilePendingLocation;
+    const state = (newLoc && newLoc.state) || prevCtx.exactState || prevCtx.state || 'Madhya Pradesh';
+    const district = newLoc ? (newLoc.district || '') : (prevCtx.district || '');
+    const pincode = newLoc ? (newLoc.pincode || '') : (prevCtx.pincode || '');
+    const locationSource = newLoc ? (newLoc.source === 'GPS' ? 'GPS' : 'PINCODE') : (prevCtx.locationSource || '');
     const crop = document.getElementById('profileCropSelect')?.value || window.resolveMridakRegion(state).defaultCrop;
     const area = parseFloat(document.getElementById('profileAreaInput')?.value || '3.5');
     const unit = document.getElementById('profileUnitSelect')?.value || window.KRISHI_LAND_UNIT || 'ACRE';
@@ -1250,6 +1465,9 @@ window.KrishiGoogleCloud = {
       mobileMasked: this.customerSession?.user?.mobileMasked || '',
       dobHash: this.customerSession?.user?.dobHash || '',
       state,
+      district,
+      pincode,
+      locationSource,
       crop,
       crops: mergedCrops,
       areaAcres: area,
@@ -1259,6 +1477,14 @@ window.KrishiGoogleCloud = {
       updatedAt: new Date().toISOString()
     };
     localStorage.setItem('krishi_farmer_profile_v2', JSON.stringify(profile));
+    this.profilePendingLocation = null;
+    if (newLoc) {
+      try {
+        const ai = JSON.parse(localStorage.getItem('krishi_area_ctx_v1') || '{}');
+        Object.assign(ai, { state, district, pincode });
+        localStorage.setItem('krishi_area_ctx_v1', JSON.stringify(ai));
+      } catch {}
+    }
 
     if (this.customerSession && this.customerSession.user) {
       this.customerSession.user = Object.assign({}, this.customerSession.user, profile);
@@ -1279,7 +1505,9 @@ window.KrishiGoogleCloud = {
 
     try {
       const apiBase = typeof API_BASE !== 'undefined' ? API_BASE : '/v1';
-      if (this.customerSession?.token && !this.customerSession.firebaseIdToken) {
+      const fbTok = this.customerSession?.firebaseIdToken || null;
+      const fbProject = this.firebaseConfig?.projectId || this.projectId;
+      if (this.customerSession?.token && !fbTok && this.customerSession.token !== 'mridak-offline-verified') {
         await fetch(`${apiBase}/auth/profile`, {
           method: 'PUT',
           headers: {
@@ -1288,20 +1516,23 @@ window.KrishiGoogleCloud = {
           },
           body: JSON.stringify(profile)
         });
-      } else if (this.firebaseIdToken && this.firebaseConfig?.projectId) {
-        const pid = this.firebaseConfig.projectId;
+      } else if (fbTok && fbProject) {
+        const pid = fbProject;
         await fetch(
-          `https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/farmers/${encodeURIComponent(uid)}?updateMask.fieldPaths=name&updateMask.fieldPaths=state&updateMask.fieldPaths=crop&updateMask.fieldPaths=areaAcres&updateMask.fieldPaths=landUnit&updateMask.fieldPaths=language&updateMask.fieldPaths=updatedAt`,
+          `https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/farmers/${encodeURIComponent(uid)}?updateMask.fieldPaths=name&updateMask.fieldPaths=state&updateMask.fieldPaths=district&updateMask.fieldPaths=pincode&updateMask.fieldPaths=locationSource&updateMask.fieldPaths=crop&updateMask.fieldPaths=areaAcres&updateMask.fieldPaths=landUnit&updateMask.fieldPaths=language&updateMask.fieldPaths=updatedAt`,
           {
             method: 'PATCH',
             headers: {
-              Authorization: `Bearer ${this.firebaseIdToken}`,
+              Authorization: `Bearer ${fbTok}`,
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
               fields: {
                 name: { stringValue: name },
                 state: { stringValue: state },
+                district: { stringValue: district },
+                pincode: { stringValue: pincode },
+                locationSource: { stringValue: locationSource || 'PINCODE' },
                 crop: { stringValue: crop },
                 areaAcres: { doubleValue: Number(area || 3.5) },
                 landUnit: { stringValue: unit },
@@ -1311,7 +1542,7 @@ window.KrishiGoogleCloud = {
             })
           }
         );
-      } else {
+      } else if (this.customerSession?.token !== 'mridak-offline-verified') {
         await fetch(`${apiBase}/google-free/sync-profile`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1331,6 +1562,7 @@ window.KrishiGoogleCloud = {
     try {
       window.syncAllModulesToFarmerContext();
       this.updateStatusBadge();
+      if (window.KrishiWeather) window.KrishiWeather.refresh(false);
     } catch {}
   },
 
