@@ -7,6 +7,9 @@
     "build": "node scripts/build_pwa.mjs",
     "start": "cd backend && npm start",
     "test": "cd backend && npm test",
-    "refresh:data": "node scripts/refresh_crop_variety_almanac.mjs"
+    "refresh:data": "node scripts/refresh_crop_variety_almanac.mjs",
+    "refresh:mandi": "node scripts/refresh_mandi_prices.mjs",
+    "research:varieties": "node scripts/research_variety_updates.mjs",
+    "test:data": "node scripts/test_data_pipelines.mjs"
   }
 }

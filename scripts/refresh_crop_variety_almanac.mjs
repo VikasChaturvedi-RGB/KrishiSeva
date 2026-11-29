@@ -23,6 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { AGMARK_COMMODITY, fetchCommodityRecords, median } from './lib/agmarknet.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ALMANAC = path.join(root, 'backend/src/data/crop-variety-almanac.json');
@@ -111,30 +112,13 @@ function applyOverrides(o) {
 }
 
 // ---------------------------------------------------------------------------- 2. mandi price signal
-// Agmarknet commodity names as published on data.gov.in (exact-match filter)
-const AGMARK_COMMODITY = {
-  SOYBEAN: 'Soyabean', WHEAT: 'Wheat', PADDY: 'Paddy(Dhan)(Common)', COTTON: 'Cotton', CHICKPEA: 'Bengal Gram(Gram)(Whole)',
-  MUSTARD: 'Mustard', MAIZE: 'Maize', PIGEONPEA: 'Arhar (Tur/Red Gram)(Whole)', GROUNDNUT: 'Groundnut', POTATO: 'Potato',
-  ONION: 'Onion', PEARL_MILLET: 'Bajra(Pearl Millet/Cumbu)', FINGER_MILLET: 'Ragi (Finger Millet)', GREENGRAM: 'Green Gram (Moong)(Whole)',
-  TOMATO: 'Tomato', CHILLI: 'Dry Chillies', BANANA: 'Banana'
-};
-const MANDI_RESOURCE = '9ef84268-d588-465a-a308-a864a43d0070';
-
-function median(xs) {
-  const a = xs.slice().sort((x, y) => x - y);
-  const m = Math.floor(a.length / 2);
-  return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2);
-}
-
 async function refreshMarketSignals(apiKey) {
   const byState = {};
   const states = Object.keys(almanac.stateSuitability);
-  for (const [cropCode, commodity] of Object.entries(AGMARK_COMMODITY)) {
-    const url = `https://api.data.gov.in/resource/${MANDI_RESOURCE}?api-key=${encodeURIComponent(apiKey)}&format=json&limit=3000&filters[commodity]=${encodeURIComponent(commodity)}`;
+  for (const [cropCode, commodities] of Object.entries(AGMARK_COMMODITY)) {
     let records = [];
     try {
-      const data = await fetchJson(url);
-      records = Array.isArray(data.records) ? data.records : [];
+      for (const commodity of commodities) records.push(...(await fetchCommodityRecords(apiKey, commodity)));
     } catch (e) {
       summary.notes.push(`mandi ${cropCode}: ${e.message}`);
       continue;
@@ -195,8 +179,18 @@ function validate() {
     } catch (e) {
       summary.notes.push(`overrides feed unavailable: ${e.message}`);
     }
-  } else {
-    summary.notes.push('no ALMANAC_OVERRIDES_URL configured — curated updates skipped');
+  }
+  // Local overrides file, e.g. the monthly AI variety research (scripts/research_variety_updates.mjs)
+  const overridesFile = typeof args.overrides === 'string' ? args.overrides : process.env.ALMANAC_OVERRIDES_FILE;
+  if (overridesFile) {
+    try {
+      applyOverrides(JSON.parse(fs.readFileSync(path.resolve(overridesFile), 'utf8')));
+    } catch (e) {
+      summary.notes.push(`overrides file unreadable: ${e.message}`);
+    }
+  }
+  if (!process.env.ALMANAC_OVERRIDES_URL && !overridesFile) {
+    summary.notes.push('no curated or researched overrides this run');
   }
 
   if (process.env.DATA_GOV_IN_API_KEY) {

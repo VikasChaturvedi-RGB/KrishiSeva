@@ -504,10 +504,19 @@ window.syncAllModulesToFarmerContext = function() {
   const topOffMandi = offMandis[0];
   const tileMandiSub = document.getElementById('homeTileMandiSub');
   if (tileMandiSub && topOffMandi) {
-    const shortMandi = topOffMandi.mandi_name.split(' ')[0];
-    tileMandiSub.innerText = isEn
-      ? `${shortMandi}: ${ctx.cropLabelEn} ₹${topOffMandi.modal_price_qtl}/qtl`
-      : `${shortMandi}: ${ctx.cropLabelHi} ₹${topOffMandi.modal_price_qtl.toLocaleString('en-IN')}/क्विं`;
+    // Placeholder until the daily Agmarknet file loads; marked as a reference rate
+    tileMandiSub.innerText = isEn ? `${ctx.cropLabelEn}: reference rate` : `${ctx.cropLabelHi}: संदर्भ भाव`;
+  }
+  if (tileMandiSub && window.KrishiMandiDaily) {
+    window.KrishiMandiDaily.load(ctx.exactState || String(ctx.state || '').split(/[&,]/)[0].trim()).then((daily) => {
+      const rows = daily ? window.KrishiMandiDaily._rows(daily, ctx.crop, ctx.district) : [];
+      const r = rows[0];
+      if (!r) return;
+      const d = new Date(r.arrivalDate + 'T00:00:00+05:30').toLocaleDateString(isEn ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'short' });
+      tileMandiSub.innerText = isEn
+        ? `${r.market}: ₹${r.modalInrPerQtl.toLocaleString('en-IN')}/qtl (${d})`
+        : `${r.market}: ₹${r.modalInrPerQtl.toLocaleString('en-IN')}/क्विं (${d})`;
+    });
   }
 
   const offOut = ctx.region.offlineOutbreak;

@@ -1,0 +1,14 @@
+{
+  "_note": "TEST FIXTURE ONLY — shaped like data.gov.in resource 9ef84268-d588-465a-a308-a864a43d0070 records. Prices are made up; never publish.",
+  "records": [
+    { "state": "Uttar Pradesh", "district": "VARANASI", "market": "Varanasi(Paharia)", "commodity": "Wheat", "variety": "Dara", "grade": "FAQ", "arrival_date": "29/11/2026", "min_price": "2400", "max_price": "2550", "modal_price": "2480" },
+    { "state": "Uttar Pradesh", "district": "Varanasi", "market": "Varanasi(Paharia)", "commodity": "Wheat", "variety": "Dara", "grade": "FAQ", "arrival_date": "28/11/2026", "min_price": "2390", "max_price": "2540", "modal_price": "2470" },
+    { "state": "Uttar Pradesh", "district": "Kanpur Dehat", "market": "Jhinjhak", "commodity": "Wheat", "variety": "Other", "grade": "FAQ", "arrival_date": "29/11/2026", "min_price": "2450", "max_price": "2600", "modal_price": "2520" },
+    { "state": "Uttar Pradesh", "district": "Agra", "market": "Agra", "commodity": "Potato", "variety": "Desi", "grade": "FAQ", "arrival_date": "29/11/2026", "min_price": "900", "max_price": "1150", "modal_price": "1020" },
+    { "state": "Uttar Pradesh", "district": "Varanasi", "market": "Varanasi", "commodity": "Paddy(Dhan)(Common)", "variety": "Common", "grade": "FAQ", "arrival_date": "29/11/2026", "min_price": "2200", "max_price": "2350", "modal_price": "2300" },
+    { "state": "Bihar", "district": "Patna", "market": "Patna", "commodity": "Maize", "variety": "Local", "grade": "FAQ", "arrival_date": "29/11/2026", "min_price": "2000", "max_price": "2150", "modal_price": "2080" },
+    { "state": "Madhya Pradesh", "district": "Indore", "market": "Indore", "commodity": "Soyabean", "variety": "Yellow", "grade": "FAQ", "arrival_date": "29/11/2026", "min_price": "4300", "max_price": "4650", "modal_price": "4500" },
+    { "state": "Madhya Pradesh", "district": "Indore", "market": "Indore", "commodity": "Soyabean", "variety": "Yellow", "grade": "FAQ", "arrival_date": "29/11/2026", "min_price": "NR", "max_price": "NR", "modal_price": "0" },
+    { "state": "Madhya Pradesh", "district": "Ujjain", "market": "Ujjain", "commodity": "Unknown Commodity", "variety": "x", "grade": "FAQ", "arrival_date": "29/11/2026", "min_price": "1", "max_price": "1", "modal_price": "1" }
+  ]
+}

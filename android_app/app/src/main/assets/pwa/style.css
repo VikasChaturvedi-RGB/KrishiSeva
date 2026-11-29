@@ -5033,3 +5033,4 @@ body.farmer-portal-body {
 .location-privacy-note { display: block; margin-top: 6px; font-size: 11px; color: #64748b; }
 .auth-switch-link { background: none; border: 0; color: #15803d; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0; font-size: inherit; }
 .badge-risk-warning.badge-risk-danger { background: #fee2e2 !important; color: #991b1b !important; border-color: #fca5a5 !important; }
+.mandi-mine-tag { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:700; background:#dcfce7; color:#14532d; vertical-align:middle; }

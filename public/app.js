@@ -4853,6 +4853,15 @@ async function loadMandiIntelligence() {
     renderMandiCards(data.mandis || data.records || [], data.bestMandiRecommendation || data.bestRealizationMandi);
     updateJsonConsole(data);
   } catch (err) {
+    // 2nd source: daily Agmarknet prices shipped with the site (data/mandi/<state>.json)
+    if (window.KrishiMandiDaily) {
+      const daily = await window.KrishiMandiDaily.load(ctx.exactState || String(ctx.state || '').split(/[&,]/)[0].trim());
+      setMandiDataFreshness(false); // creates the note box; render() rewrites it with the Agmarknet date
+      if (daily && window.KrishiMandiDaily.render(daily, { crop: currentMandiCropFilter, lotQtl: currentMandiLotQuintals, district: ctx.district })) {
+        return;
+      }
+    }
+    // Last resort: built-in reference rates, clearly labelled as not live
     setMandiDataFreshness(false);
     const fallbackRecords = typeof window.getRegionalOfflineMandis === 'function'
       ? window.getRegionalOfflineMandis(ctx.state, currentMandiCropFilter, currentMandiLotQuintals)
