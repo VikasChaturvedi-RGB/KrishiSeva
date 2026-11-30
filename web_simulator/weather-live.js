@@ -28,24 +28,30 @@
       // legacy region label ("Uttar Pradesh & Bihar") → first state
       state = String(ctx.state || '').split(/[&,]/)[0].trim();
     }
-    return { district: district, state: state, key: (district + '|' + state).toLowerCase() };
+    // Older profiles (before GPS/pincode) have no district: use the region's main city
+    var hub = String(ctx.hubDistrictEn || '').split('/')[0].trim();
+    var names = [district, hub, state].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+    return { district: district, state: state, names: names, key: (names[0] + '|' + state).toLowerCase() };
   }
 
   function geocode(place) {
     var cached = readJson(GEO_KEY);
     if (cached && cached.key === place.key && cached.lat) return Promise.resolve(cached);
-    var name = place.district || place.state;
-    if (!name) return Promise.reject(new Error('NO_PLACE'));
-    var url = 'https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&countryCode=IN&name=' + encodeURIComponent(name);
-    return timeout(fetch(url), 8000).then(function (r) { return r.json(); }).then(function (d) {
-      var rows = (d && d.results) || [];
-      var st = place.state.toLowerCase();
-      var pick = rows.filter(function (x) { return st && String(x.admin1 || '').toLowerCase() === st; })[0] || (st ? null : rows[0]);
-      if (!pick) throw new Error('GEOCODE_MISS');
-      var geo = { key: place.key, lat: pick.latitude, lon: pick.longitude, label: pick.name };
-      writeJson(GEO_KEY, geo);
-      return geo;
-    });
+    if (!place.names.length) return Promise.reject(new Error('NO_PLACE'));
+    var st = place.state.toLowerCase();
+    function tryName(i) {
+      if (i >= place.names.length) return Promise.reject(new Error('GEOCODE_MISS'));
+      var url = 'https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&countryCode=IN&name=' + encodeURIComponent(place.names[i]);
+      return timeout(fetch(url), 8000).then(function (r) { return r.json(); }).then(function (d) {
+        var rows = (d && d.results) || [];
+        var pick = rows.filter(function (x) { return st && String(x.admin1 || '').toLowerCase() === st; })[0] || (st ? null : rows[0]);
+        if (!pick) return tryName(i + 1);
+        var geo = { key: place.key, lat: pick.latitude, lon: pick.longitude, label: pick.name };
+        writeJson(GEO_KEY, geo);
+        return geo;
+      });
+    }
+    return tryName(0);
   }
 
   function fetchWeather(geo) {
@@ -91,8 +97,8 @@
       window.KRISHI_LIVE_WEATHER = null;
       setHtml('homeTempText', '—');
       setHtml('homeWeatherSub', isEn()
-        ? 'Live weather unavailable (no internet). Check IMD / Meghdoot before spraying.'
-        : 'लाइव मौसम उपलब्ध नहीं (इंटरनेट नहीं)। स्प्रे से पहले मेघदूत / IMD देखें।');
+        ? 'Live weather unavailable right now. Check IMD / Meghdoot before spraying.'
+        : 'लाइव मौसम अभी उपलब्ध नहीं। स्प्रे से पहले मेघदूत / IMD देखें।');
       setHtml('homeSprayBadge', '<i class="fa-solid fa-spray-can-sparkles"></i> ' + (isEn() ? 'Check weather before spraying →' : 'मौसम देखकर ही स्प्रे करें →'));
       return;
     }
