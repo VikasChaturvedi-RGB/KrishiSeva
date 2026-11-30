@@ -38,13 +38,15 @@ function add(text, file) {
 }
 
 // `${a} text ${b}` → "{0} text {1}" (handles nested braces/backticks inside ${})
-function templateToPattern(body) {
+function templateToPattern(body, file) {
   let res = '', i = 0, n = 0;
   while (i < body.length) {
     if (body[i] === '\\') { res += body[i + 1] || ''; i += 2; continue; }
     if (body[i] === '$' && body[i + 1] === '{') {
       let depth = 1, j = i + 2;
       while (j < body.length && depth) { if (body[j] === '{') depth++; else if (body[j] === '}') depth--; j++; }
+      // Hindi literals inside the expression (e.g. isEn ? 'x' : 'हिंदी') are strings too
+      if (file && /[\u0900-\u097F]/.test(body.slice(i + 2, j - 1))) scanJs(body.slice(i + 2, j - 1), file);
       res += `{${n++}}`; i = j; continue;
     }
     res += body[i++];
@@ -61,7 +63,9 @@ function scanJs(src, file) {
     if (c === '/' && src[i + 1] === '*') { const e = src.indexOf('*/', i + 2); i = e < 0 ? L : e + 2; continue; }
     if (c === '"' || c === "'") {
       let j = i + 1, s = '';
-      while (j < L && src[j] !== c && src[j] !== '\n') { if (src[j] === '\\') { s += src[j + 1]; j += 2; } else s += src[j++]; }
+      while (j < L && src[j] !== c && src[j] !== '\n') {
+        if (src[j] === '\\') { const e = src[j + 1]; s += e === 'n' ? '\n' : e === 't' ? ' ' : e; j += 2; } else s += src[j++];
+      }
       if (DEVA.test(s)) add(s, file);
       i = j + 1; continue;
     }
@@ -75,7 +79,7 @@ function scanJs(src, file) {
         j++;
       }
       const body = src.slice(i + 1, j);
-      if (DEVA.test(body)) add(templateToPattern(body), file);
+      if (DEVA.test(body)) add(templateToPattern(body, file), file);
       i = j + 1; continue;
     }
     i++;
@@ -100,6 +104,15 @@ for (const f of fs.readdirSync(WEB)) {
   // locales22.js already holds per-language strings (incl. Marathi/Konkani in Devanagari)
   else if (f.endsWith('.js') && f !== 'sw.js' && f !== 'locales22.js' && f !== 'i18n-runtime.js') scanJs(fs.readFileSync(p, 'utf8'), f);
 }
+// locales22.js: only the Hindi guidance pack (other languages there are already translated)
+{
+  const vm = await import('node:vm');
+  const sandbox = { window: {}, localStorage: { getItem: () => null, setItem() {} }, document: { querySelectorAll: () => [], getElementById: () => null, addEventListener() {}, documentElement: { style: {} } }, navigator: {} };
+  try { vm.runInNewContext(fs.readFileSync(path.join(WEB, 'locales22.js'), 'utf8'), sandbox); } catch (e) { /* DOM-dependent tail is fine to skip */ }
+  const hi = sandbox.window.KRISHI_GUIDANCE_PACKS && sandbox.window.KRISHI_GUIDANCE_PACKS.hi;
+  if (hi) walkData(hi, 'locales22.js#hi');
+}
+
 for (const f of ['crop-variety-almanac.json', 'soil-zone-atlas.json']) {
   walkData(JSON.parse(fs.readFileSync(path.join(root, 'backend/src/data', f), 'utf8')), f);
 }

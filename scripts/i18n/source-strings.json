@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T06:39:04.109Z",
- "count": 2806,
+ "generatedAt": "2026-11-30T09:46:41.771Z",
+ "count": 2851,
  "strings": [
   {
    "key": "1dut0xa",
@@ -176,6 +176,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "984agx",
+   "text": "{0} — बेहतर परिणाम हेतु सादे कागज/आसमान के सामने, दिन की रोशनी में दोबारा फोटो लें।",
+   "placeholders": 1,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -420,6 +428,14 @@
    ]
   },
   {
+   "key": "pzisfu",
+   "text": "{0} बोरी",
+   "placeholders": 1,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1bk2yr5",
    "text": "{0} मंडी भाव?",
    "placeholders": 1,
@@ -524,6 +540,14 @@
    ]
   },
   {
+   "key": "1x0xrn6",
+   "text": "{0}: {1}°C, नमी {2}%, हवा {3} km/h, बारिश की संभावना (6 घंटे) {4}%।",
+   "placeholders": 5,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "ffynox",
    "text": "{0}: ₹{1}/क्विं ({2})",
    "placeholders": 3,
@@ -537,14 +561,6 @@
    "placeholders": 1,
    "files": [
     "google-cloud-client.js"
-   ]
-  },
-  {
-   "key": "19qed5o",
-   "text": "{0}: हवा की गति ({1} km/h < 12 km/h) और वर्षा संभावना कम है। पत्तियों के रंध्र खुले हैं, पर्णीय पोषण 95% अवशोषित होगा।",
-   "placeholders": 2,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -684,24 +700,64 @@
    ]
   },
   {
-   "key": "1y31xy5",
-   "text": "• 10 किलो देसी गाय का ताजा गोबर + 8–10 लीटर गोमूत्रn• 1.5 किलो पुराना गुड़ + 1.5 किलो बेसन (चना/अरहर दाल आटा)n• 1 मुट्ठी मेड़ या पीपल/बरगद के नीचे की जीवित मिट्टी + 180 लीटर पानी",
+   "key": "4ztbk7",
+   "text": "• 1 मुट्ठी मेड़ या पीपल/बरगद के नीचे की जीवित मिट्टी + 180 लीटर पानी",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
    ]
   },
   {
-   "key": "1e2irsj",
-   "text": "• 5 किलो गोबर + 5 लीटर गोमूत्र + 50 ग्राम बुझा चूना + 20 लीटर पानीn• वैकल्पिक: 1 किलो सरकारी KVK ट्राइकोडर्मा कल्चर को 100 किलो सड़ी गोबर खाद में 10 दिन छाया में बढ़ाएं!",
+   "key": "oiubga",
+   "text": "• 1.5 किलो पुराना गुड़ + 1.5 किलो बेसन (चना/अरहर दाल आटा)",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
    ]
   },
   {
-   "key": "3ew0v3",
-   "text": "• 5 किलो हरी नीम पत्तियां (कुचली हुई) या 5 किलो निंबोली चूर्णn• 5 लीटर देसी गोमूत्र + 1 किलो ताजा गोबरn• 100 लीटर साफ पानी (प्लास्टिक ड्रम)",
+   "key": "d9rl30",
+   "text": "• 10 किलो देसी गाय का ताजा गोबर + 8–10 लीटर गोमूत्र",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "15eut0s",
+   "text": "• 100 लीटर साफ पानी (प्लास्टिक ड्रम)",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "159vxk9",
+   "text": "• 5 किलो गोबर + 5 लीटर गोमूत्र + 50 ग्राम बुझा चूना + 20 लीटर पानी",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "iz0jm5",
+   "text": "• 5 किलो हरी नीम पत्तियां (कुचली हुई) या 5 किलो निंबोली चूर्ण",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "a8s7vw",
+   "text": "• 5 लीटर देसी गोमूत्र + 1 किलो ताजा गोबर",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "18o12h",
+   "text": "• घरेलू पीला ट्रैप: पीले टिन/प्लास्टिक शीट पर ग्रीस या अरंडी तेल लगाएं!",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -716,8 +772,8 @@
    ]
   },
   {
-   "key": "11nw7uc",
-   "text": "• नीम पत्ती 3kg + करंज पत्ती 2kg + सीताफल पत्ती 2kg + धतूरा/अरंडी पत्ती 2kg + 10L गोमूत्रn• घरेलू पीला ट्रैप: पीले टिन/प्लास्टिक शीट पर ग्रीस या अरंडी तेल लगाएं!",
+   "key": "1gejnk",
+   "text": "• नीम पत्ती 3kg + करंज पत्ती 2kg + सीताफल पत्ती 2kg + धतूरा/अरंडी पत्ती 2kg + 10L गोमूत्र",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -745,6 +801,14 @@
    "placeholders": 1,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "19jx19v",
+   "text": "• वैकल्पिक: 1 किलो सरकारी KVK ट्राइकोडर्मा कल्चर को 100 किलो सड़ी गोबर खाद में 10 दिन छाया में बढ़ाएं!",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
    ]
   },
   {
@@ -899,7 +963,8 @@
    "text": "⛈️ मौसम आपदा बचाव",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -943,14 +1008,6 @@
    ]
   },
   {
-   "key": "1ut5pz6",
-   "text": "🌱 सोयाबीन • 🌾 गेहूँ",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "tkmaah",
    "text": "🌱 हमारा संकल्प (Zero-Selling & Zero-Ad Pledge): कृषि सहायक 100% निःशुल्क किसान मार्गदर्शन सेवा है। हम कोई खाद, बीज या दवाई नहीं बेचते, कोई विज्ञापन नहीं दिखाते, और किसानों का डेटा किसी भी कंपनी या तीसरे पक्ष को कभी नहीं बेचते।",
    "placeholders": 0,
@@ -980,6 +1037,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "57qmyv",
+   "text": "🌾 गेहूँ",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -1015,8 +1080,8 @@
    ]
   },
   {
-   "key": "131oxb8",
-   "text": "🌾 भाई! यह 100% निःशुल्क किसान ऐप मृदक (Mridak.com) है। इसमें 22 भाषाओं में बोलकर फसल रोग जांच, नकली खाद परख, जैविक नुस्खे और मंडी भाव मिलते हैं। कोई बिक्री या विज्ञापन नहीं।nnअपने फोन में सीधे यहाँ से डाउनलोड करें:n",
+   "key": "1yykj6v",
+   "text": "🌾 भाई! यह 100% निःशुल्क किसान ऐप मृदक (Mridak.com) है। इसमें 22 भाषाओं में बोलकर फसल रोग जांच, नकली खाद परख, जैविक नुस्खे और मंडी भाव मिलते हैं। कोई बिक्री या विज्ञापन नहीं।",
    "placeholders": 0,
    "files": [
     "download.html"
@@ -1051,7 +1116,8 @@
    "text": "🌿 घर पर स्वयं जैविक घोल बनाएं एवं असली खाद की पहचान करें",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -1059,7 +1125,8 @@
    "text": "🌿 घरेलू जैविक नुस्खे",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -1227,7 +1294,8 @@
    "text": "📒 निजी खर्च व बचत डायरी",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -1260,6 +1328,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "363oyk",
+   "text": "📞 निःशुल्क सरकारी वैज्ञानिक",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
    ]
   },
   {
@@ -1412,7 +1488,8 @@
    "text": "🧪 नकली खाद-बीज परखें",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -1656,78 +1733,6 @@
    ]
   },
   {
-   "key": "1przy0m",
-   "text": "01 - जनवरी (Jan)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "cgp22e",
-   "text": "02 - फरवरी (Feb)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "1bn4oj",
-   "text": "03 - मार्च (Mar)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "pwc32u",
-   "text": "04 - अप्रैल (Apr)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "16y6dv5",
-   "text": "05 - मई (May)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "1iumili",
-   "text": "06 - जून (Jun)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "mdpwso",
-   "text": "07 - जुलाई (Jul)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "78dyux",
-   "text": "08 - अगस्त (Aug)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "zpercj",
-   "text": "09 - सितंबर (Sep)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "1m073h0",
    "text": "1 g प्रति kg बीज, राइजोबियम के साथ",
    "placeholders": 0,
@@ -1865,24 +1870,24 @@
    ]
   },
   {
-   "key": "qvvrzq",
-   "text": "1. गुड़ को पानी में घोलें, बेसन की गुठलियां तोड़कर ड्रम में गोबर-गोमूत्र व मेड़ की मिट्टी मिलाएं।n2. जूट की बोरी से ढककर रोज 2 बार लकड़ी से घुमाएं (1 ग्राम मिट्टी में करोड़ों लाभदायक जीवाणु तैयार होते हैं)।n3. सिंचाई की नाली में बूंद-बूंद छोड़ें या नमी वाली मिट्टी में छिड़कें — यूरिया/डीएपी की जरूरत 30% घटती है।",
+   "key": "123a0po",
+   "text": "1. गुड़ को पानी में घोलें, बेसन की गुठलियां तोड़कर ड्रम में गोबर-गोमूत्र व मेड़ की मिट्टी मिलाएं।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
    ]
   },
   {
-   "key": "a9r6bf",
-   "text": "1. गोबर को कपड़े में बांधकर 12 घंटे पानी में लटकाएं और निचोड़ें, फिर गोमूत्र व चूने का पानी मिलाएं।n2. बुवाई से पहले बीज पर हल्के हाथ से परत चढ़ाएं (छिलका न टूटे) और छाया में 30 मिनट सुखाकर बोएं।n3. सोयाबीन, चना, अरहर और गेहूं में शुरुआती जड़ गलन (Collar/Root Rot) 80% तक रुकती है।",
+   "key": "vetotb",
+   "text": "1. गोबर को कपड़े में बांधकर 12 घंटे पानी में लटकाएं और निचोड़ें, फिर गोमूत्र व चूने का पानी मिलाएं।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
    ]
   },
   {
-   "key": "1666yed",
-   "text": "1. चूना रगड़ परीक्षण: हथेली पर 4–5 दाने डीएपी लेकर थोड़ा तंबाकू खाने वाला चूना मिलाएं और अंगूठे से रगड़ें — यदि तेज तीखी अमोनिया की गंध आए जिससे नाक के पास रखना मुश्किल हो, तो डीएपी असली है।n2. तवा गर्म परीक्षण: लोहे के तवे पर दाने गर्म करने पर असली डीएपी के दाने फूलकर दोगुने हो जाते हैं।",
+   "key": "ao5282",
+   "text": "1. चूना रगड़ परीक्षण: हथेली पर 4–5 दाने डीएपी लेकर थोड़ा तंबाकू खाने वाला चूना मिलाएं और अंगूठे से रगड़ें — यदि तेज तीखी अमोनिया की गंध आए जिससे नाक के पास रखना मुश्किल हो, तो डीएपी असली है।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -1897,8 +1902,8 @@
    ]
   },
   {
-   "key": "1i2ndzi",
-   "text": "1. डीएपी घोल परीक्षण: एक साफ कांच के गिलास में थोड़ा असली डीएपी पानी में घोलें और दूसरे गिलास में जिंक सल्फेट पानी में घोलें।n2. दोनों घोल मिलाने पर यदि गाढ़ा सफेद दही जैसा थक्का (Precipitate) तुरंत बन जाए, तो जिंक सल्फेट 100% असली है! मैग्नीशियम सल्फेट में थक्का नहीं जमता।",
+   "key": "1h2zy38",
+   "text": "1. डीएपी घोल परीक्षण: एक साफ कांच के गिलास में थोड़ा असली डीएपी पानी में घोलें और दूसरे गिलास में जिंक सल्फेट पानी में घोलें।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -1914,8 +1919,8 @@
    ]
   },
   {
-   "key": "ddei41",
-   "text": "1. ड्रम में 100 लीटर पानी लेकर कुचली नीम पत्तियां, गोमूत्र व गोबर मिलाएं।n2. लकड़ी के डंडे से सुबह-शाम घड़ी की दिशा में 5 मिनट घुमाएं और बोरी से ढककर छाया में रखें।n3. 48 घंटे बाद सूती कपड़े से छानकर शाम 4–6 बजे पत्तियों के नीचे छिड़काव करें।",
+   "key": "1kw122y",
+   "text": "1. ड्रम में 100 लीटर पानी लेकर कुचली नीम पत्तियां, गोमूत्र व गोबर मिलाएं।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -1970,8 +1975,8 @@
    ]
   },
   {
-   "key": "1coxfir",
-   "text": "1. बुवाई से 5 दिन पहले बोरी के अलग-अलग हिस्सों से गिनकर 100 बीज निकालें।n2. गीले अखबार या जूट की बोरी पर कतार में रखकर मोड़ें और छाया में नमी बनाए रखें।n3. 4–5 दिन बाद मजबूत अंकुरित बीज गिनें — यदि सोयाबीन में 75+ गिनती है तो सामान्य बीज दर रखें; 60–70 होने पर बीज मात्रा 15% बढ़ाएं; 60 से कम हो तो वह बीज खेत में न बोएं!",
+   "key": "16aq3en",
+   "text": "1. बुवाई से 5 दिन पहले बोरी के अलग-अलग हिस्सों से गिनकर 100 बीज निकालें।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -1986,8 +1991,8 @@
    ]
   },
   {
-   "key": "343m6o",
-   "text": "1. मार्च हीटवेव सुरक्षा: गेहूँ की दूधिया अवस्था में तापमान >33°C होते ही घुलनशील 00:52:34 (1 kg/एकड़) का शाम को छिड़काव — दाना सिकुड़ने से 18% बचाव।",
+   "key": "jqxfks",
+   "text": "1. मार्च हीटवेव सुरक्षा: गेहूँ की दूधिया अवस्था में तापमान >33°C होते ही घुलनशील 0-52-34 (1 kg/एकड़) का शाम को छिड़काव — दाना सिकुड़ने से 18% बचाव।",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -2010,8 +2015,8 @@
    ]
   },
   {
-   "key": "husel6",
-   "text": "1. यूरिया जांच: गिलास के पानी में यूरिया पूरी तरह घुल जाता है और गिलास बाहर से बर्फ जैसा ठंडा हो जाता है।n2. पोटाश (MOP) जांच: थोड़े पोटाश पर पानी छिड़कें — असली पोटाश के दाने आपस में चिपकते नहीं हैं और पानी में डालने पर लाल भाग ऊपर तैरता है।",
+   "key": "145ffyy",
+   "text": "1. यूरिया जांच: गिलास के पानी में यूरिया पूरी तरह घुल जाता है और गिलास बाहर से बर्फ जैसा ठंडा हो जाता है।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -2026,16 +2031,16 @@
    ]
   },
   {
-   "key": "hh68fe",
-   "text": "1. सभी कड़वी पत्तियों की चटनी बनाकर 10 लीटर गोमूत्र में धीमी आंच पर 3–4 उबाल आने तक पकाएं।n2. 48 घंटे ठंडा होने के बाद कपड़े से छानकर बोतल में रखें (6 महीने तक सुरक्षित रहता है)।n3. खेत में फसल की ऊंचाई से 6 इंच ऊपर पीले ग्रीस बोर्ड लगाएं — सफेद मक्खी व थ्रिप्स बिना जहर चिपक जाएंगे।",
+   "key": "34eiz7",
+   "text": "1. सभी कड़वी पत्तियों की चटनी बनाकर 10 लीटर गोमूत्र में धीमी आंच पर 3–4 उबाल आने तक पकाएं।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
    ]
   },
   {
-   "key": "1c0c72w",
-   "text": "1. सूखा सुरक्षा: मानसून खंड में 13:00:45 (10g/L) स्प्रे व कोल्पा गुड़ाई से नमी संरक्षण।",
+   "key": "1sua0ww",
+   "text": "1. सूखा सुरक्षा: मानसून खंड में 13-0-45 (10g/L) स्प्रे व कोल्पा गुड़ाई से नमी संरक्षण।",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -2074,19 +2079,11 @@
    ]
   },
   {
-   "key": "1mewku9",
-   "text": "1% पोटैशियम नाइट्रेट (13:0:45) — 150 ग्राम / 15 L।",
+   "key": "12hocp5",
+   "text": "1% पोटैशियम नाइट्रेट (13-0-45) — 150 ग्राम / 15 L।",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
-   ]
-  },
-  {
-   "key": "1wmdogu",
-   "text": "10 - अक्टूबर (Oct)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -2095,6 +2092,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "a9tp8p",
+   "text": "100% निःशुल्क किसान मार्गदर्शक • कोई बिक्री नहीं • निष्पक्ष सलाह",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
    ]
   },
   {
@@ -2146,24 +2151,8 @@
    ]
   },
   {
-   "key": "aywkm1",
-   "text": "11 - नवंबर (Nov)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "896rrr",
    "text": "110 मिनट शेष (2-Hour SLA)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "dpluk1",
-   "text": "12 - दिसंबर (Dec)",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -2219,8 +2208,8 @@
    ]
   },
   {
-   "key": "3rlefi",
-   "text": "150 ग्राम 13:0:45 प्रति 15 L पंप; 10–12 दिन अंतर पर 2 बार।",
+   "key": "3sg886",
+   "text": "150 ग्राम 13-0-45 प्रति 15 L पंप; 10–12 दिन अंतर पर 2 बार।",
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
@@ -2251,27 +2240,11 @@
    ]
   },
   {
-   "key": "1nmqm6o",
-   "text": "15km क्षेत्रीय रोग अलर्ट",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "1uq8638",
-   "text": "15km रडार",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "1u1fubd",
    "text": "1800-180-1551 (सरकारी)",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "locales22.js#hi"
    ]
   },
   {
@@ -2323,6 +2296,14 @@
    ]
   },
   {
+   "key": "1kryflb",
+   "text": "2. 48 घंटे ठंडा होने के बाद कपड़े से छानकर बोतल में रखें (6 महीने तक सुरक्षित रहता है)।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "goj1aa",
    "text": "2. आपकी मुख्य फसलें चुनें (1 या अधिक):",
    "placeholders": 0,
@@ -2331,8 +2312,8 @@
    ]
   },
   {
-   "key": "pd9axc",
-   "text": "2. आलू एवं धान सुरक्षा: कोहरे से पहले आलू पर ट्राइकोडर्मा/पोटेशियम फॉस्फोनेट सुरक्षा कवच तथा धान में BPH रोकने हेतु यूरिया की जगह 00:00:50 + नीमास्त्र प्रयोग।",
+   "key": "1fajqs",
+   "text": "2. आलू एवं धान सुरक्षा: कोहरे से पहले आलू पर ट्राइकोडर्मा/पोटेशियम फॉस्फोनेट सुरक्षा कवच तथा धान में BPH रोकने हेतु यूरिया की जगह 0-0-50 + नीमास्त्र प्रयोग।",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -2388,6 +2369,22 @@
    ]
   },
   {
+   "key": "184el21",
+   "text": "2. गीले अखबार या जूट की बोरी पर कतार में रखकर मोड़ें और छाया में नमी बनाए रखें।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "b3zosb",
+   "text": "2. जूट की बोरी से ढककर रोज 2 बार लकड़ी से घुमाएं (1 ग्राम मिट्टी में करोड़ों लाभदायक जीवाणु तैयार होते हैं)।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "hbmvxa",
    "text": "2. जैविक तना छेदक नियंत्रण: 8 फेरोमोन ट्रैप + ट्राइकोग्रामा जैपोनिकम परजीवी कार्ड।",
    "placeholders": 0,
@@ -2404,11 +2401,27 @@
    ]
   },
   {
+   "key": "1okfzf8",
+   "text": "2. तवा गर्म परीक्षण: लोहे के तवे पर दाने गर्म करने पर असली डीएपी के दाने फूलकर दोगुने हो जाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "38p57z",
    "text": "2. तेज झाग/बुलबुले = मुक्त चूना अधिक (pH 8+) → जिंक, आयरन व बोरोन की कमी की संभावना अधिक।",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1lintwh",
+   "text": "2. दोनों घोल मिलाने पर यदि गाढ़ा सफेद दही जैसा थक्का (Precipitate) तुरंत बन जाए, तो जिंक सल्फेट 100% असली है! मैग्नीशियम सल्फेट में थक्का नहीं जमता।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
    ]
   },
   {
@@ -2436,6 +2449,14 @@
    ]
   },
   {
+   "key": "18o4i1r",
+   "text": "2. पोटाश (MOP) जांच: थोड़े पोटाश पर पानी छिड़कें — असली पोटाश के दाने आपस में चिपकते नहीं हैं और पानी में डालने पर लाल भाग ऊपर तैरता है।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "mbfep3",
    "text": "2. प्रमुख रोग, कीट एवं गलत पहचान संकट",
    "placeholders": 0,
@@ -2444,11 +2465,27 @@
    ]
   },
   {
+   "key": "1ac6tkl",
+   "text": "2. बुवाई से पहले बीज पर हल्के हाथ से परत चढ़ाएं (छिलका न टूटे) और छाया में 30 मिनट सुखाकर बोएं।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "14zw59i",
    "text": "2. रिबन न बने = रेतीली; 2–3 cm पर टूटे = दोमट; 5 cm+ चमकदार रिबन = चिकनी/काली मिट्टी।",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "nw79kb",
+   "text": "2. लकड़ी के डंडे से सुबह-शाम घड़ी की दिशा में 5 मिनट घुमाएं और बोरी से ढककर छाया में रखें।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
    ]
   },
   {
@@ -2613,6 +2650,22 @@
    ]
   },
   {
+   "key": "2q1vx5",
+   "text": "3. 4–5 दिन बाद मजबूत अंकुरित बीज गिनें — यदि सोयाबीन में 75+ गिनती है तो सामान्य बीज दर रखें; 60–70 होने पर बीज मात्रा 15% बढ़ाएं; 60 से कम हो तो वह बीज खेत में न बोएं!",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "zf6sq6",
+   "text": "3. 48 घंटे बाद सूती कपड़े से छानकर शाम 4–6 बजे पत्तियों के नीचे छिड़काव करें।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "oa8lgk",
    "text": "3. अपना डेटा डाउनलोड या तुरंत हटाने का अधिकार (DPDP Data Export & Instant Deletion)",
    "placeholders": 0,
@@ -2642,6 +2695,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "186dve",
+   "text": "3. खेत में फसल की ऊंचाई से 6 इंच ऊपर पीले ग्रीस बोर्ड लगाएं — सफेद मक्खी व थ्रिप्स बिना जहर चिपक जाएंगे।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
    ]
   },
   {
@@ -2699,6 +2760,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1xc5xc1",
+   "text": "3. सिंचाई की नाली में बूंद-बूंद छोड़ें या नमी वाली मिट्टी में छिड़कें — यूरिया/डीएपी की जरूरत 30% घटती है।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "i54vj1",
+   "text": "3. सोयाबीन, चना, अरहर और गेहूं में शुरुआती जड़ गलन (Collar/Root Rot) 80% तक रुकती है।",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
    ]
   },
   {
@@ -2927,14 +3004,6 @@
    ]
   },
   {
-   "key": "1pof0r1",
-   "text": "6 अंकों का पिन कोड (उदा. 221005)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "14h47l1",
    "text": "6 घंटे में बारिश संभव (",
    "placeholders": 0,
@@ -3135,14 +3204,6 @@
    ]
   },
   {
-   "key": "6xerqa",
-   "text": "8 राज्य गाइड",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "f80jvc",
    "text": "8.5 किग्रा Trichoderma",
    "placeholders": 0,
@@ -3232,8 +3293,8 @@
    ]
   },
   {
-   "key": "ml52l2",
-   "text": "AI ने आपकी फोटो में क्या देखा",
+   "key": "11iwr2o",
+   "text": "AI ने फोटो में क्या देखा (विवरण)",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -3844,6 +3905,14 @@
    ]
   },
   {
+   "key": "quyb9v",
+   "text": "KVK मदद",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "l8egc7",
    "text": "KVK वैज्ञानिक",
    "placeholders": 0,
@@ -3956,14 +4025,6 @@
    ]
   },
   {
-   "key": "ehmt69",
-   "text": "nnपक्की पहचान हेतु पत्ती की फोटो से जांच करें या निःशुल्क किसान कॉल सेंटर 1800-180-1551 पर कॉल करें।",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "16wzu5i",
    "text": "NPK गोणी व फवारणी वेळ",
    "placeholders": 0,
@@ -3976,8 +4037,7 @@
    "text": "NPK बोरी व स्प्रे विंडो",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -4029,8 +4089,8 @@
    ]
   },
   {
-   "key": "jfq4iz",
-   "text": "PM-KISAN • राज्य अनुदान",
+   "key": "1v16ypl",
+   "text": "PM-KISAN • बीमा",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -4255,7 +4315,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -4288,7 +4349,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -4470,6 +4532,14 @@
    ]
   },
   {
+   "key": "tq7flo",
+   "text": "अधिक मदद हेतु निःशुल्क वैज्ञानिक से बात करें: 1800-180-1551",
+   "placeholders": 0,
+   "files": [
+    "b2c-consumer.js"
+   ]
+  },
+  {
    "key": "wabx67",
    "text": "अधिक शाखाएं व फलियां — समय से बुवाई में सर्वाधिक उपज।",
    "placeholders": 0,
@@ -4606,6 +4676,14 @@
    ]
   },
   {
+   "key": "qf9cmm",
+   "text": "अनुमानित बचत:",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "1adr9o5",
    "text": "अनुमोदित प्रयोग विधि",
    "placeholders": 0,
@@ -4639,6 +4717,14 @@
    ]
   },
   {
+   "key": "143nrnj",
+   "text": "अन्य संभावनाएं:",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "vd39h8",
    "text": "अपडेट लंबित",
    "placeholders": 0,
@@ -4647,8 +4733,8 @@
    ]
   },
   {
-   "key": "1ndrlg7",
-   "text": "अपना राज्य एवं रकबा •",
+   "key": "yh62rl",
+   "text": "अपना क्षेत्र",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -4670,6 +4756,14 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "1sg0spb",
+   "text": "अपनी भाषा में बोलकर पूछें",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
    ]
   },
   {
@@ -4713,6 +4807,14 @@
    ]
   },
   {
+   "key": "ifanws",
+   "text": "अपने फोन में सीधे यहाँ से डाउनलोड करें:",
+   "placeholders": 0,
+   "files": [
+    "download.html"
+   ]
+  },
+  {
    "key": "sr217w",
    "text": "अपने साथी किसान के फोन कैमरे से इस QR कोड को स्कैन कराएं या WhatsApp पर लिंक साझा करें:",
    "placeholders": 0,
@@ -4734,7 +4836,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -5172,11 +5275,11 @@
    ]
   },
   {
-   "key": "4832he",
-   "text": "आज का स्प्रे स्कोर:",
+   "key": "yk3427",
+   "text": "आज के भाव",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "index.html"
    ]
   },
   {
@@ -5296,6 +5399,14 @@
    ]
   },
   {
+   "key": "r5pdf",
+   "text": "आपका क्षेत्र",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1hfp62z",
    "text": "आपका चुना हुआ राज्य",
    "placeholders": 0,
@@ -5361,8 +5472,8 @@
    ]
   },
   {
-   "key": "1ksbxc4",
-   "text": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं (CHC SQLite)",
+   "key": "1k2a6th",
+   "text": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -5473,8 +5584,8 @@
    ]
   },
   {
-   "key": "7rrn28",
-   "text": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+   "key": "13jabb1",
+   "text": "आपके दर्ज आवेदन एवं पावती",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -5558,6 +5669,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "7py0do",
+   "text": "आम समस्याएं व समाधान",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -5733,6 +5852,14 @@
    ]
   },
   {
+   "key": "1qd3rqu",
+   "text": "आवश्यक घरेलू सामग्री:",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "koomc7",
    "text": "आवश्यकता अनुसार",
    "placeholders": 0,
@@ -5837,6 +5964,14 @@
    ]
   },
   {
+   "key": "yy4p93",
+   "text": "इस फसल हेतु मंडी डेटा उपलब्ध नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "x7dw11",
    "text": "इस फसल हेतु मेरी मिट्टी की कमी देखें",
    "placeholders": 0,
@@ -5866,6 +6001,14 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "1fouitr",
+   "text": "ई-मित्र • रोग अलर्ट",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -6015,14 +6158,6 @@
    ]
   },
   {
-   "key": "1fko8n5",
-   "text": "उत्तम (Ideal)",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "sqtv62",
    "text": "उत्तम संतुलित (pH 6.8)",
    "placeholders": 0,
@@ -6143,6 +6278,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1vxzjom",
+   "text": "उत्तर व मध्य भारत",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
    ]
   },
   {
@@ -6398,7 +6541,11 @@
    "text": "एकड़",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "area-intelligence.js",
+    "google-cloud-client.js",
+    "guidance-modules.js",
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -6503,14 +6650,6 @@
    "placeholders": 0,
    "files": [
     "ai-diagnosis-pipeline.js"
-   ]
-  },
-  {
-   "key": "1df6ngx",
-   "text": "ऑफ़लाइन + Google नि:शुल्क गाइड",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -7206,8 +7345,7 @@
    "text": "किसान ई-मित्र रडार",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -7677,6 +7815,14 @@
    ]
   },
   {
+   "key": "16v0tb",
+   "text": "केला (Musa acuminata)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1xa1eh7",
    "text": "केला (नेन्द्रन केरल)",
    "placeholders": 0,
@@ -7858,6 +8004,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "gs9bvt",
+   "text": "कैश/UPI",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -8142,6 +8296,14 @@
    ]
   },
   {
+   "key": "19z8yo0",
+   "text": "क्षेत्र चुनें",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
+   ]
+  },
+  {
    "key": "mfmfrn",
    "text": "क्षेत्र में मिट्टी के प्रकार",
    "placeholders": 0,
@@ -8315,8 +8477,16 @@
    "text": "खाद गणक व मौसम",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
+   ]
+  },
+  {
+   "key": "1lgb5ji",
+   "text": "खाद व मौसम",
+   "placeholders": 0,
+   "files": [
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -8495,12 +8665,13 @@
    "text": "खेत विवरण सुरक्षित करें",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
-   "key": "1xer7f0",
-   "text": "खेत से अतिरिक्त पानी निकालें, यूरिया रोकें और नीमास्त्र 3ml/L + पोटाश 00:00:50 @ 5g/L छिड़कें।",
+   "key": "1noblo4",
+   "text": "खेत से अतिरिक्त पानी निकालें, यूरिया रोकें और नीमास्त्र 3ml/L + पोटाश 0-0-50 @ 5g/L छिड़कें।",
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
@@ -9135,8 +9306,8 @@
    ]
   },
   {
-   "key": "12n2xyy",
-   "text": "गेहूँ हीट-शील्ड (00:52:34 स्प्रे) + आलू झुलसा पूर्व-चेतावनी + ट्राइकोडर्मा पेड़ी गन्ना प्रबंधन",
+   "key": "4zc2x0",
+   "text": "गेहूँ हीट-शील्ड (0-52-34 स्प्रे) + आलू झुलसा पूर्व-चेतावनी + ट्राइकोडर्मा पेड़ी गन्ना प्रबंधन",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -9416,11 +9587,19 @@
    ]
   },
   {
+   "key": "5vlmbd",
+   "text": "घरेलू नुस्खे",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1wut392",
    "text": "घरेलू नुस्खे व परख",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "locales22.js#hi"
    ]
   },
   {
@@ -9428,7 +9607,8 @@
    "text": "घरेलू व परख",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -9436,20 +9616,21 @@
    "text": "घरेलू विधि एवं असली खाद पहचान देखें",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
-   "key": "wpf3o1",
-   "text": "घार की लंबाई व चमक हेतु 00:00:50 @ 5g/L + चिलेटेड जिंक 1g/L का छिड़काव करें और नीचे की सूखी पत्तियां काटकर हटाएं।",
+   "key": "18egxwp",
+   "text": "घार की लंबाई व चमक हेतु 0-0-50 @ 5g/L + चिलेटेड जिंक 1g/L का छिड़काव करें और नीचे की सूखी पत्तियां काटकर हटाएं।",
    "placeholders": 0,
    "files": [
     "app.js"
    ]
   },
   {
-   "key": "mo47b4",
-   "text": "घुलनशील 00:52:34 (1 kg/एकड़) + नीमास्त्र सुरक्षा स्प्रे करें।",
+   "key": "1ohg3m6",
+   "text": "घुलनशील 0-52-34 (1 kg/एकड़) + नीमास्त्र सुरक्षा स्प्रे करें।",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -9553,6 +9734,14 @@
    ]
   },
   {
+   "key": "w0xpe3",
+   "text": "चरण 1 — पहले यह करें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "bt7yjz",
    "text": "चरण 1:",
    "placeholders": 0,
@@ -9593,8 +9782,8 @@
    ]
   },
   {
-   "key": "1kvjp37",
-   "text": "चरण 1: 1% पोटैशियम नाइट्रेट (13:0:45) छिड़काव",
+   "key": "8jjbh7",
+   "text": "चरण 1: 1% पोटैशियम नाइट्रेट (13-0-45) छिड़काव",
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
@@ -9633,8 +9822,8 @@
    ]
   },
   {
-   "key": "12c24kg",
-   "text": "चरण 1: घुलनशील पोटाश (00:00:50) + चिलेटेड जिंक",
+   "key": "fk4a0s",
+   "text": "चरण 1: घुलनशील पोटाश (0-0-50) + चिलेटेड जिंक",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -9721,8 +9910,8 @@
    ]
   },
   {
-   "key": "1axjbuq",
-   "text": "चरण 1: मैग्नीशियम सल्फेट 1% + 13:00:45 पोषण",
+   "key": "enabwa",
+   "text": "चरण 1: मैग्नीशियम सल्फेट 1% + 13-0-45 पोषण",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -9781,7 +9970,14 @@
    "text": "चरण 1: सूक्ष्म पोषक तत्व पर्णीय छिड़काव (Foliar Mineral)",
    "placeholders": 0,
    "files": [
-    "app.js",
+    "app.js"
+   ]
+  },
+  {
+   "key": "24aswy",
+   "text": "चरण 2 — जैविक / मिट्टी सुधार",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -9846,8 +10042,7 @@
    "text": "चरण 2: जैविक एवं मृदा सुधार (Soil Biology)",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -10000,6 +10195,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "rbybli",
+   "text": "चरण 3 — रसायन (केवल ज़रूरत पर)",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -10167,8 +10370,7 @@
    "text": "चरण 3: रासायनिक कीटनाशक हस्तक्षेप (Chemical)",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -10494,14 +10696,6 @@
    ]
   },
   {
-   "key": "1g47ws7",
-   "text": "छिड़काव के लिए उत्तम समय (Safe to Spray)",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1yve5qn",
    "text": "छिड़काव के लिए उत्तम समय (Score: 92/100)",
    "placeholders": 0,
@@ -10571,7 +10765,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -10599,8 +10794,8 @@
    ]
   },
   {
-   "key": "1hyhl8r",
-   "text": "जन्मतिथि (Date of Birth — पासवर्ड) *",
+   "key": "qpmo76",
+   "text": "जन्मतिथि (Date of Birth) *",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -10978,14 +11173,6 @@
    ]
   },
   {
-   "key": "xshzes",
-   "text": "जिंक व pH स्थिति",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "1bfhw9g",
    "text": "जिंक व कार्बन न्यून (0.48 ppm)",
    "placeholders": 0,
@@ -11059,8 +11246,8 @@
    ]
   },
   {
-   "key": "1sl5wvl",
-   "text": "जिंक सल्फेट 1 किग्रा + यूरिया 2 किग्रा प्रति 200 लीटर पानी प्रति एकड़ सुबह धूप निकलने पर छिड़कें; दूधिया अवस्था में हीटवेव से बचाव हेतु 00:52:34 (1 kg/एकड़) स्प्रे करें।",
+   "key": "1q241h7",
+   "text": "जिंक सल्फेट 1 किग्रा + यूरिया 2 किग्रा प्रति 200 लीटर पानी प्रति एकड़ सुबह धूप निकलने पर छिड़कें; दूधिया अवस्था में हीटवेव से बचाव हेतु 0-52-34 (1 kg/एकड़) स्प्रे करें।",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -11273,6 +11460,14 @@
    "text": "जीवामृत • असली खाद जांच",
    "placeholders": 0,
    "files": [
+    "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "vtihmv",
+   "text": "जीवामृत • खाद परख",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -11282,7 +11477,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -11291,7 +11487,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -11728,6 +11925,14 @@
    ]
   },
   {
+   "key": "r6suns",
+   "text": "ठीक, आदर्श नहीं",
+   "placeholders": 0,
+   "files": [
+    "weather-live.js"
+   ]
+  },
+  {
    "key": "5wpmpb",
    "text": "डाउनलोड पूरा होने पर फोन की स्क्रीन पर ऊपर से नोटिफिकेशन बार खींचें और",
    "placeholders": 0,
@@ -11752,16 +11957,16 @@
    ]
   },
   {
-   "key": "96m6wl",
-   "text": "डी.ए.पी. (DAP 18:46:0) - 50 kg बोरी",
+   "key": "xka4yv",
+   "text": "डी.ए.पी. (DAP 18-46-0) - 50 kg बोरी",
    "placeholders": 0,
    "files": [
     "app.js"
    ]
   },
   {
-   "key": "b96wqj",
-   "text": "डी.ए.पी. (DAP 18:46:0) असली-नकली परीक्षण",
+   "key": "438esp",
+   "text": "डी.ए.पी. (DAP 18-46-0) असली-नकली परीक्षण",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -12053,6 +12258,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "13gtujs",
+   "text": "तत्काल UPI / COD",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -12609,14 +12822,7 @@
    "text": "दिन",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
-   ]
-  },
-  {
-   "key": "44odnh",
-   "text": "दिन (DD)",
-   "placeholders": 0,
-   "files": [
+    "area-intelligence.js",
     "index.html"
    ]
   },
@@ -12650,7 +12856,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -12862,6 +13069,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "dm0saw",
+   "text": "धन्यवाद! आपकी प्रतिक्रिया से मार्गदर्शन और बेहतर होगा।",
+   "placeholders": 0,
+   "files": [
+    "b2c-consumer.js"
    ]
   },
   {
@@ -13518,6 +13733,14 @@
    ]
   },
   {
+   "key": "16b0wpa",
+   "text": "नमस्ते किसान मित्र! कृषि सहायक पूर्णतः निःशुल्क मार्गदर्शक है।",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
+   ]
+  },
+  {
    "key": "xsjc01",
    "text": "नमी:",
    "placeholders": 0,
@@ -13636,7 +13859,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -13807,7 +14031,7 @@
    "text": "निःशुल्क KVK मदद",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "locales22.js#hi"
    ]
   },
   {
@@ -13815,7 +14039,8 @@
    "text": "निःशुल्क किसान कॉल सेंटर (1800-180-1551)",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -13843,11 +14068,27 @@
    ]
   },
   {
+   "key": "1yollzu",
+   "text": "निःशुल्क कॉल करें:",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "nj1cad",
    "text": "निःशुल्क निजी नलकूप (ट्यूबवेल) + नहर सिंचाई",
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "y9o5tr",
+   "text": "निःशुल्क सरकारी सेवा",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
    ]
   },
   {
@@ -13863,7 +14104,8 @@
    "text": "निष्पक्ष वैज्ञानिक व प्राकृतिक सलाह (कोई ब्रांड प्रचार नहीं)",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -14020,6 +14262,14 @@
    ]
   },
   {
+   "key": "u88qax",
+   "text": "पक्की पहचान हेतु पत्ती की फोटो से जांच करें या निःशुल्क किसान कॉल सेंटर 1800-180-1551 पर कॉल करें।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "bqbif0",
    "text": "पक्के निदान के बिना कीटनाशक/फफूंदनाशक पर पैसा खर्च न करें। निःशुल्क KVK हेल्पलाइन 1800-180-1551।",
    "placeholders": 0,
@@ -14158,8 +14408,8 @@
    ]
   },
   {
-   "key": "5pba91",
-   "text": "पत्तियां लाल पड़ने व पाते झड़ने से रोकने हेतु MgSO4 (10g/L) + पोटेशियम नाइट्रेट 13:00:45 (10g/L) छिड़कें।",
+   "key": "1xzu44f",
+   "text": "पत्तियां लाल पड़ने व पाते झड़ने से रोकने हेतु MgSO4 (10g/L) + पोटेशियम नाइट्रेट 13-0-45 (10g/L) छिड़कें।",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -14243,6 +14493,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "rowkpc",
+   "text": "पत्ती जांच",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
    ]
   },
   {
@@ -14690,8 +14948,8 @@
    ]
   },
   {
-   "key": "1gsl580",
-   "text": "पानी निकलने के बाद पीलापन दिखे तो यूरिया बिल्कुल न फेंकें; इसके बजाय 100 ग्राम 19:19:19 (NPK घुलनशील) प्रति 15L पंप पत्तियों पर स्प्रे करें ताकि पत्तियों से तुरंत भोजन मिले।",
+   "key": "1e8jyp6",
+   "text": "पानी निकलने के बाद पीलापन दिखे तो यूरिया बिल्कुल न फेंकें; इसके बजाय 100 ग्राम 19-19-19 (NPK घुलनशील) प्रति 15L पंप पत्तियों पर स्प्रे करें ताकि पत्तियों से तुरंत भोजन मिले।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -14751,6 +15009,14 @@
    "placeholders": 1,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "ywbwv6",
+   "text": "पिन कोड (6 अंक)",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -15197,8 +15463,8 @@
    ]
   },
   {
-   "key": "1yknbcq",
-   "text": "पोटाश 00:00:50 + ट्राइकोडर्मा",
+   "key": "e1ama",
+   "text": "पोटाश 0-0-50 + ट्राइकोडर्मा",
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
@@ -15245,16 +15511,16 @@
    ]
   },
   {
-   "key": "1mbgy71",
-   "text": "पोटेशियम और फॉस्फोरस रक्षक स्प्रे: 00:52:34 (मोनो पोटेशियम फॉस्फेट) 150 ग्राम प्रति 15 लीटर पंप सुबह-शाम छिड़कें — यह दाने का वजन 12–15% घटने से बचाता है।",
+   "key": "utxcy7",
+   "text": "पोटेशियम और फॉस्फोरस रक्षक स्प्रे: 0-52-34 (मोनो पोटेशियम फॉस्फेट) 150 ग्राम प्रति 15 लीटर पंप सुबह-शाम छिड़कें — यह दाने का वजन 12–15% घटने से बचाता है।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
    ]
   },
   {
-   "key": "1h2jgd",
-   "text": "पोटेशियम नाइट्रेट (13:00:45) 150 ग्राम प्रति 15 लीटर पंप का स्प्रे पत्तियों के रंध्र नियंत्रित कर सूखा सहने की क्षमता 10 दिन बढ़ा देता है।",
+   "key": "6ul3uf",
+   "text": "पोटेशियम नाइट्रेट (13-0-45) 150 ग्राम प्रति 15 लीटर पंप का स्प्रे पत्तियों के रंध्र नियंत्रित कर सूखा सहने की क्षमता 10 दिन बढ़ा देता है।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
@@ -15314,14 +15580,6 @@
    "placeholders": 0,
    "files": [
     "app.js"
-   ]
-  },
-  {
-   "key": "1izkgs0",
-   "text": "पोषण-प्रथम सलाह",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -15393,6 +15651,14 @@
    ]
   },
   {
+   "key": "173mua2",
+   "text": "प्रकार व कमियाँ",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1ndom6n",
    "text": "प्रकाश:",
    "placeholders": 0,
@@ -15407,6 +15673,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "17cjtj9",
+   "text": "प्रति 15 लीटर पंप मात्रा",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
    ]
   },
   {
@@ -15650,7 +15924,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -15711,8 +15986,24 @@
    ]
   },
   {
+   "key": "l7sne2",
+   "text": "फसल उधारी",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1vg2gvx",
    "text": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1xvddgo",
+   "text": "फसल कटाई बाद भुगतान (किसान बही-खाता अपडेट)",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -15784,14 +16075,6 @@
    "placeholders": 0,
    "files": [
     "b2c-consumer.js"
-   ]
-  },
-  {
-   "key": "mk7wql",
-   "text": "फसल बदलें",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -16057,6 +16340,14 @@
    ]
   },
   {
+   "key": "1yd438l",
+   "text": "बचत",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
+   ]
+  },
+  {
    "key": "1eeosu9",
    "text": "बचत (Saved via Guidance)",
    "placeholders": 0,
@@ -16118,6 +16409,22 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "5l5f8e",
+   "text": "बदलें",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "jhsd64",
+   "text": "बनाने व प्रयोग की विधि:",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
    ]
   },
   {
@@ -16330,6 +16637,14 @@
    ]
   },
   {
+   "key": "1mo6pvr",
+   "text": "बाजार के महंगे रसायनों से बचें — नीमास्त्र/जीवामृत घर पर बनाएं व 2 मिनट में असली डीएपी/जिंक की जांच करें।",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
+   ]
+  },
+  {
    "key": "1sl9ft5",
    "text": "बाजार के महंगे रसायनों से बचें — नीमास्त्र/जीवामृत घर पर बनाने की विधि और 2 मिनट में असली डीएपी/जिंक परखने का तरीका देखें।",
    "placeholders": 0,
@@ -16431,8 +16746,15 @@
    "text": "बारिश टेस्ट",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
+   ]
+  },
+  {
+   "key": "2r4gb8",
+   "text": "बारिश संभव",
+   "placeholders": 0,
+   "files": [
+    "weather-live.js"
    ]
   },
   {
@@ -16508,6 +16830,14 @@
    ]
   },
   {
+   "key": "ahba8c",
+   "text": "बिना किसी लॉगिन या OTP के सभी सेवाएं खुली हैं! अपनी फसल, राज्य और जमीन की इकाई (एकड़/बीघा) चुनें।",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
+   ]
+  },
+  {
    "key": "1hjwspk",
    "text": "बिना डाउनलोड तुरंत चलाएं (वेब ऐप / PWA)",
    "placeholders": 0,
@@ -16539,6 +16869,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1j05mtr",
+   "text": "बीघा",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
    ]
   },
   {
@@ -16646,8 +16984,8 @@
    ]
   },
   {
-   "key": "1t61nuk",
-   "text": "बुवाई + फूल अवस्था में 00:00:50 स्प्रे",
+   "key": "2tw57k",
+   "text": "बुवाई + फूल अवस्था में 0-0-50 स्प्रे",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -16816,6 +17154,14 @@
    ]
   },
   {
+   "key": "3e58u9",
+   "text": "बोरी गणक • स्प्रे समय",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1q1i1yf",
    "text": "बोरेक्स 4 kg/एकड़ (2 वर्ष में एक बार) — अधिक न दें, विषाक्त होता है।",
    "placeholders": 0,
@@ -16900,8 +17246,7 @@
    "text": "बोलकर पूछें: किसान ई-मित्र AI",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -16910,6 +17255,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "7ms1tb",
+   "text": "बोलो मित्र",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
    ]
   },
   {
@@ -17145,14 +17498,6 @@
    ]
   },
   {
-   "key": "nuifvo",
-   "text": "म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की मिट्टी व रोग समस्याओं का AI समाधान",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "1sizt1o",
    "text": "म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की समस्याओं का AI + ड्रोन/CHC समाधान",
    "placeholders": 0,
@@ -17166,7 +17511,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -17291,8 +17637,7 @@
    "text": "मंडी भाव (e-NAM)",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -17316,8 +17661,23 @@
    "text": "मंडी भाव, खाद मात्रा, स्प्रे समय या सरकारी योजना पूछें",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
+   ]
+  },
+  {
+   "key": "1894xw3",
+   "text": "मंडी मार्गदर्शन",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "1jr7ltq",
+   "text": "मंडी विक्रय उपरांत",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -17479,14 +17839,6 @@
    ]
   },
   {
-   "key": "1k6ibr3",
-   "text": "मध्यम समय",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1aqi7vx",
    "text": "मध्यम–अधिक",
    "placeholders": 0,
@@ -17620,8 +17972,8 @@
    ]
   },
   {
-   "key": "xh1fqj",
-   "text": "महीना (MM)",
+   "key": "azxt16",
+   "text": "महीना",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -17673,7 +18025,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -17721,22 +18074,7 @@
    "text": "मासिक अपडेट",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
-   ]
-  },
-  {
-   "key": "smwk8w",
-   "text": "मासिक अपडेट • सरकारी/ICAR किस्में",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "slptd8",
-   "text": "मिट्टी का प्रकार • क्षेत्र की आम कमियाँ",
-   "placeholders": 0,
-   "files": [
+    "area-intelligence.js",
     "index.html"
    ]
   },
@@ -18177,7 +18515,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -18217,8 +18556,7 @@
    "text": "मृदा कार्ड",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -18381,12 +18719,20 @@
    "text": "मेरा खेत",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "locales22.js#hi"
    ]
   },
   {
-   "key": "ale3zp",
-   "text": "मेरा खेत बदलें / Edit Farm",
+   "key": "9wmlue",
+   "text": "मेरा खेत प्रोफाइल एवं निःशुल्क क्लाउड बैकअप",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "zkxtio",
+   "text": "मेरा खेत बदलें",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -18403,14 +18749,6 @@
   {
    "key": "1n0fsmp",
    "text": "मेरा निःशुल्क मार्गदर्शन शुरू करें",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "1l87eyf",
-   "text": "मेरी चुनी हुई फसलें:",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -18690,14 +19028,6 @@
    ]
   },
   {
-   "key": "hno7r3",
-   "text": "मौसम परिस्थिति बदलकर देखें",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "1pzi7wj",
    "text": "मौसम लोड हो रहा है...",
    "placeholders": 0,
@@ -18969,6 +19299,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "pu77sa",
+   "text": "योजना व हक",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
    ]
   },
   {
@@ -19255,6 +19593,14 @@
    ]
   },
   {
+   "key": "ogis5e",
+   "text": "राज्य गाइड",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "hwxpi7",
    "text": "राज्य नियम:",
    "placeholders": 0,
@@ -19300,14 +19646,6 @@
    "placeholders": 0,
    "files": [
     "app.js"
-   ]
-  },
-  {
-   "key": "1qb5vgk",
-   "text": "राज्य-वार कृषि चुनौती एवं वैज्ञानिक समाधान (8 राज्य)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -19545,6 +19883,14 @@
    ]
   },
   {
+   "key": "qbmiwy",
+   "text": "रोकें",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
+   ]
+  },
+  {
    "key": "98amp4",
    "text": "रोकें / भंडारण (HOLD)",
    "placeholders": 0,
@@ -19639,6 +19985,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "4gnc2h",
+   "text": "लक्षण:",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -19738,14 +20092,6 @@
    ]
   },
   {
-   "key": "1x1dydg",
-   "text": "लाइव क्षेत्रीय मंडी भाव",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "naujhh",
    "text": "लाइव भाव अभी उपलब्ध नहीं हैं। नीचे",
    "placeholders": 0,
@@ -19756,6 +20102,14 @@
   {
    "key": "1lcxstt",
    "text": "लाइव मंडी भाव (e-NAM)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1p74pbz",
+   "text": "लाइव मौसम अभी उपलब्ध नहीं",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -19776,6 +20130,14 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "p5aigy",
+   "text": "लागत",
+   "placeholders": 0,
+   "files": [
+    "guidance-modules.js"
    ]
   },
   {
@@ -19965,14 +20327,6 @@
    ]
   },
   {
-   "key": "17qudbz",
-   "text": "लॉगआउट / खाता बदलें",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "1mtr449",
    "text": "लॉगिन (Sign in)",
    "placeholders": 0,
@@ -20142,14 +20496,6 @@
    ]
   },
   {
-   "key": "31tic3",
-   "text": "वर्जित (तेज धूप)",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "174fbgj",
    "text": "वर्तमान देय राशि (Outstanding)",
    "placeholders": 0,
@@ -20166,8 +20512,8 @@
    ]
   },
   {
-   "key": "1fvqpmv",
-   "text": "वर्ष (YYYY)",
+   "key": "1a0dc",
+   "text": "वर्ष",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -20497,14 +20843,6 @@
    ]
   },
   {
-   "key": "dro2ha",
-   "text": "शाम स्प्रे उत्तम",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1g9cplu",
    "text": "शारीरिक लक्षणांची तपासणी सुरू करा",
    "placeholders": 0,
@@ -20631,8 +20969,7 @@
    "text": "सक्रिय पर्चा",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -20963,6 +21300,14 @@
    ]
   },
   {
+   "key": "sdolhl",
+   "text": "सभी सुविधाएं",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1k0xuow",
    "text": "समय से बुवाई हेतु",
    "placeholders": 0,
@@ -21020,12 +21365,19 @@
    ]
   },
   {
+   "key": "1lcgz52",
+   "text": "सरकारी योजना",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "lnge8j",
    "text": "सरकारी योजना व बीमा",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -21265,8 +21617,8 @@
    ]
   },
   {
-   "key": "l6dlq0",
-   "text": "सल्फेट ऑफ पोटाश (00:00:50) @ 5 ग्राम/लीटर + बोरॉन 20% @ 1 ग्राम/लीटर छिड़कें — कंद का आकार व चमक बढ़ती है और पाला सहने की शक्ति मिलती है।",
+   "key": "qhhnog",
+   "text": "सल्फेट ऑफ पोटाश (0-0-50) @ 5 ग्राम/लीटर + बोरॉन 20% @ 1 ग्राम/लीटर छिड़कें — कंद का आकार व चमक बढ़ती है और पाला सहने की शक्ति मिलती है।",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -21496,7 +21848,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -21680,7 +22033,9 @@
    "text": "सुनें",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "guidance-modules.js",
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -21748,8 +22103,8 @@
    ]
   },
   {
-   "key": "dhr5wh",
-   "text": "सूखा-रोधी 13:00:45 पर्णीय कवच + गुलाबी सुंडी फेरोमोन/ट्राइकोग्रामा IPM",
+   "key": "13864j1",
+   "text": "सूखा-रोधी 13-0-45 पर्णीय कवच + गुलाबी सुंडी फेरोमोन/ट्राइकोग्रामा IPM",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -22181,6 +22536,22 @@
    ]
   },
   {
+   "key": "1jvo3iz",
+   "text": "स्प्रे से पहले मेघदूत / IMD पर मौसम देखें।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "176k8hu",
+   "text": "स्प्रे हेतु अच्छा",
+   "placeholders": 0,
+   "files": [
+    "weather-live.js"
+   ]
+  },
+  {
    "key": "1qaeq4y",
    "text": "स्यूडोमोनास फ्लूरोसेंस 1 किग्रा/एकड़ 50 किग्रा गोबर खाद के साथ खेत में दें तथा अतिरिक्त खड़ा पानी 3 दिन निकालें।",
    "placeholders": 0,
@@ -22233,7 +22604,8 @@
    "text": "स्वावलंबी कृषि एवं असली खाद-बीज पहचान केंद्र",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -22550,7 +22922,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {
@@ -22610,6 +22983,14 @@
    ]
   },
   {
+   "key": "euk8da",
+   "text": "हेक्टेयर",
+   "placeholders": 0,
+   "files": [
+    "locales22.js#hi"
+   ]
+  },
+  {
    "key": "xemk6v",
    "text": "हेक्टेयर (Hectare)",
    "placeholders": 0,
@@ -22648,7 +23029,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "index.html"
+    "index.html",
+    "locales22.js#hi"
    ]
   },
   {

@@ -67,7 +67,32 @@
       });
       return templates[i].tgt.replace(/\{(\d+)\}/g, function (_, k) { return vals[k] != null ? vals[k] : ''; });
     }
+    return depth ? null : translateSegments(n);
+  }
+
+  // Text glued together from a label + value ("नमी: 51% | हवा: 3 km/h", "अनुमानित बचत: ₹1350/एकड़",
+  // "…स्प्रे करें →"): translate each known label/piece, keep numbers and separators.
+  var SEP = /(\s*[|•→—]\s*|:\s+|\s*\n\s*)/;
+  function lookupPiece(p) {
+    var n = normalise(p);
+    if (!n || !DEVA.test(n)) return null;
+    var hit = exact[hashKey(n)];
+    if (hit) return hit;
+    hit = exact[hashKey(n + ':')];                 // "नमी" written as "नमी:" in the source
+    if (hit) return hit.replace(/\s*[:：]\s*$/, '');
     return null;
+  }
+  function translateSegments(n) {
+    var parts = n.split(SEP);
+    if (parts.length < 2) return null;
+    var changed = false;
+    var out = parts.map(function (p, i) {
+      if (i % 2 === 1) return p;                    // separator
+      var t = lookupPiece(p);
+      if (t) { changed = true; return keepSpacing(p, t); }
+      return p;
+    });
+    return changed ? out.join('') : null;
   }
 
   function keepSpacing(orig, out) {

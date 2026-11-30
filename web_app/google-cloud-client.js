@@ -582,16 +582,12 @@ window.syncAllModulesToFarmerContext = function() {
     chip3.setAttribute('onclick', `askMitraQuestion('${q3.replace(/'/g, '')}')`);
     chip3Txt.innerText = isEn ? `${ctx.areaAcres} Acre NPK Dose?` : `${fmtArea} ${ctx.cropLabelHi} खाद मात्रा?`;
   }
-  const mitraInput = document.getElementById('mitraQueryInput');
-  if (mitraInput && (!mitraInput.dataset.userEdited)) {
-    mitraInput.value = `आज ${ctx.stateLabelHi} में ${ctx.cropLabelHi} का मंडी भाव क्या है?`;
-  }
+  // No pre-filled question; the answer box starts with a plain greeting (never a sample price)
   const mitraAns = document.getElementById('mitraAnswerText');
-  if (mitraAns && topOffMandi && (!mitraAns.dataset.liveAnswered)) {
-    const diff = topOffMandi.modal_price_qtl - topOffMandi.msp_price_qtl;
+  if (mitraAns && !mitraAns.dataset.liveAnswered) {
     mitraAns.innerText = isEn
-      ? `Today at ${topOffMandi.mandi_name}, ${topOffMandi.crop_name_en} modal price is ₹${topOffMandi.modal_price_qtl}/qtl (+₹${diff} vs MSP ₹${topOffMandi.msp_price_qtl}). ${topOffMandi.advisory_en}`
-      : `आज ${topOffMandi.mandi_name} में ${topOffMandi.crop_name_hi} का मॉडल भाव ₹${topOffMandi.modal_price_qtl.toLocaleString('en-IN')}/क्विंटल है, जो सरकारी MSP (₹${topOffMandi.msp_price_qtl.toLocaleString('en-IN')}) से ₹${diff} अधिक है। ${topOffMandi.advisory_hi}`;
+      ? `Hello! Tap the mic and ask about your ${ctx.cropLabelEn}: disease, fertiliser, spray timing, mandi rate or schemes.`
+      : `नमस्ते! माइक दबाकर अपनी ${ctx.cropLabelHi} फसल के बारे में पूछें — रोग, खाद, स्प्रे का समय, मंडी भाव या सरकारी योजना।`;
     if (typeof lastMitraSpokenText !== 'undefined') lastMitraSpokenText = mitraAns.innerText;
   }
 

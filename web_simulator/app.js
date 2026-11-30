@@ -2845,6 +2845,7 @@ function switchView(viewId, pushHistory = true) {
   }
 
   syncHeaderForView(viewId);
+  document.body.setAttribute('data-view', viewId); // lets CSS hide screen-specific chrome
   if (viewId === 'viewRecommendation') markSampleScanResult();
 
   // Update top header Back & Home icons
@@ -3177,11 +3178,7 @@ function applyLanguageStrings(langCode) {
   setText('pwaCardBtn', l.pwaCardBtn);
 
   // Bottom Navigation (6 Core Tabs)
-  setText('navLabelHome', l.home);
-  setText('navLabelCamera', l.cropDoctor);
-  setText('navLabelMandi', l.mandi);
   setText('navLabelCalendar', l.calendar);
-  setText('navLabelSchemes', l.schemes);
   setText('navLabelMitra', l.mitra);
 
   // Screen 1: Auth & Consent View
@@ -3324,13 +3321,10 @@ function applyLanguageStrings(langCode) {
   // Screen 13: Kisan e-Mitra AI & Radar
   setText('mitraHomeBtnText', l.home);
   setText('mitraScreenTitle', l.mitraScreenTitle);
-  setText('mitraBotHeading', l.mitraBotHeading);
-  setText('mitraBotSub', l.mitraBotSub);
   setText('mitraChip1Text', l.mitraPrompt1);
   setText('mitraChip2Text', l.mitraPrompt2);
   setText('mitraChip3Text', l.mitraPrompt3);
   setText('mitraChip4Text', l.mitraPrompt4);
-  setPlaceholder('mitraQueryInput', l.mitraQueryPlaceholder);
   setText('mitraAnsTagText', l.mitraAnsTag);
   setText('outbreakRadarHeadingText', l.outbreakRadarHeading);
   setText('btnReportOutbreak', l.btnReportOutbreak);
@@ -3357,7 +3351,6 @@ function applyLanguageStrings(langCode) {
     setText('zeroSellPledgeText', gp('zeroSellPledge'));
     setText('headerListenBtnText', gp('listenBtn'));
     setText('floatingVoiceLabel', gp('speakAskBtn'));
-    setText('navLabelClinic', gp('selfReliant'));
     setText('tabClimateRescueText', gp('tabClimateRescue'));
     setText('btnClinicTabProductsText', gp('tabDiyBio'));
     setText('btnClinicTabRxText', gp('tabPurityTest'));
@@ -4447,15 +4440,18 @@ function renderDiagnosisEvidence(result) {
   const evidence = (L.evidence || []).map(e => `<li><span>${e.labelHi}</span><strong>${e.value}</strong></li>`).join('');
   const diffs = (L.differentials || []).map(d => `<span class="rx-diff-chip">${d.nameHi} <small>${Math.round(d.score * 100)}</small></span>`).join('');
   const frames = result.frames ? `<p class="rx-ev-meta"><i class="fa-solid fa-film"></i> वीडियो: ${result.frames.analysed} फ्रेम जांचे, ${result.frames.used} सबसे स्पष्ट फ्रेम उपयोग</p>` : '';
+  // Farmer-facing warnings stay visible; the technical measurements are tucked away.
   box.innerHTML = `
-    <h5><i class="fa-solid fa-microscope"></i> AI ने आपकी फोटो में क्या देखा</h5>
-    <p class="rx-ev-seen">${L.seenHi || ''}</p>
-    ${evidence ? `<ul class="rx-ev-list">${evidence}</ul>` : ''}
-    ${frames}
-    ${diffs ? `<div class="rx-ev-diffs"><small>अन्य संभावनाएं:</small> ${diffs}</div>` : ''}
     ${issues.length ? `<p class="rx-ev-warn"><i class="fa-solid fa-camera-rotate"></i> ${issues.join(' • ')} — बेहतर परिणाम हेतु सादे कागज/आसमान के सामने, दिन की रोशनी में दोबारा फोटो लें।</p>` : ''}
     ${L.solution && L.solution.escalateHi ? `<p class="rx-ev-escalate"><i class="fa-solid fa-user-doctor"></i> ${L.solution.escalateHi}</p>` : ''}
-    <p class="rx-ev-meta">इंजन ${L.engineVersion || ''}${result.elapsedMs ? ' • ' + (result.elapsedMs / 1000).toFixed(1) + 's' : ''}${result.pipelineError ? ' • ' + result.pipelineError : ''}</p>`;
+    <details class="rx-ev-details">
+      <summary><i class="fa-solid fa-microscope"></i> AI ने फोटो में क्या देखा (विवरण)</summary>
+      <p class="rx-ev-seen">${L.seenHi || ''}</p>
+      ${evidence ? `<ul class="rx-ev-list">${evidence}</ul>` : ''}
+      ${frames}
+      ${diffs ? `<div class="rx-ev-diffs"><small>अन्य संभावनाएं:</small> ${diffs}</div>` : ''}
+      <p class="rx-ev-meta">इंजन ${L.engineVersion || ''}${result.elapsedMs ? ' • ' + (result.elapsedMs / 1000).toFixed(1) + 's' : ''}${result.pipelineError ? ' • ' + result.pipelineError : ''}</p>
+    </details>`;
   box.classList.remove('hidden');
 }
 
@@ -6112,42 +6108,41 @@ function renderStateChallengeMatrix(st, bookings, acresOverride) {
   const steps = Array.isArray(st.tech_solution_steps_hi) ? st.tech_solution_steps_hi : [];
   const totalRoi = st.farmCalculation?.totalEstimatedRoiInr ?? Math.round(st.estimated_roi_per_acre_inr * acres);
 
+  const banned = String(st.banned_pesticides_list || '').split(/\s*,\s*/).filter(Boolean);
+  // Accordion: the actionable part first and open; context sections collapsed
   detailBox.innerHTML = `
     <div class="state-challenge-hero">
       <span class="state-zone-badge"><i class="fa-solid fa-layer-group"></i> ${st.agro_climatic_zone_hi}</span>
       <h4>${st.state_name_hi}</h4>
-      <div style="font-size:11px; color:#cbd5e1;"><i class="fa-solid fa-seedling text-green"></i> मुख्य फसलें: <strong>${st.dominant_crops_hi}</strong></div>
+      <div class="sg-crops"><i class="fa-solid fa-seedling"></i> मुख्य फसलें: <strong>${st.dominant_crops_hi}</strong></div>
     </div>
 
-    <div class="state-problem-grid">
-      <div class="problem-card soil">
-        <h6><i class="fa-solid fa-droplet-slash text-amber"></i> 1. मृदा एवं जल संकट (Soil & Water Challenge)</h6>
-        <p>${st.soil_water_challenge_hi}</p>
-      </div>
-      <div class="problem-card pest">
-        <h6><i class="fa-solid fa-bug text-red"></i> 2. प्रमुख रोग, कीट एवं गलत पहचान संकट</h6>
-        <p>${st.pest_disease_challenge_hi}</p>
-      </div>
-      <div class="problem-card ban">
-        <h6><i class="fa-solid fa-ban"></i> 3. राज्य प्रतिबंधित रसायन एवं मंडी चुनौती (CIB&RC State Ban)</h6>
-        <p><strong>प्रतिबंधित रसायन:</strong> <code>${st.banned_pesticides_list}</code></p>
-      </div>
-    </div>
+    <details class="sg-section sg-do" open>
+      <summary><span class="sg-ico"><i class="fa-solid fa-list-check"></i></span> क्या करें: ${st.tech_solution_title_hi}</summary>
+      <ol class="sg-steps">${steps.map(step => `<li data-translatable="true">${String(step).replace(/^\s*\d+\.\s*/, '')}</li>`).join('')}</ol>
+      <div class="sg-saving"><i class="fa-solid fa-piggy-bank"></i> अनुमानित बचत: <strong>₹${Number(st.estimated_roi_per_acre_inr).toLocaleString('en-IN')}/एकड़</strong> • ${fmtArea}: <strong>₹${Number(totalRoi).toLocaleString('en-IN')}</strong></div>
+    </details>
 
-    <div class="tech-resolution-card">
-      <h5><i class="fa-solid fa-microchip text-green"></i> वैज्ञानिक समाधान: ${st.tech_solution_title_hi}</h5>
-      ${steps.map(step => `<div class="tech-step-row" data-translatable="true">${step}</div>`).join('')}
-      <div style="margin-top:8px; font-size:11px; color:#166534; font-weight:700;">
-        💰 अनुमानित लागत बचत व उपज लाभ: <strong>₹${Number(st.estimated_roi_per_acre_inr).toLocaleString('en-IN')}/एकड़</strong> (${fmtArea} कुल बचत: <strong>₹${Number(totalRoi).toLocaleString('en-IN')}</strong>)
-      </div>
-    </div>
+    <details class="sg-section">
+      <summary><span class="sg-ico amber"><i class="fa-solid fa-droplet-slash"></i></span> मिट्टी व पानी की समस्या</summary>
+      <p>${st.soil_water_challenge_hi}</p>
+    </details>
 
-    <div class="tech-resolution-card" style="background:#f0fdf4; border-color:#bbf7d0;">
-      <h5><i class="fa-solid fa-landmark text-green"></i> राज्य सरकारी योजना एवं अनुदान मार्गदर्शन</h5>
-      <p style="font-size:11.5px; color:#1e293b; margin-top:4px;" data-translatable="true">
-        ${st.state_scheme_highlight_hi}
-      </p>
-    </div>
+    <details class="sg-section">
+      <summary><span class="sg-ico red"><i class="fa-solid fa-bug"></i></span> मुख्य रोग व कीट</summary>
+      <p>${st.pest_disease_challenge_hi}</p>
+    </details>
+
+    <details class="sg-section">
+      <summary><span class="sg-ico red"><i class="fa-solid fa-ban"></i></span> राज्य में प्रतिबंधित रसायन</summary>
+      <div class="sg-chips">${banned.map(b => `<span class="sg-chip">${b}</span>`).join('')}</div>
+      <p class="sg-note">इनका प्रयोग न करें — दुकानदार दे तो मना करें।</p>
+    </details>
+
+    <details class="sg-section">
+      <summary><span class="sg-ico blue"><i class="fa-solid fa-landmark"></i></span> राज्य सरकार की योजनाएं</summary>
+      <p data-translatable="true">${st.state_scheme_highlight_hi}</p>
+    </details>
   `;
 
   if (bookingsBox) {

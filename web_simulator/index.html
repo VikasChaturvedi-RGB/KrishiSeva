@@ -590,12 +590,6 @@
                 <button class="mode-tab" id="tabModeVideo" onclick="switchCameraMode('video')">
                   <i class="fa-solid fa-video"></i> <span id="tabLabelVideo">वीडियो</span>
                 </button>
-                <button class="mode-tab" id="tabModeUpload" onclick="triggerGalleryUpload()">
-                  <i class="fa-solid fa-cloud-arrow-up"></i> <span id="tabLabelUpload">गैलरी</span>
-                </button>
-                <button class="mode-tab" id="tabModeSamples" onclick="toggleSampleCropsBar()">
-                  <i class="fa-solid fa-wheat-awn"></i> <span id="tabLabelSamples">नमूने</span>
-                </button>
               </div>
 
               <!-- Hidden Real File Inputs for Mobile Gallery & Capture -->
@@ -1446,36 +1440,34 @@
 
               <!-- Conversational Voice & Text Assistant Box -->
               <div class="mitra-voice-card">
-                <div class="mitra-header-row">
-                  <div class="mitra-bot-avatar"><i class="fa-solid fa-robot"></i></div>
-                  <div>
-                    <h5 id="mitraBotHeading">किसान ई-मित्र (Bhashini Voice AI)</h5>
-                    <p id="mitraBotSub">अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें</p>
-                  </div>
+                <!-- Voice first: one big microphone -->
+                <div class="mitra-mic-hero">
+                  <button id="mitraMicBtn" class="btn-mic-hero" onclick="startMitraVoiceRecognition()" title="दबाकर बोलें" aria-label="दबाकर बोलें">
+                    <i class="fa-solid fa-microphone"></i>
+                  </button>
+                  <h5 id="mitraBotHeading">दबाकर बोलें</h5>
+                  <p id="mitraBotSub">अपनी भाषा में खेती का कोई भी सवाल पूछें</p>
                 </div>
 
                 <!-- Quick Voice Prompt Chips -->
                 <div class="mitra-prompt-chips">
                   <button class="prompt-chip" id="mitraChip1" onclick="askMitraQuestion('आज मेरी फसल का मंडी भाव क्या है और कहाँ बेचें?')">
-                    💰 <span id="mitraChip1Text">आज का मंडी भाव?</span>
+                    <i class="fa-solid fa-indian-rupee-sign"></i> <span id="mitraChip1Text">आज का मंडी भाव?</span>
                   </button>
                   <button class="prompt-chip" id="mitraChip2" onclick="askMitraQuestion('क्या आज खेत में स्प्रे (छिड़काव) करने का सही मौसम है?')">
-                    🌦️ <span id="mitraChip2Text">आज स्प्रे करें या नहीं?</span>
+                    <i class="fa-solid fa-cloud-sun"></i> <span id="mitraChip2Text">आज स्प्रे करें या नहीं?</span>
                   </button>
                   <button class="prompt-chip" id="mitraChip3" onclick="askMitraQuestion('मेरे खेत में कितनी डीएपी, यूरिया व जिंक खाद डालें?')">
-                    🌱 <span id="mitraChip3Text">संतुलित खाद मात्रा?</span>
+                    <i class="fa-solid fa-seedling"></i> <span id="mitraChip3Text">संतुलित खाद मात्रा?</span>
                   </button>
                   <button class="prompt-chip" id="mitraChip4" onclick="askMitraQuestion('पीएम किसान, KCC लोन और राज्य योजना का लाभ कैसे मिलेगा?')">
-                    🏛️ <span id="mitraChip4Text">सरकारी योजना व बीमा?</span>
+                    <i class="fa-solid fa-landmark"></i> <span id="mitraChip4Text">सरकारी योजना व बीमा?</span>
                   </button>
                 </div>
 
                 <!-- Voice Mic & Input Row -->
                 <div class="mitra-input-bar">
-                  <button id="mitraMicBtn" class="btn-mic-circle" onclick="startMitraVoiceRecognition()" title="बोलकर पूछें">
-                    <i class="fa-solid fa-microphone"></i>
-                  </button>
-                  <input type="text" id="mitraQueryInput" placeholder="यहाँ लिखें या माइक दबाकर बोलें..." value="आज मेरी फसल का मंडी भाव क्या है?">
+                  <input type="text" id="mitraQueryInput" placeholder="या यहाँ सवाल लिखें…">
                   <button class="btn-send-mitra" onclick="submitMitraInput()">
                     <i class="fa-solid fa-paper-plane"></i>
                   </button>
@@ -1663,19 +1655,19 @@
           </button>
           <button class="nav-item" id="navCamera" onclick="switchNav('viewCamera', this)">
             <i class="fa-solid fa-camera"></i>
-            <span id="navLabelCamera">फसल जांच</span>
+            <span id="navLabelCamera">जांच</span>
           </button>
           <button class="nav-item" id="navClinic" onclick="switchNav('viewClinic', this)">
             <i class="fa-solid fa-seedling"></i>
-            <span id="navLabelClinic">घरेलू व परख</span>
+            <span id="navLabelClinic">नुस्खे</span>
           </button>
           <button class="nav-item" id="navMandi" onclick="openEcosystemView('viewMandi', this)">
             <i class="fa-solid fa-indian-rupee-sign"></i>
-            <span id="navLabelMandi">मंडी भाव</span>
+            <span id="navLabelMandi">मंडी</span>
           </button>
           <button class="nav-item" id="navSchemes" onclick="openEcosystemView('viewSchemes', this)">
             <i class="fa-solid fa-landmark-dome"></i>
-            <span id="navLabelSchemes">योजना/हक</span>
+            <span id="navLabelSchemes">योजना</span>
           </button>
         </nav>
 

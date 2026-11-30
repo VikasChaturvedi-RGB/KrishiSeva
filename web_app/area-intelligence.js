@@ -180,14 +180,37 @@
   }
 
   // ------------------------------------------------------------------ shared area form
+  // Remembers whether the farmer opened the area form, so re-renders while editing keep it open
+  var formOpen = {};
+  function formToggle(prefix, open) { formOpen[prefix] = open; }
+
+  function areaSummary(prefix, ctx, opts) {
+    var st = STATES.filter(function (x) { return x[0] === ctx.state; })[0];
+    var parts = [];
+    if (ctx.district) parts.push(esc(ctx.district));
+    parts.push(esc(st ? st[1] : (ctx.state || 'क्षेत्र चुनें')));
+    if (ctx.pincode) parts.push(esc(ctx.pincode));
+    if (opts.irrigation) parts.push(IRRIGATION_HI[ctx.irrigation] || '');
+    if (opts.crop && datasets.almanac && datasets.almanac.crops[ctx.crop]) parts.push(esc(datasets.almanac.crops[ctx.crop].cropNameHi) + ' • ' + esc(ctx.acres) + ' एकड़');
+    if (opts.month) {
+      var m = ctx.month || (window.KrishiAreaEngine ? window.KrishiAreaEngine.istMonth() : new Date().getMonth() + 1);
+      parts.push(MONTHS_HI[m - 1]);
+    }
+    return '<i class="fa-solid fa-location-dot"></i> <span class="ai-sum-text">' + parts.filter(Boolean).join(' · ') + '</span> <span class="ai-sum-edit">बदलें</span>';
+  }
+
   function areaFormHtml(prefix, ctx, opts) {
     opts = opts || {};
+    var known = Boolean(ctx.state && (ctx.district || ctx.pincode));
+    var open = formOpen[prefix] != null ? formOpen[prefix] : !known;
     var stateOptions = STATES.map(function (s) {
       return '<option value="' + esc(s[0]) + '"' + (s[0] === ctx.state ? ' selected' : '') + '>' + esc(s[1]) + ' (' + esc(s[0]) + ')</option>';
     }).join('');
     var districts = [];
     if (datasets.atlas && datasets.atlas.states[ctx.state]) districts = Object.keys(datasets.atlas.states[ctx.state].districts);
     var html = '' +
+      '<details class="ai-area-form-wrap"' + (open ? ' open' : '') + ' ontoggle="KrishiAreaIntel._formToggle(\'' + prefix + '\', this.open)">' +
+      '<summary class="ai-area-summary">' + areaSummary(prefix, ctx, opts) + '</summary>' +
       '<div class="ai-area-form">' +
       '  <div class="ai-row">' +
       '    <label>राज्य<select id="' + prefix + 'State" onchange="KrishiAreaIntel.onAreaChange(\'' + prefix + '\')">' + stateOptions + '</select></label>' +
@@ -216,7 +239,7 @@
       html += '<div class="ai-row"><label>महीना<select id="' + prefix + 'Month" onchange="KrishiAreaIntel.onAreaChange(\'' + prefix + '\')">' +
         MONTHS_HI.map(function (n, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === m ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label></div>';
     }
-    return html + '</div>';
+    return html + '</div></details>';
   }
 
   function freshnessHtml(f, source) {
@@ -469,6 +492,7 @@
   }
 
   window.KrishiAreaIntel = {
+    _formToggle: formToggle,
     renderCropFit: function () { renderCropFit(); loadDatasets().then(markSeen).catch(function () {}); },
     renderSoilAtlas: renderSoilAtlas,
     onAreaChange: onAreaChange,
