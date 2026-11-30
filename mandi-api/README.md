@@ -10,3 +10,27 @@
 
 Deploys automatically from this folder on push to `main` (Vercel project root directory = `mandi-api`;
 builds are skipped when nothing in this folder changed).
+
+## Sign-in helper — `POST /api/auth?a=<action>`
+
+`api/auth.js` does the sign-in steps that need a server (the Firebase Spark plan has none) and returns a
+Firebase **custom token** the app exchanges with `signInWithCustomToken`:
+
+| Action | What it does |
+|---|---|
+| `status` (GET) | Which methods are configured |
+| `email-send`, `email-verify` | 6-digit email code (10 min, 5 tries, 1 per 30 s, 5 per hour) |
+| `mpin-has`, `mpin-set` | Check / set the farmer's 4-digit MPIN (needs a Firebase ID token). Stored as scrypt hash |
+| `mpin-login` | Mobile number or email + MPIN. 5 wrong tries → 15-minute lock |
+| `passkey-reg-options`, `passkey-reg-verify` | Add a passkey (needs a Firebase ID token) |
+| `passkey-login-options`, `passkey-login-verify` | Sign in with a passkey |
+
+Environment variables (Vercel → Settings → Environment Variables, Production):
+
+- `FIREBASE_SERVICE_ACCOUNT` — whole JSON key from Firebase console → Project settings → Service accounts → Generate new private key
+- `AUTH_SECRET` — random string, at least 32 characters (`openssl rand -hex 32`)
+- `BREVO_API_KEY` **or** `RESEND_API_KEY` — email provider for login codes
+- `EMAIL_FROM` — sender, e.g. `Mridak <otp@mridak.com>` (must be a verified sender at the provider)
+
+Firestore collections `authMpin`, `authIds`, `authPasskeys`, `authEmailOtps` are written only by this
+function (admin SDK); `firestore.rules` denies all client access to them.

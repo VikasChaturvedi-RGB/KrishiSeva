@@ -181,74 +181,155 @@
               <div class="login-zero-otp-pill">
                 <i class="fa-solid fa-shield-heart"></i> <span>100% निःशुल्क किसान लॉगिन • सुरक्षित</span>
               </div>
-              <!-- ============ PRIMARY: Mobile number + SMS OTP (Firebase Phone Auth) ============ -->
-              <div id="otpLoginBox">
-                <h3 class="login-gate-heading" id="otpHeading">मोबाइल नंबर से लॉगिन करें</h3>
-                <p class="auth-sub" id="otpSubtitle">अपना मोबाइल नंबर डालें — हम SMS से 6 अंकों का कोड भेजेंगे। नए किसानों का खाता अपने आप बनेगा।</p>
+              <!-- ============ SIGN-UP & LOGIN HUB (auth-hub.js) ============ -->
+              <div id="authHub">
 
-                <!-- Step 1: phone number -->
-                <div id="otpStepPhone" class="otp-step">
-                  <label for="otpMobileInput" class="login-field-label"><i class="fa-solid fa-mobile-screen-button text-green"></i> मोबाइल नंबर</label>
-                  <div class="mobile-prefix-group">
-                    <span class="country-code-prefix">🇮🇳 +91</span>
-                    <input type="tel" id="otpMobileInput" class="form-control mobile-digits-input" inputmode="numeric" maxlength="10"
-                      autocomplete="tel-national" placeholder="98XXXXXXXX" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)">
+                <!-- Login: MPIN first, then other methods -->
+                <div id="authScrLogin" class="auth-scr">
+                  <h3 class="login-gate-heading">MPIN से लॉगिन करें</h3>
+                  <div id="authMpinKnown" class="auth-known hidden">
+                    <i class="fa-solid fa-circle-user text-green"></i>
+                    <span id="authMpinKnownLabel"></span>
+                    <button type="button" class="auth-switch-link" onclick="KrishiAuth.forgetDevice()">बदलें</button>
                   </div>
-                  <button type="button" id="otpSendBtn" class="btn btn-primary btn-block login-submit-btn" onclick="window.KrishiOtpAuth.sendCode()">
-                    <i class="fa-solid fa-paper-plane"></i> <span>OTP भेजें</span>
-                  </button>
-                </div>
-
-                <!-- Step 2: 6-digit code -->
-                <div id="otpStepCode" class="otp-step hidden">
-                  <p class="otp-sent-to" id="otpSentTo"></p>
-                  <label for="otpCodeInput" class="login-field-label"><i class="fa-solid fa-key text-green"></i> SMS में आया 6 अंकों का कोड</label>
-                  <input type="text" id="otpCodeInput" class="form-control otp-code-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code"
-                    placeholder="• • • • • •" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6); if (this.value.length === 6) window.KrishiOtpAuth.verifyCode()">
-                  <button type="button" id="otpVerifyBtn" class="btn btn-primary btn-block login-submit-btn" onclick="window.KrishiOtpAuth.verifyCode()">
+                  <div id="authMpinIdRow" class="form-group">
+                    <label for="authMpinId" class="login-field-label"><i class="fa-solid fa-mobile-screen-button text-green"></i> मोबाइल नंबर या ईमेल</label>
+                    <input type="text" id="authMpinId" class="form-control" autocomplete="username" inputmode="email" placeholder="98XXXXXXXX या naam@gmail.com" maxlength="120">
+                  </div>
+                  <label for="authMpinInput" class="login-field-label"><i class="fa-solid fa-lock text-green"></i> 4 अंकों का MPIN</label>
+                  <input type="password" id="authMpinInput" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="current-password"
+                    placeholder="• • • •" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) KrishiAuth.mpinLogin()">
+                  <button type="button" id="authMpinBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.mpinLogin()">
                     <i class="fa-solid fa-right-to-bracket"></i> <span>लॉगिन करें</span>
                   </button>
-                  <div class="otp-links">
-                    <button type="button" class="auth-switch-link" id="otpResendBtn" onclick="window.KrishiOtpAuth.sendCode(true)" disabled>दोबारा भेजें</button>
-                    <button type="button" class="auth-switch-link" onclick="window.KrishiOtpAuth.changeNumber()">नंबर बदलें</button>
+                  <div class="auth-links-row">
+                    <button type="button" class="auth-switch-link" onclick="KrishiAuth.forgotMpin()">MPIN भूल गए?</button>
+                    <button type="button" class="auth-switch-link" onclick="KrishiAuth.startSignup()">नया खाता बनाएं</button>
                   </div>
+
+                  <div id="authAltMethods">
+                    <div class="location-or-divider"><span>या इनसे लॉगिन करें</span></div>
+                    <div class="auth-method-grid">
+                      <button type="button" id="authGoogleBtn" class="btn auth-method-btn" onclick="KrishiAuth.google()"><i class="fa-brands fa-google"></i> <span>Google</span></button>
+                      <button type="button" id="authAppleBtn" class="btn auth-method-btn hidden" onclick="KrishiAuth.apple()"><i class="fa-brands fa-apple"></i> <span>Apple</span></button>
+                      <button type="button" id="authEmailBtn" class="btn auth-method-btn" onclick="KrishiAuth.startEmail()"><i class="fa-solid fa-envelope"></i> <span>ईमेल कोड</span></button>
+                      <button type="button" id="authPasskeyBtn" class="btn auth-method-btn hidden" onclick="KrishiAuth.passkeyLogin()"><i class="fa-solid fa-fingerprint"></i> <span>पासकी</span></button>
+                    </div>
+                  </div>
+                  <button type="button" class="auth-switch-link auth-legacy-link" onclick="KrishiAuth.useLegacyLogin()">पुराना खाता? मोबाइल नंबर + जन्मतिथि से लॉगिन</button>
                 </div>
 
-                <!-- Step 3 (new farmers only): farm location -->
-                <div id="otpStepProfile" class="otp-step hidden">
-                  <p class="otp-welcome"><i class="fa-solid fa-seedling text-green"></i> स्वागत है! बस अपने खेत का स्थान बताएं — आपके क्षेत्र की फसल, मिट्टी व मंडी सलाह इसी से बनेगी।</p>
-                  <button type="button" class="btn btn-secondary btn-block location-gps-btn" onclick="window.KrishiOtpAuth.detectLocation()">
+                <!-- Email: send 6-digit code (or magic link) -->
+                <div id="authScrEmail" class="auth-scr hidden">
+                  <h3 class="login-gate-heading">ईमेल से लॉगिन</h3>
+                  <div id="authEmailStep1">
+                    <label for="authEmailInput" class="login-field-label"><i class="fa-solid fa-envelope text-green"></i> ईमेल पता</label>
+                    <input type="email" id="authEmailInput" class="form-control" autocomplete="email" placeholder="naam@gmail.com" maxlength="120">
+                    <button type="button" id="authEmailSendBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.sendEmailCode()">
+                      <i class="fa-solid fa-paper-plane"></i> <span>कोड भेजें</span>
+                    </button>
+                  </div>
+                  <div id="authEmailStep2" class="hidden">
+                    <p class="otp-sent-to" id="authEmailSentTo"></p>
+                    <input type="text" id="authEmailCode" class="form-control otp-code-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code"
+                      placeholder="• • • • • •" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6); if(this.value.length===6) KrishiAuth.verifyEmailCode()">
+                    <button type="button" id="authEmailVerifyBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.verifyEmailCode()">
+                      <i class="fa-solid fa-right-to-bracket"></i> <span>आगे बढ़ें</span>
+                    </button>
+                    <div class="auth-links-row"><button type="button" class="auth-switch-link" id="authEmailResend" onclick="KrishiAuth.sendEmailCode(true)">दोबारा भेजें</button></div>
+                  </div>
+                  <div id="authEmailLinkSent" class="otp-welcome hidden">
+                    <i class="fa-solid fa-envelope-circle-check"></i> <strong id="authEmailLinkTo"></strong> पर लॉगिन लिंक भेजा गया है। ईमेल खोलकर लिंक दबाएं — इसी फ़ोन पर लॉगिन हो जाएगा।
+                  </div>
+                  <button type="button" class="auth-switch-link auth-back-link" onclick="KrishiAuth.show('Login')"><i class="fa-solid fa-arrow-left"></i> वापस</button>
+                </div>
+
+                <!-- Sign up: mobile + email -->
+                <div id="authScrSignup" class="auth-scr hidden">
+                  <h3 class="login-gate-heading">नया खाता बनाएं</h3>
+                  <p class="auth-sub">मोबाइल नंबर और ईमेल दें। ईमेल पर आए कोड से पुष्टि करें, फिर खेत का स्थान और 4 अंकों का MPIN बनाएं।</p>
+                  <label for="authSignupMobile" class="login-field-label"><i class="fa-solid fa-mobile-screen-button text-green"></i> मोबाइल नंबर</label>
+                  <div class="mobile-prefix-group">
+                    <span class="country-code-prefix">🇮🇳 +91</span>
+                    <input type="tel" id="authSignupMobile" class="form-control mobile-digits-input" inputmode="numeric" maxlength="10" autocomplete="tel-national"
+                      placeholder="98XXXXXXXX" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+                  </div>
+                  <label for="authSignupEmail" class="login-field-label"><i class="fa-solid fa-envelope text-green"></i> ईमेल पता</label>
+                  <input type="email" id="authSignupEmail" class="form-control" autocomplete="email" placeholder="naam@gmail.com" maxlength="120">
+                  <button type="button" id="authSignupBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.signupContinue()">
+                    <i class="fa-solid fa-paper-plane"></i> <span>ईमेल पर कोड भेजें</span>
+                  </button>
+                  <button type="button" id="authSignupGoogle" class="btn auth-method-btn btn-block" onclick="KrishiAuth.signupWithGoogle()">
+                    <i class="fa-brands fa-google"></i> <span>या Google से खाता बनाएं</span>
+                  </button>
+                  <button type="button" class="auth-switch-link auth-back-link" onclick="KrishiAuth.show('Login')"><i class="fa-solid fa-arrow-left"></i> पहले से खाता है? लॉगिन करें</button>
+                </div>
+
+                <!-- First sign-in: mobile (if missing), farm location -->
+                <div id="authScrDetails" class="auth-scr hidden">
+                  <h3 class="login-gate-heading">अपने खेत की जानकारी</h3>
+                  <p class="auth-sub" id="authDetEmail"></p>
+                  <div class="form-group">
+                    <label for="authDetMobile" class="login-field-label"><i class="fa-solid fa-mobile-screen-button text-green"></i> मोबाइल नंबर</label>
+                    <div class="mobile-prefix-group">
+                      <span class="country-code-prefix">🇮🇳 +91</span>
+                      <input type="tel" id="authDetMobile" class="form-control mobile-digits-input" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX"
+                        oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-block location-gps-btn" onclick="KrishiAuth.detectLocation()">
                     <i class="fa-solid fa-location-crosshairs"></i> <span>मेरी लोकेशन से पता लगाएं (GPS)</span>
                   </button>
                   <div class="location-or-divider"><span>या पिन कोड डालें</span></div>
-                  <div class="pincode-input-row">
-                    <input type="text" id="otpPincodeInput" class="form-control" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="पिन कोड (6 अंक)"
-                      oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6); if (this.value.length === 6) window.KrishiOtpAuth.lookupPincode(this.value)">
-                  </div>
-                  <div id="otpLocationResult" class="location-result-box hidden" role="status" aria-live="polite"></div>
+                  <input type="text" id="authDetPincode" class="form-control" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="पिन कोड (6 अंक)"
+                    oninput="this.value=this.value.replace(/\D/g,'').slice(0,6); if(this.value.length===6) KrishiAuth.lookupPincode(this.value)">
+                  <div id="authDetLocation" class="location-result-box hidden" role="status" aria-live="polite"></div>
                   <details class="new-customer-opt-details">
                     <summary><i class="fa-solid fa-user-plus text-green"></i> नाम व मुख्य फसल (वैकल्पिक)</summary>
                     <div class="opt-details-body">
-                      <div class="form-group"><label for="otpNameInput">आपका नाम:</label><input type="text" id="otpNameInput" class="form-control" maxlength="80" placeholder="उदा. रामेश्वर प्रसाद"></div>
-                      <div class="form-group" style="margin-top:8px;"><label for="otpCropSelect">मुख्य फसल:</label>
-                        <select id="otpCropSelect" class="form-select">
+                      <div class="form-group"><label for="authDetName">आपका नाम:</label><input type="text" id="authDetName" class="form-control" maxlength="80" placeholder="उदा. रामेश्वर प्रसाद"></div>
+                      <div class="form-group" style="margin-top:8px;"><label for="authDetCrop">मुख्य फसल:</label>
+                        <select id="authDetCrop" class="form-select">
                           <option value="">-- क्षेत्र के अनुसार --</option><option value="WHEAT">गेहूँ</option><option value="PADDY">धान</option><option value="SOYBEAN">सोयाबीन</option>
                           <option value="POTATO">आलू</option><option value="SUGARCANE">गन्ना</option><option value="MAIZE">मक्का</option><option value="COTTON">कपास</option>
                           <option value="BANANA">केला</option><option value="TOMATO">टमाटर</option><option value="CHILLI">मिर्च</option>
                         </select></div>
                     </div>
                   </details>
-                  <button type="button" id="otpProfileBtn" class="btn btn-primary btn-block login-submit-btn" onclick="window.KrishiOtpAuth.completeProfile()">
-                    <i class="fa-solid fa-circle-check"></i> <span>शुरू करें</span>
+                  <button type="button" id="authDetBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.saveDetails()">
+                    <i class="fa-solid fa-arrow-right"></i> <span>आगे बढ़ें</span>
                   </button>
                 </div>
 
-                <div id="otpErrorBox" class="mobile-dob-alert hidden" role="alert"></div>
-                <div id="otpRecaptcha"></div>
+                <!-- Set MPIN -->
+                <div id="authScrSetMpin" class="auth-scr hidden">
+                  <h3 class="login-gate-heading" id="authSetMpinTitle">4 अंकों का MPIN बनाएं</h3>
+                  <p class="auth-sub">अगली बार केवल यह MPIN डालकर लॉगिन करें। इसे किसी से साझा न करें।</p>
+                  <label for="authNewMpin" class="login-field-label">नया MPIN</label>
+                  <input type="password" id="authNewMpin" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="• • • •"
+                    oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) document.getElementById('authNewMpin2').focus()">
+                  <label for="authNewMpin2" class="login-field-label">MPIN दोबारा डालें</label>
+                  <input type="password" id="authNewMpin2" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="• • • •"
+                    oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+                  <button type="button" id="authSetMpinBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.saveMpin()">
+                    <i class="fa-solid fa-lock"></i> <span>MPIN सहेजें</span>
+                  </button>
+                </div>
+
+                <!-- Offer a passkey -->
+                <div id="authScrPasskey" class="auth-scr hidden">
+                  <h3 class="login-gate-heading"><i class="fa-solid fa-fingerprint text-green"></i> फ़िंगरप्रिंट से लॉगिन चालू करें?</h3>
+                  <p class="auth-sub">पासकी से अगली बार फ़ोन के फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से तुरंत लॉगिन होगा — कोई कोड या MPIN नहीं।</p>
+                  <button type="button" id="authAddPasskeyBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.addPasskey()">
+                    <i class="fa-solid fa-fingerprint"></i> <span>पासकी जोड़ें</span>
+                  </button>
+                  <button type="button" class="auth-switch-link auth-back-link" onclick="KrishiAuth.skipPasskey()">अभी नहीं</button>
+                </div>
+
+                <div id="authHubMsg" class="auth-hub-msg hidden" role="alert"></div>
               </div>
 
-              <!-- ============ FALLBACK: mobile + date of birth (used until SMS sign-in is enabled,
-                   and inside the offline Android WebView where reCAPTCHA can't run) ============ -->
+              <!-- ============ OLD ACCOUNTS: mobile + date of birth (kept for farmers who signed up that way) ============ -->
               <div id="legacyDobLogin" class="hidden">
               <!-- Sign in / Sign up switch -->
               <div class="auth-mode-tabs" role="tablist" aria-label="लॉगिन या नया खाता">
@@ -371,11 +452,12 @@
                   <i class="fa-solid fa-right-to-bracket"></i> <span id="mobileDobSubmitLabel">लॉगिन करें</span>
                 </button>
               </form>
+                <button type="button" class="auth-switch-link auth-back-link" onclick="KrishiAuth.show('Login')"><i class="fa-solid fa-arrow-left"></i> MPIN / अन्य तरीकों से लॉगिन</button>
               </div>
 
 
               <div class="login-trust-footer">
-                <div><i class="fa-solid fa-lock text-green"></i> आपकी जन्मतिथि एन्क्रिप्टेड (SHA-256 / PBKDF2) रहती है • एक बार लॉगिन के बाद फोन में स्वतः खुला रहेगा।</div>
+                <div><i class="fa-solid fa-lock text-green"></i> आपका MPIN कभी सादे रूप में सहेजा नहीं जाता • एक बार लॉगिन के बाद फोन में स्वतः खुला रहेगा।</div>
                 <div style="margin-top:6px;">
                   <a href="privacy.html" style="color:#15803d; font-weight:700; text-decoration:underline;">गोपनीयता नीति (DPDP Act 2023)</a>
                   •
@@ -1759,7 +1841,7 @@
   <script src="b2c-consumer.js"></script>
   <script src="ga4-analytics.js"></script>
   <script src="location-resolver.js"></script>
-  <script src="otp-auth.js"></script>
+  <script src="auth-hub.js"></script>
   <script src="weather-live.js"></script>
   <script src="mandi-daily.js"></script>
   <script src="leaf-vision-engine.js"></script>

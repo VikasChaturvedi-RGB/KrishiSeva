@@ -1,1 +1,1 @@
-{ "name": "mridak-mandi-api", "private": true, "type": "module", "engines": { "node": "22.x" } }
+{"name":"mridak-mandi-api","private":true,"type":"module","engines":{"node":"22.x"},"dependencies":{"@simplewebauthn/server":"^13.3.3","firebase-admin":"^13.10.0"}}

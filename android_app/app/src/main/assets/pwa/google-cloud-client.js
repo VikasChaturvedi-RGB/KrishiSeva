@@ -1417,8 +1417,8 @@ window.KrishiGoogleCloud = {
     if (typeof authToken !== 'undefined') authToken = null;
     if (typeof currentUser !== 'undefined') currentUser = null;
     this.syncAuthGateUi();
-    try { if (window.KrishiOtpAuth) window.KrishiOtpAuth.signOut(); } catch {}
-    this.showLoginMessage('आप सफलतापूर्वक लॉगआउट हो गए हैं। कृपया मोबाइल नंबर से दोबारा लॉगिन करें।', false);
+    try { if (window.KrishiAuth) window.KrishiAuth.signOut(); } catch {}
+    this.showLoginMessage('आप सफलतापूर्वक लॉगआउट हो गए हैं। कृपया MPIN से दोबारा लॉगिन करें।', false);
     const mobEl = document.getElementById('loginMobileInput');
     if (mobEl) mobEl.value = '';
     if (typeof switchView === 'function') switchView('viewAuth', false);

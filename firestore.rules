@@ -36,7 +36,7 @@ rules_version = '2';
 //      - uid: string (optional, 1..128 chars, immutable, must equal farmerUid & request.auth.uid)
 //      - mobileMasked: string (optional, 14 chars matching ^\+91-[X*]{6}[0-9]{4}$, immutable once set)
 //      - dobHash: string (optional, 71 chars matching ^sha256:[a-f0-9]{64}$, immutable once set — raw DOB never stored)
-//      - authMethod: string (optional, enum: MOBILE_DOB | PHONE_OTP | ANONYMOUS, immutable once set)
+//      - authMethod: string (optional, enum: MOBILE_DOB | PHONE_OTP | GOOGLE | APPLE | EMAIL_OTP | EMAIL_LINK | PASSKEY | MPIN | ANONYMOUS, immutable once set)
 //      - name: string (optional, 1..80 chars) - Display name / greeting preference
 //      - state: string (required, 2..60 chars) - Farmer's primary state
 //      - district: string (optional, 0..80 chars) - Farmer's district (from GPS / pincode)
@@ -277,7 +277,7 @@ service cloud.firestore {
 
     function isValidFarmerProfile(data, farmerUid) {
       return hasOnlyAllowedFields([
-               'uid', 'mobileMasked', 'dobHash', 'authMethod',
+               'uid', 'mobile', 'mobileMasked', 'email', 'dobHash', 'authMethod',
                'name', 'state', 'district', 'pincode', 'locationSource', 'crop', 'crops',
                'areaAcres', 'landUnit', 'language', 'alertsEnabled',
                'createdAt', 'updatedAt'
@@ -285,8 +285,10 @@ service cloud.firestore {
              hasRequiredFields(['state', 'crop', 'areaAcres', 'language', 'updatedAt']) &&
              (!('uid' in data) || (data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid == farmerUid)) &&
              (!('mobileMasked' in data) || isValidMaskedMobile(data.mobileMasked)) &&
+             (!('mobile' in data) || (data.mobile is string && data.mobile.matches('^[6-9][0-9]{9}$'))) &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 254 && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$'))) &&
              (!('dobHash' in data) || isValidDobHash(data.dobHash)) &&
-             (!('authMethod' in data) || (data.authMethod is string && data.authMethod in ['MOBILE_DOB', 'PHONE_OTP', 'ANONYMOUS'])) &&
+             (!('authMethod' in data) || (data.authMethod is string && data.authMethod in ['MOBILE_DOB', 'PHONE_OTP', 'GOOGLE', 'APPLE', 'EMAIL_OTP', 'EMAIL_LINK', 'PASSKEY', 'MPIN', 'ANONYMOUS'])) &&
              isValidOptionalString('name', 1, 80) &&
              validStringLength('state', 2, 60) &&
              isValidOptionalString('district', 0, 80) &&

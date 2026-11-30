@@ -5337,3 +5337,24 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 .otp-welcome { margin: 0; padding: 10px 12px; border-radius: 10px; background: #f0fdf4; color: #166534; font-size: var(--fs-sm, 0.9rem); }
 #otpErrorBox:not(.hidden) { margin-top: 10px; }
 #otpRecaptcha { min-height: 0; }
+
+/* ===== Sign-up & login hub ===== */
+#authHub .auth-scr { display: flex; flex-direction: column; gap: 10px; }
+#authHub .auth-scr.hidden, #authHub .hidden { display: none !important; }
+.auth-pin-input { font-size: 1.6rem; letter-spacing: 0.8em; text-align: center; font-weight: 700; padding: 10px; }
+.auth-known { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; font-weight: 600; }
+.auth-known span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.auth-links-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.auth-method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.auth-method-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border: 1px solid #d1d5db; background: #fff; color: #1f2937; border-radius: 10px; font-weight: 600; }
+.auth-method-btn:hover { background: #f9fafb; }
+.auth-method-btn .fa-google { color: #ea4335; }
+.auth-legacy-link, .auth-back-link { align-self: center; margin-top: 4px; font-size: var(--fs-sm, 0.9rem); }
+.auth-hub-msg { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #86efac; background: #f0fdf4; color: #166534; font-size: var(--fs-sm, 0.9rem); }
+.auth-hub-msg.is-error { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
+#authHub input[type="email"].form-control, #authHub input#authMpinId, #authHub input#authDetPincode {
+  width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; font-size: 1rem;
+}
+#authHub .login-field-label { align-self: flex-start; margin-bottom: -4px; }
+#authHub .auth-pin-input { width: 100%; min-height: 52px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; }
+#authHub input:focus { outline: none; border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15); }

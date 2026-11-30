@@ -1,0 +1,328 @@
+// ============================================================================
+// POST /api/auth?a=<action>   — Mridak sign-in helper (Vercel, Mumbai)
+// ----------------------------------------------------------------------------
+// The app is on Firebase's free Spark plan, which has no server code. This one
+// function does the parts that need a server, then hands the app a Firebase
+// custom token (signInWithCustomToken), so every method ends in the same
+// Firebase user:
+//   status                      → which methods are configured
+//   email-send / email-verify   → 6-digit code by email (Brevo or Resend)
+//   mpin-has / mpin-set         → set or check the farmer's 4-digit MPIN (needs Firebase ID token)
+//   mpin-login                  → mobile number or email + MPIN (5 wrong tries → 15 min lock)
+//   passkey-reg-options / passkey-reg-verify     → add a passkey (needs Firebase ID token)
+//   passkey-login-options / passkey-login-verify → sign in with a passkey
+//
+// Env: FIREBASE_SERVICE_ACCOUNT (JSON key), AUTH_SECRET (random, ≥32 chars),
+//      BREVO_API_KEY or RESEND_API_KEY, EMAIL_FROM ("Mridak <otp@mridak.com>").
+// Data lives in admin-only Firestore collections (client rules deny them):
+//   authMpin/{uid}, authIds/{hmac(id)}, authPasskeys/{credentialId}, authEmailOtps/{hmac(email)}
+// ============================================================================
+import crypto from 'node:crypto';
+import { initializeApp, cert, getApps } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
+import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import {
+  generateRegistrationOptions, verifyRegistrationResponse,
+  generateAuthenticationOptions, verifyAuthenticationResponse
+} from '@simplewebauthn/server';
+
+const ALLOWED_ORIGINS = [
+  'https://mridak.com', 'https://www.mridak.com', 'https://kris-seva.web.app', 'https://kris-seva.firebaseapp.com',
+  'https://appassets.androidplatform.net', 'http://localhost:4173', 'http://localhost:5000'
+];
+const MPIN_MAX_FAILS = 5;
+const MPIN_LOCK_MS = 15 * 60 * 1000;
+const OTP_TTL_MS = 10 * 60 * 1000;
+const OTP_MAX_TRIES = 5;
+const OTP_RESEND_MS = 30 * 1000;
+const OTP_PER_HOUR = 5;
+
+// ---------- setup ----------
+let adminReady = null;
+function admin() {
+  if (adminReady) return adminReady;
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!raw) return null;
+  const sa = JSON.parse(raw);
+  if (!getApps().length) initializeApp({ credential: cert(sa), projectId: sa.project_id });
+  adminReady = { auth: getAuth(), db: getFirestore() };
+  return adminReady;
+}
+const secret = () => process.env.AUTH_SECRET || '';
+const emailConfigured = () => !!((process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) && process.env.EMAIL_FROM);
+const hmac = (s) => crypto.createHmac('sha256', secret()).update(String(s)).digest('hex');
+
+class HttpError extends Error { constructor(status, code, extra) { super(code); this.status = status; this.code = code; this.extra = extra; } }
+const fail = (status, code, extra) => { throw new HttpError(status, code, extra); };
+
+// Short-lived signed tokens carry WebAuthn challenges, so nothing has to be stored between calls
+function sign(obj) {
+  const body = Buffer.from(JSON.stringify(obj)).toString('base64url');
+  return `${body}.${hmac('tok:' + body)}`;
+}
+function unsign(tok) {
+  const [body, mac] = String(tok || '').split('.');
+  if (!body || !mac) fail(400, 'BAD_TOKEN');
+  const want = hmac('tok:' + body);
+  if (mac.length !== want.length || !crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(want))) fail(400, 'BAD_TOKEN');
+  const obj = JSON.parse(Buffer.from(body, 'base64url').toString());
+  if (!obj.exp || obj.exp < Date.now()) fail(400, 'EXPIRED');
+  return obj;
+}
+
+// ---------- identifiers ----------
+const normEmail = (e) => String(e || '').trim().toLowerCase();
+const isEmail = (e) => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(e);
+const normMobile = (m) => String(m || '').replace(/\D/g, '').replace(/^(91|0)(?=[6-9]\d{9}$)/, '');
+const isMobile = (m) => /^[6-9]\d{9}$/.test(m);
+function idKey(input) {
+  const s = String(input || '').trim();
+  if (s.includes('@')) { const e = normEmail(s); if (!isEmail(e)) fail(400, 'BAD_ID'); return 'e:' + hmac('email:' + e); }
+  const m = normMobile(s); if (!isMobile(m)) fail(400, 'BAD_ID'); return 'm:' + hmac('mobile:' + m);
+}
+
+async function requireUser(req, a) {
+  const h = req.headers.authorization || '';
+  const tok = h.startsWith('Bearer ') ? h.slice(7) : '';
+  if (!tok) fail(401, 'NO_ID_TOKEN');
+  try { return await a.auth.verifyIdToken(tok); } catch { fail(401, 'BAD_ID_TOKEN'); }
+}
+
+const scryptHash = (pin, salt) => new Promise((res, rej) =>
+  crypto.scrypt(String(pin), Buffer.from(salt, 'hex'), 32, { N: 16384, r: 8, p: 1 }, (e, k) => (e ? rej(e) : res(k))));
+
+async function customToken(a, uid, method) {
+  return a.auth.createCustomToken(uid, { signInMethod: method });
+}
+
+// ---------- email ----------
+async function sendEmail(to, code) {
+  const from = process.env.EMAIL_FROM;
+  const subject = `${code} — आपका मृदक (Mridak) लॉगिन कोड`;
+  const text = `आपका मृदक लॉगिन कोड: ${code}\nYour Mridak sign-in code: ${code}\n\nयह कोड 10 मिनट तक मान्य है। इसे किसी से साझा न करें।\nValid for 10 minutes. Do not share it with anyone.`;
+  const html = `<div style="font-family:sans-serif;font-size:16px;color:#1f2937"><p>आपका <b>मृदक (Mridak)</b> लॉगिन कोड / Your sign-in code:</p>` +
+    `<p style="font-size:32px;font-weight:700;letter-spacing:8px;color:#166534">${code}</p>` +
+    `<p>यह कोड 10 मिनट तक मान्य है। इसे किसी से साझा न करें।<br>Valid for 10 minutes. Never share it.</p></div>`;
+  let r;
+  if (process.env.BREVO_API_KEY) {
+    const m = /^(.*)<(.+)>$/.exec(from) || [null, 'Mridak', from];
+    r = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ sender: { name: m[1].trim() || 'Mridak', email: m[2].trim() }, to: [{ email: to }], subject, textContent: text, htmlContent: html })
+    });
+  } else {
+    r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to: [to], subject, text, html })
+    });
+  }
+  if (!r.ok) {
+    console.error('email provider', r.status, (await r.text().catch(() => '')).slice(0, 200));
+    fail(502, 'EMAIL_SEND_FAILED');
+  }
+}
+
+// ---------- WebAuthn origin / RP ----------
+function rpFor(req) {
+  const origin = req.headers.origin || '';
+  if (!ALLOWED_ORIGINS.includes(origin) || origin.includes('appassets')) fail(400, 'PASSKEY_ORIGIN');
+  return { origin, rpID: new URL(origin).hostname };
+}
+
+// ---------- actions ----------
+const actions = {
+  async status() {
+    const ok = !!admin() && secret().length >= 32;
+    return { ok, mpin: ok, passkeys: ok, emailOtp: ok && emailConfigured() };
+  },
+
+  async 'email-send'(req, a) {
+    if (!emailConfigured()) fail(503, 'EMAIL_NOT_CONFIGURED');
+    const email = normEmail(req.body.email);
+    if (!isEmail(email)) fail(400, 'BAD_EMAIL');
+    const ref = a.db.collection('authEmailOtps').doc(hmac('email:' + email));
+    const now = Date.now();
+    const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+    await a.db.runTransaction(async (t) => {
+      const d = (await t.get(ref)).data() || {};
+      if (d.sentAt && now - d.sentAt < OTP_RESEND_MS) fail(429, 'WAIT', { retryAfter: Math.ceil((OTP_RESEND_MS - (now - d.sentAt)) / 1000) });
+      const inWindow = d.windowStart && now - d.windowStart < 3600 * 1000;
+      const count = inWindow ? (d.windowCount || 0) : 0;
+      if (count >= OTP_PER_HOUR) fail(429, 'TOO_MANY', { retryAfter: Math.ceil((3600 * 1000 - (now - d.windowStart)) / 1000) });
+      t.set(ref, {
+        codeHash: hmac(`otp:${email}:${code}`), exp: now + OTP_TTL_MS, tries: 0, sentAt: now,
+        windowStart: inWindow ? d.windowStart : now, windowCount: count + 1
+      });
+    });
+    await sendEmail(email, code);
+    return { sent: true, ttlSeconds: OTP_TTL_MS / 1000 };
+  },
+
+  async 'email-verify'(req, a) {
+    const email = normEmail(req.body.email);
+    const code = String(req.body.code || '').replace(/\D/g, '');
+    if (!isEmail(email) || code.length !== 6) fail(400, 'BAD_CODE');
+    const ref = a.db.collection('authEmailOtps').doc(hmac('email:' + email));
+    const ok = await a.db.runTransaction(async (t) => {
+      const d = (await t.get(ref)).data();
+      if (!d || !d.codeHash || d.exp < Date.now()) fail(400, 'CODE_EXPIRED');
+      if (d.tries >= OTP_MAX_TRIES) fail(429, 'CODE_LOCKED');
+      const good = crypto.timingSafeEqual(Buffer.from(d.codeHash), Buffer.from(hmac(`otp:${email}:${code}`)));
+      if (good) t.update(ref, { codeHash: FieldValue.delete(), exp: 0 });
+      else t.update(ref, { tries: (d.tries || 0) + 1 });
+      return { good, left: OTP_MAX_TRIES - (d.tries || 0) - 1 };
+    });
+    if (!ok.good) fail(400, 'WRONG_CODE', { left: ok.left });
+    let user, isNew = false;
+    try { user = await a.auth.getUserByEmail(email); } catch {
+      user = await a.auth.createUser({ email, emailVerified: true }); isNew = true;
+    }
+    if (!user.emailVerified) await a.auth.updateUser(user.uid, { emailVerified: true });
+    return { customToken: await customToken(a, user.uid, 'EMAIL_OTP'), isNew };
+  },
+
+  async 'mpin-has'(req, a) {
+    const u = await requireUser(req, a);
+    const d = (await a.db.collection('authMpin').doc(u.uid).get()).data();
+    return { set: !!(d && d.hash) };
+  },
+
+  async 'mpin-set'(req, a) {
+    const u = await requireUser(req, a);
+    const mpin = String(req.body.mpin || '');
+    if (!/^\d{4}$/.test(mpin) || /^(\d)\1{3}$/.test(mpin) || ['1234', '4321', '0123', '9876'].includes(mpin)) fail(400, 'WEAK_MPIN');
+    const mobile = normMobile(req.body.mobile);
+    const email = normEmail(req.body.email || u.email || '');
+    if (!isMobile(mobile)) fail(400, 'BAD_MOBILE');
+    const keys = [idKey(mobile)];
+    if (email && isEmail(email)) keys.push(idKey(email));
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = (await scryptHash(mpin, salt)).toString('hex');
+    const mpinRef = a.db.collection('authMpin').doc(u.uid);
+    await a.db.runTransaction(async (t) => {
+      const refs = keys.map((k) => a.db.collection('authIds').doc(k));
+      const snaps = await Promise.all(refs.map((r) => t.get(r)));
+      const old = (await t.get(mpinRef)).data() || {};
+      snaps.forEach((s, i) => {
+        if (s.exists && s.data().uid !== u.uid) fail(409, keys[i].startsWith('m:') ? 'MOBILE_TAKEN' : 'EMAIL_TAKEN');
+      });
+      // Drop identifiers this farmer no longer uses
+      (old.ids || []).filter((k) => !keys.includes(k)).forEach((k) => t.delete(a.db.collection('authIds').doc(k)));
+      refs.forEach((r) => t.set(r, { uid: u.uid }));
+      t.set(mpinRef, { salt, hash, fails: 0, lockedUntil: 0, ids: keys, updatedAt: Date.now() });
+    });
+    return { set: true };
+  },
+
+  async 'mpin-login'(req, a) {
+    const key = idKey(req.body.id);
+    const mpin = String(req.body.mpin || '');
+    if (!/^\d{4}$/.test(mpin)) fail(400, 'BAD_MPIN');
+    const idSnap = await a.db.collection('authIds').doc(key).get();
+    if (!idSnap.exists) fail(401, 'MPIN_WRONG', { left: null });
+    const uid = idSnap.data().uid;
+    const ref = a.db.collection('authMpin').doc(uid);
+    const d = (await ref.get()).data();
+    if (!d || !d.hash) fail(401, 'MPIN_WRONG', { left: null });
+    if (d.lockedUntil > Date.now()) fail(423, 'MPIN_LOCKED', { retryAfter: Math.ceil((d.lockedUntil - Date.now()) / 1000) });
+    const got = await scryptHash(mpin, d.salt);
+    if (!crypto.timingSafeEqual(got, Buffer.from(d.hash, 'hex'))) {
+      const fails = (d.fails || 0) + 1;
+      if (fails >= MPIN_MAX_FAILS) {
+        await ref.update({ fails: 0, lockedUntil: Date.now() + MPIN_LOCK_MS });
+        fail(423, 'MPIN_LOCKED', { retryAfter: MPIN_LOCK_MS / 1000 });
+      }
+      await ref.update({ fails });
+      fail(401, 'MPIN_WRONG', { left: MPIN_MAX_FAILS - fails });
+    }
+    if (d.fails) await ref.update({ fails: 0 });
+    return { customToken: await customToken(a, uid, 'MPIN') };
+  },
+
+  async 'passkey-reg-options'(req, a) {
+    const u = await requireUser(req, a);
+    const { origin, rpID } = rpFor(req);
+    const existing = await a.db.collection('authPasskeys').where('uid', '==', u.uid).get();
+    const label = String(req.body.label || u.email || 'Mridak farmer').slice(0, 64);
+    const options = await generateRegistrationOptions({
+      rpName: 'Mridak', rpID, userID: new TextEncoder().encode(u.uid), userName: label, userDisplayName: label,
+      attestationType: 'none',
+      authenticatorSelection: { residentKey: 'required', userVerification: 'preferred' },
+      excludeCredentials: existing.docs.filter((d) => d.data().rpID === rpID).map((d) => ({ id: d.id, transports: d.data().transports || [] }))
+    });
+    return { options, token: sign({ c: options.challenge, uid: u.uid, origin, rpID, exp: Date.now() + 5 * 60 * 1000 }) };
+  },
+
+  async 'passkey-reg-verify'(req, a) {
+    const u = await requireUser(req, a);
+    const t = unsign(req.body.token);
+    if (t.uid !== u.uid) fail(400, 'BAD_TOKEN');
+    let v;
+    try {
+      v = await verifyRegistrationResponse({ response: req.body.response, expectedChallenge: t.c, expectedOrigin: t.origin, expectedRPID: t.rpID });
+    } catch (e) { fail(400, 'PASSKEY_INVALID'); }
+    if (!v.verified) fail(400, 'PASSKEY_INVALID');
+    const c = v.registrationInfo.credential;
+    await a.db.collection('authPasskeys').doc(c.id).set({
+      uid: u.uid, rpID: t.rpID, publicKey: Buffer.from(c.publicKey).toString('base64url'), counter: c.counter || 0,
+      transports: c.transports || req.body.response?.response?.transports || [], createdAt: Date.now(),
+      device: String(req.body.device || '').slice(0, 80)
+    });
+    return { added: true };
+  },
+
+  async 'passkey-login-options'(req) {
+    const { origin, rpID } = rpFor(req);
+    const options = await generateAuthenticationOptions({ rpID, userVerification: 'preferred' });
+    return { options, token: sign({ c: options.challenge, origin, rpID, exp: Date.now() + 5 * 60 * 1000 }) };
+  },
+
+  async 'passkey-login-verify'(req, a) {
+    const t = unsign(req.body.token);
+    const resp = req.body.response || {};
+    const snap = await a.db.collection('authPasskeys').doc(String(resp.id || '')).get();
+    if (!snap.exists || snap.data().rpID !== t.rpID) fail(401, 'PASSKEY_UNKNOWN');
+    const pk = snap.data();
+    let v;
+    try {
+      v = await verifyAuthenticationResponse({
+        response: resp, expectedChallenge: t.c, expectedOrigin: t.origin, expectedRPID: t.rpID,
+        credential: { id: snap.id, publicKey: new Uint8Array(Buffer.from(pk.publicKey, 'base64url')), counter: pk.counter || 0, transports: pk.transports }
+      });
+    } catch { fail(401, 'PASSKEY_INVALID'); }
+    if (!v.verified) fail(401, 'PASSKEY_INVALID');
+    await snap.ref.update({ counter: v.authenticationInfo.newCounter, lastUsedAt: Date.now() });
+    return { customToken: await customToken(a, pk.uid, 'PASSKEY') };
+  }
+};
+
+export default async function handler(req, res) {
+  const origin = req.headers.origin || '';
+  if (ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
+  }
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'OPTIONS') return res.status(204).end();
+
+  const name = String(req.query.a || '');
+  const fn = actions[name];
+  if (!fn) return res.status(404).json({ error: 'UNKNOWN_ACTION' });
+  if (name !== 'status' && req.method !== 'POST') return res.status(405).json({ error: 'POST_ONLY' });
+  if (name !== 'status' && origin && !ALLOWED_ORIGINS.includes(origin)) return res.status(403).json({ error: 'ORIGIN' });
+
+  try {
+    const a = admin();
+    if (name !== 'status' && (!a || secret().length < 32)) fail(503, 'AUTH_NOT_CONFIGURED');
+    req.body = req.body && typeof req.body === 'object' ? req.body : {};
+    return res.status(200).json(await fn(req, a));
+  } catch (e) {
+    if (e instanceof HttpError) return res.status(e.status).json({ error: e.code, ...(e.extra || {}) });
+    console.error(name, e);
+    return res.status(500).json({ error: 'SERVER_ERROR' });
+  }
+}
