@@ -1355,43 +1355,7 @@ window.KrishiGoogleCloud = {
       };
       localStorage.setItem(MRIDAK_DEVICE_VAULT_KEY, JSON.stringify(deviceVault));
 
-      const sessionObj = {
-        authenticated: true,
-        isNewUser: authOutcome.isNewUser,
-        token: authOutcome.token,
-        firebaseIdToken: authOutcome.firebaseIdToken || null,
-        firebaseRefreshToken: authOutcome.firebaseRefreshToken || null,
-        user: authOutcome.user,
-        loggedInAt: new Date().toISOString()
-      };
-      localStorage.setItem(MRIDAK_SESSION_KEY, JSON.stringify(sessionObj));
-      localStorage.setItem('krishi_b2c_crops', JSON.stringify(authOutcome.user.crops || [authOutcome.user.crop || optCrop]));
-      // Hand the farmer's exact area to the area-intelligence screens (crop/variety fit, soil)
-      try {
-        const u = authOutcome.user;
-        const ai = JSON.parse(localStorage.getItem('krishi_area_ctx_v1') || '{}');
-        if (u.state) ai.state = u.state;
-        if (u.district) ai.district = u.district;
-        if (u.pincode) ai.pincode = u.pincode;
-        if (u.crop) ai.crop = u.crop;
-        localStorage.setItem('krishi_area_ctx_v1', JSON.stringify(ai));
-      } catch {}
-      this.pendingLocation = null;
-
-      // Reset Mitra live-answer flag so new customer's regional summary renders cleanly
-      const mitraAns = document.getElementById('mitraAnswerText');
-      if (mitraAns) delete mitraAns.dataset.liveAnswered;
-      const mitraIn = document.getElementById('mitraQueryInput');
-      if (mitraIn) delete mitraIn.dataset.userEdited;
-
-      this.restoreCustomerSession();
-      this.hydrateSavedFarmProfile();
-
-      const targetView = (typeof pendingProtectedView !== 'undefined' && pendingProtectedView && pendingProtectedView !== 'viewAuth')
-        ? pendingProtectedView
-        : 'viewHome';
-      if (typeof pendingProtectedView !== 'undefined') pendingProtectedView = null;
-      if (typeof switchView === 'function') switchView(targetView);
+      this.finishLogin(authOutcome, optCrop);
     } catch (err) {
       if (err && err.code === 'ALREADY_REGISTERED') this.setAuthMode('signin');
       this.showLoginMessage(err?.message || 'लॉगिन विफल रहा, कृपया पुनः प्रयास करें।', true);
@@ -1403,6 +1367,47 @@ window.KrishiGoogleCloud = {
     }
   },
 
+  // Save a signed-in farmer's session and open the app (shared by OTP and DOB login)
+  finishLogin(authOutcome, fallbackCrop) {
+    const sessionObj = {
+      authenticated: true,
+      isNewUser: authOutcome.isNewUser,
+      token: authOutcome.token,
+      firebaseIdToken: authOutcome.firebaseIdToken || null,
+      firebaseRefreshToken: authOutcome.firebaseRefreshToken || null,
+      user: authOutcome.user,
+      loggedInAt: new Date().toISOString()
+    };
+    localStorage.setItem(MRIDAK_SESSION_KEY, JSON.stringify(sessionObj));
+    localStorage.setItem('krishi_b2c_crops', JSON.stringify(authOutcome.user.crops || [authOutcome.user.crop || fallbackCrop || 'WHEAT']));
+    // Hand the farmer's exact area to the area-intelligence screens (crop/variety fit, soil)
+    try {
+      const u = authOutcome.user;
+      const ai = JSON.parse(localStorage.getItem('krishi_area_ctx_v1') || '{}');
+      if (u.state) ai.state = u.state;
+      if (u.district) ai.district = u.district;
+      if (u.pincode) ai.pincode = u.pincode;
+      if (u.crop) ai.crop = u.crop;
+      localStorage.setItem('krishi_area_ctx_v1', JSON.stringify(ai));
+    } catch {}
+    this.pendingLocation = null;
+
+    // Reset Mitra live-answer flag so new customer's regional summary renders cleanly
+    const mitraAns = document.getElementById('mitraAnswerText');
+    if (mitraAns) delete mitraAns.dataset.liveAnswered;
+    const mitraIn = document.getElementById('mitraQueryInput');
+    if (mitraIn) delete mitraIn.dataset.userEdited;
+
+    this.restoreCustomerSession();
+    this.hydrateSavedFarmProfile();
+
+    const targetView = (typeof pendingProtectedView !== 'undefined' && pendingProtectedView && pendingProtectedView !== 'viewAuth')
+      ? pendingProtectedView
+      : 'viewHome';
+    if (typeof pendingProtectedView !== 'undefined') pendingProtectedView = null;
+    if (typeof switchView === 'function') switchView(targetView);
+  },
+
   logoutCustomer() {
     localStorage.removeItem(MRIDAK_SESSION_KEY);
     this.customerSession = null;
@@ -1412,7 +1417,8 @@ window.KrishiGoogleCloud = {
     if (typeof authToken !== 'undefined') authToken = null;
     if (typeof currentUser !== 'undefined') currentUser = null;
     this.syncAuthGateUi();
-    this.showLoginMessage('आप सफलतापूर्वक लॉगआउट हो गए हैं। कृपया मोबाइल नंबर व जन्मतिथि से लॉगिन करें।', false);
+    try { if (window.KrishiOtpAuth) window.KrishiOtpAuth.signOut(); } catch {}
+    this.showLoginMessage('आप सफलतापूर्वक लॉगआउट हो गए हैं। कृपया मोबाइल नंबर से दोबारा लॉगिन करें।', false);
     const mobEl = document.getElementById('loginMobileInput');
     if (mobEl) mobEl.value = '';
     if (typeof switchView === 'function') switchView('viewAuth', false);

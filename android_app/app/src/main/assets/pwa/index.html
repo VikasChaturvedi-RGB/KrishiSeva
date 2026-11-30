@@ -179,8 +179,77 @@
                 <i class="fa-solid fa-seedling"></i>
               </div>
               <div class="login-zero-otp-pill">
-                <i class="fa-solid fa-shield-heart"></i> <span>100% निःशुल्क ग्राहक लॉगिन • कोई OTP प्रतीक्षा नहीं</span>
+                <i class="fa-solid fa-shield-heart"></i> <span>100% निःशुल्क किसान लॉगिन • सुरक्षित</span>
               </div>
+              <!-- ============ PRIMARY: Mobile number + SMS OTP (Firebase Phone Auth) ============ -->
+              <div id="otpLoginBox">
+                <h3 class="login-gate-heading" id="otpHeading">मोबाइल नंबर से लॉगिन करें</h3>
+                <p class="auth-sub" id="otpSubtitle">अपना मोबाइल नंबर डालें — हम SMS से 6 अंकों का कोड भेजेंगे। नए किसानों का खाता अपने आप बनेगा।</p>
+
+                <!-- Step 1: phone number -->
+                <div id="otpStepPhone" class="otp-step">
+                  <label for="otpMobileInput" class="login-field-label"><i class="fa-solid fa-mobile-screen-button text-green"></i> मोबाइल नंबर</label>
+                  <div class="mobile-prefix-group">
+                    <span class="country-code-prefix">🇮🇳 +91</span>
+                    <input type="tel" id="otpMobileInput" class="form-control mobile-digits-input" inputmode="numeric" maxlength="10"
+                      autocomplete="tel-national" placeholder="98XXXXXXXX" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)">
+                  </div>
+                  <button type="button" id="otpSendBtn" class="btn btn-primary btn-block login-submit-btn" onclick="window.KrishiOtpAuth.sendCode()">
+                    <i class="fa-solid fa-paper-plane"></i> <span>OTP भेजें</span>
+                  </button>
+                </div>
+
+                <!-- Step 2: 6-digit code -->
+                <div id="otpStepCode" class="otp-step hidden">
+                  <p class="otp-sent-to" id="otpSentTo"></p>
+                  <label for="otpCodeInput" class="login-field-label"><i class="fa-solid fa-key text-green"></i> SMS में आया 6 अंकों का कोड</label>
+                  <input type="text" id="otpCodeInput" class="form-control otp-code-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code"
+                    placeholder="• • • • • •" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6); if (this.value.length === 6) window.KrishiOtpAuth.verifyCode()">
+                  <button type="button" id="otpVerifyBtn" class="btn btn-primary btn-block login-submit-btn" onclick="window.KrishiOtpAuth.verifyCode()">
+                    <i class="fa-solid fa-right-to-bracket"></i> <span>लॉगिन करें</span>
+                  </button>
+                  <div class="otp-links">
+                    <button type="button" class="auth-switch-link" id="otpResendBtn" onclick="window.KrishiOtpAuth.sendCode(true)" disabled>दोबारा भेजें</button>
+                    <button type="button" class="auth-switch-link" onclick="window.KrishiOtpAuth.changeNumber()">नंबर बदलें</button>
+                  </div>
+                </div>
+
+                <!-- Step 3 (new farmers only): farm location -->
+                <div id="otpStepProfile" class="otp-step hidden">
+                  <p class="otp-welcome"><i class="fa-solid fa-seedling text-green"></i> स्वागत है! बस अपने खेत का स्थान बताएं — आपके क्षेत्र की फसल, मिट्टी व मंडी सलाह इसी से बनेगी।</p>
+                  <button type="button" class="btn btn-secondary btn-block location-gps-btn" onclick="window.KrishiOtpAuth.detectLocation()">
+                    <i class="fa-solid fa-location-crosshairs"></i> <span>मेरी लोकेशन से पता लगाएं (GPS)</span>
+                  </button>
+                  <div class="location-or-divider"><span>या पिन कोड डालें</span></div>
+                  <div class="pincode-input-row">
+                    <input type="text" id="otpPincodeInput" class="form-control" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="पिन कोड (6 अंक)"
+                      oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6); if (this.value.length === 6) window.KrishiOtpAuth.lookupPincode(this.value)">
+                  </div>
+                  <div id="otpLocationResult" class="location-result-box hidden" role="status" aria-live="polite"></div>
+                  <details class="new-customer-opt-details">
+                    <summary><i class="fa-solid fa-user-plus text-green"></i> नाम व मुख्य फसल (वैकल्पिक)</summary>
+                    <div class="opt-details-body">
+                      <div class="form-group"><label for="otpNameInput">आपका नाम:</label><input type="text" id="otpNameInput" class="form-control" maxlength="80" placeholder="उदा. रामेश्वर प्रसाद"></div>
+                      <div class="form-group" style="margin-top:8px;"><label for="otpCropSelect">मुख्य फसल:</label>
+                        <select id="otpCropSelect" class="form-select">
+                          <option value="">-- क्षेत्र के अनुसार --</option><option value="WHEAT">गेहूँ</option><option value="PADDY">धान</option><option value="SOYBEAN">सोयाबीन</option>
+                          <option value="POTATO">आलू</option><option value="SUGARCANE">गन्ना</option><option value="MAIZE">मक्का</option><option value="COTTON">कपास</option>
+                          <option value="BANANA">केला</option><option value="TOMATO">टमाटर</option><option value="CHILLI">मिर्च</option>
+                        </select></div>
+                    </div>
+                  </details>
+                  <button type="button" id="otpProfileBtn" class="btn btn-primary btn-block login-submit-btn" onclick="window.KrishiOtpAuth.completeProfile()">
+                    <i class="fa-solid fa-circle-check"></i> <span>शुरू करें</span>
+                  </button>
+                </div>
+
+                <div id="otpErrorBox" class="mobile-dob-alert hidden" role="alert"></div>
+                <div id="otpRecaptcha"></div>
+              </div>
+
+              <!-- ============ FALLBACK: mobile + date of birth (used until SMS sign-in is enabled,
+                   and inside the offline Android WebView where reCAPTCHA can't run) ============ -->
+              <div id="legacyDobLogin" class="hidden">
               <!-- Sign in / Sign up switch -->
               <div class="auth-mode-tabs" role="tablist" aria-label="लॉगिन या नया खाता">
                 <button type="button" role="tab" id="authTabSignin" class="auth-mode-tab active" aria-selected="true" onclick="window.KrishiGoogleCloud.setAuthMode('signin')">
@@ -302,6 +371,8 @@
                   <i class="fa-solid fa-right-to-bracket"></i> <span id="mobileDobSubmitLabel">लॉगिन करें</span>
                 </button>
               </form>
+              </div>
+
 
               <div class="login-trust-footer">
                 <div><i class="fa-solid fa-lock text-green"></i> आपकी जन्मतिथि एन्क्रिप्टेड (SHA-256 / PBKDF2) रहती है • एक बार लॉगिन के बाद फोन में स्वतः खुला रहेगा।</div>
@@ -1385,8 +1456,8 @@
                 </div>
               </div>
 
-              <!-- Fast 72-Hour PMFBY Crop Loss Intimation Card (Linked to AI Diagnosis) -->
-              <div class="pmfby-claim-card">
+              <!-- Fast 72-Hour PMFBY Crop Loss Intimation Card — hidden for now (owner request); remove style to bring back -->
+              <div class="pmfby-claim-card" hidden style="display:none">
                 <div class="pmfby-header">
                   <span class="badge-72h" id="pmfbyBadge72h"><i class="fa-solid fa-bolt"></i> <span id="pmfbyBadge72hText">PMFBY 72-घंटे फसल नुकसान सीधा दावा</span></span>
                   <span class="badge-ai-linked" id="pmfbyBadgeAi"><i class="fa-solid fa-link"></i> <span id="pmfbyBadgeAiText">AI रिपोर्ट संलग्न</span></span>
@@ -1688,6 +1759,7 @@
   <script src="b2c-consumer.js"></script>
   <script src="ga4-analytics.js"></script>
   <script src="location-resolver.js"></script>
+  <script src="otp-auth.js"></script>
   <script src="weather-live.js"></script>
   <script src="mandi-daily.js"></script>
   <script src="leaf-vision-engine.js"></script>

@@ -36,7 +36,7 @@ rules_version = '2';
 //      - uid: string (optional, 1..128 chars, immutable, must equal farmerUid & request.auth.uid)
 //      - mobileMasked: string (optional, 14 chars matching ^\+91-[X*]{6}[0-9]{4}$, immutable once set)
 //      - dobHash: string (optional, 71 chars matching ^sha256:[a-f0-9]{64}$, immutable once set — raw DOB never stored)
-//      - authMethod: string (optional, enum: MOBILE_DOB | ANONYMOUS, immutable once set)
+//      - authMethod: string (optional, enum: MOBILE_DOB | PHONE_OTP | ANONYMOUS, immutable once set)
 //      - name: string (optional, 1..80 chars) - Display name / greeting preference
 //      - state: string (required, 2..60 chars) - Farmer's primary state
 //      - district: string (optional, 0..80 chars) - Farmer's district (from GPS / pincode)
@@ -286,7 +286,7 @@ service cloud.firestore {
              (!('uid' in data) || (data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid == farmerUid)) &&
              (!('mobileMasked' in data) || isValidMaskedMobile(data.mobileMasked)) &&
              (!('dobHash' in data) || isValidDobHash(data.dobHash)) &&
-             (!('authMethod' in data) || (data.authMethod is string && data.authMethod in ['MOBILE_DOB', 'ANONYMOUS'])) &&
+             (!('authMethod' in data) || (data.authMethod is string && data.authMethod in ['MOBILE_DOB', 'PHONE_OTP', 'ANONYMOUS'])) &&
              isValidOptionalString('name', 1, 80) &&
              validStringLength('state', 2, 60) &&
              isValidOptionalString('district', 0, 80) &&
