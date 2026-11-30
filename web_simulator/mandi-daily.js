@@ -14,6 +14,9 @@
   // day without redeploying the website. Override with window.KRISHI_MANDI_REMOTE_BASE.
   var REMOTE_BASE = window.KRISHI_MANDI_REMOTE_BASE ||
     'https://raw.githubusercontent.com/VikasChaturvedi-RGB/KrishiSeva/main/backend/src/data/mandi/';
+  // Live source: Vercel function in Mumbai (mandi-api/) that fetches data.gov.in per state,
+  // CDN-cached for 6 h. data.gov.in refuses US servers, so this must run in India.
+  var LIVE_API = window.KRISHI_MANDI_API || 'https://mandi-api-black.vercel.app/api/mandi?state=';
 
   function fetchJson(url, ms) {
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -36,7 +39,7 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
   function isEn() { return (window.currentLanguage || 'hi') === 'en'; }
-  function inr(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+  function inr(n) { return '₹' + Math.round(Number(n)).toLocaleString('en-IN'); }
 
   function loadViaScript(key) {
     return new Promise(function (resolve, reject) {
@@ -58,12 +61,15 @@
     if (cache[key]) return Promise.resolve(cache[key]);
     if (MISS[key] && Date.now() - MISS[key] < 10 * 60 * 1000) return Promise.resolve(null);
     if (typeof fetch !== 'function') return loadViaScript(key).catch(function () { return null; });
-    // 1) today's file from GitHub, 2) the copy bundled with this build — use whichever is newer
+    // 1) live Mumbai API, 2) a file on GitHub, 3) the copy bundled with this build — newest wins
+    var live = fetchJson(LIVE_API + encodeURIComponent(state), 12000)
+      .then(function (d) { return d && d.crops && Object.keys(d.crops).length ? d : null; })
+      .catch(function () { return null; });
     var remote = fetchJson(REMOTE_BASE + key + '.json', 7000).catch(function () { return null; });
     var local = (location.protocol === 'file:' ? loadViaScript(key) : fetchJson('data/mandi/' + key + '.json', 5000)
       .catch(function () { return loadViaScript(key); })).catch(function () { return null; });
-    return Promise.all([remote, local]).then(function (r) {
-      var d = newer(r[0], r[1]);
+    return Promise.all([live, remote, local]).then(function (r) {
+      var d = newer(newer(r[0], r[1]), r[2]);
       if (d) cache[key] = d; else MISS[key] = Date.now();
       return d;
     });

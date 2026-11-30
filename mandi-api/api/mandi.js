@@ -1,0 +1,145 @@
+// ============================================================================
+// GET /api/mandi?state=Uttar%20Pradesh
+// Today's Agmarknet mandi prices for one state, fetched from data.gov.in by a
+// Vercel function in Mumbai (bom1) — data.gov.in refuses US-hosted servers such
+// as GitHub Actions, but answers from India.
+//
+// Response shape matches the app's daily files (web_simulator/mandi-daily.js):
+//   { meta: { state, asOf, fetchedAt, source, unit }, crops: { WHEAT: { medianModalInrPerQtl,
+//     marketsReporting, latestArrivalDate, markets: [{ market, district, variety, arrivalDate,
+//     minInrPerQtl, maxInrPerQtl, modalInrPerQtl }] } } }
+//
+// Cached at Vercel's CDN for 6 h (served stale up to 24 h while refreshing), so
+// data.gov.in sees only a few calls per state per day. Key: env DATA_GOV_IN_API_KEY.
+// Keep the commodity map in sync with scripts/lib/agmarknet.mjs.
+// ============================================================================
+const RESOURCE = '9ef84268-d588-465a-a308-a864a43d0070';
+const MAX_MARKETS_PER_CROP = 25;
+
+const AGMARK_COMMODITY = {
+  SOYBEAN: ['Soyabean'], WHEAT: ['Wheat'], PADDY: ['Paddy(Dhan)(Common)', 'Paddy(Dhan)(Basmati)'], COTTON: ['Cotton'],
+  CHICKPEA: ['Bengal Gram(Gram)(Whole)'], MUSTARD: ['Mustard'], MAIZE: ['Maize'], PIGEONPEA: ['Arhar (Tur/Red Gram)(Whole)'],
+  GROUNDNUT: ['Groundnut'], SUGARCANE: ['Sugarcane'], POTATO: ['Potato'], ONION: ['Onion'],
+  PEARL_MILLET: ['Bajra(Pearl Millet/Cumbu)'], FINGER_MILLET: ['Ragi (Finger Millet)'], GREENGRAM: ['Green Gram (Moong)(Whole)'],
+  TOMATO: ['Tomato'], CHILLI: ['Dry Chillies', 'Green Chilli'], BANANA: ['Banana']
+};
+const CROP_BY_COMMODITY = Object.fromEntries(
+  Object.entries(AGMARK_COMMODITY).flatMap(([code, names]) => names.map((n) => [n.toLowerCase(), code]))
+);
+
+// Exact state spellings used by Agmarknet
+const STATES = ['Andhra Pradesh', 'Assam', 'Bihar', 'Chandigarh', 'Chattisgarh', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana',
+  'Himachal Pradesh', 'Jammu and Kashmir', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur',
+  'Meghalaya', 'Mizoram', 'Nagaland', 'NCT of Delhi', 'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu',
+  'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'];
+const STATE_ALIASES = { delhi: 'NCT of Delhi', chhattisgarh: 'Chattisgarh', orissa: 'Odisha', uttaranchal: 'Uttarakhand' };
+
+function agmarkState(input) {
+  const s = String(input || '').trim().toLowerCase();
+  if (!s) return null;
+  if (STATE_ALIASES[s]) return STATE_ALIASES[s];
+  return STATES.find((x) => x.toLowerCase() === s) || null;
+}
+
+const titleCase = (s) => String(s || '').trim().toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+function isoDate(s) {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s || '').trim());
+  return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
+}
+function median(xs) {
+  const a = xs.slice().sort((x, y) => x - y);
+  if (!a.length) return null;
+  const m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2);
+}
+
+async function fetchPage(apiKey, state, offset) {
+  const url = `https://api.data.gov.in/resource/${RESOURCE}?api-key=${encodeURIComponent(apiKey)}&format=json` +
+    `&limit=1000&offset=${offset}&filters[state.keyword]=${encodeURIComponent(state)}`;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, headers: { Accept: 'application/json' } });
+    if (!r.ok) {
+      const body = (await r.text().catch(() => '')).replace(/api-key=[^&\s"]+/g, 'api-key=***').slice(0, 120);
+      throw new Error(`data.gov.in HTTP ${r.status} ${body}`);
+    }
+    return await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  const state = agmarkState(req.query.state);
+  if (!state) {
+    res.setHeader('Cache-Control', 'public, s-maxage=86400');
+    return res.status(400).json({ error: 'unknown state', states: STATES });
+  }
+  const apiKey = process.env.DATA_GOV_IN_API_KEY;
+  if (!apiKey) return res.status(503).json({ error: 'DATA_GOV_IN_API_KEY is not configured' });
+
+  try {
+    const records = [];
+    for (let page = 0; page < 8; page++) {
+      const d = await fetchPage(apiKey, state, page * 1000);
+      const recs = Array.isArray(d.records) ? d.records : [];
+      records.push(...recs);
+      if (recs.length < 1000) break;
+    }
+
+    const byCrop = {};
+    for (const r of records) {
+      const crop = CROP_BY_COMMODITY[String(r.commodity || '').trim().toLowerCase()];
+      const modal = Number(r.modal_price);
+      if (!crop || !Number.isFinite(modal) || modal <= 0) continue;
+      const min = Number(r.min_price), max = Number(r.max_price);
+      (byCrop[crop] = byCrop[crop] || []).push({
+        market: titleCase(r.market), district: titleCase(r.district), variety: String(r.variety || '').trim(),
+        arrivalDate: isoDate(r.arrival_date),
+        minInrPerQtl: Number.isFinite(min) && min > 0 ? min : modal,
+        maxInrPerQtl: Number.isFinite(max) && max > 0 ? max : modal,
+        modalInrPerQtl: modal
+      });
+    }
+
+    const crops = {};
+    let asOf = '';
+    for (const [crop, list] of Object.entries(byCrop)) {
+      list.sort((a, b) => (b.arrivalDate || '').localeCompare(a.arrivalDate || '') || b.modalInrPerQtl - a.modalInrPerQtl);
+      const seen = new Set();
+      const markets = [];
+      for (const r of list) {
+        const k = `${r.market}|${r.variety}`;
+        if (seen.has(k)) continue;
+        seen.add(k);
+        markets.push(r);
+        if (markets.length >= MAX_MARKETS_PER_CROP) break;
+      }
+      const latest = list.reduce((d, r) => (r.arrivalDate > d ? r.arrivalDate : d), '');
+      if (latest > asOf) asOf = latest;
+      crops[crop] = {
+        medianModalInrPerQtl: median(list.map((r) => r.modalInrPerQtl)),
+        marketsReporting: new Set(list.map((r) => r.market)).size,
+        latestArrivalDate: latest,
+        markets
+      };
+    }
+
+    // 6 h fresh at the CDN, then serve the old copy (up to 24 h) while refreshing in the background
+    res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
+    return res.status(200).json({
+      meta: {
+        state, asOf, fetchedAt: new Date().toISOString(), records: records.length,
+        source: 'Agmarknet via data.gov.in — Current daily price of various commodities from various markets (Mandi)',
+        unit: 'INR per quintal'
+      },
+      crops
+    });
+  } catch (e) {
+    // Don't cache failures for long; the app falls back to its last copy
+    res.setHeader('Cache-Control', 'public, s-maxage=300');
+    return res.status(502).json({ error: String(e.message || e).slice(0, 200) });
+  }
+}

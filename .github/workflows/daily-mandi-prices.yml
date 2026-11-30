@@ -4,17 +4,11 @@ name: Daily Mandi Prices (Agmarknet)
 # raw.githubusercontent.com/VikasChaturvedi-RGB/KrishiSeva/main/backend/src/data/mandi/<state>.json
 # Agmarknet arrivals are reported through the day, so refresh twice:
 # 11:00 IST (05:30 UTC) and 18:00 IST (12:30 UTC). Can also be run by hand.
+# RETIRED as the live source: data.gov.in refuses GitHub's US servers ("fetch failed").
+# Live prices now come from the Vercel function in Mumbai (mandi-api/api/mandi.js).
+# Kept for manual runs from a self-hosted runner in India, if ever needed.
 on:
-  schedule:
-    - cron: '30 5 * * *'
-    - cron: '30 12 * * *'
   workflow_dispatch:
-  # Also runs when this file changes on main (lets a push start a test run)
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/daily-mandi-prices.yml'
-      - 'scripts/refresh_mandi_prices.mjs'
 
 permissions:
   contents: write   # commit the day's price files
