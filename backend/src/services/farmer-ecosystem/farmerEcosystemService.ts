@@ -389,11 +389,11 @@ export class FarmerEcosystemService {
         titleEn: '3. Flowering Initiation & Cuticle Hardening',
         status: 'UPCOMING',
         tasksHi: [
-          `फूल झड़ने से रोकने हेतु घुलनशील 00:52:34 (1 kg/एकड़) + बोरॉन 20% (200g/एकड़) का स्प्रे करें।`,
+          `फूल झड़ने से रोकने हेतु घुलनशील 0-52-34 (1 kg/एकड़) + बोरॉन 20% (200g/एकड़) का स्प्रे करें।`,
           `कीट निगरानी हेतु 8 फेरोमोन ट्रैप व 10 पीले स्टिकी ट्रैप प्रति एकड़ लगाएं।`
         ],
         tasksEn: [
-          `Spray water-soluble NPK 00:52:34 (1 kg/acre) + Boron 20% (200g/acre) to boost flower retention.`,
+          `Spray water-soluble NPK 0-52-34 (1 kg/acre) + Boron 20% (200g/acre) to boost flower retention.`,
           `Install 8 pheromone traps & 10 yellow sticky traps/acre for preventive IPM scouting.`
         ]
       },
@@ -404,11 +404,11 @@ export class FarmerEcosystemService {
         titleEn: '4. Pod / Boll / Grain Filling & Weight Gain',
         status: 'UPCOMING',
         tasksHi: [
-          `दाने की चमक व वजन बढ़ाने हेतु सल्फेट ऑफ पोटाश (SOP 00:00:50) @ 1 kg/एकड़ का पर्णीय छिड़काव करें।`,
+          `दाने की चमक व वजन बढ़ाने हेतु सल्फेट ऑफ पोटाश (SOP 0-0-50) @ 1 kg/एकड़ का पर्णीय छिड़काव करें।`,
           `फली छेदक/सुंडी से बचाव हेतु नीम तेल (Azadirachtin 1500 ppm) 3 ml/L या बैसिलस थुरिंजिएंसिस (Bt) छिड़कें।`
         ],
         tasksEn: [
-          `Foliar spray Sulfate of Potash (00:00:50) @ 1 kg/acre for bold grain/fruit weight and oil/sugar content.`,
+          `Foliar spray Sulfate of Potash (0-0-50) @ 1 kg/acre for bold grain/fruit weight and oil/sugar content.`,
           `Preventive Neem Oil (1500 ppm @ 3ml/L) spray against pod/boll borers.`
         ]
       },
@@ -455,8 +455,8 @@ export class FarmerEcosystemService {
         commercialBagsRequired: [
           {
             code: 'DAP_50KG',
-            nameHi: 'डी.ए.पी. (DAP 18:46:0) - 50 किग्रा बोरी',
-            nameEn: 'DAP (18:46:0) - 50 kg Bags',
+            nameHi: 'डी.ए.पी. (DAP 18-46-0) - 50 किग्रा बोरी',
+            nameEn: 'DAP (18-46-0) - 50 kg Bags',
             bags: dapBags,
             totalKg: dapKg,
             timingHi: 'बुवाई के समय (Basal Dose)',
@@ -479,8 +479,8 @@ export class FarmerEcosystemService {
             nameEn: 'Muriate of Potash (MOP) - 50 kg Bags',
             bags: mopBags,
             totalKg: mopKg,
-            timingHi: 'बुवाई के समय + फूल अवस्था में 00:00:50 स्प्रे',
-            timingEn: 'Basal + Foliar SOP 00:00:50 at flowering',
+            timingHi: 'बुवाई के समय + फूल अवस्था में 0-0-50 स्प्रे',
+            timingEn: 'Basal + Foliar SOP 0-0-50 at flowering',
             costInr: Math.round(mopBags * 1650)
           },
           {
@@ -900,8 +900,8 @@ export class FarmerEcosystemService {
     const cropLabelHi = CROP_BENCHMARKS[crop]?.nameHi?.split(' ')[0] || crop;
     return {
       intent: 'CROP_HEALTH_NUTRITION_ADVISORY',
-      answerHi: `किसान ई-मित्र (${region.uiStateLabelHi}) सलाह: ${cropLabelHi} में पीलापन या धब्बे दिखने पर पहले 'चरण 1: सूक्ष्म पोषक तत्व' (जिंक सल्फेट 2.5g/L या घुलनशील पोटाश 00:00:50 @ 5g/L) अथवा घरेलू नीमास्त्र/जीवामृत का छिड़काव सुबह 8-10 बजे करें। बिना जांच महंगे रासायनिक कीटनाशक पर खर्च न करें।`,
-      answerEn: `Kisan e-Mitra (${region.uiStateLabelEn}) Nutrition-First Advisory: For yellowing or leaf spots in ${crop}, begin with Step 1 Foliar Nutrition (Zinc Sulphate 2.5g/L or SOP 00:00:50 @ 5g/L) or on-farm Neemastra before synthetic pesticides.`,
+      answerHi: `किसान ई-मित्र (${region.uiStateLabelHi}) सलाह: ${cropLabelHi} में पीलापन या धब्बे दिखने पर पहले 'चरण 1: सूक्ष्म पोषक तत्व' (जिंक सल्फेट 2.5g/L या घुलनशील पोटाश 0-0-50 @ 5g/L) अथवा घरेलू नीमास्त्र/जीवामृत का छिड़काव सुबह 8-10 बजे करें। बिना जांच महंगे रासायनिक कीटनाशक पर खर्च न करें।`,
+      answerEn: `Kisan e-Mitra (${region.uiStateLabelEn}) Nutrition-First Advisory: For yellowing or leaf spots in ${crop}, begin with Step 1 Foliar Nutrition (Zinc Sulphate 2.5g/L or SOP 0-0-50 @ 5g/L) or on-farm Neemastra before synthetic pesticides.`,
       quickActionView: 'viewRecommendation',
       structuredCard: null
     };
@@ -1006,11 +1006,11 @@ export class FarmerEcosystemService {
       },
       MH: {
         type: 'KISAN_DRONE_SPRAY',
-        rewardHi: 'सूखा-रोधी 13:00:45 + सिलिकेट कवच से 40% टिंडे/फूल झड़ने से बचाव'
+        rewardHi: 'सूखा-रोधी 13-0-45 + सिलिकेट कवच से 40% टिंडे/फूल झड़ने से बचाव'
       },
       UP_BR: {
         type: 'KISAN_DRONE_SPRAY',
-        rewardHi: 'गेहूँ टर्मिनल हीट-शील्ड (00:52:34) से 18% दाना वजन सुरक्षा'
+        rewardHi: 'गेहूँ टर्मिनल हीट-शील्ड (0-52-34) से 18% दाना वजन सुरक्षा'
       },
       SOUTH: {
         type: 'BIO_IPM_KIT',

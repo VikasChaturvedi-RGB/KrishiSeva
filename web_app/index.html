@@ -221,29 +221,29 @@
                 <!-- 2. Date of Birth (Day / Month / Year — Easy Touch Selectors) -->
                 <div class="form-group mb-2" style="text-align:left; margin-top:12px;">
                   <label class="login-field-label">
-                    <i class="fa-solid fa-calendar-days text-green"></i> जन्मतिथि (Date of Birth — पासवर्ड) *
+                    <i class="fa-solid fa-calendar-days text-green"></i> जन्मतिथि (Date of Birth) *
                   </label>
                   <div class="dob-select-grid">
                     <select id="loginDobDay" class="form-select dob-select" aria-label="जन्म दिन (Day)" required>
-                      <option value="">दिन (DD)</option>
+                      <option value="">दिन</option>
                     </select>
                     <select id="loginDobMonth" class="form-select dob-select" aria-label="जन्म महीना (Month)" required>
-                      <option value="">महीना (MM)</option>
-                      <option value="01">01 - जनवरी (Jan)</option>
-                      <option value="02">02 - फरवरी (Feb)</option>
-                      <option value="03">03 - मार्च (Mar)</option>
-                      <option value="04">04 - अप्रैल (Apr)</option>
-                      <option value="05">05 - मई (May)</option>
-                      <option value="06">06 - जून (Jun)</option>
-                      <option value="07">07 - जुलाई (Jul)</option>
-                      <option value="08">08 - अगस्त (Aug)</option>
-                      <option value="09">09 - सितंबर (Sep)</option>
-                      <option value="10">10 - अक्टूबर (Oct)</option>
-                      <option value="11">11 - नवंबर (Nov)</option>
-                      <option value="12">12 - दिसंबर (Dec)</option>
+                      <option value="">महीना</option>
+                      <option value="01">जनवरी</option>
+                      <option value="02">फरवरी</option>
+                      <option value="03">मार्च</option>
+                      <option value="04">अप्रैल</option>
+                      <option value="05">मई</option>
+                      <option value="06">जून</option>
+                      <option value="07">जुलाई</option>
+                      <option value="08">अगस्त</option>
+                      <option value="09">सितंबर</option>
+                      <option value="10">अक्टूबर</option>
+                      <option value="11">नवंबर</option>
+                      <option value="12">दिसंबर</option>
                     </select>
                     <select id="loginDobYear" class="form-select dob-select" aria-label="जन्म वर्ष (Year)" required>
-                      <option value="">वर्ष (YYYY)</option>
+                      <option value="">वर्ष</option>
                     </select>
                   </div>
                 </div>
@@ -259,7 +259,7 @@
                   <div class="location-or-divider"><span>या पिन कोड डालें</span></div>
                   <div class="pincode-input-row">
                     <input type="text" id="signupPincodeInput" class="form-control" inputmode="numeric" maxlength="6" autocomplete="postal-code"
-                      placeholder="6 अंकों का पिन कोड (उदा. 221005)"
+                      placeholder="पिन कोड (6 अंक)"
                       oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6); if (this.value.length === 6) window.KrishiGoogleCloud.lookupSignupPincode(this.value)">
                   </div>
                   <div id="signupLocationResult" class="location-result-box hidden" role="status" aria-live="polite"></div>
@@ -444,103 +444,23 @@
           <!-- ================================================================ -->
           <section id="viewHome" class="screen-view">
             <div class="home-screen-card">
-              
-              <!-- Farmer Greeting Header with Auth State & Logout -->
-              <div class="home-hero-header">
-                <div class="farmer-avatar-badge">
-                  <i class="fa-solid fa-user-tie"></i>
-                </div>
+
+              <!-- 1. Compact farmer line (name, place, crop) -->
+              <div class="home-hero-header home-compact-profile">
+                <div class="farmer-avatar-badge"><i class="fa-solid fa-user"></i></div>
                 <div class="farmer-greeting-info">
-                  <div class="farmer-top-row">
-                    <span class="greeting-sub" id="homeGreetingSub">शुभ दिन,</span>
-                    <div style="display:flex; gap:6px; align-items:center;">
-                      <button class="btn-logout-chip" onclick="switchView('viewAuth')" title="मेरा खेत बदलें / Edit Farm">
-                        <i class="fa-solid fa-sliders"></i> <span id="logoutBtnText">मेरा खेत</span>
-                      </button>
-                      <button class="btn-logout-chip" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;" onclick="window.KrishiGoogleCloud.logoutCustomer()" title="लॉगआउट / खाता बदलें">
-                        <i class="fa-solid fa-right-from-bracket"></i> <span>लॉगआउट</span>
-                      </button>
-                    </div>
-                  </div>
+                  <span class="greeting-sub" id="homeGreetingSub">शुभ दिन,</span>
                   <h3 class="farmer-name" id="homeFarmerName">किसान मित्र</h3>
-                  <p class="farmer-farm-meta"><i class="fa-solid fa-location-dot text-green"></i> <span id="homeLocationMeta">अपना राज्य एवं रकबा • <strong>3.5 एकड़</strong></span></p>
-                  <div class="farmer-phone-pill" id="googleCloudStatusPill"><i class="fa-brands fa-google"></i> ऑफ़लाइन + Google नि:शुल्क गाइड</div>
+                  <p class="farmer-farm-meta"><i class="fa-solid fa-location-dot"></i> <span id="homeLocationMeta">अपना क्षेत्र</span></p>
+                  <div class="farmer-crop-line"><span id="b2cDailyCropTag">🌾 गेहूँ</span><span class="farmer-phone-pill" id="googleCloudStatusPill"></span></div>
+                </div>
+                <div class="profile-actions">
+                  <button type="button" class="icon-chip" onclick="switchView('viewAuth')" title="मेरा खेत बदलें" aria-label="मेरा खेत बदलें"><i class="fa-solid fa-pen"></i></button>
+                  <button type="button" class="icon-chip" onclick="window.KrishiB2C.shareGuidanceCard('app')" title="साझा करें" aria-label="साझा करें"><i class="fa-brands fa-whatsapp"></i></button>
                 </div>
               </div>
 
-                            <!-- B2C Personalized My Crops & Village Share Strip -->
-              <div class="b2c-my-crops-strip">
-                <div>
-                  <small style="font-size:10.5px; color:#475569; font-weight:600;" data-translatable="true">मेरी चुनी हुई फसलें:</small>
-                  <div id="b2cDailyCropTag" style="font-size:12px; font-weight:800; color:#14532d;">🌱 सोयाबीन • 🌾 गेहूँ</div>
-                </div>
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="acc-pill-btn" onclick="document.getElementById('b2cOnboardingModal').classList.remove('hidden')">
-                    <i class="fa-solid fa-pen"></i> <span data-translatable="true">फसल बदलें</span>
-                  </button>
-                  <button type="button" class="acc-pill-btn" style="background:#dcfce7;" onclick="window.KrishiB2C.shareGuidanceCard('app')">
-                    <i class="fa-brands fa-whatsapp text-green"></i> <span data-translatable="true">साझा करें</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Weather & Spray Suitability Banner (Clickable -> Spray & Calendar View) -->
-              <div class="weather-alert-card" onclick="openEcosystemView('viewCalendar')" style="cursor: pointer;" title="स्प्रे समय-सारणी व मौसम देखें">
-                <div class="weather-left">
-                  <div class="weather-icon-temp">
-                    <i class="fa-solid fa-cloud-sun text-harvest"></i>
-                    <span id="homeTempText">—</span>
-                  </div>
-                  <p class="weather-desc" id="homeWeatherSub">मौसम लोड हो रहा है...</p>
-                </div>
-                <div class="weather-risk-badge">
-                  <span class="badge-risk-warning" id="homeSprayBadge"><i class="fa-solid fa-spray-can-sparkles"></i> मौसम देखकर ही स्प्रे करें &rarr;</span>
-                </div>
-              </div>
-
-              <!-- Voice-First Kisan e-Mitra & 15km Outbreak Alert Bar -->
-              <div class="mitra-home-strip" onclick="openEcosystemView('viewMitra')">
-                <div class="mitra-strip-left">
-                  <div class="mitra-mic-pulse"><i class="fa-solid fa-microphone-lines"></i></div>
-                  <div>
-                    <strong id="homeMitraTitle">बोलकर पूछें: किसान ई-मित्र AI</strong>
-                    <p id="homeMitraSub">मंडी भाव, खाद मात्रा, स्प्रे समय या सरकारी योजना पूछें</p>
-                  </div>
-                </div>
-                <span class="mitra-radar-pill"><i class="fa-solid fa-tower-broadcast"></i> 15km रडार</span>
-              </div>
-
-              <!-- State-Wise Farmer Challenges & Tech Intervention Hub Banner -->
-              <div class="state-tech-home-strip" onclick="openEcosystemView('viewStateMatrix')">
-                <div class="state-strip-left">
-                  <div class="state-map-icon"><i class="fa-solid fa-map-location-dot"></i></div>
-                  <div>
-                    <strong id="homeStateMatrixTitle">राज्य-वार कृषि चुनौती एवं वैज्ञानिक समाधान (8 राज्य)</strong>
-                    <p id="homeStateMatrixSub">म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की मिट्टी व रोग समस्याओं का AI समाधान</p>
-                  </div>
-                </div>
-                <span class="state-drone-pill"><i class="fa-solid fa-compass"></i> 8 राज्य गाइड</span>
-              </div>
-
-              <!-- Area Intelligence: monthly crop-variety fit + area soil/nutrient atlas -->
-              <div class="area-intel-home-row">
-                <div class="area-intel-tile crop" onclick="switchView('viewCropFit')">
-                  <div class="ait-icon"><i class="fa-solid fa-wheat-awn"></i></div>
-                  <div>
-                    <strong>मेरे क्षेत्र की फसल व किस्म</strong>
-                    <p id="homeCropFitSub">मासिक अपडेट • सरकारी/ICAR किस्में</p>
-                  </div>
-                </div>
-                <div class="area-intel-tile soil" onclick="switchView('viewSoilAtlas')">
-                  <div class="ait-icon"><i class="fa-solid fa-mountain-sun"></i></div>
-                  <div>
-                    <strong>मेरी मिट्टी व पोषक कमी</strong>
-                    <p>मिट्टी का प्रकार • क्षेत्र की आम कमियाँ</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Primary Hero Scan Action Card -->
+              <!-- 2. The main job: photograph a leaf -->
               <div class="hero-scan-cta-card">
                 <div class="scan-cta-content">
                   <div class="scan-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI क्रॉप डॉक्टर</div>
@@ -561,48 +481,68 @@
                 </div>
               </div>
 
-              <!-- Quick Action Tiles Grid (8 Indian Farmer Super-App Modules) -->
-              <div class="home-quick-grid">
-                <div class="quick-tile" onclick="openEcosystemView('viewMandi')">
-                  <div class="tile-icon mandi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
-                  <h6 id="homeTileMandi">मंडी भाव (e-NAM)</h6>
-                  <span class="tile-sub text-green" id="homeTileMandiSub">लाइव क्षेत्रीय मंडी भाव</span>
+              <!-- 3. Today: real weather + spray advice -->
+              <div class="weather-alert-card" onclick="openEcosystemView('viewCalendar')" style="cursor: pointer;" title="स्प्रे समय-सारणी व मौसम देखें">
+                <div class="weather-left">
+                  <div class="weather-icon-temp">
+                    <i class="fa-solid fa-cloud-sun text-harvest"></i>
+                    <span id="homeTempText">—</span>
+                  </div>
+                  <p class="weather-desc" id="homeWeatherSub">मौसम लोड हो रहा है...</p>
                 </div>
-                <div class="quick-tile" onclick="openEcosystemView('viewCalendar')">
-                  <div class="tile-icon cal-icon"><i class="fa-solid fa-calendar-check"></i></div>
-                  <h6 id="homeTileCal">खाद गणक व मौसम</h6>
-                  <span class="tile-sub" id="homeTileCalSub">NPK बोरी व स्प्रे विंडो</span>
+                <div class="weather-risk-badge">
+                  <span class="badge-risk-warning" id="homeSprayBadge"><i class="fa-solid fa-spray-can-sparkles"></i> मौसम देखकर ही स्प्रे करें &rarr;</span>
                 </div>
-                <div class="quick-tile" onclick="openEcosystemView('viewSchemes')">
-                  <div class="tile-icon scheme-icon"><i class="fa-solid fa-landmark-dome"></i></div>
-                  <h6 id="homeTileSchemes">सरकारी योजना व बीमा</h6>
-                  <span class="tile-sub text-green" id="homeTileSchemesSub">PM-KISAN • राज्य अनुदान</span>
-                </div>
-                <div class="quick-tile" onclick="openEcosystemView('viewMitra')">
-                  <div class="tile-icon mitra-icon"><i class="fa-solid fa-microphone"></i></div>
-                  <h6 id="homeTileMitra">किसान ई-मित्र रडार</h6>
-                  <span class="tile-sub text-red" id="homeTileMitraSub">15km क्षेत्रीय रोग अलर्ट</span>
-                </div>
-                <div class="quick-tile" onclick="switchView('viewSoilAtlas')">
-                  <div class="tile-icon soil-icon"><i class="fa-solid fa-earth-asia"></i></div>
-                  <h6 id="homeTileSoil">मृदा कार्ड</h6>
-                  <span class="tile-sub text-red" id="homeTileSoilSub">जिंक व pH स्थिति</span>
-                </div>
-                <div class="quick-tile" onclick="switchNav('viewRecommendation', document.getElementById('navRx'))">
-                  <div class="tile-icon rx-icon"><i class="fa-solid fa-clipboard-prescription"></i></div>
-                  <h6 id="homeTileRx">सक्रिय पर्चा</h6>
-                  <span class="tile-sub text-green" id="homeTileRxSub">पोषण-प्रथम सलाह</span>
-                </div>
-                <div class="quick-tile" onclick="switchNav('viewClinic', null)">
-                  <div class="tile-icon clinic-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
-                  <h6 id="homeTileClinic">घरेलू नुस्खे व परख</h6>
-                  <span class="tile-sub text-green" id="homeTileClinicSub">जीवामृत • असली खाद जांच</span>
-                </div>
-                <div class="quick-tile" onclick="switchNav('viewClinic', null); setTimeout(() => window.switchGuidanceTab('helpline', document.getElementById('btnTabHelpline')), 60);">
-                  <div class="tile-icon kvk-icon"><i class="fa-solid fa-phone-volume"></i></div>
-                  <h6 id="homeTileKvk">निःशुल्क KVK मदद</h6>
-                  <span class="tile-sub" id="homeTileKvkSub">1800-180-1551 (सरकारी)</span>
-                </div>
+              </div>
+
+              <!-- 4. All tools in one grid (no duplicates) -->
+              <h5 class="home-section-title">सभी सुविधाएं</h5>
+              <div class="home-quick-grid home-tools-grid">
+                <button type="button" class="quick-tile" onclick="openEcosystemView('viewMandi')">
+                  <span class="tile-icon mandi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+                  <span class="tile-title" id="homeTileMandi">मंडी भाव</span>
+                  <span class="tile-sub" id="homeTileMandiSub">आज के भाव</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="openEcosystemView('viewCalendar')">
+                  <span class="tile-icon cal-icon"><i class="fa-solid fa-calendar-check"></i></span>
+                  <span class="tile-title" id="homeTileCal">खाद व मौसम</span>
+                  <span class="tile-sub" id="homeTileCalSub">बोरी गणक • स्प्रे समय</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="openEcosystemView('viewSchemes')">
+                  <span class="tile-icon scheme-icon"><i class="fa-solid fa-landmark-dome"></i></span>
+                  <span class="tile-title" id="homeTileSchemes">सरकारी योजना</span>
+                  <span class="tile-sub" id="homeTileSchemesSub">PM-KISAN • बीमा</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="switchView('viewCropFit')">
+                  <span class="tile-icon crop-icon"><i class="fa-solid fa-wheat-awn"></i></span>
+                  <span class="tile-title">फसल व किस्म</span>
+                  <span class="tile-sub" id="homeCropFitSub">मासिक अपडेट</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="switchView('viewSoilAtlas')">
+                  <span class="tile-icon soil-icon"><i class="fa-solid fa-mountain-sun"></i></span>
+                  <span class="tile-title" id="homeTileSoil">मेरी मिट्टी</span>
+                  <span class="tile-sub" id="homeTileSoilSub">प्रकार व कमियाँ</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="switchNav('viewClinic', null)">
+                  <span class="tile-icon clinic-icon"><i class="fa-solid fa-mortar-pestle"></i></span>
+                  <span class="tile-title" id="homeTileClinic">घरेलू नुस्खे</span>
+                  <span class="tile-sub" id="homeTileClinicSub">जीवामृत • खाद परख</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="openEcosystemView('viewMitra')">
+                  <span class="tile-icon mitra-icon"><i class="fa-solid fa-microphone"></i></span>
+                  <span class="tile-title" id="homeTileMitra">बोलकर पूछें</span>
+                  <span class="tile-sub" id="homeTileMitraSub">ई-मित्र • रोग अलर्ट</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="openEcosystemView('viewStateMatrix')">
+                  <span class="tile-icon state-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+                  <span class="tile-title">राज्य गाइड</span>
+                  <span class="tile-sub">आम समस्याएं व समाधान</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="switchNav('viewClinic', null); setTimeout(() => window.switchGuidanceTab('helpline', document.getElementById('btnTabHelpline')), 60);">
+                  <span class="tile-icon kvk-icon"><i class="fa-solid fa-phone-volume"></i></span>
+                  <span class="tile-title" id="homeTileKvk">KVK मदद</span>
+                  <span class="tile-sub" id="homeTileKvkSub">1800-180-1551</span>
+                </button>
               </div>
 
               <!-- Recent Diagnostics History -->
@@ -1020,7 +960,7 @@
               <div class="prescription-steps">
                 <!-- Step 1: Mineral Foliar Correction -->
                 <div class="step-card step-mineral">
-                  <div class="step-badge step-1" id="step1Badge">चरण 1: सूक्ष्म पोषक तत्व पर्णीय छिड़काव (Foliar Mineral)</div>
+                  <div class="step-badge step-1" id="step1Badge">चरण 1 — पहले यह करें</div>
                   <h4 class="step-title" id="step1Title">जिंक सल्फेट (ZnSO4 21% हेप्टाहाइड्रेट) + बुझा हुआ चूना</h4>
                   <p class="step-desc" id="step1ActionText">जिंक सल्फेट 500 ग्राम + 250 ग्राम बुझा हुआ चूना (या 1 किग्रा यूरिया) प्रति 200 लीटर पानी प्रति एकड़ छिड़कें।</p>
                   <div class="step-meta">
@@ -1031,7 +971,7 @@
 
                 <!-- Step 2: Biological & Soil Remediation -->
                 <div class="step-card step-bio">
-                  <div class="step-badge step-2" id="step2Badge">चरण 2: जैविक एवं मृदा सुधार (Soil Biology)</div>
+                  <div class="step-badge step-2" id="step2Badge">चरण 2 — जैविक / मिट्टी सुधार</div>
                   <h4 class="step-title" id="step2Title">जिंक सोल्युबिलाइजिंग बैक्टीरिया (ZSB बायो-फर्टिलाइजर)</h4>
                   <p class="step-desc" id="step2ActionText">1 किग्रा ZSB प्रति एकड़ 50 किग्रा सड़ी हुई गोबर की खाद (FYM) के साथ मिलाकर मृदा में दें।</p>
                   <div class="step-meta">
@@ -1042,7 +982,7 @@
 
                 <!-- Step 3: Chemical Intervention (Filtered by CIB&RC & State Bans) -->
                 <div class="step-card step-chem" id="step3Card">
-                  <div class="step-badge step-3" id="step3Badge">चरण 3: रासायनिक कीटनाशक हस्तक्षेप (Chemical)</div>
+                  <div class="step-badge step-3" id="step3Badge">चरण 3 — रसायन (केवल ज़रूरत पर)</div>
                   <h4 class="step-title" id="step3Title">रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)</h4>
                   <p class="step-desc" id="step3ActionText">यह एक शुद्ध सूक्ष्म पोषक तत्व विकार है। अनावश्यक कीटनाशक रसायनों के प्रयोग से बचें।</p>
                   <div class="compliance-status-tag" id="step3ComplianceTag">
@@ -1364,9 +1304,6 @@
               <div class="eco-section-card" id="sprayWeatherCard">
                 <div class="eco-card-header">
                   <span class="eco-badge-green" id="sprayStatusPill"><i class="fa-solid fa-spray-can-sparkles"></i> छिड़काव के लिए उत्तम समय (Score: 92/100)</span>
-                  <button class="btn-sim-weather" onclick="cycleSprayWeatherSimulation()" title="मौसम परिस्थिति बदलकर देखें">
-                    <i class="fa-solid fa-cloud-Showers-heavy"></i> <span id="simWeatherBtnText">बारिश टेस्ट</span>
-                  </button>
                 </div>
                 <p class="eco-desc-text" id="sprayReasonText">
                   हवा की गति (9.5 km/h &lt; 12 km/h) और वर्षा संभावना कम है। पत्तियों के रंध्र खुले हैं, पर्णीय पोषण (ZnSO4) 95% अवशोषित होगा।
@@ -1753,6 +1690,7 @@
   </button>
 
   <script src="locales22.js"></script>
+  <script src="i18n-runtime.js"></script>
   <script src="guidance-modules.js"></script>
   <script src="google-cloud-client.js"></script>
   <script src="b2c-consumer.js"></script>

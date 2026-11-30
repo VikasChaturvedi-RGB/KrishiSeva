@@ -15,7 +15,7 @@ window.MRIDAK_CROP_META = {
   WHEAT: { hi: 'गेहूँ', fullHi: 'गेहूँ (HD-2967 / शरबती)', en: 'Wheat', icon: '🌾', step1ShortHi: 'जिंक सल्फेट + यूरिया पर्णीय स्प्रे' },
   PADDY: { hi: 'धान', fullHi: 'धान (सांभा मंसूरी / PR-126)', en: 'Paddy (Rice)', icon: '🌿', step1ShortHi: 'जिंक सल्फेट 21% (खैरा बचाव)' },
   SOYBEAN: { hi: 'सोयाबीन', fullHi: 'सोयाबीन (JS 20-34)', en: 'Soybean', icon: '🌱', step1ShortHi: 'चिलेटेड जिंक 12% स्प्रे' },
-  POTATO: { hi: 'आलू', fullHi: 'आलू (कुफरी ज्योति / 3797)', en: 'Potato', icon: '🥔', step1ShortHi: 'पोटाश 00:00:50 + ट्राइकोडर्मा' },
+  POTATO: { hi: 'आलू', fullHi: 'आलू (कुफरी ज्योति / 3797)', en: 'Potato', icon: '🥔', step1ShortHi: 'पोटाश 0-0-50 + ट्राइकोडर्मा' },
   SUGARCANE: { hi: 'गन्ना', fullHi: 'गन्ना (Co-0238)', en: 'Sugarcane', icon: '🎋', step1ShortHi: 'फेरस + जिंक सूक्ष्म पोषण' },
   MAIZE: { hi: 'मक्का', fullHi: 'मक्का (हाइब्रिड येलो)', en: 'Maize', icon: '🌽', step1ShortHi: 'जिंक सल्फेट + नीम सत्व' },
   COTTON: { hi: 'कपास', fullHi: 'कपास (Bt Cotton)', en: 'Cotton', icon: '☁️', step1ShortHi: 'मैग्नीशियम सल्फेट 1% स्प्रे' },
@@ -60,7 +60,7 @@ window.MRIDAK_REGIONS = {
       { mandi_name: 'Bihta & Musallahpur Bazar Samiti, Patna (बिहार)', crop_code: 'PADDY', crop_name_hi: 'धान (सोनम / राजेंद्र मंसूरी)', crop_name_en: 'Paddy (Sonam)', modal_price_qtl: 2530, msp_price_qtl: 2320, price_change_24h: 50, distance_km: 15, arrival_tonnes: 1090, sell_hold_signal: 'STRONG_SELL', advisory_hi: 'पटना-बिहटा मंडी में साफ धान पर MSP से ₹210/क्विंटल अधिक मिल रहा है।', advisory_en: 'Patna rice mills offering ₹210/qtl above MSP.' },
       { mandi_name: 'Muzaffarnagar Naveen Gur & Cane e-NAM (उ.प्र.)', crop_code: 'SUGARCANE', crop_name_hi: 'गन्ना / गुड़ (Co-0238)', crop_name_en: 'Sugarcane / Gur', modal_price_qtl: 4120, msp_price_qtl: 3700, price_change_24h: 90, distance_km: 26, arrival_tonnes: 1650, sell_hold_signal: 'STRONG_SELL', advisory_hi: 'मुजफ्फरनगर मंडी में सुनहरे गुड़ का भाव ₹4,120/क्विंटल व गन्ना SAP भुगतान सक्रिय।', advisory_en: 'Strong festive jaggery rates in Muzaffarnagar e-NAM.' }
     ],
-    offlineOutbreak: { district: 'वाराणसी व पटना पट्टी', village: 'चिरईगाँव व बिहटा क्लस्टर', disease_name_hi: 'धान शीथ झुलसा व आलू पछेती झुलसा निगरानी', affected_farms_count: 29, distance_km: 5.4, severity: 'HIGH_ALERT', preventive_step_hi: 'खेत से अतिरिक्त पानी निकालें, यूरिया रोकें और नीमास्त्र 3ml/L + पोटाश 00:00:50 @ 5g/L छिड़कें।' }
+    offlineOutbreak: { district: 'वाराणसी व पटना पट्टी', village: 'चिरईगाँव व बिहटा क्लस्टर', disease_name_hi: 'धान शीथ झुलसा व आलू पछेती झुलसा निगरानी', affected_farms_count: 29, distance_km: 5.4, severity: 'HIGH_ALERT', preventive_step_hi: 'खेत से अतिरिक्त पानी निकालें, यूरिया रोकें और नीमास्त्र 3ml/L + पोटाश 0-0-50 @ 5g/L छिड़कें।' }
   },
   MP: {
     stateCode: 'MP',

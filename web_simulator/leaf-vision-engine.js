@@ -409,7 +409,7 @@
     K_DEF: {
       category: 'NUTRITIONAL_DEFICIENCY', nutrient: 'K', nameHi: 'पोटाश (K) की कमी', nameEn: 'Potassium Deficiency (Marginal Scorch)',
       seenHi: 'पत्ती के किनारे (margin) भूरे-झुलसे, अंदर की ओर बढ़ते हुए; पुरानी पत्तियों से शुरू।',
-      step1: { titleHi: 'चरण 1: 1% पोटैशियम नाइट्रेट (13:0:45) छिड़काव', actionHi: '150 ग्राम 13:0:45 प्रति 15 L पंप; 10–12 दिन अंतर पर 2 बार।', dose: { qtyPerAcre: 2, unit: 'kg 13:0:45', waterPerAcre: 200 } },
+      step1: { titleHi: 'चरण 1: 1% पोटैशियम नाइट्रेट (13-0-45) छिड़काव', actionHi: '150 ग्राम 13-0-45 प्रति 15 L पंप; 10–12 दिन अंतर पर 2 बार।', dose: { qtyPerAcre: 2, unit: 'kg 13-0-45', waterPerAcre: 200 } },
       step2: { titleHi: 'चरण 2: मिट्टी में पोटाश + राख', actionHi: 'MOP (म्यूरेट ऑफ पोटाश) 25 kg/एकड़ अगली सिंचाई पर; छनी लकड़ी की राख 1 क्विंटल/एकड़; KMB जीवाणु।', dose: { qtyPerAcre: 25, unit: 'kg MOP' } },
       step3: { titleHi: 'चरण 3: रसायन की आवश्यकता नहीं', actionHi: 'किनारा झुलसना पोटाश कमी है, रोग नहीं — फफूंदनाशक न डालें।', isRecommended: false },
       escalateHi: 'यदि भूरापन किनारे के बजाय बीच से फैले व पानी-भीगे धब्बे हों, तो झुलसा रोग हो सकता है — दोबारा फोटो लें।'

@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+// ============================================================================
+// i18n step 2 — translate the app's Hindi strings into each language pack.
+//   GEMINI_API_KEY=... node scripts/i18n/translate_packs.mjs [--langs=kn,ta] [--max-calls=200]
+// Reads scripts/i18n/source-strings.json, writes web_simulator/i18n/<lang>.json
+// (+ .js wrapper for the Android file:// WebView). Only MISSING strings are sent,
+// the pack is saved after every batch (safe to stop and resume), and every
+// answer is validated: placeholders kept, right script, not empty.
+// ============================================================================
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const SRC = path.join(root, 'scripts/i18n/source-strings.json');
+const OUT = path.join(root, 'web_simulator/i18n');
+const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
+const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-latest'];
+const BATCH_CHARS = 3500;
+
+// code → [language name for the prompt, script regex the answer must use]
+export const LANGS = {
+  en: ['simple Indian English for farmers', /[A-Za-z]/],
+  mr: ['Marathi', /[ऀ-ॿ]/],
+  pa: ['Punjabi (Gurmukhi script)', /[਀-੿]/],
+  gu: ['Gujarati', /[઀-૿]/],
+  bn: ['Bengali', /[ঀ-৿]/],
+  te: ['Telugu', /[ఀ-౿]/],
+  ta: ['Tamil', /[஀-௿]/],
+  kn: ['Kannada', /[ಀ-೿]/],
+  ml: ['Malayalam', /[ഀ-ൿ]/],
+  or: ['Odia', /[଀-୿]/],
+  as: ['Assamese (Bengali-Assamese script)', /[ঀ-৿]/],
+  ur: ['Urdu (Perso-Arabic script)', /[؀-ۿ]/],
+  bho: ['Bhojpuri (Devanagari script)', /[ऀ-ॿ]/],
+  mai: ['Maithili (Devanagari script)', /[ऀ-ॿ]/],
+  hne: ['Chhattisgarhi (Devanagari script)', /[ऀ-ॿ]/],
+  raj: ['Rajasthani / Marwari (Devanagari script)', /[ऀ-ॿ]/],
+  bgc: ['Haryanvi (Devanagari script)', /[ऀ-ॿ]/],
+  kok: ['Konkani (Devanagari script)', /[ऀ-ॿ]/],
+  ne: ['Nepali', /[ऀ-ॿ]/],
+  doi: ['Dogri (Devanagari script)', /[ऀ-ॿ]/],
+  sat: ['Santali (Ol Chiki script)', /[᱐-᱿]/]
+};
+
+const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v === undefined ? true : v]; }));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function placeholders(s) { return (s.match(/\{\d+\}/g) || []).sort().join(','); }
+
+// Unicode blocks of Indian scripts (built from code points so the source stays ASCII)
+const block = (lo, hi) => new RegExp('[' + String.fromCharCode(lo) + '-' + String.fromCharCode(hi) + ']');
+const SCRIPT_BLOCKS = {
+  deva: block(0x0900, 0x097F), beng: block(0x0980, 0x09FF), guru: block(0x0A00, 0x0A7F), gujr: block(0x0A80, 0x0AFF),
+  orya: block(0x0B00, 0x0B7F), taml: block(0x0B80, 0x0BFF), telu: block(0x0C00, 0x0C7F), knda: block(0x0C80, 0x0CFF),
+  mlym: block(0x0D00, 0x0D7F), arab: block(0x0600, 0x06FF), olck: block(0x1C50, 0x1C7F)
+};
+const LANG_SCRIPT = { en: 'latn', mr: 'deva', pa: 'guru', gu: 'gujr', bn: 'beng', te: 'telu', ta: 'taml', kn: 'knda', ml: 'mlym', or: 'orya',
+  as: 'beng', ur: 'arab', bho: 'deva', mai: 'deva', hne: 'deva', raj: 'deva', bgc: 'deva', kok: 'deva', ne: 'deva', doi: 'deva', sat: 'olck' };
+
+export function validTranslation(src, tgt, lang) {
+  if (typeof tgt !== 'string' || !tgt.trim()) return false;
+  if (placeholders(src) !== placeholders(tgt)) return false;
+  const want = LANG_SCRIPT[lang];
+  const letters = tgt.replace(/\{\d+\}|[0-9₹%.,:;!?()\-–—/+&*'"|•\s\[\]]/g, '');
+  if (!letters) return true; // numbers/symbols only
+  // Must use the target script…
+  if (want === 'latn' ? !/[A-Za-z]/.test(tgt) : !SCRIPT_BLOCKS[want].test(tgt)) return false;
+  // …and no letters from any OTHER Indian script (e.g. Bengali inside Kannada)
+  for (const [name, re] of Object.entries(SCRIPT_BLOCKS)) {
+    if (name === want || name === 'deva') continue;
+    if (re.test(tgt)) return false;
+  }
+  // Non-Devanagari targets may keep only a few Devanagari letters (never untranslated Hindi)
+  if (want !== 'deva') {
+    const deva = (tgt.match(new RegExp(SCRIPT_BLOCKS.deva.source, 'g')) || []).length;
+    if (deva > letters.length * 0.1) return false;
+  }
+  return true;
+}
+
+function prompt(lang, batch) {
+  const [name] = LANGS[lang];
+  return [
+    `Translate each Hindi string below into ${name} for an Indian farmers' advisory app. Farmers are smallholders: use plain, everyday words they speak, not formal/literary language.`,
+    'Rules:',
+    '- Keep placeholders like {0}, {1} exactly, in a natural position.',
+    '- Keep numbers, ₹ amounts, %, units (kg, g, ml, L, km, ppm, qtl), dates and emoji unchanged.',
+    '- Keep chemical/product names, variety codes (e.g. DBW 303, HD-2967), scheme names (PM-KISAN, KCC, PMFBY) and English words in brackets as they are; you may transliterate common crop names.',
+    '- Phone numbers stay exactly the same. Do not add explanations.',
+    'Return ONLY a JSON object mapping each id to its translation.',
+    '',
+    JSON.stringify(Object.fromEntries(batch.map((s) => [s.key, s.text])))
+  ].join('\n');
+}
+
+let activeModel = MODEL;
+async function callGemini(apiKey, text) {
+  const models = [activeModel, ...FALLBACK_MODELS.filter((m) => m !== activeModel)];
+  let last = '';
+  for (const model of models) {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text }] }],
+          generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+        })
+      }).catch((e) => ({ ok: false, status: 0, text: async () => e.message, json: async () => ({}) }));
+      if (res.ok) {
+        const d = await res.json();
+        const out = ((d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || []).map((p) => p.text || '').join('');
+        try { activeModel = model; return JSON.parse(out); } catch { last = 'bad JSON'; await sleep(3000); continue; }
+      }
+      last = `HTTP ${res.status}`;
+      if (res.status === 404 || res.status === 400) break;          // try next model
+      if (res.status === 429) await sleep(30000 * (attempt + 1));   // rate limit
+      else await sleep(8000 * (attempt + 1));                        // 503 overload / network
+    }
+  }
+  throw new Error(`Gemini failed: ${last}`);
+}
+
+function writePack(lang, pack, sourceByKey) {
+  const templates = Object.keys(pack.strings)
+    .filter((k) => sourceByKey.get(k) && sourceByKey.get(k).placeholders)
+    .map((k) => [sourceByKey.get(k).text, pack.strings[k]]);
+  const body = { lang, model: pack.model, updatedAt: new Date().toISOString(), count: Object.keys(pack.strings).length, strings: pack.strings, templates };
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, `${lang}.json`), JSON.stringify(body));
+  fs.writeFileSync(path.join(OUT, `${lang}.js`),
+    `// Generated by scripts/i18n/translate_packs.mjs — do not edit.\nwindow.KRISHI_I18N_PACKS = window.KRISHI_I18N_PACKS || {};\nwindow.KRISHI_I18N_PACKS[${JSON.stringify(lang)}] = ${JSON.stringify(body)};\n`);
+}
+
+async function main() {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) { console.error('❌ GEMINI_API_KEY not set'); process.exit(1); }
+  const { strings } = JSON.parse(fs.readFileSync(SRC, 'utf8'));
+  const sourceByKey = new Map(strings.map((s) => [s.key, s]));
+  const langs = typeof args.langs === 'string' ? args.langs.split(',') : Object.keys(LANGS);
+  let callsLeft = Number(args['max-calls'] || 100000);
+
+  for (const lang of langs) {
+    if (!LANGS[lang]) { console.warn(`skip unknown ${lang}`); continue; }
+    const file = path.join(OUT, `${lang}.json`);
+    const existing = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { strings: {} };
+    const pack = { model: activeModel, strings: {} };
+    // keep only translations whose source still exists
+    for (const [k, v] of Object.entries(existing.strings || {})) if (sourceByKey.has(k)) pack.strings[k] = v;
+    const todo = strings.filter((s) => !pack.strings[s.key]);
+    console.log(`${lang}: ${Object.keys(pack.strings).length} done, ${todo.length} to translate`);
+    let batch = [], size = 0, failed = 0;
+    const flush = async () => {
+      if (!batch.length || callsLeft <= 0) return;
+      callsLeft--;
+      try {
+        const res = await callGemini(apiKey, prompt(lang, batch));
+        for (const s of batch) {
+          if (validTranslation(s.text, res[s.key], lang)) pack.strings[s.key] = String(res[s.key]).trim();
+          else failed++;
+        }
+        pack.model = activeModel;
+        writePack(lang, pack, sourceByKey);
+        process.stdout.write(`  ${lang} ${Object.keys(pack.strings).length}/${strings.length}\r`);
+      } catch (e) {
+        console.warn(`\n  ${lang}: batch failed (${e.message}) — will retry on next run`);
+        failed += batch.length;
+      }
+      batch = []; size = 0;
+      await sleep(4500); // stay under free-tier requests-per-minute
+    };
+    for (const s of todo) {
+      if (size + s.text.length > BATCH_CHARS && batch.length) await flush();
+      batch.push(s); size += s.text.length;
+    }
+    await flush();
+    writePack(lang, pack, sourceByKey);
+    console.log(`\n✓ ${lang}: ${Object.keys(pack.strings).length}/${strings.length} translated${failed ? `, ${failed} need another run` : ''}`);
+    if (callsLeft <= 0) { console.log('max-calls reached — run again to continue'); break; }
+  }
+}
+
+if (process.argv[1] && process.argv[1].endsWith('translate_packs.mjs')) main().catch((e) => { console.error(e); process.exit(1); });

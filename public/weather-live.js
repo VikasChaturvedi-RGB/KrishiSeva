@@ -8,7 +8,7 @@
 // ============================================================================
 (function () {
   'use strict';
-  var CACHE_KEY = 'mridak_live_weather_v1';
+  var CACHE_KEY = 'mridak_live_weather_v2'; // v2 adds the hourly forecast
   var GEO_KEY = 'mridak_weather_geo_v1';
   var MAX_AGE_MS = 60 * 60 * 1000;
 
@@ -57,12 +57,15 @@
   function fetchWeather(geo) {
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + geo.lat.toFixed(2) + '&longitude=' + geo.lon.toFixed(2) +
       '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation' +
-      '&hourly=precipitation_probability&forecast_hours=6&timezone=Asia%2FKolkata';
+      '&hourly=precipitation_probability,wind_speed_10m,temperature_2m&forecast_hours=36&timezone=Asia%2FKolkata';
     return timeout(fetch(url), 8000).then(function (r) { return r.json(); }).then(function (d) {
       var c = d && d.current;
       if (!c || typeof c.temperature_2m !== 'number') throw new Error('NO_WEATHER');
-      var probs = (d.hourly && d.hourly.precipitation_probability) || [];
+      var probs = ((d.hourly && d.hourly.precipitation_probability) || []).slice(0, 6);
       var rain6h = probs.length ? Math.max.apply(null, probs.filter(function (x) { return typeof x === 'number'; })) : null;
+      var hourly = d.hourly ? (d.hourly.time || []).map(function (t, i) {
+        return { time: t, rain: d.hourly.precipitation_probability[i], wind: d.hourly.wind_speed_10m[i], temp: d.hourly.temperature_2m[i] };
+      }) : [];
       return {
         temp: Math.round(c.temperature_2m),
         humidity: Math.round(c.relative_humidity_2m),
@@ -70,6 +73,7 @@
         precipNow: c.precipitation || 0,
         rain6h: rain6h,
         place: geo.label,
+        hourly: hourly,
         asOf: Date.now()
       };
     });
@@ -138,7 +142,43 @@
     });
   }
 
-  window.KrishiWeather = { refresh: refresh, render: render, sprayVerdict: sprayVerdict };
+  // Four spray windows for today (or tomorrow once today's last window has passed),
+  // computed from the real hourly forecast — never simulated.
+  var SLOT_DEFS = [
+    { from: 6, to: 9, label: '06:30 – 09:30' },
+    { from: 10, to: 12, label: '10:00 – 13:00' },
+    { from: 13, to: 15, label: '13:30 – 16:00' },
+    { from: 16, to: 18, label: '16:30 – 18:30' }
+  ];
+  function spraySlots(w) {
+    if (!w || !w.hourly || !w.hourly.length) return [];
+    var now = new Date();
+    var istHour = (now.getUTCHours() + 5.5) % 24;
+    var day = w.hourly[0].time.slice(0, 10);
+    if (istHour >= 18.5) {
+      var next = w.hourly.find(function (h) { return h.time.slice(0, 10) > day; });
+      if (next) day = next.time.slice(0, 10);
+    }
+    var en = isEn();
+    return SLOT_DEFS.map(function (def) {
+      var hrs = w.hourly.filter(function (h) {
+        var hh = +h.time.slice(11, 13);
+        return h.time.slice(0, 10) === day && hh >= def.from && hh <= def.to;
+      });
+      if (!hrs.length) return null;
+      var rain = Math.max.apply(null, hrs.map(function (h) { return h.rain || 0; }));
+      var wind = Math.round(hrs.reduce(function (a, h) { return a + (h.wind || 0); }, 0) / hrs.length);
+      var temp = Math.round(Math.max.apply(null, hrs.map(function (h) { return h.temp || 0; })));
+      var status = 'SAFE', label = en ? 'Good to spray' : 'स्प्रे हेतु अच्छा';
+      if (rain >= 40) { status = 'AVOID'; label = en ? 'Rain likely' : 'बारिश संभव'; }
+      else if (wind >= 15) { status = 'AVOID'; label = en ? 'Strong wind' : 'तेज हवा'; }
+      else if (temp >= 35) { status = 'AVOID'; label = en ? 'Too hot' : 'बहुत गर्मी'; }
+      else if (wind >= 10 || def.from >= 10 && def.to <= 15) { status = 'CAUTION'; label = en ? 'Okay, not ideal' : 'ठीक, आदर्श नहीं'; }
+      return { timeSlot: def.label, windKmh: wind, rainProbPct: rain, tempC: temp, status: status, labelHi: label, day: day };
+    }).filter(Boolean);
+  }
+
+  window.KrishiWeather = { refresh: refresh, render: render, sprayVerdict: sprayVerdict, spraySlots: spraySlots };
 
   function boot() {
     render(null); // never leave the static placeholder on screen

@@ -228,7 +228,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
     "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
     "mitraScreenTitle": "किसान ई-मित्र AI एवं रोग रडार",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -241,7 +241,7 @@ const localizations = {
     "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं (CHC SQLite)",
+    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "फसल जांच एवं पर्चा इतिहास",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -462,7 +462,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI Report Attached",
     "pmfbyClaimDesc": "Submit crop loss insurance claim within 72 hours of excess rain, hailstorm or disease outbreak with AI diagnosis.",
     "btnSubmitClaimText": "Submit Instant 72-Hour Claim",
-    "submittedAppsTitle": "Your Filed Claims & Receipts (SQLite)",
+    "submittedAppsTitle": "Your Filed Claims & Receipts",
     "mitraScreenTitle": "Kisan e-Mitra AI & Outbreak Radar",
     "mitraBotHeading": "Kisan e-Mitra (Bhashini Voice AI)",
     "mitraBotSub": "Ask any farming question in your own voice in Hindi or English",
@@ -475,7 +475,7 @@ const localizations = {
     "outbreakRadarHeading": "15km Community Outbreak Radar (KVK Verified)",
     "btnReportOutbreak": "+ Report New Outbreak",
     "stateMatrixScreenTitle": "State-Wise Agro Challenges & Tech Interventions",
-    "chcBookingsHeading": "Your Booked Machinery / Drone Services (CHC SQLite)",
+    "chcBookingsHeading": "Your Booked Machinery / Drone Services",
     "historyScreenTitle": "Crop Diagnoses & Rx History",
     "historySearchPlaceholder": "Search by crop or disease name (e.g., Soybean, Banana, Paddy)...",
     "historyCropAll": "All Crops",
@@ -696,7 +696,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
     "btnSubmitClaimText": "ਤੁਰੰਤ 72-ਘੰਟੇ ਬੀਮਾ ਦਾਅਵਾ ਦਰਜ ਕਰੋ",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
     "mitraScreenTitle": "ਕਿਸਾਨ ਈ-ਮਿੱਤਰ AI ਅਤੇ ਰੋਗ ਰਡਾਰ",
     "mitraBotHeading": "ਕਿਸਾਨ ਈ-ਮਿੱਤਰ (Bhashini Voice AI)",
     "mitraBotSub": "ਆਪਣੀ ਆਵਾਜ਼ ਵਿੱਚ ਖੇਤੀ ਦਾ ਕੋਈ ਵੀ ਸਵਾਲ ਪੁੱਛੋ",
@@ -930,7 +930,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
     "btnSubmitClaimText": "त्वरित ७२ तास विमा दावा नोंदवा",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
     "mitraScreenTitle": "किसान ई-मित्र AI व रोग रडार",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "आपल्या आवाजात शेतीचा कोणताही प्रश्न विचारा",
@@ -1164,7 +1164,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
     "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
     "mitraScreenTitle": "కిసాన్ ఈ-మిత్ర AI & రడార్",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1177,7 +1177,7 @@ const localizations = {
     "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं (CHC SQLite)",
+    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "పంట పరీక్ష & ప్రిస్క్రిప్షన్ చరిత్ర",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -1398,7 +1398,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
     "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
     "mitraScreenTitle": "கிசான் இ-மித்ரா AI & ரேடார்",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1411,7 +1411,7 @@ const localizations = {
     "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं (CHC SQLite)",
+    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "பயிர் ஆய்வு & மருந்துச்சீட்டு வரலாறு",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -1632,7 +1632,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
     "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
     "mitraScreenTitle": "કિસાન ઈ-મિત્ર AI અને રડાર",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1645,7 +1645,7 @@ const localizations = {
     "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं (CHC SQLite)",
+    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "પાક તપાસ અને પ્રિસ્ક્રિપ્શન ઇતિહાસ",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -1866,7 +1866,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
     "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
     "mitraScreenTitle": "কিষাণ ই-মিত্র AI ও রাডার",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1879,7 +1879,7 @@ const localizations = {
     "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं (CHC SQLite)",
+    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "ফসল পরীক্ষা ও প্রেসক্রিপশন ইতিহাস",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -2100,7 +2100,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
     "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
     "mitraScreenTitle": "ಕಿಸಾನ್ ಇ-ಮಿತ್ರ AI & ರೇಡಾರ್",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -2113,7 +2113,7 @@ const localizations = {
     "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं (CHC SQLite)",
+    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "ಬೆಳೆ ತಪಾಸಣೆ ಮತ್ತು ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಇತಿಹಾಸ",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -2334,7 +2334,7 @@ const localizations = {
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
     "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती (Live SQLite Status)",
+    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
     "mitraScreenTitle": "കിസാൻ ഇ-മിത്ര AI & റഡാർ",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -2347,7 +2347,7 @@ const localizations = {
     "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं (CHC SQLite)",
+    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "വിള പരിശോധന & കുറിപ്പ് ചരിത്രം",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -2720,6 +2720,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   applyLanguageStrings(savedLang);
+  if (window.KrishiI18n) window.KrishiI18n.apply(savedLang);
   if (typeof window.renderSelfReliantGuidanceHub === 'function') {
     window.renderSelfReliantGuidanceHub();
   }
@@ -3084,6 +3085,9 @@ function selectPhoneLanguage(langCode) {
   // Re-render active view dynamic components
   reRenderActiveScreen();
 
+  // Translate everything else on screen (and anything rendered later) from the language pack
+  if (window.KrishiI18n) window.KrishiI18n.apply(langCode);
+
   // Close modal
   const modal = document.getElementById('phoneLangModal');
   if (modal) modal.classList.add('hidden');
@@ -3212,18 +3216,6 @@ function applyLanguageStrings(langCode) {
   setText('homeBtnPhoto', l.btnHeroScan);
   setText('homeBtnVideo', l.btnHeroVideo);
   setText('homeBtnGallery', l.btnHeroGallery);
-  setText('homeTileMandi', l.tileMandiTitle);
-  setText('homeTileMandiSub', l.tileMandiSub);
-  setText('homeTileCal', l.tileCalTitle);
-  setText('homeTileCalSub', l.tileCalSub);
-  setText('homeTileSchemes', l.tileSchemesTitle);
-  setText('homeTileSchemesSub', l.tileSchemesSub);
-  setText('homeTileMitra', l.tileMitraTitle);
-  setText('homeTileMitraSub', l.tileMitraSub);
-  setText('homeTileSoil', l.quickSoil);
-  setText('homeTileRx', l.quickRx);
-  setText('homeTileClinic', l.quickShop);
-  setText('homeTileKvk', l.quickCall);
   setText('homeRecentTitle', l.recentTitle);
   setText('homeViewAllHistoryBtn', l.viewAll);
   setText('homeNewScanBtn', l.newScan);
@@ -3260,11 +3252,8 @@ function applyLanguageStrings(langCode) {
   setText('rxHighConfText', l.rxHighConf);
   setText('calcAreaLabel', l.farmAreaLabel);
   setText('stateRegLabel', l.stateRegLabel);
-  setText('step1Badge', l.step1Badge);
   setText('step1Title', l.step1Title);
-  setText('step2Badge', l.step2Badge);
   setText('step2Title', l.step2Title);
-  setText('step3Badge', l.step3Badge);
   setText('step3Title', l.step3Title);
   setText('rxBottomRetakeText', l.retakeOther);
   setText('ttsBtnText', l.voiceBtn);
@@ -3375,10 +3364,6 @@ function applyLanguageStrings(langCode) {
     setText('btnClinicTabKhataText', gp('tabFarmDiary'));
     setText('btnClinicTabConsultText', gp('tabFreeHelpline'));
     setText('clinicScreenTitle', gp('guideTitle'));
-    setText('homeTileClinic', gp('tileClinicTitle'));
-    setText('homeTileClinicSub', gp('tileClinicSub'));
-    setText('homeTileKvk', gp('tileKvkTitle'));
-    setText('homeTileKvkSub', gp('tileKvkSub'));
     setText('logoutBtnText', gp('profileBtn'));
     setText('authHeadingText', gp('profileScreenTitle'));
     setText('authSubText', gp('profileScreenSub'));
@@ -3575,6 +3560,9 @@ function handlePhotoCapture() {
     }
     liveVideo.classList.add('hidden');
     currentMediaSource = 'camera';
+  } else if (currentMediaSource === 'sample' || currentMediaSource === 'gallery') {
+    // A sample the farmer chose, or a gallery photo, is already in the frame — just confirm it
+    if (leafImg) leafImg.classList.remove('hidden');
   } else {
     // Camera not ready / blocked: nothing was captured — don't pretend it was
     scanToast(currentLanguage === 'en'
@@ -4066,7 +4054,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       confidence: '94.6% AI Confidence',
       step1: {
         title: 'चरण 1: जिंक सल्फेट 21% + यूरिया पर्णीय पोषण',
-        action: 'जिंक सल्फेट 1 किग्रा + यूरिया 2 किग्रा प्रति 200 लीटर पानी प्रति एकड़ सुबह धूप निकलने पर छिड़कें; दूधिया अवस्था में हीटवेव से बचाव हेतु 00:52:34 (1 kg/एकड़) स्प्रे करें।',
+        action: 'जिंक सल्फेट 1 किग्रा + यूरिया 2 किग्रा प्रति 200 लीटर पानी प्रति एकड़ सुबह धूप निकलने पर छिड़कें; दूधिया अवस्था में हीटवेव से बचाव हेतु 0-52-34 (1 kg/एकड़) स्प्रे करें।',
         dose: `${(acres * 1.0).toFixed(1)} kg ZnSO4 / ${Math.round(acres * 200)}L पानी`
       },
       step2: {
@@ -4089,7 +4077,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       confidence: '94.8% AI Confidence',
       step1: {
         title: 'चरण 1: कंद भराव एवं झुलसा रोधी पर्णीय पोषण',
-        action: 'सल्फेट ऑफ पोटाश (00:00:50) @ 5 ग्राम/लीटर + बोरॉन 20% @ 1 ग्राम/लीटर छिड़कें — कंद का आकार व चमक बढ़ती है और पाला सहने की शक्ति मिलती है।',
+        action: 'सल्फेट ऑफ पोटाश (0-0-50) @ 5 ग्राम/लीटर + बोरॉन 20% @ 1 ग्राम/लीटर छिड़कें — कंद का आकार व चमक बढ़ती है और पाला सहने की शक्ति मिलती है।',
         dose: `${(acres * 1.0).toFixed(1)} kg SOP / ${Math.round(acres * 200)}L पानी`
       },
       step2: {
@@ -4181,8 +4169,8 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       scientificName: 'Sigatoka (Pseudocercospora) & K-Zn Bunch Nutrition',
       confidence: '95.4% AI Confidence',
       step1: {
-        title: 'चरण 1: घुलनशील पोटाश (00:00:50) + चिलेटेड जिंक',
-        action: 'घार की लंबाई व चमक हेतु 00:00:50 @ 5g/L + चिलेटेड जिंक 1g/L का छिड़काव करें और नीचे की सूखी पत्तियां काटकर हटाएं।',
+        title: 'चरण 1: घुलनशील पोटाश (0-0-50) + चिलेटेड जिंक',
+        action: 'घार की लंबाई व चमक हेतु 0-0-50 @ 5g/L + चिलेटेड जिंक 1g/L का छिड़काव करें और नीचे की सूखी पत्तियां काटकर हटाएं।',
         dose: `${(acres * 1.0).toFixed(1)} kg SOP / ${Math.round(acres * 200)}L पानी`
       },
       step2: {
@@ -4227,8 +4215,8 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       scientificName: 'Magnesium Chlorosis (Lal Patti) & Pink Bollworm IPM',
       confidence: '92.6% AI Confidence',
       step1: {
-        title: 'चरण 1: मैग्नीशियम सल्फेट 1% + 13:00:45 पोषण',
-        action: 'पत्तियां लाल पड़ने व पाते झड़ने से रोकने हेतु MgSO4 (10g/L) + पोटेशियम नाइट्रेट 13:00:45 (10g/L) छिड़कें।',
+        title: 'चरण 1: मैग्नीशियम सल्फेट 1% + 13-0-45 पोषण',
+        action: 'पत्तियां लाल पड़ने व पाते झड़ने से रोकने हेतु MgSO4 (10g/L) + पोटेशियम नाइट्रेट 13-0-45 (10g/L) छिड़कें।',
         dose: `${(acres * 2.0).toFixed(1)} kg MgSO4 / ${Math.round(acres * 200)}L पानी`
       },
       step2: {
@@ -4346,6 +4334,10 @@ function formatStepDose(dose, acres) {
   return `${qty} ${dose.unit}`;
 }
 
+function stripStepPrefix(t) {
+  return String(t || '').replace(/^\s*चरण\s*[0-9१-९]+\s*[:：.-]\s*/, '');
+}
+
 // Builds the screen model from a pipeline result (pure: no saving / side effects)
 function buildReportFromResult(result) {
   const L = result.local;
@@ -4359,14 +4351,16 @@ function buildReportFromResult(result) {
     _result: result,
     crop: cropHi,
     code: L.code,
-    diseaseTitle: `${cropHi}: ${L.nameHi}`,
+    // KB names like "केला: सिगाटोका…" already carry the crop — don't print it twice
+    diseaseTitle: String(L.nameHi || '').startsWith(cropHi) ? L.nameHi : `${cropHi}: ${L.nameHi}`,
     scientificName: `${L.nameEn || ''} • ${sourceHi}`,
     confidence: `${pctConf}% AI Confidence`,
     confidencePct: pctConf,
-    step1: { title: s1.titleHi || '', action: s1.actionHi || '', dose: formatStepDose(s1.dose, currentAcreage), doseSpec: s1.dose || null },
-    step2: { title: s2.titleHi || '', action: s2.actionHi || '', dose: formatStepDose(s2.dose, currentAcreage), doseSpec: s2.dose || null },
+    // The badge above each card already says "चरण N" — drop it from the title
+    step1: { title: stripStepPrefix(s1.titleHi), action: s1.actionHi || '', dose: formatStepDose(s1.dose, currentAcreage), doseSpec: s1.dose || null },
+    step2: { title: stripStepPrefix(s2.titleHi), action: s2.actionHi || '', dose: formatStepDose(s2.dose, currentAcreage), doseSpec: s2.dose || null },
     step3: {
-      title: s3.titleHi || '',
+      title: stripStepPrefix(s3.titleHi),
       action: s3.actionHi || '',
       doseSpec: s3.dose || null,
       tag: s3.isRecommended
@@ -5155,35 +5149,31 @@ async function loadSprayWeatherAndCalendar() {
   await Promise.all([fetchSprayAdvisory(), refreshCropCalendarAndNpk()]);
 }
 
-async function fetchSprayAdvisory(presetOverride) {
-  const preset = presetOverride || WEATHER_SIM_PRESETS[currentWeatherSimIndex];
+async function fetchSprayAdvisory() {
   const ctx = typeof window.getFarmerContext === 'function'
     ? window.getFarmerContext()
-    : { state: 'Madhya Pradesh', hubDistrictEn: 'Ujjain', crop: 'SOYBEAN' };
-  try {
-    const url = `${API_BASE}/weather/spray-advisory?state=${encodeURIComponent(ctx.state)}&district=${encodeURIComponent(ctx.hubDistrictEn)}&crop=${encodeURIComponent(ctx.crop)}&windSpeedKmh=${preset.windKmh}&rainProbPct=${preset.rainProb}&tempC=${preset.tempC}&humidityPct=${preset.humidity}`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('Weather API error');
-    const data = await res.json();
-    lastSprayPayload = data;
-    renderSprayAdvisory(data);
-    updateJsonConsole(data);
-  } catch (err) {
-    renderSprayAdvisory({
-      sprayAdvisory: {
-        sprayScore: 92,
-        sprayStatus: 'OPTIMAL_SPRAY_WINDOW',
-        statusBadgeHi: 'छिड़काव के लिए उत्तम समय (Safe to Spray)',
-        reasonHi: `${ctx.stateLabelHi || ctx.state}: हवा की गति (${preset.windKmh} km/h < 12 km/h) और वर्षा संभावना कम है। पत्तियों के रंध्र खुले हैं, पर्णीय पोषण 95% अवशोषित होगा।`
-      },
-      hourlySpraySlots: [
-        { timeSlot: '06:30 - 09:30 AM', windKmh: 7, rainProbPct: 10, status: 'SAFE', labelHi: 'उत्तम (Ideal)' },
-        { timeSlot: '10:00 - 01:00 PM', windKmh: 12, rainProbPct: 15, status: 'CAUTION', labelHi: 'मध्यम समय' },
-        { timeSlot: '01:30 - 04:00 PM', windKmh: 19, rainProbPct: 35, status: 'AVOID', labelHi: 'वर्जित (तेज धूप)' },
-        { timeSlot: '04:30 - 06:30 PM', windKmh: 8, rainProbPct: 12, status: 'SAFE', labelHi: 'शाम स्प्रे उत्तम' }
-      ]
-    });
+    : { stateLabelHi: 'आपका क्षेत्र' };
+  // Real forecast only (Open-Meteo via weather-live.js) — no simulated weather
+  const w = window.KrishiWeather ? await window.KrishiWeather.refresh(false).catch(() => null) || window.KRISHI_LIVE_WEATHER : null;
+  if (!w) {
+    lastSprayPayload = null;
+    renderSprayAdvisory({ unavailable: true });
+    return;
   }
+  const verdict = window.KrishiWeather.sprayVerdict(w);
+  const isEn = currentLanguage === 'en';
+  const data = {
+    sprayAdvisory: {
+      sprayStatus: verdict.ok ? 'OPTIMAL_SPRAY_WINDOW' : 'AVOID_SPRAY',
+      statusBadgeHi: verdict.text,
+      reasonHi: isEn
+        ? `${w.place}: ${w.temp}°C, humidity ${w.humidity}%, wind ${w.wind} km/h, rain chance (6 h) ${w.rain6h ?? '—'}%.`
+        : `${w.place}: ${w.temp}°C, नमी ${w.humidity}%, हवा ${w.wind} km/h, बारिश की संभावना (6 घंटे) ${w.rain6h ?? '—'}%।`
+    },
+    hourlySpraySlots: window.KrishiWeather.spraySlots(w)
+  };
+  lastSprayPayload = data;
+  renderSprayAdvisory(data);
 }
 
 function renderSprayAdvisory(data) {
@@ -5192,31 +5182,37 @@ function renderSprayAdvisory(data) {
   const slotsGrid = document.getElementById('hourlySpraySlotsGrid');
   const homeBannerText = document.getElementById('homeSprayBannerText');
 
+  if (data.unavailable) {
+    if (pill) { pill.innerHTML = '<i class="fa-solid fa-cloud"></i> ' + (currentLanguage === 'en' ? 'Live weather unavailable' : 'लाइव मौसम अभी उपलब्ध नहीं'); pill.className = 'badge-72h'; }
+    if (reason) reason.innerText = currentLanguage === 'en' ? 'Check IMD / Meghdoot before spraying.' : 'स्प्रे से पहले मेघदूत / IMD पर मौसम देखें।';
+    if (slotsGrid) slotsGrid.innerHTML = '';
+    return;
+  }
   const adv = data.sprayAdvisory || data;
-  const score = adv.sprayScore ?? adv.spraySuitabilityScore ?? 92;
-  const statusHi = adv.statusBadgeHi || adv.sprayStatusHi || 'छिड़काव के लिए उत्तम समय';
+  const statusHi = adv.statusBadgeHi || adv.sprayStatusHi || '';
   const reasonHi = adv.reasonHi || adv.sprayReasonHi || '';
   const isOptimal = adv.sprayStatus === 'OPTIMAL_SPRAY_WINDOW' || adv.sprayStatus === 'IDEAL_SPRAY_WINDOW';
 
   if (pill) {
-    pill.innerHTML = `<i class="fa-solid fa-spray-can-sparkles"></i> ${statusHi} (Score: ${score}/100)`;
+    pill.innerHTML = `<i class="fa-solid fa-spray-can-sparkles"></i> ${statusHi}`;
     pill.className = isOptimal ? 'eco-badge-green' : 'badge-72h';
   }
   if (reason) {
     reason.innerText = reasonHi;
   }
   if (homeBannerText) {
-    homeBannerText.innerHTML = `आज का स्प्रे स्कोर: <strong>${score}/100</strong> • ${statusHi}`;
+    homeBannerText.innerHTML = statusHi;
   }
   const slots = data.hourlySpraySlots || data.hourlyForecast || [];
   if (slotsGrid && Array.isArray(slots)) {
     slotsGrid.innerHTML = slots.map(slot => {
       const isGood = slot.status === 'SAFE' || slot.sprayRecommended === true;
+      const isCaution = slot.status === 'CAUTION';
       const timeLbl = slot.timeSlot || slot.timeLabel;
       const rainPct = slot.rainProbPct ?? slot.rainProbPercent ?? 10;
       const tagHi = slot.labelHi || slot.statusLabelHi;
       return `
-        <div class="spray-slot-pill ${isGood ? 'good' : 'bad'}">
+        <div class="spray-slot-pill ${isGood ? 'good' : isCaution ? 'caution' : 'bad'}">
           <span class="slot-time">${timeLbl}</span>
           <span class="slot-meta">💨 ${slot.windKmh} km/h • 🌧️ ${rainPct}%</span>
           <span class="slot-tag">${tagHi}</span>
@@ -5226,13 +5222,7 @@ function renderSprayAdvisory(data) {
   }
 }
 
-function cycleSprayWeatherSimulation() {
-  currentWeatherSimIndex = (currentWeatherSimIndex + 1) % WEATHER_SIM_PRESETS.length;
-  const nextPreset = WEATHER_SIM_PRESETS[(currentWeatherSimIndex + 1) % WEATHER_SIM_PRESETS.length];
-  const btnTxt = document.getElementById('simWeatherBtnText');
-  if (btnTxt) btnTxt.innerText = nextPreset.labelHi;
-  fetchSprayAdvisory(WEATHER_SIM_PRESETS[currentWeatherSimIndex]);
-}
+function cycleSprayWeatherSimulation() { /* removed: weather is always real now */ }
 
 function onNpkAcreInput(val) {
   const slider = document.getElementById('npkAcreSlider');
@@ -5269,16 +5259,16 @@ async function refreshCropCalendarAndNpk() {
       acreage: acres,
       fertilizerCalculator: {
         commercialBagsRequired: [
-          { code: 'DAP_50KG', nameHi: 'डी.ए.पी. (DAP 18:46:0) - 50 kg बोरी', bags: dapBags, timingHi: 'बुवाई के समय (Basal Dose)' },
+          { code: 'DAP_50KG', nameHi: 'डी.ए.पी. (DAP 18-46-0) - 50 kg बोरी', bags: dapBags, timingHi: 'बुवाई के समय (Basal Dose)' },
           { code: 'UREA_45KG', nameHi: 'नीम लेपित यूरिया (46% N) - 45 kg बोरी', bags: ureaBags, timingHi: '2 बराबर किस्तों में (25 व 45 दिन पर)' },
-          { code: 'MOP_50KG', nameHi: 'म्यूरेट ऑफ पोटाश (MOP) - 50 kg बोरी', bags: mopBags, timingHi: 'बुवाई + फूल अवस्था में 00:00:50 स्प्रे' },
+          { code: 'MOP_50KG', nameHi: 'म्यूरेट ऑफ पोटाश (MOP) - 50 kg बोरी', bags: mopBags, timingHi: 'बुवाई + फूल अवस्था में 0-0-50 स्प्रे' },
           { code: 'ZINC_21', nameHi: 'जिंक सल्फेट 21% + ZSB जैव उर्वरक', totalKg: znKg, timingHi: `मृदा कार्ड (pH ${ctx.soil.ph}, Zn ${ctx.soil.zn}) सुधार` }
         ]
       },
       cropCalendarStages: [
         { dasRange: 'Day 0 (बुवाई व बीज उपचार)', status: 'COMPLETED', titleHi: '1. बीज उपचार एवं बेसल खाद', tasksHi: ['बीजामृत / ट्राइकोडर्मा विरिडी (5g/kg) से बीज उपचार करें।', `बुवाई में ${dapBags} बोरी DAP + ${mopBags} बोरी MOP दें।`] },
         { dasRange: 'Day 20 - 35 (सक्रिय अवस्था)', status: 'CURRENT_ACTIVE', titleHi: '2. वानस्पतिक वृद्धि एवं सूक्ष्म पोषक तत्व सुधार', tasksHi: [`${ctx.stateLabelHi} मृदा (Zn ${ctx.soil.zn} ppm) हेतु जिंक सल्फेट या चिलेटेड जिंक छिड़कें।`] },
-        { dasRange: 'Day 45 - 65 (फूल व दाना भराव)', status: 'UPCOMING', titleHi: '3. फूल एवं दाना वजन सुरक्षा', tasksHi: ['घुलनशील 00:52:34 (1 kg/एकड़) + नीमास्त्र सुरक्षा स्प्रे करें।'] }
+        { dasRange: 'Day 45 - 65 (फूल व दाना भराव)', status: 'UPCOMING', titleHi: '3. फूल एवं दाना वजन सुरक्षा', tasksHi: ['घुलनशील 0-52-34 (1 kg/एकड़) + नीमास्त्र सुरक्षा स्प्रे करें।'] }
       ]
     });
   }
@@ -5912,10 +5902,10 @@ const OFFLINE_STATE_CHALLENGES_MAP = {
     soil_water_challenge_hi: 'सघन धान-गेहूँ चक्र से मिट्टी में जिंक (0.51 ppm) व बोरॉन की कमी तथा पूर्वी उ.प्र./उत्तर बिहार में जलभराव व मार्च में अचानक गर्म पछुआ हवा (Terminal Heat) से गेहूँ सिकुड़ना।',
     pest_disease_challenge_hi: 'गन्ने में लाल सड़न (Red Rot), आलू में कोहरे से पछेती झुलसा (Late Blight) एवं धान में शीथ झुलसा व भूरा फुदका (BPH) का प्रकोप।',
     banned_pesticides_list: 'Monocrotophos (Vegetables), Endosulfan, Carbofuran 50% SP',
-    tech_solution_title_hi: 'गेहूँ हीट-शील्ड (00:52:34 स्प्रे) + आलू झुलसा पूर्व-चेतावनी + ट्राइकोडर्मा पेड़ी गन्ना प्रबंधन',
+    tech_solution_title_hi: 'गेहूँ हीट-शील्ड (0-52-34 स्प्रे) + आलू झुलसा पूर्व-चेतावनी + ट्राइकोडर्मा पेड़ी गन्ना प्रबंधन',
     tech_solution_steps_hi: [
-      '1. मार्च हीटवेव सुरक्षा: गेहूँ की दूधिया अवस्था में तापमान >33°C होते ही घुलनशील 00:52:34 (1 kg/एकड़) का शाम को छिड़काव — दाना सिकुड़ने से 18% बचाव।',
-      '2. आलू एवं धान सुरक्षा: कोहरे से पहले आलू पर ट्राइकोडर्मा/पोटेशियम फॉस्फोनेट सुरक्षा कवच तथा धान में BPH रोकने हेतु यूरिया की जगह 00:00:50 + नीमास्त्र प्रयोग।',
+      '1. मार्च हीटवेव सुरक्षा: गेहूँ की दूधिया अवस्था में तापमान >33°C होते ही घुलनशील 0-52-34 (1 kg/एकड़) का शाम को छिड़काव — दाना सिकुड़ने से 18% बचाव।',
+      '2. आलू एवं धान सुरक्षा: कोहरे से पहले आलू पर ट्राइकोडर्मा/पोटेशियम फॉस्फोनेट सुरक्षा कवच तथा धान में BPH रोकने हेतु यूरिया की जगह 0-0-50 + नीमास्त्र प्रयोग।',
       '3. गन्ना लाल सड़न निवारण: Co-0238 के स्थान पर CoLk-14201 / Co-0118 किस्म व ट्राइकोडर्मा समृद्ध गोबर खाद का प्रयोग।'
     ],
     chc_equipment_name_hi: 'लेजर लैंड लेवलर + जीरो-टिल सीड ड्रिल',
@@ -5975,9 +5965,9 @@ const OFFLINE_STATE_CHALLENGES_MAP = {
     soil_water_challenge_hi: 'वर्षा आधारित क्षेत्रों में 15-20 दिन मानसून खंड (Dry Spell) से कपास/सोयाबीन के फूल व पाते झड़ना।',
     pest_disease_challenge_hi: 'कपास में गुलाबी सुंडी (Pink Bollworm) व लाल पत्ती (Mg कमी) तथा केले में सिगाटोका धब्बा।',
     banned_pesticides_list: 'Monocrotophos, Unapproved Synthetic Pyrethroid Cocktails',
-    tech_solution_title_hi: 'सूखा-रोधी 13:00:45 पर्णीय कवच + गुलाबी सुंडी फेरोमोन/ट्राइकोग्रामा IPM',
+    tech_solution_title_hi: 'सूखा-रोधी 13-0-45 पर्णीय कवच + गुलाबी सुंडी फेरोमोन/ट्राइकोग्रामा IPM',
     tech_solution_steps_hi: [
-      '1. सूखा सुरक्षा: मानसून खंड में 13:00:45 (10g/L) स्प्रे व कोल्पा गुड़ाई से नमी संरक्षण।',
+      '1. सूखा सुरक्षा: मानसून खंड में 13-0-45 (10g/L) स्प्रे व कोल्पा गुड़ाई से नमी संरक्षण।',
       '2. कपास लाल पत्ती व सुंडी रोकथाम: MgSO4 (1%) स्प्रे + 8 फेरोमोन ट्रैप/एकड़।',
       '3. केला सिगाटोका नियंत्रण: निचली सूखी पत्तियां हटाकर बैसिलस सबटिलिस बायो-स्प्रे।'
     ],
@@ -7043,7 +7033,7 @@ function renderSearchHistoryScreen() {
           <i class="fa-solid fa-circle-check"></i> ${item.confidence || ''}
         </span>
         <button class="btn-view-rx-pill" onclick="viewPastDiagnosis('${item.id}')">
-          <i class="fa-solid fa-clipboard-prescription"></i> ${t('viewRxBtn', 'पर्चा व किट देखें')}
+          <i class="fa-solid fa-file-prescription"></i> ${t('viewRxBtn', 'पर्चा व किट देखें')}
         </button>
       </div>
     </div>

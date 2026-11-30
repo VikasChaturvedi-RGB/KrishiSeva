@@ -1346,6 +1346,8 @@ window.translateVisibleDynamicCards = async function() {
 // ============================================================================
 window.speakInFarmerLanguage = function(text, overrideLang) {
   if (!text) return;
+  // Speak in the farmer's language: translate Hindi source text via the language pack
+  if (window.KrishiI18n && (!overrideLang || overrideLang === window.KrishiI18n.lang)) text = window.KrishiI18n.t(String(text));
   const lang = overrideLang || window.currentLanguage || 'hi';
   const meta = window.KRISHI_SUPPORTED_LANGUAGES.find(x => x.code === lang) || window.KRISHI_SUPPORTED_LANGUAGES[0];
 

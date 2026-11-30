@@ -82,8 +82,8 @@ const DIY_BIO_REMEDIES = [
 const INPUT_PURITY_TESTS = [
   {
     id: 'test-dap',
-    inputNameHi: 'डी.ए.पी. (DAP 18:46:0) असली-नकली परीक्षण',
-    inputNameEn: 'DAP (18:46:0) 2-Minute Home Purity Test',
+    inputNameHi: 'डी.ए.पी. (DAP 18-46-0) असली-नकली परीक्षण',
+    inputNameEn: 'DAP (18-46-0) 2-Minute Home Purity Test',
     govtMrp: '₹1,350 प्रति 50 kg बोरी (अधिकतम सरकारी मूल्य)',
     govtMrpEn: 'Govt Statutory MRP: ₹1,350 per 50 kg bag',
     fraudRiskHi: 'नकली डीएपी में केवल मिट्टी/जिप्सम के दाने बनाकर काला रंग चढ़ाया जाता है।',
@@ -134,12 +134,12 @@ const CLIMATE_SHOCK_GUIDES = [
     titleEn: 'Sudden Heavy Rain & Field Waterlogging — First 24h Rescue',
     stepsHi: [
       'खेत के निचले कोने में तुरंत जल-निकासी नाली खोलें — सोयाबीन/दलहन की जड़ें 48 घंटे से ज्यादा पानी रुकने पर गलने लगती हैं।',
-      'पानी निकलने के बाद पीलापन दिखे तो यूरिया बिल्कुल न फेंकें; इसके बजाय 100 ग्राम 19:19:19 (NPK घुलनशील) प्रति 15L पंप पत्तियों पर स्प्रे करें ताकि पत्तियों से तुरंत भोजन मिले।',
+      'पानी निकलने के बाद पीलापन दिखे तो यूरिया बिल्कुल न फेंकें; इसके बजाय 100 ग्राम 19-19-19 (NPK घुलनशील) प्रति 15L पंप पत्तियों पर स्प्रे करें ताकि पत्तियों से तुरंत भोजन मिले।',
       'जड़ गलन रोकने हेतु नमी कम होते ही ट्राइकोडर्मा समृद्ध गोबर खाद मेड़/कतार में भुरकाव करें व फसल क्षति होने पर 72 घंटे के भीतर 14447 पर PMFBY सूचना दें।'
     ],
     stepsEn: [
       'Open drainage trenches at the lowest field corner immediately — pulse/soybean roots suffocate after 48h standing water.',
-      'Avoid broadcasting soil Urea on waterlogged roots; instead apply foliar NPK 19:19:19 @ 75–100g per 15L pump once foliage dries.',
+      'Avoid broadcasting soil Urea on waterlogged roots; instead apply foliar NPK 19-19-19 @ 75–100g per 15L pump once foliage dries.',
       'Apply Trichoderma-enriched FYM against root rot and log PMFBY intimation on 14447 within 72 hours if inundation persists.'
     ]
   },
@@ -150,11 +150,11 @@ const CLIMATE_SHOCK_GUIDES = [
     titleEn: 'Terminal Heatwave (>35°C) Grain Shriveling Protection',
     stepsHi: [
       'गेहूं/चना में दूधिया अवस्था पर तापमान अचानक 34°C पार करे तो शाम के समय (हवा शांत होने पर) हल्की सिंचाई करें — तेज हवा में दिन में पानी न लगाएं वरना फसल गिर सकती है।',
-      'पोटेशियम और फॉस्फोरस रक्षक स्प्रे: 00:52:34 (मोनो पोटेशियम फॉस्फेट) 150 ग्राम प्रति 15 लीटर पंप सुबह-शाम छिड़कें — यह दाने का वजन 12–15% घटने से बचाता है।'
+      'पोटेशियम और फॉस्फोरस रक्षक स्प्रे: 0-52-34 (मोनो पोटेशियम फॉस्फेट) 150 ग्राम प्रति 15 लीटर पंप सुबह-शाम छिड़कें — यह दाने का वजन 12–15% घटने से बचाता है।'
     ],
     stepsEn: [
       'Apply light evening irrigation only when wind speed is calm (<8 km/h) to cool canopy microclimate by 2–3°C without lodging.',
-      'Foliar spray Mono Potassium Phosphate (00:52:34) @ 150g per 15L knapsack pump to maintain grain turgor and test weight.'
+      'Foliar spray Mono Potassium Phosphate (0-52-34) @ 150g per 15L knapsack pump to maintain grain turgor and test weight.'
     ]
   },
   {
@@ -178,11 +178,11 @@ const CLIMATE_SHOCK_GUIDES = [
     titleEn: 'Mid-Monsoon 15–20 Day Dry Spell — Stop Flower & Pod Drop',
     stepsHi: [
       'कतारों के बीच कोल्पा/डोरा (हल्की गुड़ाई) चलाएं — इससे मिट्टी की दरारें बंद होती हैं और नीचे की नमी भाप बनकर नहीं उड़ती (Dust Mulching)।',
-      'पोटेशियम नाइट्रेट (13:00:45) 150 ग्राम प्रति 15 लीटर पंप का स्प्रे पत्तियों के रंध्र नियंत्रित कर सूखा सहने की क्षमता 10 दिन बढ़ा देता है।'
+      'पोटेशियम नाइट्रेट (13-0-45) 150 ग्राम प्रति 15 लीटर पंप का स्प्रे पत्तियों के रंध्र नियंत्रित कर सूखा सहने की क्षमता 10 दिन बढ़ा देता है।'
     ],
     stepsEn: [
       'Run shallow inter-row hoeing (Dora/Kolpa) to seal soil cracks and create a dust mulch that locks subsoil moisture.',
-      'Spray Potassium Nitrate (13:00:45) @ 150g per 15L pump to regulate stomatal water loss and prevent flower shedding.'
+      'Spray Potassium Nitrate (13-0-45) @ 150g per 15L pump to regulate stomatal water loss and prevent flower shedding.'
     ]
   }
 ];

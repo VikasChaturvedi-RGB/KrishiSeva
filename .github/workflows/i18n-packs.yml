@@ -1,0 +1,73 @@
+name: Translate app text (22-language packs)
+
+# Whenever app text or the crop/soil datasets change on main, translate ONLY the
+# new/changed Hindi strings into all language packs (web_simulator/i18n/*.json),
+# commit them, and redeploy. Needs secrets.GEMINI_API_KEY (free, Google AI Studio).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web_simulator/**.js'
+      - 'web_simulator/**.html'
+      - 'backend/src/data/crop-variety-almanac.json'
+      - 'backend/src/data/soil-zone-atlas.json'
+      - '!web_simulator/i18n/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: i18n-packs
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Gemini key
+        id: key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "### Translation skipped — add a \`GEMINI_API_KEY\` secret to keep all 22 languages complete." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.ok == 'true'
+        with:
+          node-version: '22'
+
+      - name: Extract strings & translate what's missing
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_TRANSLATE_MODEL }}
+        run: |
+          node scripts/i18n/extract_strings.mjs
+          node scripts/i18n/translate_packs.mjs --max-calls=400 | tail -25 >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit packs & redeploy
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "krishi-i18n-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm run build
+          git add scripts/i18n/source-strings.json web_simulator/i18n web_app/i18n public/i18n android_app/app/src/main/assets/pwa/i18n
+          if git diff --cached --quiet; then echo "No translation changes."; exit 0; fi
+          git commit -m "i18n: update language packs"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy-firebase-hosting.yml --ref main || echo "::warning::deploy not dispatched"

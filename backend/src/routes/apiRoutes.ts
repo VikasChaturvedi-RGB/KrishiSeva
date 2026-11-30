@@ -946,7 +946,7 @@ router.get('/guidance/self-reliant', (_req: Request, res: Response) => {
     ],
     statutoryMrpReference: [
       { input: 'Neem-Coated Urea (45 kg bag)', maxRetailPriceInr: 266.5 },
-      { input: 'DAP 18:46:0 (50 kg bag)', maxRetailPriceInr: 1350 }
+      { input: 'DAP 18-46-0 (50 kg bag)', maxRetailPriceInr: 1350 }
     ]
   });
 });

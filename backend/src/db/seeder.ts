@@ -1016,7 +1016,7 @@ export class DatabaseSeeder {
         affected_farms_count: 38,
         distance_km: 4.2,
         preventive_step_en: 'Step 1 Cuticle Shield: Spray Potassium Silicate 2ml/L + SOP 5g/L immediately; install 10 Yellow Sticky Traps/acre.',
-        preventive_step_hi: 'सुरक्षा कवच (चरण 1): पोटेशियम सिलिकेट 2 मिली/लीटर + घुलनशील पोटाश (00:00:50) 5 ग्राम/लीटर छिड़कें और 10 पीले चिपचिपे ट्रैप लगाएं।',
+        preventive_step_hi: 'सुरक्षा कवच (चरण 1): पोटेशियम सिलिकेट 2 मिली/लीटर + घुलनशील पोटाश (0-0-50) 5 ग्राम/लीटर छिड़कें और 10 पीले चिपचिपे ट्रैप लगाएं।',
         reported_by: 'KVK Ujjain Plant Protection Unit',
         verified_by_kvk: 1
       },
@@ -1052,7 +1052,7 @@ export class DatabaseSeeder {
         affected_farms_count: 29,
         distance_km: 5.4,
         preventive_step_en: 'Drain standing water for 3 days, part crop alleys every 2m, and spray Neem extract (1500 ppm @ 3ml/L) + SOP 5g/L; stop top-dressing Urea.',
-        preventive_step_hi: 'खेत से 3 दिन पानी निकालें, यूरिया तुरंत रोकें तथा तने के निचले भाग पर नीमास्त्र / नीम तेल (3 मिली/लीटर) + पोटाश 00:00:50 (5 ग्राम/लीटर) छिड़कें।',
+        preventive_step_hi: 'खेत से 3 दिन पानी निकालें, यूरिया तुरंत रोकें तथा तने के निचले भाग पर नीमास्त्र / नीम तेल (3 मिली/लीटर) + पोटाश 0-0-50 (5 ग्राम/लीटर) छिड़कें।',
         reported_by: 'ICAR-IIPR Kanpur & BHU KVK Extension Cell',
         verified_by_kvk: 1
       },
@@ -1284,15 +1284,15 @@ export class DatabaseSeeder {
         pest_disease_challenge_en: 'Bt Cotton Pink Bollworm resistance after 60 DAS and Jalgaon Banana Sigatoka leaf spot.',
         market_policy_challenge_hi: 'प्याज व टमाटर में अचानक आवक बढ़ने से मंडी भाव में भारी उतार-चढ़ाव।',
         banned_pesticides_list: 'Monocrotophos, Acephate, Diafenthiuron (Restricted Tank-Mix after Yavatmal Safety Norms)',
-        tech_solution_title_hi: 'सूखा-रोधी पोटाश नाइट्रेट (13:00:45) + सिलिकेट कवच + फेरोमोन ETL ट्रैप रडार',
-        tech_solution_title_en: 'Dry-Spell Osmoprotectant (13:00:45 + Silicate) + Pink Bollworm Pheromone ETL Radar',
+        tech_solution_title_hi: 'सूखा-रोधी पोटाश नाइट्रेट (13-0-45) + सिलिकेट कवच + फेरोमोन ETL ट्रैप रडार',
+        tech_solution_title_en: 'Dry-Spell Osmoprotectant (13-0-45 + Silicate) + Pink Bollworm Pheromone ETL Radar',
         tech_solution_steps_hi: [
-          '1. सूखा-तनाव अलर्ट: 10+ दिन बारिश रुकने पर पोटेशियम नाइट्रेट (13:00:45 @ 10g/L) + काओलिन/सिलिकेट का पर्णीय स्प्रे, जो पत्तियों से नमी उड़ना 40% कम करता है।',
+          '1. सूखा-तनाव अलर्ट: 10+ दिन बारिश रुकने पर पोटेशियम नाइट्रेट (13-0-45 @ 10g/L) + काओलिन/सिलिकेट का पर्णीय स्प्रे, जो पत्तियों से नमी उड़ना 40% कम करता है।',
           '2. गुलाबी सुंडी रडार: गोसीप्लुर फेरोमोन ट्रैप में >8 पतंगे दिखते ही नीम अज़ादिराच्टिन 10000 ppm + मेटिंग डिसरप्शन पेस्ट प्रोब।',
           '3. महा-डीबीटी (MahaDBT) एवं पोकरा (PoCRA) फार्म पॉन्ड (शेततळे) व ड्रिप सब्सिडी लिंकेज।'
         ],
         tech_solution_steps_en: [
-          '1. Dry-Spell Osmoprotectant: Foliar KNO3 (13:00:45 @ 10g/L) + Potassium Silicate reduces transpiration loss by 40%.',
+          '1. Dry-Spell Osmoprotectant: Foliar KNO3 (13-0-45 @ 10g/L) + Potassium Silicate reduces transpiration loss by 40%.',
           '2. Gossyplure Pheromone Trap ETL Counter (>8 moths/trap) triggering Neem 10000 ppm + PBW mating disruption.',
           '3. MahaDBT / PoCRA farm pond lining and micro-irrigation subsidy integration.'
         ],
@@ -1315,15 +1315,15 @@ export class DatabaseSeeder {
         pest_disease_challenge_en: 'Widespread Sugarcane Red Rot in Co-0238 variety and Khaira Zinc deficiency in transplanted paddy.',
         market_policy_challenge_hi: 'छोटे किसानों द्वारा नमी व भंडारण अभाव में गाँव के व्यापारियों को MSP से ₹300 कम पर धान/मक्का की मजबूरी में बिक्री।',
         banned_pesticides_list: 'Carbofuran 50% SP, Phorate, Triazophos (Restricted in Basmati Belt)',
-        tech_solution_title_hi: 'गेहूँ टर्मिनल हीट-शील्ड (00:52:34) अलर्ट + गन्ना ट्राइकोडर्मा सेट-उपचार + सोलर पंप',
-        tech_solution_title_en: 'Wheat Terminal Heat-Shield (00:52:34) + Sugarcane Red-Rot Bio-Protocol + Solar Pump',
+        tech_solution_title_hi: 'गेहूँ टर्मिनल हीट-शील्ड (0-52-34) अलर्ट + गन्ना ट्राइकोडर्मा सेट-उपचार + सोलर पंप',
+        tech_solution_title_en: 'Wheat Terminal Heat-Shield (0-52-34) + Sugarcane Red-Rot Bio-Protocol + Solar Pump',
         tech_solution_steps_hi: [
-          '1. हीट-वेव सुरक्षा कवच: मार्च में तापमान >32°C होने से 48 घंटे पहले 00:52:34 (10g/L) + सैलिसिलिक एसिड का स्प्रे कर गेहूँ के दाने का वजन बचाना।',
+          '1. हीट-वेव सुरक्षा कवच: मार्च में तापमान >32°C होने से 48 घंटे पहले 0-52-34 (10g/L) + सैलिसिलिक एसिड का स्प्रे कर गेहूँ के दाने का वजन बचाना।',
           '2. गन्ना लाल सड़न रोकथाम: ट्राइकोडर्मा हरजियानम (10g/L) से गन्ना टुकड़ों (Setts) का उपचार एवं नई रोग-रोधी किस्म (Co-0118 / CoLk-14201) चयन।',
           '3. पीएम-कुसुम 60% सब्सिडी सोलर पंप व साझा किसान ड्रोन बुकिंग से सिंचाई व छिड़काव खर्च में 70% बचत।'
         ],
         tech_solution_steps_en: [
-          '1. Terminal Heat-Shield: Spray 00:52:34 (10g/L) + Salicylic Acid 48h before March heat spikes to protect wheat grain weight.',
+          '1. Terminal Heat-Shield: Spray 0-52-34 (10g/L) + Salicylic Acid 48h before March heat spikes to protect wheat grain weight.',
           '2. Sugarcane Red-Rot Bio-Sett treatment with Trichoderma harzianum + varietal transition to Co-0118 / CoLk-14201.',
           '3. PM-KUSUM 60% subsidized solar irrigation and shared village Kisan Drone spraying.'
         ],
@@ -1350,12 +1350,12 @@ export class DatabaseSeeder {
         tech_solution_title_en: 'Black Thrips Bio-Rational IPM Stack + Saline Borewell Drip Fertigation Neutralizer',
         tech_solution_steps_hi: [
           '1. ब्लैक थ्रिप्स बायो-स्टैक: प्रति एकड़ 25 नीले + पीले चिपचिपे ट्रैप + ब्यूवेरिया बेसियाना व लेकेनिसिलियम लेकानी (5g/L) + पोटेशियम सिलिकेट कवच।',
-          '2. खारा पानी सुधार: क्लोराइड-युक्त MOP पोटाश बंद कर सल्फेट ऑफ पोटाश (00:00:50) व जिप्सम बेड उपचार से जड़ों की सुरक्षा।',
+          '2. खारा पानी सुधार: क्लोराइड-युक्त MOP पोटाश बंद कर सल्फेट ऑफ पोटाश (0-0-50) व जिप्सम बेड उपचार से जड़ों की सुरक्षा।',
           '3. ई-नाम (e-NAM) गुंटूर/कोलार लाइव ग्रेडिंग व कोल्ड-रूम क्रेट स्लॉट बुकिंग।'
         ],
         tech_solution_steps_en: [
           '1. Black Thrips Bio-Stack: 25 Blue + Yellow Sticky Traps/acre + Beauveria bassiana & Lecanicillium lecanii + Potassium Silicate.',
-          '2. Saline Water Fix: Replace chloride MOP with Sulfate of Potash (00:00:50) and Gypsum root-zone conditioning.',
+          '2. Saline Water Fix: Replace chloride MOP with Sulfate of Potash (0-0-50) and Gypsum root-zone conditioning.',
           '3. Guntur/Kolar e-NAM export grading and solar cold-room crate booking.'
         ],
         chc_equipment_name_hi: 'ब्लैक थ्रिप्स बायो-IPM किट + किसान ड्रोन माइक्रो-स्प्रे',

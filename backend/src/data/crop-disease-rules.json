@@ -208,7 +208,7 @@
           "priorityRank": 1,
           "titleHi": "चरण 1: रोग प्रतिरोधक पोषण (Nutritional Immunity)",
           "titleEn": "Step 1: Nutritional Immunity & Cuticle Hardening",
-          "actionHi": "पोटेशियम सिलिकेट (2 मिली/लीटर) + घुलनशील पोटाश (00:00:50) 1 किग्रा प्रति एकड़ छिड़कें जिससे पत्ती की कोशिका दीवारें मजबूत हों और कवक प्रवेश न कर सके।",
+          "actionHi": "पोटेशियम सिलिकेट (2 मिली/लीटर) + घुलनशील पोटाश (0-0-50) 1 किग्रा प्रति एकड़ छिड़कें जिससे पत्ती की कोशिका दीवारें मजबूत हों और कवक प्रवेश न कर सके।",
           "actionEn": "Spray Potassium Silicate @ 2ml/L + SOP (0-0-50) @ 1kg/acre to thicken leaf cuticle against fungal penetration.",
           "dosage": {
             "perLitreDilution": "2.0 ml / Litre",
@@ -287,7 +287,7 @@
           "priorityRank": 1,
           "titleHi": "चरण 1: सिलिकॉन व पोटाश पोषण (नाइट्रोजन यूरिया तुरंत रोकें)",
           "titleEn": "Step 1: Silicon + Potash Fortification (Stop Excess Nitrogen)",
-          "actionHi": "अतिरिक्त यूरिया तुरंत बंद करें। ऑर्थो-सिलिकिक एसिड 2 मिली/लीटर + 00:00:50 पोटाश 5 ग्राम/लीटर का छिड़काव करें।",
+          "actionHi": "अतिरिक्त यूरिया तुरंत बंद करें। ऑर्थो-सिलिकिक एसिड 2 मिली/लीटर + 0-0-50 पोटाश 5 ग्राम/लीटर का छिड़काव करें।",
           "actionEn": "Immediately suspend urea top-dressing. Spray Ortho-Silicic Acid @ 2ml/L + SOP (0-0-50) @ 5g/L.",
           "dosage": {
             "perLitreDilution": "2.0 ml / Litre",
@@ -366,7 +366,7 @@
           "priorityRank": 1,
           "titleHi": "चरण 1: टिंडों की सुरक्षा हेतु पोटाश व बोरॉन पोषण",
           "titleEn": "Step 1: Potash & Boron for Boll Wall Hardening",
-          "actionHi": "पोटेशियम नाइट्रेट (13:00:45) 5 ग्राम + बोरॉन 20% 1 ग्राम प्रति लीटर पानी का छिड़काव करें जिससे टिंडे की बाहरी त्वचा सख्त हो सके।",
+          "actionHi": "पोटेशियम नाइट्रेट (13-0-45) 5 ग्राम + बोरॉन 20% 1 ग्राम प्रति लीटर पानी का छिड़काव करें जिससे टिंडे की बाहरी त्वचा सख्त हो सके।",
           "actionEn": "Spray Potassium Nitrate (13-0-45) @ 5g + Solubor Boron 20% @ 1g/L water to strengthen boll carpel walls.",
           "dosage": {
             "perLitreDilution": "6.0 g / Litre",
@@ -445,7 +445,7 @@
           "priorityRank": 1,
           "titleHi": "चरण 1: सिलिकॉन, पोटाश व जिंक पर्णीय पोषण (Immunity Fortification)",
           "titleEn": "Step 1: Silicon + Potash + Zinc Fortification",
-          "actionHi": "पोटेशियम सिलिकेट (2 मिली/लीटर) + 00:00:50 घुलनशील पोटाश (5 ग्राम/लीटर) + चिलेटेड जिंक (1 ग्राम/लीटर) का 200 लीटर पानी में मिलाकर केले की दोनों सतहों पर छिड़काव करें।",
+          "actionHi": "पोटेशियम सिलिकेट (2 मिली/लीटर) + 0-0-50 घुलनशील पोटाश (5 ग्राम/लीटर) + चिलेटेड जिंक (1 ग्राम/लीटर) का 200 लीटर पानी में मिलाकर केले की दोनों सतहों पर छिड़काव करें।",
           "actionEn": "Foliar spray of Potassium Silicate @ 2ml/L + SOP (0-0-50) @ 5g/L + Chelated Zinc @ 1g/L in 200L water per acre to harden banana cuticle.",
           "dosage": {
             "perLitreDilution": "2.0 ml / Litre",
@@ -522,10 +522,10 @@
         "step1NutrientFoliarCorrection": {
           "isRecommended": true,
           "priorityRank": 1,
-          "titleHi": "चरण 1: सल्फेट ऑफ पोटाश (SOP 00:00:50) पर्णीय छिड़काव",
+          "titleHi": "चरण 1: सल्फेट ऑफ पोटाश (SOP 0-0-50) पर्णीय छिड़काव",
           "titleEn": "Step 1: Foliar Sulfate of Potash (0-0-50)",
-          "actionHi": "घुलनशील पोटाश (00:00:50) 1 किग्रा + 1 किग्रा यूरिया को 200 लीटर पानी में मिलाकर प्रति एकड़ छिड़कें। 12-15 दिन बाद दोबारा दोहराएं।",
-          "actionEn": "Foliar spray of Sulfate of Potash (SOP 00:00:50) @ 1kg + Urea 1kg in 200L water per acre. Repeat after 12-15 days.",
+          "actionHi": "घुलनशील पोटाश (0-0-50) 1 किग्रा + 1 किग्रा यूरिया को 200 लीटर पानी में मिलाकर प्रति एकड़ छिड़कें। 12-15 दिन बाद दोबारा दोहराएं।",
+          "actionEn": "Foliar spray of Sulfate of Potash (SOP 0-0-50) @ 1kg + Urea 1kg in 200L water per acre. Repeat after 12-15 days.",
           "dosage": {
             "perLitreDilution": "5.0 g / Litre",
             "perAcreDose": "1.0 kg in 200 L water",
