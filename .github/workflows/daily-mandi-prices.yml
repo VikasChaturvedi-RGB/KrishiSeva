@@ -9,6 +9,12 @@ on:
     - cron: '30 5 * * *'
     - cron: '30 12 * * *'
   workflow_dispatch:
+  # Also runs when this file changes on main (lets a push start a test run)
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-mandi-prices.yml'
+      - 'scripts/refresh_mandi_prices.mjs'
 
 permissions:
   contents: write   # commit the day's price files
