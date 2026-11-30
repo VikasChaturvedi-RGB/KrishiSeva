@@ -2471,19 +2471,14 @@ function initPWA() {
     });
   }
 
-  // Show install/APK banner in web browsers; hide when already inside standalone PWA or native Android APK
-  const initialInstallCard = document.getElementById('inAppPwaPrompt');
-  if (initialInstallCard) {
-    const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
-    initialInstallCard.style.display = (isStandalone || window.AndroidBridge) ? 'none' : 'flex';
-  }
+  // Install/APK strip: Home screen only, never inside the installed app, gone once dismissed
+  updateInstallStripVisibility();
 
   // Handle PWA 'beforeinstallprompt' Event
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    const inAppPrompt = document.getElementById('inAppPwaPrompt');
-    if (inAppPrompt && !window.AndroidBridge) inAppPrompt.style.display = 'flex';
+    updateInstallStripVisibility();
   });
 
   window.addEventListener('appinstalled', () => {
@@ -2502,6 +2497,79 @@ function initPWA() {
   window.addEventListener('offline', () => {
     handleNetworkChange(false);
   });
+}
+
+// ---------------------------------------------------------------------------
+// One-row header: each screen's in-page sub-header (Home pill + title + one
+// action) is folded into the sticky top header so content starts higher.
+//   • title   → header title
+//   • "speak…" action → header Listen button reads that screen's own summary
+//   • any other action (help / retake / related screen) → one header icon
+// The sub-header row itself is hidden. Home stays in the bottom navigation.
+// ---------------------------------------------------------------------------
+let headerViewListenEl = null;
+
+function syncHeaderForView(viewId) {
+  const view = viewId ? document.getElementById(viewId) : document.querySelector('.screen-view.active');
+  const titleEl = document.getElementById('screenTitle');
+  const slot = document.getElementById('hdrViewAction');
+  if (!view || !titleEl) return;
+  if (!titleEl.dataset.appName) titleEl.dataset.appName = titleEl.innerText;
+  const appName = (typeof gp === 'function' && gp('appName')) || titleEl.dataset.appName;
+
+  // Sub-headers inside the visible part of the view (auth screen has two boxes)
+  const sub = [...view.querySelectorAll('.view-sub-header')].find((el) => el.offsetParent !== null || !el.closest('.hidden'));
+  headerViewListenEl = null;
+  if (slot) { slot.innerHTML = ''; slot.classList.add('hidden'); }
+
+  if (!sub || view.id === 'viewHome') {
+    titleEl.innerText = appName;
+    return;
+  }
+  sub.classList.add('merged-into-header');
+  const t = sub.querySelector('.sub-header-title');
+  titleEl.innerText = (t && t.innerText.trim()) || appName;
+  titleEl.title = titleEl.innerText;
+
+  sub.querySelectorAll('button').forEach((btn) => {
+    if (btn.classList.contains('btn-back-pill')) return;
+    const onclick = btn.getAttribute('onclick') || '';
+    if (/speak|readCurrentScreenAloud/i.test(onclick)) { headerViewListenEl = btn; return; }
+    if (!slot) return;
+    const icon = btn.querySelector('i');
+    const label = (btn.getAttribute('title') || btn.innerText || '').trim();
+    const proxy = document.createElement('button');
+    proxy.type = 'button';
+    proxy.className = 'hdr-icon-btn';
+    proxy.title = label;
+    proxy.setAttribute('aria-label', label);
+    proxy.innerHTML = icon ? icon.outerHTML : '<i class="fa-solid fa-ellipsis"></i>';
+    proxy.addEventListener('click', () => btn.click());
+    slot.appendChild(proxy);
+    slot.classList.remove('hidden');
+  });
+}
+
+function headerListen() {
+  if (headerViewListenEl) headerViewListenEl.click();
+  else if (typeof window.readCurrentScreenAloud === 'function') window.readCurrentScreenAloud();
+}
+
+const INSTALL_STRIP_DISMISSED_KEY = 'mridak_install_strip_dismissed_v1';
+
+function updateInstallStripVisibility(viewId) {
+  const strip = document.getElementById('inAppPwaPrompt');
+  if (!strip) return;
+  const active = viewId || (document.querySelector('.screen-view.active') || {}).id || 'viewHome';
+  const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(INSTALL_STRIP_DISMISSED_KEY) === '1'; } catch (e) {}
+  strip.style.display = (!isStandalone && !window.AndroidBridge && !dismissed && active === 'viewHome') ? 'flex' : 'none';
+}
+
+function dismissInstallStrip() {
+  try { localStorage.setItem(INSTALL_STRIP_DISMISSED_KEY, '1'); } catch (e) {}
+  updateInstallStripVisibility();
 }
 
 function triggerPwaInstallPrompt() {
@@ -2733,6 +2801,7 @@ function switchView(viewId, pushHistory = true) {
   if (pushHistory && (viewHistory.length === 0 || viewHistory[viewHistory.length - 1] !== viewId)) {
     viewHistory.push(viewId);
   }
+  updateInstallStripVisibility(viewId);
 
   // Camera stream lifecycle management
   if (viewId === 'viewCamera') {
@@ -2755,6 +2824,8 @@ function switchView(viewId, pushHistory = true) {
       document.body.scrollTop = 0;
     } catch (e) {}
   }
+
+  syncHeaderForView(viewId);
 
   // Update top header Back & Home icons
   const phoneBackBtn = document.getElementById('phoneBackBtn');
@@ -3075,6 +3146,7 @@ function applyLanguageStrings(langCode) {
   // Header & App Brand
   setText('phoneCurrentLangText', (langMeta && langMeta.native) || l.langName);
   setText('screenTitle', l.appName);
+  syncHeaderForView();
   setText('offlineBannerText', l.offlineBanner);
   setText('langSheetTitle', l.langModalTitle);
   setText('pwaCardTitle', l.pwaCardTitle);
@@ -3273,6 +3345,7 @@ function applyLanguageStrings(langCode) {
   // Final Zero-Selling B2C 22-Language Overrides (applied last so legacy commercial labels never win)
   if (typeof gp === 'function') {
     setText('screenTitle', gp('appName'));
+    syncHeaderForView();
     setText('zeroSellPledgeText', gp('zeroSellPledge'));
     setText('headerListenBtnText', gp('listenBtn'));
     setText('floatingVoiceLabel', gp('speakAskBtn'));

@@ -75,38 +75,24 @@
             </button>
             <span id="screenTitle" class="phone-title">मृदक (Mridak)</span>
           </div>
-          <div class="header-right">
-            <!-- In-Phone Language Selector Pill -->
-            <button class="phone-lang-chip" id="phoneLangBtn" onclick="togglePhoneLangModal()" title="भाषा बदलें / Change Language">
-              <i class="fa-solid fa-globe"></i>
-              <span id="phoneCurrentLangText">हिन्दी</span>
-              <i class="fa-solid fa-chevron-down text-xs"></i>
+            <div class="header-right">
+            <!-- Compact 1-tap accessibility controls (were a separate row) -->
+            <span id="hdrViewAction" class="hdr-view-action hidden"></span>
+            <button type="button" class="hdr-icon-btn" onclick="headerListen()" title="पूरा पन्ना सुनें / Listen" aria-label="पूरा पन्ना सुनें / Listen">
+              <i class="fa-solid fa-volume-high"></i><span id="headerListenBtnText" class="sr-only">सुनें</span>
             </button>
-            <span id="phoneNetworkStatus" class="network-badge online" onclick="toggleNetworkSimulation()" title="Click to toggle Online/Offline"><i class="fa-solid fa-signal"></i> 4G</span>
-          </div>
-        </header>
-
-        <!-- Non-Commercial Trust Pledge & 1-Tap Accessibility Bar (Audio, Font Zoom, Land Unit) -->
-        <div class="farmer-trust-access-bar" id="farmerTrustAccessBar">
-          <div class="zero-sell-pill">
-            <i class="fa-solid fa-hand-holding-heart"></i>
-            <span id="zeroSellPledgeText">100% निःशुल्क किसान मार्गदर्शक • कोई बिक्री नहीं</span>
-          </div>
-          <div class="access-quick-pills">
-            <button type="button" class="acc-pill-btn" onclick="window.readCurrentScreenAloud()" title="पूरा पन्ना सुनें / Listen">
-              <i class="fa-solid fa-volume-high"></i> <span id="headerListenBtnText">सुनें</span>
-            </button>
-            <button type="button" class="acc-pill-btn" onclick="window.cycleFontScale()" title="अक्षर बड़ा करें / Font Zoom">
+            <button type="button" class="hdr-icon-btn" onclick="window.cycleFontScale()" title="अक्षर बड़ा करें / Font Zoom" aria-label="अक्षर बड़ा करें / Font Zoom">
               <strong id="fontScaleBtnLabel">अ+</strong>
             </button>
-            <button type="button" class="acc-pill-btn" onclick="window.cycleLandUnit()" title="जमीन माप इकाई (एकड़/बीघा/हेक्टेयर)">
-              <i class="fa-solid fa-ruler-combined"></i> <span id="landUnitBtnLabel">एकड़</span>
+            <button type="button" class="hdr-icon-btn hdr-unit-btn" onclick="window.cycleLandUnit()" title="जमीन माप इकाई (एकड़/बीघा/हेक्टेयर)" aria-label="जमीन माप इकाई बदलें">
+              <span id="landUnitBtnLabel">एकड़</span>
             </button>
-            <a href="/download" class="acc-pill-btn" style="text-decoration:none; background:#dcfce7; color:#14532d; font-weight:700;" title="Android APK डाउनलोड करें">
-              <i class="fa-brands fa-android"></i> <span>APK</span>
-            </a>
+            <button class="phone-lang-chip" id="phoneLangBtn" onclick="togglePhoneLangModal()" title="भाषा बदलें / Change Language" aria-label="भाषा बदलें / Change Language">
+              <i class="fa-solid fa-globe"></i>
+              <span id="phoneCurrentLangText">हिन्दी</span>
+            </button>
           </div>
-        </div>
+        </header>
 
         <!-- Offline Mode Alert Bar in Phone Frame -->
         <div id="offlineNoticeBanner" class="offline-notice-bar hidden">
@@ -176,21 +162,11 @@
           
           <!-- In-App PWA Install Banner -->
           <div id="inAppPwaPrompt" class="pwa-install-card">
-            <div class="pwa-card-left">
-              <img src="icons/icon-192.png" alt="Mridak Icon" class="pwa-card-icon">
-              <div class="pwa-card-text">
-                <h6 id="pwaCardTitle">मृदक (Mridak.com)</h6>
-                <p id="pwaCardSub">ऑफ़लाइन खेत में बिना इंटरनेट काम करता है</p>
-              </div>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <a href="/download" class="btn-install-chip" style="text-decoration:none; background:#16a34a; color:#fff;" title="Android APK डाउनलोड करें">
-                <i class="fa-brands fa-android"></i> <span>APK</span>
-              </a>
-              <button class="btn-install-chip" onclick="triggerPwaInstallPrompt()">
-                <i class="fa-solid fa-download"></i> <span id="pwaCardBtn">इंस्टॉल</span>
-              </button>
-            </div>
+            <img src="icons/icon-192.png" alt="" class="pwa-card-icon">
+            <span id="pwaCardSub" class="pwa-card-sub">ऐप इंस्टॉल करें — बिना इंटरनेट भी चलेगा</span>
+            <a href="/download" class="btn-install-chip" title="Android APK डाउनलोड करें"><i class="fa-brands fa-android"></i> APK</a>
+            <button class="btn-install-chip" onclick="triggerPwaInstallPrompt()"><i class="fa-solid fa-download"></i> <span id="pwaCardBtn">इंस्टॉल</span></button>
+            <button class="pwa-card-close" onclick="dismissInstallStrip()" title="बंद करें / Dismiss" aria-label="बंद करें / Dismiss"><i class="fa-solid fa-xmark"></i></button>
           </div>
 
           <!-- ================================================================ -->
