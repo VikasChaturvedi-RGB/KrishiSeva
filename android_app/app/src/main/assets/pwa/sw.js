@@ -42,7 +42,9 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_ASSETS))
+      // cache: 'reload' bypasses the browser HTTP cache (hosting sends max-age=3600),
+      // so a new version never precaches a stale copy of last deploy's files
+      .then((cache) => cache.addAll(STATIC_ASSETS.map((u) => new Request(u, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
