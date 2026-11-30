@@ -21,6 +21,7 @@ Firebase **custom token** the app exchanges with `signInWithCustomToken`:
 | `status` (GET) | Which methods are configured |
 | `email-send`, `email-verify` | 6-digit email code (10 min, 5 tries, 1 per 30 s, 5 per hour) |
 | `mpin-has`, `mpin-set` | Check / set the farmer's 4-digit MPIN (needs a Firebase ID token). Stored as scrypt hash |
+| `mpin-signup` | New account from mobile + email + MPIN, no code (email not verified) |
 | `mpin-login` | Mobile number or email + MPIN. 5 wrong tries → 15-minute lock |
 | `passkey-reg-options`, `passkey-reg-verify` | Add a passkey (needs a Firebase ID token) |
 | `passkey-login-options`, `passkey-login-verify` | Sign in with a passkey |
@@ -29,7 +30,7 @@ Environment variables (Vercel → Settings → Environment Variables, Production
 
 - `FIREBASE_SERVICE_ACCOUNT` — whole JSON key from Firebase console → Project settings → Service accounts → Generate new private key
 - `AUTH_SECRET` — random string, at least 32 characters (`openssl rand -hex 32`)
-- `BREVO_API_KEY` **or** `RESEND_API_KEY` — email provider for login codes
+- `BREVO_API_KEY` **or** `RESEND_API_KEY` — optional, only if email login codes are switched on later
 - `EMAIL_FROM` — sender, e.g. `Mridak <otp@mridak.com>` (must be a verified sender at the provider)
 
 Firestore collections `authMpin`, `authIds`, `authPasskeys`, `authEmailOtps` are written only by this

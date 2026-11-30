@@ -8,6 +8,7 @@
 //   status                      → which methods are configured
 //   email-send / email-verify   → 6-digit code by email (Brevo or Resend)
 //   mpin-has / mpin-set         → set or check the farmer's 4-digit MPIN (needs Firebase ID token)
+//   mpin-signup                 → new account from mobile + email + MPIN (no code)
 //   mpin-login                  → mobile number or email + MPIN (5 wrong tries → 15 min lock)
 //   passkey-reg-options / passkey-reg-verify     → add a passkey (needs Firebase ID token)
 //   passkey-login-options / passkey-login-verify → sign in with a passkey
@@ -93,6 +94,27 @@ const scryptHash = (pin, salt) => new Promise((res, rej) =>
 
 async function customToken(a, uid, method) {
   return a.auth.createCustomToken(uid, { signInMethod: method });
+}
+
+const WEAK = ['1234', '4321', '0123', '9876'];
+const weakMpin = (m) => !/^\d{4}$/.test(m) || /^(\d)\1{3}$/.test(m) || WEAK.includes(m);
+
+// Save the MPIN hash and point each identifier (mobile, email) at this uid
+async function storeMpin(a, uid, mpin, keys) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = (await scryptHash(mpin, salt)).toString('hex');
+  const mpinRef = a.db.collection('authMpin').doc(uid);
+  await a.db.runTransaction(async (t) => {
+    const refs = keys.map((k) => a.db.collection('authIds').doc(k));
+    const snaps = await Promise.all(refs.map((r) => t.get(r)));
+    const old = (await t.get(mpinRef)).data() || {};
+    snaps.forEach((s, i) => {
+      if (s.exists && s.data().uid !== uid) fail(409, keys[i].startsWith('m:') ? 'MOBILE_TAKEN' : 'EMAIL_TAKEN');
+    });
+    (old.ids || []).filter((k) => !keys.includes(k)).forEach((k) => t.delete(a.db.collection('authIds').doc(k)));
+    refs.forEach((r) => t.set(r, { uid }));
+    t.set(mpinRef, { salt, hash, fails: 0, lockedUntil: 0, ids: keys, updatedAt: Date.now() });
+  });
 }
 
 // ---------- email ----------
@@ -192,28 +214,37 @@ const actions = {
   async 'mpin-set'(req, a) {
     const u = await requireUser(req, a);
     const mpin = String(req.body.mpin || '');
-    if (!/^\d{4}$/.test(mpin) || /^(\d)\1{3}$/.test(mpin) || ['1234', '4321', '0123', '9876'].includes(mpin)) fail(400, 'WEAK_MPIN');
+    if (weakMpin(mpin)) fail(400, 'WEAK_MPIN');
     const mobile = normMobile(req.body.mobile);
     const email = normEmail(req.body.email || u.email || '');
     if (!isMobile(mobile)) fail(400, 'BAD_MOBILE');
     const keys = [idKey(mobile)];
     if (email && isEmail(email)) keys.push(idKey(email));
-    const salt = crypto.randomBytes(16).toString('hex');
-    const hash = (await scryptHash(mpin, salt)).toString('hex');
-    const mpinRef = a.db.collection('authMpin').doc(u.uid);
-    await a.db.runTransaction(async (t) => {
-      const refs = keys.map((k) => a.db.collection('authIds').doc(k));
-      const snaps = await Promise.all(refs.map((r) => t.get(r)));
-      const old = (await t.get(mpinRef)).data() || {};
-      snaps.forEach((s, i) => {
-        if (s.exists && s.data().uid !== u.uid) fail(409, keys[i].startsWith('m:') ? 'MOBILE_TAKEN' : 'EMAIL_TAKEN');
-      });
-      // Drop identifiers this farmer no longer uses
-      (old.ids || []).filter((k) => !keys.includes(k)).forEach((k) => t.delete(a.db.collection('authIds').doc(k)));
-      refs.forEach((r) => t.set(r, { uid: u.uid }));
-      t.set(mpinRef, { salt, hash, fails: 0, lockedUntil: 0, ids: keys, updatedAt: Date.now() });
-    });
+    await storeMpin(a, u.uid, mpin, keys);
     return { set: true };
+  },
+
+  // Sign up without any code: mobile + email + MPIN → new Firebase user (email not verified)
+  async 'mpin-signup'(req, a) {
+    const mobile = normMobile(req.body.mobile);
+    const email = normEmail(req.body.email);
+    const mpin = String(req.body.mpin || '');
+    if (!isMobile(mobile)) fail(400, 'BAD_MOBILE');
+    if (!isEmail(email)) fail(400, 'BAD_EMAIL');
+    if (weakMpin(mpin)) fail(400, 'WEAK_MPIN');
+    const keys = [idKey(mobile), idKey(email)];
+    const taken = await Promise.all(keys.map((k) => a.db.collection('authIds').doc(k).get()));
+    if (taken[0].exists) fail(409, 'MOBILE_TAKEN');
+    if (taken[1].exists) fail(409, 'EMAIL_TAKEN');
+    try { await a.auth.getUserByEmail(email); fail(409, 'EMAIL_HAS_ACCOUNT'); } catch (e) { if (e instanceof HttpError) throw e; }
+    const user = await a.auth.createUser({ email, emailVerified: false });
+    try {
+      await storeMpin(a, user.uid, mpin, keys);
+    } catch (e) {
+      await a.auth.deleteUser(user.uid).catch(() => {});
+      throw e;
+    }
+    return { customToken: await customToken(a, user.uid, 'MPIN'), isNew: true };
   },
 
   async 'mpin-login'(req, a) {

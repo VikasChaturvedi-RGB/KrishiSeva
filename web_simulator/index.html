@@ -212,7 +212,7 @@
                     <div class="auth-method-grid">
                       <button type="button" id="authGoogleBtn" class="btn auth-method-btn" onclick="KrishiAuth.google()"><i class="fa-brands fa-google"></i> <span>Google</span></button>
                       <button type="button" id="authAppleBtn" class="btn auth-method-btn hidden" onclick="KrishiAuth.apple()"><i class="fa-brands fa-apple"></i> <span>Apple</span></button>
-                      <button type="button" id="authEmailBtn" class="btn auth-method-btn" onclick="KrishiAuth.startEmail()"><i class="fa-solid fa-envelope"></i> <span>ईमेल कोड</span></button>
+                      <button type="button" id="authEmailBtn" class="btn auth-method-btn hidden" onclick="KrishiAuth.startEmail()"><i class="fa-solid fa-envelope"></i> <span>ईमेल लिंक</span></button>
                       <button type="button" id="authPasskeyBtn" class="btn auth-method-btn hidden" onclick="KrishiAuth.passkeyLogin()"><i class="fa-solid fa-fingerprint"></i> <span>पासकी</span></button>
                     </div>
                   </div>
@@ -226,7 +226,7 @@
                     <label for="authEmailInput" class="login-field-label"><i class="fa-solid fa-envelope text-green"></i> ईमेल पता</label>
                     <input type="email" id="authEmailInput" class="form-control" autocomplete="email" placeholder="naam@gmail.com" maxlength="120">
                     <button type="button" id="authEmailSendBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.sendEmailCode()">
-                      <i class="fa-solid fa-paper-plane"></i> <span>कोड भेजें</span>
+                      <i class="fa-solid fa-paper-plane"></i> <span id="authEmailSendLabel">लॉगिन लिंक भेजें</span>
                     </button>
                   </div>
                   <div id="authEmailStep2" class="hidden">
@@ -247,7 +247,7 @@
                 <!-- Sign up: mobile + email -->
                 <div id="authScrSignup" class="auth-scr hidden">
                   <h3 class="login-gate-heading">नया खाता बनाएं</h3>
-                  <p class="auth-sub">मोबाइल नंबर और ईमेल दें। ईमेल पर आए कोड से पुष्टि करें, फिर खेत का स्थान और 4 अंकों का MPIN बनाएं।</p>
+                  <p class="auth-sub">मोबाइल नंबर, ईमेल और 4 अंकों का MPIN दें — फिर खेत का स्थान। अगली बार केवल MPIN से लॉगिन करें।</p>
                   <label for="authSignupMobile" class="login-field-label"><i class="fa-solid fa-mobile-screen-button text-green"></i> मोबाइल नंबर</label>
                   <div class="mobile-prefix-group">
                     <span class="country-code-prefix">🇮🇳 +91</span>
@@ -256,8 +256,14 @@
                   </div>
                   <label for="authSignupEmail" class="login-field-label"><i class="fa-solid fa-envelope text-green"></i> ईमेल पता</label>
                   <input type="email" id="authSignupEmail" class="form-control" autocomplete="email" placeholder="naam@gmail.com" maxlength="120">
+                  <label for="authSignupMpin" class="login-field-label"><i class="fa-solid fa-lock text-green"></i> 4 अंकों का MPIN बनाएं</label>
+                  <input type="password" id="authSignupMpin" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="• • • •"
+                    oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) document.getElementById('authSignupMpin2').focus()">
+                  <label for="authSignupMpin2" class="login-field-label">MPIN दोबारा डालें</label>
+                  <input type="password" id="authSignupMpin2" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="• • • •"
+                    oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
                   <button type="button" id="authSignupBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.signupContinue()">
-                    <i class="fa-solid fa-paper-plane"></i> <span>ईमेल पर कोड भेजें</span>
+                    <i class="fa-solid fa-user-plus"></i> <span>खाता बनाएं</span>
                   </button>
                   <button type="button" id="authSignupGoogle" class="btn auth-method-btn btn-block" onclick="KrishiAuth.signupWithGoogle()">
                     <i class="fa-brands fa-google"></i> <span>या Google से खाता बनाएं</span>
