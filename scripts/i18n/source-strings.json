@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T09:46:41.771Z",
- "count": 2851,
+ "generatedAt": "2026-11-30T11:54:59.659Z",
+ "count": 2852,
  "strings": [
   {
    "key": "1dut0xa",
@@ -80,14 +80,6 @@
    "placeholders": 0,
    "files": [
     "download.html"
-   ]
-  },
-  {
-   "key": "1w1wj52",
-   "text": "({9} कुल बचत:",
-   "placeholders": 1,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -1218,14 +1210,6 @@
    ]
   },
   {
-   "key": "1hh0ls5",
-   "text": "💰 अनुमानित लागत बचत व उपज लाभ:",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "14zou7q",
    "text": "💹 मंडी भाव",
    "placeholders": 0,
@@ -1597,8 +1581,8 @@
    ]
   },
   {
-   "key": "yefg2e",
-   "text": "₹{8}/एकड़",
+   "key": "tej7h1",
+   "text": "₹{5}/एकड़",
    "placeholders": 1,
    "files": [
     "app.js"
@@ -2001,14 +1985,6 @@
   {
    "key": "1iq2m5d",
    "text": "1. मृदा pH सुधार: बुवाई से पूर्व 100-150 kg कृषि चूना / डोलोमाइट प्रति एकड़।",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
-   "key": "1a2tixf",
-   "text": "1. मृदा एवं जल संकट (Soil & Water Challenge)",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -2457,14 +2433,6 @@
    ]
   },
   {
-   "key": "mbfep3",
-   "text": "2. प्रमुख रोग, कीट एवं गलत पहचान संकट",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1ac6tkl",
    "text": "2. बुवाई से पहले बीज पर हल्के हाथ से परत चढ़ाएं (छिलका न टूटे) और छाया में 30 मिनट सुखाकर बोएं।",
    "placeholders": 0,
@@ -2752,14 +2720,6 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
-   ]
-  },
-  {
-   "key": "yp426d",
-   "text": "3. राज्य प्रतिबंधित रसायन एवं मंडी चुनौती (CIB&RC State Ban)",
-   "placeholders": 0,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -4680,6 +4640,7 @@
    "text": "अनुमानित बचत:",
    "placeholders": 0,
    "files": [
+    "app.js",
     "guidance-modules.js"
    ]
   },
@@ -4745,8 +4706,7 @@
    "text": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -4755,6 +4715,14 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "15m34rp",
+   "text": "अपनी भाषा में खेती का कोई भी सवाल पूछें",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -5238,22 +5206,6 @@
    "key": "1dk7ill",
    "text": "आज {0} में {1} का मंडी भाव क्या है और कहाँ बेचें?",
    "placeholders": 2,
-   "files": [
-    "google-cloud-client.js"
-   ]
-  },
-  {
-   "key": "57wr3s",
-   "text": "आज {0} में {1} का मंडी भाव क्या है?",
-   "placeholders": 2,
-   "files": [
-    "google-cloud-client.js"
-   ]
-  },
-  {
-   "key": "4avf71",
-   "text": "आज {0} में {1} का मॉडल भाव ₹{2}/क्विंटल है, जो सरकारी MSP (₹{3}) से ₹{4} अधिक है। {5}",
-   "placeholders": 6,
    "files": [
     "google-cloud-client.js"
    ]
@@ -5929,6 +5881,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1jnelo3",
+   "text": "इनका प्रयोग न करें — दुकानदार दे तो मना करें।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -7310,8 +7270,7 @@
    "text": "किसान ई-मित्र (Bhashini Voice AI)",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -8164,6 +8123,14 @@
    "placeholders": 0,
    "files": [
     "b2c-consumer.js"
+   ]
+  },
+  {
+   "key": "125byp5",
+   "text": "क्या करें: {3}",
+   "placeholders": 1,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -9607,7 +9574,6 @@
    "text": "घरेलू व परख",
    "placeholders": 0,
    "files": [
-    "index.html",
     "locales22.js#hi"
    ]
   },
@@ -11031,6 +10997,14 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "xe9fl3",
+   "text": "जांच",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -12730,6 +12704,14 @@
    ]
   },
   {
+   "key": "1807dm",
+   "text": "दबाकर बोलें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "z6s1eg",
    "text": "दर्ज नहीं हुआ है।",
    "placeholders": 0,
@@ -13741,6 +13723,14 @@
    ]
   },
   {
+   "key": "1x4kllp",
+   "text": "नमस्ते! माइक दबाकर अपनी {0} फसल के बारे में पूछें — रोग, खाद, स्प्रे का समय, मंडी भाव या सरकारी योजना।",
+   "placeholders": 1,
+   "files": [
+    "google-cloud-client.js"
+   ]
+  },
+  {
    "key": "xsjc01",
    "text": "नमी:",
    "placeholders": 0,
@@ -13801,8 +13791,7 @@
    "text": "नमूने",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -14234,6 +14223,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "2mmoz2",
+   "text": "नुस्खे",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -15692,14 +15689,6 @@
    ]
   },
   {
-   "key": "8w07ls",
-   "text": "प्रतिबंधित रसायन:",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1sk6ft8",
    "text": "प्रथिपाडु मिर्च क्लस्टर",
    "placeholders": 0,
@@ -16031,8 +16020,7 @@
    "text": "फसल जांच",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -17620,7 +17608,8 @@
    "text": "मंडी",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "index.html"
    ]
   },
   {
@@ -18136,6 +18125,14 @@
    ]
   },
   {
+   "key": "a47ral",
+   "text": "मिट्टी व पानी की समस्या",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "hhuxoh",
    "text": "मिट्टी:",
    "placeholders": 0,
@@ -18302,6 +18299,14 @@
   {
    "key": "18pmavi",
    "text": "मुख्य फसलें:",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1qvnu51",
+   "text": "मुख्य रोग व कीट",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -19201,8 +19206,7 @@
    "text": "यहाँ लिखें या माइक दबाकर बोलें...",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -19216,6 +19220,14 @@
   {
    "key": "10ezgxw",
    "text": "या पिन कोड डालें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "dxdfjs",
+   "text": "या यहाँ सवाल लिखें…",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -19282,7 +19294,8 @@
    "text": "योजना",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "index.html"
    ]
   },
   {
@@ -19315,14 +19328,6 @@
    "placeholders": 0,
    "files": [
     "app.js"
-   ]
-  },
-  {
-   "key": "cdlfj6",
-   "text": "योजना/हक",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -19617,6 +19622,14 @@
    ]
   },
   {
+   "key": "1ba7lux",
+   "text": "राज्य में प्रतिबंधित रसायन",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "c87u16",
    "text": "राज्य योजना पावती",
    "placeholders": 0,
@@ -19633,8 +19646,8 @@
    ]
   },
   {
-   "key": "4kr3dp",
-   "text": "राज्य सरकारी योजना एवं अनुदान मार्गदर्शन",
+   "key": "1h8stz4",
+   "text": "राज्य सरकार की योजनाएं",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -20736,14 +20749,6 @@
    "placeholders": 0,
    "files": [
     "download.html"
-   ]
-  },
-  {
-   "key": "12vu94e",
-   "text": "वैज्ञानिक समाधान: {6}",
-   "placeholders": 1,
-   "files": [
-    "app.js"
    ]
   },
   {
