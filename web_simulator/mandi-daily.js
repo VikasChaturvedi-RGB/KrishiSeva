@@ -51,10 +51,12 @@
   }
 
   // state → { meta, crops } or null when we have no daily file for that state
+  var MISS = {}; // key → time of last "no file" answer, so filter taps don't refetch 404s
   function load(state) {
     var key = slug(state);
     if (!key) return Promise.resolve(null);
     if (cache[key]) return Promise.resolve(cache[key]);
+    if (MISS[key] && Date.now() - MISS[key] < 10 * 60 * 1000) return Promise.resolve(null);
     if (typeof fetch !== 'function') return loadViaScript(key).catch(function () { return null; });
     // 1) today's file from GitHub, 2) the copy bundled with this build — use whichever is newer
     var remote = fetchJson(REMOTE_BASE + key + '.json', 7000).catch(function () { return null; });
@@ -62,9 +64,64 @@
       .catch(function () { return loadViaScript(key); })).catch(function () { return null; });
     return Promise.all([remote, local]).then(function (r) {
       var d = newer(r[0], r[1]);
-      if (d) cache[key] = d;
+      if (d) cache[key] = d; else MISS[key] = Date.now();
       return d;
     });
+  }
+
+  // Farmer context → list of states. Older profiles store a region label such as
+  // "Uttar Pradesh & Bihar" or "Andhra, Telangana & Karnataka": use every state in it.
+  var REGION_ALIASES = { andhra: 'Andhra Pradesh', bengal: 'West Bengal', himachal: 'Himachal Pradesh' };
+  function statesForContext(ctx) {
+    if (ctx && ctx.exactState) return [ctx.exactState];
+    return String((ctx && ctx.state) || '').split(/\s*(?:&|,)\s*/).map(function (x) {
+      x = x.trim();
+      return REGION_ALIASES[x.toLowerCase()] || x;
+    }).filter(Boolean);
+  }
+
+  // Merge several states' files into one { meta, crops } (markets keep their own district)
+  function merge(list) {
+    var ok = list.filter(Boolean);
+    if (!ok.length) return null;
+    if (ok.length === 1) return ok[0];
+    var crops = {};
+    var asOf = '';
+    ok.forEach(function (d) {
+      if (d.meta && d.meta.asOf > asOf) asOf = d.meta.asOf;
+      Object.keys(d.crops || {}).forEach(function (code) {
+        var c = d.crops[code];
+        var m = crops[code] || (crops[code] = { markets: [], latestArrivalDate: '' });
+        m.markets = m.markets.concat(c.markets || []);
+        if (c.latestArrivalDate > m.latestArrivalDate) m.latestArrivalDate = c.latestArrivalDate;
+      });
+    });
+    return { meta: { asOf: asOf, state: ok.map(function (d) { return d.meta && d.meta.state; }).join(', ') }, crops: crops };
+  }
+
+  var ctxCache = {};
+  function loadForContext(ctx) {
+    var states = statesForContext(ctx);
+    var key = states.join('|');
+    return Promise.all(states.map(load)).then(function (list) {
+      var d = merge(list);
+      ctxCache[key] = d;
+      return d;
+    });
+  }
+  // Synchronous: whatever was already loaded for this farmer (null if nothing yet)
+  function peek(ctx) {
+    return ctxCache[statesForContext(ctx).join('|')] || null;
+  }
+
+  // Best (highest modal) market for ONE crop, farmer's district first. Never mixes crops.
+  function bestFor(data, crop, district) {
+    var list = rows(data, crop, district);
+    if (!list.length) return null;
+    var d = String(district || '').toLowerCase();
+    var pool = list.filter(function (r) { return d && String(r.district).toLowerCase() === d; });
+    if (!pool.length) pool = list;
+    return pool.slice().sort(function (a, b) { return b.modalInrPerQtl - a.modalInrPerQtl; })[0];
   }
 
   function daysOld(iso) {
@@ -111,7 +168,12 @@
     var note = document.getElementById('mandiFreshnessNote');
     if (!listEl || !data) return false;
     var list = rows(data, opts.crop, opts.district);
-    if (!list.length) return false;
+    if (!list.length) {
+      if (!data || !data.crops || !Object.keys(data.crops).length) return false;
+      // We do have today's file, just not this crop in this area
+      renderUnavailable(Object.assign({}, opts, { reason: 'crop', asOf: data.meta && data.meta.asOf }));
+      return true;
+    }
 
     var asOf = data.meta && data.meta.asOf;
     var age = daysOld(asOf);
@@ -129,13 +191,19 @@
     var qty = Math.max(1, Number(opts.lotQtl || 25));
     var dLower = String(opts.district || '').toLowerCase();
     if (bestBanner) {
-      var pool = list.filter(function (r) { return dLower && String(r.district).toLowerCase() === dLower; });
-      if (!pool.length) pool = list;
-      var best = pool.slice().sort(function (a, b) { return b.modalInrPerQtl - a.modalInrPerQtl; })[0];
-      bestBanner.innerHTML = (isEn() ? 'Highest modal rate' : 'सबसे ऊँचा मॉडल भाव') +
-        (pool !== list ? (isEn() ? ' in your district: ' : ' (आपका जिला): ') : ': ') +
-        '<strong>' + esc(best.market) + ' — ' + inr(best.modalInrPerQtl) + '/' + (isEn() ? 'qtl' : 'क्विं') + '</strong> ' +
-        '<small>(' + esc(cropLabel(best.crop)) + ', ' + fmtDate(best.arrivalDate) + (isEn() ? '; freight not included)' : '; भाड़ा शामिल नहीं)') + '</small>';
+      // Compare markets for one crop only: the chosen crop, or the farmer's own crop on "All"
+      var focus = opts.crop && opts.crop !== 'ALL' ? opts.crop : opts.farmerCrop;
+      var best = focus ? bestFor(data, focus, opts.district) : null;
+      if (best) {
+        var inDistrict = dLower && String(best.district).toLowerCase() === dLower;
+        bestBanner.style.display = '';
+        bestBanner.innerHTML = (isEn() ? 'Highest ' + esc(cropLabel(best.crop)) + ' rate' : esc(cropLabel(best.crop)) + ' का सबसे ऊँचा भाव') +
+          (inDistrict ? (isEn() ? ' in your district: ' : ' (आपका जिला): ') : ': ') +
+          '<strong>' + esc(best.market) + ' — ' + inr(best.modalInrPerQtl) + '/' + (isEn() ? 'qtl' : 'क्विं') + '</strong> ' +
+          '<small>(' + fmtDate(best.arrivalDate) + (isEn() ? '; freight not included)' : '; भाड़ा शामिल नहीं)') + '</small>';
+      } else {
+        bestBanner.style.display = 'none';
+      }
     }
 
     listEl.innerHTML = list.map(function (r) {
@@ -164,5 +232,37 @@
     return true;
   }
 
-  window.KrishiMandiDaily = { load: load, render: render, slug: slug, _rows: rows };
+  // Honest empty state: no invented prices, just where to check today's rate.
+  function renderUnavailable(opts) {
+    opts = opts || {};
+    var listEl = document.getElementById('mandiCardsList');
+    var bestBanner = document.getElementById('mandiBestNetBanner');
+    var note = document.getElementById('mandiFreshnessNote');
+    if (bestBanner) bestBanner.style.display = 'none';
+    if (note) note.style.display = 'none';
+    if (!listEl) return;
+    var crop = opts.crop && opts.crop !== 'ALL' ? cropLabel(opts.crop) : '';
+    var head = opts.reason === 'crop'
+      ? (isEn() ? 'No ' + crop + ' prices reported in your area' + (opts.asOf ? ' (up to ' + fmtDate(opts.asOf) + ')' : '') + '.'
+                : 'आपके क्षेत्र में ' + crop + ' का भाव' + (opts.asOf ? ' (' + fmtDate(opts.asOf) + ' तक)' : '') + ' दर्ज नहीं हुआ है।')
+      : (isEn() ? "Today's mandi prices are not available right now." : 'आज के मंडी भाव अभी उपलब्ध नहीं हैं।');
+    listEl.innerHTML = '' +
+      '<div class="eco-section-card mandi-unavailable" role="status">' +
+      '  <p style="font-weight:700;margin:0 0 6px;"><i class="fa-solid fa-circle-info"></i> ' + head + '</p>' +
+      '  <p style="margin:0 0 10px;font-size:13px;">' + (isEn()
+          ? 'We do not show guessed prices. Check the official rate before selling:'
+          : 'हम अनुमानित भाव नहीं दिखाते। बेचने से पहले सरकारी भाव यहाँ देखें:') + '</p>' +
+      '  <div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+      '    <a class="btn-install-chip mandi-link" href="https://enam.gov.in/web/dashboard/trade-data" target="_blank" rel="noopener">e-NAM</a>' +
+      '    <a class="btn-install-chip mandi-link" href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Agmarknet</a>' +
+      '    <a class="btn-install-chip mandi-link" href="tel:18001801551">📞 1800-180-1551</a>' +
+      '  </div>' +
+      '</div>';
+  }
+
+  window.KrishiMandiDaily = {
+    load: load, loadForContext: loadForContext, peek: peek, bestFor: bestFor,
+    render: render, renderUnavailable: renderUnavailable, slug: slug, fmtDate: fmtDate, cropLabel: cropLabel,
+    statesForContext: statesForContext, _rows: rows
+  };
 })();

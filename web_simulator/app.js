@@ -2550,6 +2550,24 @@ function syncHeaderForView(viewId) {
   });
 }
 
+// Results from a built-in sample leaf must never look like the farmer's own crop
+function markSampleScanResult() {
+  const view = document.getElementById('viewRecommendation');
+  if (!view) return;
+  let note = document.getElementById('sampleScanNotice');
+  if (lastScanSource !== 'sample') { if (note) note.remove(); return; }
+  if (!note) {
+    note = document.createElement('div');
+    note.id = 'sampleScanNotice';
+    note.setAttribute('role', 'status');
+    note.style.cssText = 'margin:8px 12px;padding:10px 12px;border-radius:10px;background:#fef3c7;border:1px solid #fcd34d;color:#78350f;font-size:13px;font-weight:600;';
+    view.insertBefore(note, view.firstChild);
+  }
+  note.innerHTML = currentLanguage === 'en'
+    ? '<i class="fa-solid fa-flask"></i> This is a demo on a SAMPLE leaf, not your crop. Photograph your own leaf for real advice.'
+    : '<i class="fa-solid fa-flask"></i> यह नमूना पत्ती की डेमो जांच है, आपकी फसल की नहीं। सही सलाह के लिए अपनी पत्ती की फोटो लें।';
+}
+
 function headerListen() {
   if (headerViewListenEl) headerViewListenEl.click();
   else if (typeof window.readCurrentScreenAloud === 'function') window.readCurrentScreenAloud();
@@ -2826,6 +2844,7 @@ function switchView(viewId, pushHistory = true) {
   }
 
   syncHeaderForView(viewId);
+  if (viewId === 'viewRecommendation') markSampleScanResult();
 
   // Update top header Back & Home icons
   const phoneBackBtn = document.getElementById('phoneBackBtn');
@@ -3289,7 +3308,7 @@ function applyLanguageStrings(langCode) {
 
   // Screen 10: Mandi Bhav
   setText('mandiHomeBtnText', l.home);
-  setText('mandiScreenTitle', l.mandiScreenTitle);
+  setText('mandiScreenTitle', mandiTitleText());
   setText('mandiCropAllBtn', l.mandiCropAll);
   setText('mandiQtyLabel', l.mandiQtyLabel);
 
@@ -3435,7 +3454,8 @@ function showCameraUnavailableFallback(liveVideo, leafImg) {
     leafImg.src = getSampleLeafImage(sample);
     leafImg.classList.remove('hidden');
   }
-  currentUploadedFileName = `${sample.crop.toLowerCase()}_leaf_sample.jpg`;
+  currentUploadedFileName = null;
+  currentMediaSource = null; // shown for orientation only — not something to diagnose
   const caption = document.getElementById('captureCaptionText');
   if (caption) {
     caption.innerText = currentLanguage === 'en'
@@ -3514,6 +3534,17 @@ function onMainShutterClick() {
 }
 
 // 6a. Capture Real Photo Snapshot
+// Where the image being diagnosed came from. Analysis refuses to run while this is
+// null, so a placeholder (app icon / camera-unavailable sample) is never diagnosed.
+//   'camera' | 'gallery' | 'video' | 'sample' (farmer tapped "Samples")
+let currentMediaSource = null;
+let lastScanSource = null;
+
+function scanToast(msg) {
+  if (window.KrishiB2C && typeof window.KrishiB2C.showToast === 'function') window.KrishiB2C.showToast(msg);
+  else alert(msg);
+}
+
 function handlePhotoCapture() {
   const liveVideo = document.getElementById('liveCameraFeed');
   const leafImg = document.getElementById('leafPreviewImg');
@@ -3543,8 +3574,13 @@ function handlePhotoCapture() {
       leafImg.classList.remove('hidden');
     }
     liveVideo.classList.add('hidden');
-  } else if (leafImg) {
-    leafImg.classList.remove('hidden');
+    currentMediaSource = 'camera';
+  } else {
+    // Camera not ready / blocked: nothing was captured — don't pretend it was
+    scanToast(currentLanguage === 'en'
+      ? 'Camera is not ready. Allow camera access and tap again, or pick a leaf photo from Gallery.'
+      : 'कैमरा तैयार नहीं है। कैमरा की अनुमति दें और फिर दबाएं, या "गैलरी" से पत्ती की फोटो चुनें।');
+    return;
   }
 
   // Switch UI to Preview / Retake mode
@@ -3566,8 +3602,15 @@ function startRealVideoRecording() {
   const shutterIcon = document.getElementById('shutterIcon');
   const captureCaption = document.getElementById('captureCaptionText');
 
+  if (!liveVideo || liveVideo.classList.contains('hidden') || !(liveVideo.videoWidth > 0)) {
+    scanToast(currentLanguage === 'en'
+      ? 'Camera is not ready for video. Allow camera access, or pick a video from Gallery.'
+      : 'वीडियो के लिए कैमरा तैयार नहीं है। कैमरा की अनुमति दें या "गैलरी" से वीडियो चुनें।');
+    return;
+  }
   isRecordingVideo = true;
   recordedVideoChunks = [];
+  currentMediaSource = 'video';
 
   if (recIndicator) recIndicator.classList.remove('hidden');
   if (shutterIcon) shutterIcon.className = 'fa-solid fa-square text-red';
@@ -3702,6 +3745,7 @@ function resetMediaCapture() {
   if (initialControls) initialControls.classList.remove('hidden');
   if (previewControls) previewControls.classList.add('hidden');
   if (recIndicator) recIndicator.classList.add('hidden');
+  currentMediaSource = null;
   if (window.KrishiDiagnosisPipeline) {
     window.KrishiDiagnosisPipeline.stopLiveFrameGrab();
     window.KrishiDiagnosisPipeline.clearCapturedFrames();
@@ -3781,6 +3825,7 @@ function handleMediaFileSelected(event, mode) {
 
   currentUploadedFile = file;
   currentUploadedFileName = file.name;
+  currentMediaSource = 'gallery';
   if (window.KrishiDiagnosisPipeline) window.KrishiDiagnosisPipeline.clearCapturedFrames();
 
   // Videos: stream via object URL instead of loading the whole file into memory as base64
@@ -3856,6 +3901,7 @@ function toggleSampleCropsBar() {
   }
   
   currentUploadedFileName = `${sample.crop.toLowerCase()}_leaf_sample.jpg`;
+  currentMediaSource = 'sample';
   selectCrop(sample.crop);
   
   const captureCaption = document.getElementById('captureCaptionText');
@@ -3914,6 +3960,15 @@ function flipCameraSimulation() {
 // Flow: Data Uploaded -> Signal Processing -> Feature Analysis -> Predicting
 // ==========================================
 async function startPhysiologicalAnalysis() {
+  if (!currentMediaSource) {
+    scanToast(currentLanguage === 'en'
+      ? 'Take a photo or video of the leaf first, or choose one from Gallery.'
+      : 'पहले पत्ती की फोटो या वीडियो लें, या "गैलरी" से चुनें — बिना फोटो के जांच नहीं हो सकती।');
+    if (typeof resetMediaCapture === 'function') resetMediaCapture();
+    switchView('viewCamera');
+    return;
+  }
+  lastScanSource = currentMediaSource;
   switchView('viewProcessing');
 
   const progressBar = document.getElementById('procProgressBar');
@@ -4447,11 +4502,14 @@ function answerDiagnosisQuestion(questionId, value) {
 
 // Save to history & activity log ONCE per diagnosis (not on every re-render / language switch)
 function persistDiagnosisResult(result, report, isUpdate = false) {
+  if (lastScanSource === 'sample') return; // demo scans on sample leaves are not the farmer's history
   if (!result || !report) return;
   const L = result.local;
   const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { stateLabelHi: 'भारत', hubDistrictHi: 'क्षेत्र' };
   if (currentUser) {
-    currentUser.crop = report.crop;
+    // Record what was scanned, but never overwrite the farmer's crop code (the scan's
+    // display name like "केला" would break mandi, chat and weather context).
+    currentUser.lastScannedCrop = report.crop;
     currentUser.healthStatus = report.confidence + ' - ' + report.diseaseTitle;
     currentUser.deficiencies = report.diseaseTitle;
     currentUser.suggestions = `${report.step1.action} | ${report.step2.action}`;
@@ -4863,6 +4921,7 @@ async function reseedDatabase() {
 // ============================================================================
 
 let currentMandiCropFilter = 'ALL';
+let mandiCropFilterTouched = false; // until the farmer taps a chip, open on their own crop
 let currentMandiLotQuintals = 25;
 let lastMandiPayload = null;
 let currentWeatherSimIndex = 0;
@@ -4874,7 +4933,7 @@ const WEATHER_SIM_PRESETS = [
 let lastSprayPayload = null;
 let lastCalendarPayload = null;
 let lastSchemesPayload = null;
-let lastMitraSpokenText = 'आज उज्जैन मंडी में सोयाबीन का मॉडल भाव 5120 रुपये प्रति क्विंटल है, जो सरकारी एमएसपी 4892 रुपये से 228 रुपये अधिक है।';
+let lastMitraSpokenText = '';
 
 function openEcosystemView(viewId, navBtn) {
   switchView(viewId);
@@ -4885,6 +4944,7 @@ function openEcosystemView(viewId, navBtn) {
 // ----------------------------------------------------------------------------
 function filterMandiByCrop(cropKey, chipBtn) {
   currentMandiCropFilter = cropKey;
+  mandiCropFilterTouched = true;
   const bar = document.getElementById('mandiCropBar');
   if (bar) {
     bar.querySelectorAll('.crop-chip').forEach(btn => btn.classList.remove('active'));
@@ -4902,6 +4962,14 @@ function updateMandiLotQuantity(val) {
   loadMandiIntelligence();
 }
 
+// Localised "Mandi prices" title without the word "live" (reuses the home-tile string)
+function mandiTitleText() {
+  const raw = (typeof t === 'function' && t('tileMandiTitle', 'मंडी भाव')) || 'मंडी भाव';
+  return String(raw).replace(/\s*\(e-NAM\)\s*/i, '').trim() || 'मंडी भाव';
+}
+
+let lastMandiDaily = null; // today's Agmarknet data for the farmer (used by Listen / chat)
+
 async function loadMandiIntelligence() {
   const listEl = document.getElementById('mandiCardsList');
   if (!listEl) return;
@@ -4909,6 +4977,18 @@ async function loadMandiIntelligence() {
   const ctx = typeof window.getFarmerContext === 'function'
     ? window.getFarmerContext()
     : { state: 'Madhya Pradesh', stateLabelHi: 'मध्य प्रदेश', hubDistrictHi: 'इंदौर / उज्जैन', crop: 'SOYBEAN' };
+
+  setText('mandiScreenTitle', mandiTitleText());
+  if (typeof syncHeaderForView === 'function' && document.getElementById('viewMandi')?.classList.contains('active')) syncHeaderForView('viewMandi');
+
+  // Open on the farmer's own crop (if there is a chip for it) until they choose another
+  if (!mandiCropFilterTouched && ctx.crop) {
+    const chip = document.querySelector(`#mandiCropBar .crop-chip[onclick*="'${ctx.crop}'"]`);
+    if (chip) {
+      currentMandiCropFilter = ctx.crop;
+      document.querySelectorAll('#mandiCropBar .crop-chip').forEach((b) => b.classList.toggle('active', b === chip));
+    }
+  }
 
   const stateNameEl = document.getElementById('mandiStateNameText');
   if (stateNameEl) {
@@ -4926,27 +5006,18 @@ async function loadMandiIntelligence() {
     renderMandiCards(data.mandis || data.records || [], data.bestMandiRecommendation || data.bestRealizationMandi);
     updateJsonConsole(data);
   } catch (err) {
-    // 2nd source: daily Agmarknet prices shipped with the site (data/mandi/<state>.json)
-    if (window.KrishiMandiDaily) {
-      const daily = await window.KrishiMandiDaily.load(ctx.exactState || String(ctx.state || '').split(/[&,]/)[0].trim());
-      setMandiDataFreshness(false); // creates the note box; render() rewrites it with the Agmarknet date
-      if (daily && window.KrishiMandiDaily.render(daily, { crop: currentMandiCropFilter, lotQtl: currentMandiLotQuintals, district: ctx.district })) {
-        return;
-      }
+    lastMandiPayload = null;
+    // Today's Agmarknet prices (GitHub daily file → copy bundled with the site)
+    const daily = window.KrishiMandiDaily ? await window.KrishiMandiDaily.loadForContext(ctx) : null;
+    lastMandiDaily = daily;
+    setMandiDataFreshness(false); // creates the note box; render() rewrites or hides it
+    if (daily && window.KrishiMandiDaily.render(daily, {
+      crop: currentMandiCropFilter, farmerCrop: ctx.crop, lotQtl: currentMandiLotQuintals, district: ctx.district
+    })) {
+      return;
     }
-    // Last resort: built-in reference rates, clearly labelled as not live
-    setMandiDataFreshness(false);
-    const fallbackRecords = typeof window.getRegionalOfflineMandis === 'function'
-      ? window.getRegionalOfflineMandis(ctx.state, currentMandiCropFilter, currentMandiLotQuintals)
-      : [];
-    const bestRec = [...fallbackRecords].sort((a, b) => (b.lotCalculation?.netRealizationInr || 0) - (a.lotCalculation?.netRealizationInr || 0))[0];
-    renderMandiCards(fallbackRecords, bestRec ? {
-      mandiName: bestRec.mandi_name,
-      netRealizationInr: bestRec.lotCalculation.netRealizationInr,
-      cropNameHi: bestRec.crop_name_hi,
-      modalPriceQtl: bestRec.modal_price_qtl,
-      summaryHi: `${currentMandiLotQuintals} क्विंटल हेतु ${bestRec.mandi_name} सर्वोत्तम है — भाड़ा घटाकर ₹${bestRec.lotCalculation.netRealizationInr.toLocaleString('en-IN')} शुद्ध प्राप्त होंगे।`
-    } : null);
+    // No real data: never show sample/guessed prices — say so and point to official sources
+    if (window.KrishiMandiDaily) window.KrishiMandiDaily.renderUnavailable({ crop: currentMandiCropFilter });
   }
 }
 
@@ -5055,8 +5126,12 @@ function renderMandiCards(records, bestMandi) {
 function speakMandiSummary() {
   const best = lastMandiPayload?.bestMandiRecommendation || lastMandiPayload?.bestRealizationMandi;
   if (!best) {
-    const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { stateLabelHi: 'आपके राज्य', cropLabelHi: 'फसल' };
-    speakHindiText(`आज ${ctx.stateLabelHi} की मंडियों में ${ctx.cropLabelHi} का भाव सरकारी एमएसपी से ऊपर चल रहा है।`);
+    const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { crop: 'WHEAT', cropLabelHi: 'फसल' };
+    const crop = currentMandiCropFilter !== 'ALL' ? currentMandiCropFilter : ctx.crop;
+    const d = lastMandiDaily && window.KrishiMandiDaily ? window.KrishiMandiDaily.bestFor(lastMandiDaily, crop, ctx.district) : null;
+    speakHindiText(d
+      ? `${d.market} मंडी में ${window.KrishiMandiDaily.cropLabel(crop)} का मॉडल भाव ${d.modalInrPerQtl} रुपये प्रति क्विंटल है, ${window.KrishiMandiDaily.fmtDate(d.arrivalDate)} की आवक। भाड़ा अलग से जोड़ें।`
+      : 'आज के मंडी भाव अभी उपलब्ध नहीं हैं। बेचने से पहले ई-नाम या एगमार्कनेट पर भाव देखें, या किसान कॉल सेंटर 1800 180 1551 पर कॉल करें।');
     return;
   }
   speakHindiText(best.summaryHi || `${best.mandiName} में मॉडल भाव ${best.modalPriceQtl} रुपये प्रति क्विंटल है।`);
@@ -5643,11 +5718,19 @@ function buildOfflineMitraReply(query, ctx) {
       ? `For your ${ctx.areaAcres} acre farm in ${ctx.stateLabelEn}: PM-KISAN ₹6,000/yr + State Flagship Scheme, 4% KCC limit ₹${kcc.toLocaleString('en-IN')}, and 72h PMFBY crop insurance.`
       : `${ctx.stateLabelHi} में आपके ${ctx.areaAcres} एकड़ खेत हेतु: 1) ${stSch.titleHi}, 2) पीएम-किसान ₹6,000/वर्ष, 3) 4% ब्याज पर KCC ऋण सीमा ₹${kcc.toLocaleString('en-IN')}, तथा PMFBY फसल बीमा उपलब्ध है।`;
   }
-  const offM = typeof window.getRegionalOfflineMandis === 'function' ? window.getRegionalOfflineMandis(ctx.state, ctx.crop, 25)[0] : null;
-  if (offM && (q.includes('मंडी') || q.includes('भाव') || q.includes('रेट') || q.includes('कीमत') || q.includes('बेच') || q.includes('mandi') || q.includes('price') || q.includes('rate'))) {
+  if (q.includes('मंडी') || q.includes('भाव') || q.includes('रेट') || q.includes('कीमत') || q.includes('बेच') || q.includes('mandi') || q.includes('price') || q.includes('rate')) {
+    // Only real Agmarknet data already loaded for this farmer — never a guessed price
+    const daily = window.KrishiMandiDaily ? window.KrishiMandiDaily.peek(ctx) : null;
+    const best = daily ? window.KrishiMandiDaily.bestFor(daily, ctx.crop, ctx.district) : null;
+    if (best) {
+      const d = window.KrishiMandiDaily.fmtDate(best.arrivalDate);
+      return isEn
+        ? `${OFFLINE_TAG_EN}Agmarknet (${d}): ${ctx.cropLabelEn} at ${best.market} (${best.district}) modal ₹${best.modalInrPerQtl}/qtl, range ₹${best.minInrPerQtl}–₹${best.maxInrPerQtl}. Freight extra. See the Mandi tab for more markets.`
+        : `${OFFLINE_TAG_HI}एगमार्कनेट (${d}): ${best.market} (${best.district}) में ${ctx.cropLabelHi} का मॉडल भाव ₹${best.modalInrPerQtl.toLocaleString('en-IN')}/क्विंटल (दायरा ₹${best.minInrPerQtl.toLocaleString('en-IN')}–₹${best.maxInrPerQtl.toLocaleString('en-IN')})। भाड़ा अलग। और मंडियों के लिए "मंडी मार्गदर्शन" देखें।`;
+    }
     return isEn
-      ? `${OFFLINE_TAG_EN}Reference rate (not today's live price) at ${offM.mandi_name}: ${offM.crop_name_en} ≈ ₹${offM.modal_price_qtl}/qtl vs MSP ₹${offM.msp_price_qtl}. Check today's rate on e-NAM / Agmarknet before selling. ${offM.advisory_en}`
-      : `${OFFLINE_TAG_HI}${offM.mandi_name} में ${offM.crop_name_hi} का संदर्भ भाव (आज का लाइव भाव नहीं) लगभग ₹${offM.modal_price_qtl.toLocaleString('en-IN')}/क्विंटल है; सरकारी MSP ₹${offM.msp_price_qtl.toLocaleString('en-IN')}। बेचने से पहले e-NAM/एगमार्कनेट पर आज का भाव अवश्य देखें। ${offM.advisory_hi}`;
+      ? `${OFFLINE_TAG_EN}Today's mandi price for ${ctx.cropLabelEn} is not available in the app right now. Check e-NAM / Agmarknet or call 1800-180-1551 before selling.`
+      : `${OFFLINE_TAG_HI}${ctx.cropLabelHi} का आज का मंडी भाव अभी ऐप में उपलब्ध नहीं है। बेचने से पहले e-NAM / एगमार्कनेट देखें या 1800-180-1551 पर कॉल करें।`;
   }
   // 3. Anything else: be honest instead of returning an unrelated prescription.
   return isEn
@@ -5805,11 +5888,11 @@ function toggleTorch() {
 }
 
 function simulatePushNotification() {
-  const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { state: 'Madhya Pradesh', crop: 'SOYBEAN', stateLabelHi: 'आपके राज्य' };
-  const top = typeof window.getRegionalOfflineMandis === 'function' ? window.getRegionalOfflineMandis(ctx.state, ctx.crop, 25)[0] : null;
-  if (top) {
-    alert(`🔔 किसान अलर्ट (${ctx.stateLabelHi}): ${top.mandi_name} में ${top.crop_name_hi} का भाव ₹${top.modal_price_qtl}/क्विंटल (MSP से +₹${top.mspDiffInr} ऊपर) चल रहा है!`);
-  }
+  // Real alerts come from FCM; this test hook only shows real Agmarknet data, never sample prices.
+  const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : null;
+  const daily = ctx && window.KrishiMandiDaily ? window.KrishiMandiDaily.peek(ctx) : null;
+  const best = daily ? window.KrishiMandiDaily.bestFor(daily, ctx.crop, ctx.district) : null;
+  if (best) alert(`🔔 ${best.market}: ${ctx.cropLabelHi} ₹${best.modalInrPerQtl}/क्विंटल (${window.KrishiMandiDaily.fmtDate(best.arrivalDate)})`);
 }
 
 // ----------------------------------------------------------------------------

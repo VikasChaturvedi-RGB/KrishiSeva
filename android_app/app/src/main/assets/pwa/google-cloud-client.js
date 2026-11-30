@@ -500,17 +500,14 @@ window.syncAllModulesToFarmerContext = function() {
     locMetaEl.innerHTML = `${isEn ? ctx.stateLabelEn : ctx.stateLabelHi} (${isEn ? ctx.hubDistrictEn : ctx.hubDistrictHi}) • <strong>${fmtArea}</strong>`;
   }
 
-  const offMandis = window.getRegionalOfflineMandis(ctx.state, ctx.crop, estLotQtl);
-  const topOffMandi = offMandis[0];
   const tileMandiSub = document.getElementById('homeTileMandiSub');
-  if (tileMandiSub && topOffMandi) {
-    // Placeholder until the daily Agmarknet file loads; marked as a reference rate
-    tileMandiSub.innerText = isEn ? `${ctx.cropLabelEn}: reference rate` : `${ctx.cropLabelHi}: संदर्भ भाव`;
+  if (tileMandiSub) {
+    // Until real Agmarknet data loads, no price is shown on the tile
+    tileMandiSub.innerText = isEn ? `${ctx.cropLabelEn}: today's mandi rates` : `${ctx.cropLabelHi}: आज के मंडी भाव`;
   }
   if (tileMandiSub && window.KrishiMandiDaily) {
-    window.KrishiMandiDaily.load(ctx.exactState || String(ctx.state || '').split(/[&,]/)[0].trim()).then((daily) => {
-      const rows = daily ? window.KrishiMandiDaily._rows(daily, ctx.crop, ctx.district) : [];
-      const r = rows[0];
+    window.KrishiMandiDaily.loadForContext(ctx).then((daily) => {
+      const r = daily ? window.KrishiMandiDaily.bestFor(daily, ctx.crop, ctx.district) : null;
       if (!r) return;
       const d = new Date(r.arrivalDate + 'T00:00:00+05:30').toLocaleDateString(isEn ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'short' });
       tileMandiSub.innerText = isEn
