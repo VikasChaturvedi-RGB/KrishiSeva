@@ -77,8 +77,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow run deploy-free-github-pages.yml --ref main || echo "::warning::GitHub Pages redeploy not dispatched"
-          gh workflow run deploy-google-cloud-india.yml --ref main || echo "::warning::Firebase/Cloud Run redeploy not dispatched"
+          gh workflow run deploy-firebase-hosting.yml --ref main || echo "::warning::mridak.com redeploy not dispatched"
 
   # ---------------------------------------------------------------------------
   # Monthly AI-assisted research for newly notified public-sector varieties.

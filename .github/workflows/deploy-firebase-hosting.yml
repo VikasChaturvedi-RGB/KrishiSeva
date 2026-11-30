@@ -1,0 +1,84 @@
+name: Deploy mridak.com (Firebase Hosting + Firestore rules)
+
+# Builds the PWA and deploys ONLY Firebase Hosting and the Firestore security
+# rules for project kris-seva — no Cloud Run / other GCP services.
+#
+# One-time setup (repo → Settings → Secrets and variables → Actions):
+#   FIREBASE_SERVICE_ACCOUNT  = full JSON of a service-account key from
+#     Firebase console → Project settings → Service accounts → "Generate new private key"
+#   (If a deploy fails with a permission error, give that service account the
+#    "Firebase Hosting Admin" and "Firebase Rules Admin" roles in IAM.)
+# Without the secret the job builds, explains what's missing, and exits green.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'backend/src/data/mandi/**'   # daily prices are read straight from GitHub; no redeploy needed
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-firebase-hosting
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build & deploy to kris-seva
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID || 'kris-seva' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build PWA (web_app/)
+        run: npm run build
+
+      - name: Pipeline tests (offline)
+        run: npm run test:data
+
+      - name: Check Firebase credentials
+        id: creds
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### mridak.com was NOT deployed"
+              echo "Add a \`FIREBASE_SERVICE_ACCOUNT\` repository secret (Firebase console → Project settings → Service accounts → Generate new private key → paste the whole JSON)."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT secret missing — build OK, deploy skipped."
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy Hosting + Firestore rules
+        if: steps.creds.outputs.ok == 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          key="$RUNNER_TEMP/firebase-sa.json"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$key"
+          export GOOGLE_APPLICATION_CREDENTIALS="$key"
+          npx -y firebase-tools@latest deploy --only hosting,firestore:rules --project "$PROJECT_ID" --non-interactive
+          rm -f "$key"
+
+      - name: Verify the live site serves this build
+        if: steps.creds.outputs.ok == 'true'
+        run: |
+          want=$(grep -oE "CACHE_NAME *= *'[^']+'" web_app/sw.js)
+          for i in 1 2 3 4 5 6; do
+            got=$(curl -s "https://${PROJECT_ID}.web.app/sw.js?v=$(date +%s)" | grep -oE "CACHE_NAME *= *'[^']+'" || true)
+            if [ "$got" = "$want" ]; then echo "✅ Live: $got"; echo "✅ Live build: \`$got\`" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::Live site still serves '$got', expected '$want'"; exit 1

@@ -1,8 +1,8 @@
 name: Deploy to Firebase Hosting & Cloud Run India (asia-south1 Always Free)
 
+# Manual only: the website now deploys via deploy-firebase-hosting.yml (no GCP needed).
+# Run this by hand only if you later host the backend on Cloud Run.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 env:
