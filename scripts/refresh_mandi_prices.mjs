@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { AGMARK_COMMODITY, fetchCommodityRecords, normaliseRecord, median } from './lib/agmarknet.mjs';
+import { AGMARK_COMMODITY, fetchCommodityRecords, normaliseRecord, median, probeApi } from './lib/agmarknet.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(root, 'backend/src/data/mandi');
@@ -79,6 +79,7 @@ async function main() {
   const apiKey = process.env.DATA_GOV_IN_API_KEY;
   let recordsByCrop = {};
   const failed = [];
+  var errors = [];
 
   if (args.fixture) {
     const fx = readJson(path.resolve(String(args.fixture)));
@@ -91,6 +92,13 @@ async function main() {
       console.error('❌ DATA_GOV_IN_API_KEY is not set. Get a free key at https://data.gov.in (My Account → API key) and add it as a GitHub Actions secret.');
       process.exit(1);
     }
+    // Fail fast with a clear, public reason (GitHub annotation) — never the key itself
+    const probe = await probeApi(apiKey);
+    console.log(`data.gov.in probe: ${probe.reason}`);
+    if (!probe.ok) {
+      console.log(`::error title=data.gov.in API check failed::${probe.reason}`);
+      process.exit(1);
+    }
     for (const [cropCode, names] of Object.entries(AGMARK_COMMODITY)) {
       const recs = [];
       let ok = false;
@@ -100,6 +108,7 @@ async function main() {
           ok = true;
         } catch (e) {
           console.warn(`⚠️  ${cropCode} / ${name}: ${e.message}`);
+          errors.push(`${cropCode}: ${e.message}`);
         }
       }
       if (!ok) { failed.push(cropCode); continue; }
@@ -111,6 +120,8 @@ async function main() {
   const total = Object.values(recordsByCrop).reduce((n, l) => n + l.length, 0);
   if (total === 0) {
     console.error(`❌ No mandi records downloaded (failed: ${failed.join(', ') || 'none'}) — keeping the last good files.`);
+    if (typeof errors !== 'undefined' && errors.length) console.log(`::error title=No mandi records::${errors.slice(0, 3).join(' | ').slice(0, 400)}`);
+    else console.log('::warning title=No mandi records::data.gov.in returned 0 records for all crops today');
     process.exit(failed.length ? 1 : 0);
   }
 

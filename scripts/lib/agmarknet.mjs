@@ -70,11 +70,32 @@ async function fetchJson(url, ms = 30000) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'krishi-sahayak-data-refresh' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'krishi-sahayak-data-refresh', Accept: 'application/json' } });
+    if (!res.ok) {
+      const body = (await res.text().catch(() => '')).replace(/api-key=[^&\s"]+/g, 'api-key=***').slice(0, 160);
+      throw new Error(`HTTP ${res.status}${body ? ` — ${body}` : ''}`);
+    }
     return await res.json();
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error(`timeout after ${ms / 1000}s`);
+    throw e;
   } finally {
     clearTimeout(timer);
+  }
+}
+
+// One tiny request to check the key and reachability before the full download.
+// Returns { ok, reason } — reason never contains the key.
+export async function probeApi(apiKey) {
+  const url = `https://api.data.gov.in/resource/${MANDI_RESOURCE}?api-key=${encodeURIComponent(apiKey)}&format=json&limit=1`;
+  try {
+    const d = await fetchJson(url, 45000);
+    if (d && (d.status === 'error' || d.error)) return { ok: false, reason: `API error: ${String(d.message || d.error).slice(0, 160)}` };
+    const n = Array.isArray(d && d.records) ? d.records.length : -1;
+    if (n < 0) return { ok: false, reason: `unexpected response: ${JSON.stringify(d).slice(0, 160)}` };
+    return { ok: true, reason: `ok (total records today: ${d.total ?? 'n/a'})` };
+  } catch (e) {
+    return { ok: false, reason: e.message };
   }
 }
 
