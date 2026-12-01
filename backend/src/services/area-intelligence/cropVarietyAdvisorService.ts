@@ -37,6 +37,10 @@ export interface RankedVariety {
   noteHi: string;
   matchReasonsHi: string[];
   recommendedForState: boolean;
+  releaseYear: number | null;
+  releaseYearText: string;
+  altNames: string[];
+  resistanceHi: string[];
 }
 
 export interface RankedCrop {
@@ -54,7 +58,16 @@ export interface RankedCrop {
   seedRatePerAcre: string;
   rotationAdviceHi: string;
   marketSignal: { modalInrPerQtl: number; marketsReporting: number; latestArrivalDate: string } | null;
+  agronomy: CropAgronomy | null;
   varieties: RankedVariety[];
+}
+
+export interface CropAgronomy {
+  npkKgPerAcre: string;
+  fertiliserPlanHi: string;
+  mineralsHi: string;
+  waterHi: string;
+  keyDiseases: { nameHi: string; type: 'disease' | 'pest'; remedyHi: string }[];
 }
 
 export interface CropFitResult {
@@ -83,6 +96,23 @@ const SOIL_TRAIT_BOOSTS: Record<string, string[]> = {
   TERAI_ALLUVIAL: ['FLOOD_SUBMERGENCE_TOLERANT', 'WATERLOGGING_TOLERANT'],
   HILL_ACIDIC: ['HILL_ADAPTED'],
   SANDY_ARID: ['DROUGHT_TOLERANT', 'DROUGHT_ESCAPE', 'EXTRA_EARLY']
+};
+
+// Disease / pest / stress resistance shown on each variety card
+const RESISTANCE_HI: Record<string, string> = {
+    YELLOW_MOSAIC_TOLERANT: 'पीला मोज़ेक सहनशील', YELLOW_MOSAIC_RESISTANT: 'पीला मोज़ेक प्रतिरोधी', MOSAIC_RESISTANT: 'मोज़ेक प्रतिरोधी',
+    YVMV_TOLERANT: 'पीला शिरा मोज़ेक सहनशील', RHIZOCTONIA_TOLERANT: 'जड़ सड़न (राइज़ोक्टोनिया) सहनशील', CHARCOAL_ROT_TOLERANT: 'कोयला सड़न सहनशील',
+    PEST_TOLERANT: 'कीट सहनशील', SUCKING_PEST_TOLERANT: 'रस चूसक कीट सहनशील', PINK_BOLLWORM_ESCAPE: 'गुलाबी सुंडी से पहले पक जाती है',
+    RUST_RESISTANT: 'रतुआ (रस्ट) प्रतिरोधी', BLAST_TOLERANT: 'ब्लास्ट सहनशील', BLAST_RESISTANT: 'ब्लास्ट प्रतिरोधी',
+    BACTERIAL_BLIGHT_RESISTANT: 'जीवाणु झुलसा प्रतिरोधी', BLB_RESISTANT: 'जीवाणु झुलसा प्रतिरोधी', BLAST_AND_BLB_RESISTANT: 'ब्लास्ट व जीवाणु झुलसा प्रतिरोधी',
+    WILT_TOLERANT: 'उकठा सहनशील', WILT_RESISTANT: 'उकठा प्रतिरोधी', WILT_AND_STERILITY_MOSAIC_RESISTANT: 'उकठा व बाँझपन मोज़ेक प्रतिरोधी',
+    WHITE_RUST_TOLERANT: 'सफेद रतुआ सहनशील', LEAF_SPOT_TOLERANT: 'पत्ती धब्बा सहनशील', RED_ROT_TOLERANT: 'लाल सड़न सहनशील',
+    DOWNY_MILDEW_RESISTANT: 'हरित बाली (डाउनी मिल्ड्यू) प्रतिरोधी', POWDERY_MILDEW_TOLERANT: 'चूर्णिल आसिता सहनशील',
+    TRIPLE_DISEASE_RESISTANT: 'पत्ती मोड़क विषाणु, जीवाणु मुरझान व अगेती झुलसा प्रतिरोधी', SIGATOKA_TOLERANT: 'सिगाटोका सहनशील', PANAMA_WILT_TOLERANT: 'पनामा उकठा सहनशील',
+    LATE_BLIGHT_MODERATE: 'पछेती झुलसा मध्यम सहनशील', LODGING_TOLERANT: 'गिरने (लॉजिंग) से बचाव', POD_SHATTER_TOLERANT: 'फली चटकना कम',
+    DROUGHT_TOLERANT: 'सूखा सहनशील', DROUGHT_ESCAPE: 'सूखे से पहले पक जाती है', HEAT_TOLERANT: 'गर्मी सहनशील',
+    FLOOD_SUBMERGENCE_TOLERANT: 'बाढ़ में डूबना सहनशील', FLOOD_AND_DROUGHT_TOLERANT: 'बाढ़ व सूखा सहनशील', WATERLOGGING_TOLERANT: 'जल भराव सहनशील',
+    SALINITY_TOLERANT: 'लवण सहनशील', SALINITY_SODICITY_TOLERANT: 'खारी/ऊसर भूमि सहनशील'
 };
 
 const TRAIT_LABEL_HI: Record<string, string> = {
@@ -280,6 +310,7 @@ export class CropVarietyAdvisorService {
       sowingWindowHi: crop.sowingWindowHi,
       seedRatePerAcre: crop.seedRatePerAcre,
       rotationAdviceHi: crop.rotationAdviceHi,
+      agronomy: crop.agronomy || null,
       marketSignal: ctx.market[entry.crop] || null,
       varieties: this.rankVarieties(crop, ctx)
     };
@@ -316,7 +347,11 @@ export class CropVarietyAdvisorService {
           traits: v.traits || [],
           noteHi: v.noteHi,
           matchReasonsHi,
-          recommendedForState: inState
+          recommendedForState: inState,
+          releaseYear: v.releaseYear ?? null,
+          releaseYearText: v.releaseYearText || '',
+          altNames: v.altNames || [],
+          resistanceHi: (v.traits || []).filter((t: string) => RESISTANCE_HI[t]).map((t: string) => RESISTANCE_HI[t])
         } as RankedVariety
       };
     });
