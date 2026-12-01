@@ -2867,6 +2867,7 @@ function switchView(viewId, pushHistory = true) {
     const navHome = document.getElementById('navHome');
     if (navHome) navHome.classList.add('active');
     loadDiagnosisHistory();
+    if (window.KrishiPersona) window.KrishiPersona.renderHome();
   } else if (viewId === 'viewSearchHistory') {
     renderSearchHistoryScreen();
   } else if (viewId === 'viewCamera' || viewId === 'viewProcessing' || viewId === 'viewQuestionnaire') {
@@ -2907,7 +2908,8 @@ function switchView(viewId, pushHistory = true) {
   } else if (viewId === 'viewSoilAtlas') {
     if (window.KrishiAreaIntel) window.KrishiAreaIntel.renderSoilAtlas();
   } else if (viewId === 'viewFertGuide') {
-    if (window.KrishiFertGuide) window.KrishiFertGuide.render();  } else if (viewId === 'viewAgriNews') {
+    if (window.KrishiFertGuide) window.KrishiFertGuide.render();
+    if (window.KrishiPersona) window.KrishiPersona.mountFert();  } else if (viewId === 'viewAgriNews') {
     if (window.KrishiAgriNews) window.KrishiAgriNews.render();
   }
 }

@@ -10,6 +10,7 @@
   var CACHE_KEY = 'mridak_news_v1';
 
   var GROUPS = [
+    { id: 'mine', label: 'मेरे लिए', icon: 'fa-user-check' },
     { id: 'all', label: 'सभी', icon: 'fa-newspaper' },
     { id: 'icar', label: 'ICAR', icon: 'fa-flask' },
     { id: 'sau', label: 'राज्य कृषि विश्वविद्यालय', icon: 'fa-building-columns' },
@@ -19,7 +20,13 @@
   ];
   var LABEL = {}; GROUPS.forEach(function (g) { LABEL[g.id] = g; });
 
-  var state = { data: null, group: 'all', lang: 'all', loading: false };
+  var state = { data: null, group: 'all', lang: 'all', loading: false, autoMine: false };
+  // 'mine' = the farmer's crops or state (personalise.js)
+  function inGroup(it, g) {
+    if (g === 'all') return true;
+    if (g === 'mine') { var m = window.KrishiPersona && window.KrishiPersona.newsMatch(window.KrishiPersona.profile()); return m ? m(it) : false; }
+    return it.cat === g;
+  }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -39,7 +46,7 @@
   function writeCache(d) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) {} }
 
   function card(it) {
-    var g = LABEL[it.cat] || LABEL.all;
+    var g = LABEL[it.cat] || LABEL.all; if (it.cat === 'mine') g = LABEL.all;
     var url = safeUrl(it.url);
     return '<article class="news-card" lang="' + (it.lang === 'hi' ? 'hi' : 'en') + '"' + (it.lang === 'hi' ? '' : ' data-no-i18n') + '>' +
       '<div class="news-meta"><span class="news-badge news-' + esc(it.cat) + '"><i class="fa-solid ' + g.icon + '"></i> ' + esc(g.label) + '</span>' +
@@ -61,14 +68,21 @@
         : '<div class="news-empty"><i class="fa-solid fa-wifi"></i> समाचार लोड नहीं हो सके। इंटरनेट जांचकर दोबारा खोलें।</div>';
       return;
     }
+    if (!state.autoMine) {
+      state.autoMine = true;
+      if (state.group === 'all' && d.items.filter(function (it) { return inGroup(it, 'mine'); }).length >= 3) {
+        state.group = 'mine';
+        document.querySelectorAll('#newsChips .news-chip').forEach(function (b) { b.classList.toggle('active', b.dataset.group === 'mine'); });
+      }
+    }
     var items = d.items.filter(function (it) {
-      return (state.group === 'all' || it.cat === state.group) && (state.lang === 'all' || it.lang === state.lang);
+      return inGroup(it, state.group) && (state.lang === 'all' || it.lang === state.lang);
     });
     // chip counts
     GROUPS.forEach(function (g) {
       var el = document.querySelector('#newsChips [data-group="' + g.id + '"] .news-count');
       if (!el) return;
-      var n = d.items.filter(function (it) { return (g.id === 'all' || it.cat === g.id) && (state.lang === 'all' || it.lang === state.lang); }).length;
+      var n = d.items.filter(function (it) { return inGroup(it, g.id) && (state.lang === 'all' || it.lang === state.lang); }).length;
       el.textContent = n;
     });
     list.innerHTML = items.length ? items.slice(0, 80).map(card).join('')

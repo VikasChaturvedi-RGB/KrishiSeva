@@ -147,6 +147,9 @@ window.KrishiAnalytics = {
     const st = String(user.state || '').slice(0, 60) || 'Unknown';
     const props = { farmer_state: st, signed_in: 'yes' };
     if (user.district) props.farmer_district = String(user.district).slice(0, 60);
+    if (user.crop) props.farmer_crop = String(user.crop).replace(/^CROP_/, '').toUpperCase().slice(0, 30);
+    const ha = Number(user.areaAcres || 0) / 2.471;
+    if (ha > 0) props.land_class = ha <= 1 ? 'marginal' : ha <= 2 ? 'small' : ha <= 4 ? 'semi_medium' : ha <= 10 ? 'medium' : 'large';
     if (opts.event === 'sign_up') props.signup_month = new Date().toISOString().slice(0, 7);
     this.userId = user.uid;
     this.userState = st;
