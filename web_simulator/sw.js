@@ -1,7 +1,7 @@
 // Krishi Sahayak - Offline-First Google-First PWA Service Worker
 // CACHE_NAME is re-stamped by scripts/build_pwa.mjs with a content hash on every
 // build, so installed apps pick up new code and the monthly datasets automatically.
-const CACHE_NAME = 'mridak-krishi-sahayak-pwa-cc83ae5221';
+const CACHE_NAME = 'mridak-krishi-sahayak-pwa-2f7bf5d2c4';
 const STATIC_ASSETS = [
   './',
   './index.html',
