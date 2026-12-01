@@ -295,51 +295,6 @@
     });
   }
 
-  // One variety = one expandable card with the 6 sections farmers asked for:
-  // 1 name/year/developer • 2 commercial names • 3 fertiliser, minerals, water, resistance
-  // 4 key diseases & remedy • 5 duration • 6 yield
-  function varietyCard(v, c, idx) {
-    var ag = c.agronomy || {};
-    var year = v.releaseYearText || (v.releaseYear ? String(v.releaseYear) : '');
-    var alt = (v.altNames || []).filter(Boolean);
-    var sec = function (n, icon, title, body) {
-      return '<div class="vc-sec"><div class="vc-sec-h"><span class="vc-num">' + n + '</span><i class="fa-solid ' + icon + '"></i> ' + title + '</div><div class="vc-sec-b">' + body + '</div></div>';
-    };
-    var row = function (k, val) { return val ? '<div class="vc-row"><span>' + k + '</span><p>' + esc(val) + '</p></div>' : ''; };
-    var diseases = (ag.keyDiseases || []).map(function (d) {
-      return '<li><strong>' + (d.type === 'pest' ? '🐛 ' : '🦠 ') + esc(d.nameHi) + '</strong><p>' + esc(d.remedyHi) + '</p></li>';
-    }).join('');
-    var resist = (v.resistanceHi || []).length
-      ? '<div class="vc-tags">' + v.resistanceHi.map(function (t) { return '<span class="vc-res">🛡️ ' + esc(t) + '</span>'; }).join('') + '</div>'
-      : '<p class="vc-muted">विशेष रोग प्रतिरोध दर्ज नहीं — नीचे बताए रोगों पर नज़र रखें।</p>';
-
-    return '<details class="ai-variety vcard"' + (idx === 0 ? ' open' : '') + '>' +
-      '<summary class="vc-sum">' +
-      '  <div class="ai-v-head"><strong>' + esc(v.name) + '</strong><small>' + esc(v.releasedBy) + (year ? ' • ' + esc(year) : '') + '</small></div>' +
-      '  <div class="ai-v-meta"><span>⏱ ' + esc(v.durationDays) + ' दिन</span><span>⚖️ ' + esc(v.yieldQtlPerAcre) + ' क्विं/एकड़</span></div>' +
-      (v.matchReasonsHi && v.matchReasonsHi.length ? '<div class="ai-v-tags">' + v.matchReasonsHi.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
-      '</summary>' +
-      '<div class="vc-body">' +
-      (v.noteHi ? '<p class="vc-note">' + esc(v.noteHi) + '</p>' : '') +
-      sec(1, 'fa-seedling', 'किस्म, जारी वर्ष व विकसित करने वाला',
-        row('किस्म', v.name) +
-        '<div class="vc-row"><span>जारी/अधिसूचित</span><p>' + (year ? esc(year) : 'वर्ष की पुष्टि <a href="https://seednet.gov.in" target="_blank" rel="noopener">seednet.gov.in</a> पर करें') + '</p></div>' +
-        row('विकसित', v.releasedBy)) +
-      sec(2, 'fa-tag', 'व्यावसायिक / प्रचलित नाम',
-        (alt.length ? '<div class="vc-tags">' + alt.map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '<p>बाज़ार में इसी नाम/कोड <strong>' + esc(v.name.split('(')[0].trim()) + '</strong> से मिलती है।</p>') +
-        '<p class="vc-muted">सरकारी किस्म — प्रमाणित बीज NSC, राज्य बीज निगम, KVK/कृषि विश्वविद्यालय व लाइसेंसधारी विक्रेताओं से इसी नाम से लें। पक्का बिल व टैग (नीला/सफेद) ज़रूर लें।</p>') +
-      sec(3, 'fa-flask-vial', 'खाद, पोषक तत्व, पानी व रोग प्रतिरोध',
-        row('NPK (kg/एकड़)', ag.npkKgPerAcre) + row('खाद कैसे दें', ag.fertiliserPlanHi) + row('सूक्ष्म पोषक / खनिज', ag.mineralsHi) +
-        row('🌾 बीज दर', c.seedRatePerAcre) + row('💧 पानी', ag.waterHi) +
-        '<div class="vc-row"><span>रोग प्रतिरोध</span>' + resist + '</div>') +
-      sec(4, 'fa-shield-virus', 'मुख्य रोग / कीट व उपचार', diseases ? '<ul class="vc-dis">' + diseases + '</ul>' : '<p class="vc-muted">जानकारी जल्द जुड़ेगी — KVK से संपर्क करें।</p>') +
-      sec(5, 'fa-hourglass-half', 'अवधि (बुवाई से कटाई)',
-        row('अवधि', v.durationDays + (/month|माह/i.test(v.durationDays) ? '' : ' दिन')) + row('📅 बुवाई का समय', c.sowingWindowHi)) +
-      sec(6, 'fa-scale-balanced', 'उपज', row('औसत उपज', v.yieldQtlPerAcre + ' क्विंटल/एकड़') +
-        '<p class="vc-muted">अच्छे प्रबंधन में; मिट्टी, पानी व मौसम से कम-ज़्यादा हो सकती है।</p>') +
-      '</div></details>';
-  }
-
   function paintCropFit(r) {
     var box = document.getElementById('cropFitResults');
     if (!box) return;
@@ -355,7 +310,13 @@
       '<p class="ai-note"><i class="fa-solid fa-hand-holding-heart"></i> ' + esc(r.advisoryNoteHi) + '</p>';
 
     var cards = r.recommendations.map(function (c, idx) {
-      var varieties = c.varieties.map(function (v, vi) { return varietyCard(v, c, vi); }).join('');
+      var varieties = c.varieties.map(function (v) {
+        return '<li class="ai-variety">' +
+          '<div class="ai-v-head"><strong>' + esc(v.name) + '</strong><small>' + esc(v.releasedBy) + '</small></div>' +
+          '<div class="ai-v-meta"><span>⏱ ' + esc(v.durationDays) + ' दिन</span><span>⚖️ ' + esc(v.yieldQtlPerAcre) + ' क्विं/एकड़</span></div>' +
+          (v.matchReasonsHi.length ? '<div class="ai-v-tags">' + v.matchReasonsHi.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+          '<p>' + esc(v.noteHi) + '</p></li>';
+      }).join('');
       return '<details class="ai-crop-card band-' + c.fitBand.toLowerCase() + '"' + (idx < 2 ? ' open' : '') + '>' +
         '<summary>' +
         '  <div class="ai-crop-title"><span class="ai-crop-name">' + esc(c.cropNameHi) + '</span><small>' + esc(c.cropNameEn) + ' • ' + (SEASON_HI[c.season] || c.season) + '</small></div>' +
@@ -370,7 +331,7 @@
         '  <div class="ai-kv"><span>🌾 बीज दर</span><p>' + esc(c.seedRatePerAcre) + '</p></div>' +
         '  <div class="ai-kv"><span>🔄 फसल चक्र</span><p>' + esc(c.rotationAdviceHi) + '</p></div>' +
         (c.marketSignal ? '  <div class="ai-kv"><span>💹 मंडी भाव</span><p>₹' + Number(c.marketSignal.modalInrPerQtl).toLocaleString('en-IN') + '/क्विं (मध्य मॉडल भाव, ' + c.marketSignal.marketsReporting + ' मंडियाँ, ' + esc(r.marketSignalsAsOf || '') + ')</p></div>' : '') +
-        '  <h6>उपयुक्त सरकारी/ICAR किस्में <small>(किस्म पर टैप करें — पूरी जानकारी)</small></h6><div class="ai-variety-list">' + varieties + '</div>' +
+        '  <h6>उपयुक्त सरकारी/ICAR किस्में</h6><ul class="ai-variety-list">' + varieties + '</ul>' +
         '  <button type="button" class="acc-pill-btn" onclick="KrishiAreaIntel.openSoilForCrop(\'' + c.cropCode + '\')"><i class="fa-solid fa-earth-asia"></i> इस फसल हेतु मेरी मिट्टी की कमी देखें</button>' +
         '</div></details>';
     }).join('');
@@ -379,8 +340,7 @@
       return '<li>' + esc(s.name) + ' — <small>' + esc(s.url) + '</small></li>';
     }).join('') + '</ul></details>';
 
-    var agNote = '<p class="ai-note vc-disclaimer"><i class="fa-solid fa-circle-info"></i> खाद, सिंचाई व रोग-उपचार ICAR/राज्य कृषि विश्वविद्यालयों की सामान्य सलाह (प्रति एकड़) है। मिट्टी जाँच (सॉयल हेल्थ कार्ड) व नज़दीकी KVK (1800-180-1551) की सलाह से मात्रा तय करें; रसायन लेबल अनुसार ही प्रयोग करें।</p>';
-    box.innerHTML = head + cards + agNote + srcs;
+    box.innerHTML = head + cards + srcs;
   }
 
   // ------------------------------------------------------------------ Soil atlas screen

@@ -6,7 +6,6 @@
     "refreshCadence": "MONTHLY",
     "refreshDayOfMonth": 1,
     "maintainerNote": "Varieties listed are public-sector notified/released material (ICAR institutes, State Agricultural Universities, Central/State Varietal Release Committee). No private brand is promoted. Refreshed monthly by scripts/refresh_crop_variety_almanac.mjs.",
-    "agronomyNoteHi": "खाद, सिंचाई व रोग-उपचार ICAR संस्थानों व राज्य कृषि विश्वविद्यालयों की सामान्य पैकेज ऑफ प्रैक्टिस पर आधारित (प्रति एकड़)। मिट्टी जाँच (सॉयल हेल्थ कार्ड) व नज़दीकी KVK की सलाह से मात्रा तय करें; रसायन लेबल व CIB&RC अनुमति अनुसार ही प्रयोग करें।",
     "sources": [
       { "id": "SEEDNET", "name": "SeedNet India — Notified Variety Database, DA&FW", "url": "https://seednet.gov.in", "type": "VARIETY_NOTIFICATION" },
       { "id": "ICAR_IIPR_IISR", "name": "ICAR Institute Variety Releases (IIPR, IIWBR, IIRR, IISR, IIOR, CPRI, IIHR, NRC Soybean)", "url": "https://icar.org.in", "type": "VARIETY_RELEASE" },
@@ -31,25 +30,13 @@
       "soilFit": ["BLACK_COTTON", "MEDIUM_BLACK", "RED_LATERITIC"], "phRange": "6.2–7.8",
       "waterNeed": "RAINFED_OK", "droughtBand": "MEDIUM",
       "rotationAdviceHi": "सोयाबीन–गेहूँ/चना चक्र। लगातार 3 साल सोयाबीन न लें — पीला मोजेक व जड़ सड़न बढ़ती है।",
-      "agronomy": {
-        "npkKgPerAcre": "8 : 24 : 8 (+ सल्फर 8)",
-        "fertiliserPlanHi": "पूरी खाद बुवाई के समय: DAP 52 kg + MOP 13 kg + जिप्सम 80 kg या बेंटोनाइट सल्फर 8 kg प्रति एकड़। FYM 2 टन खेत तैयारी पर।",
-        "mineralsHi": "जिंक कमी वाले खेत में जिंक सल्फेट 10 kg/एकड़ (3 साल में एक बार)। बीज उपचार: राइजोबियम + PSB 5 g/kg बीज।",
-        "waterHi": "वर्षा आधारित। सूखा पड़े तो फूल व फली भरते समय 1–2 हल्की सिंचाई। खेत में पानी रुकने न दें — मेड़-नाली (रिज-फरो) पर बुवाई करें।",
-        "keyDiseases": [
-          { "nameHi": "पीला मोजेक (सफेद मक्खी से)", "type": "disease", "remedyHi": "रोगी पौधे उखाड़ें; पीले चिपचिपे ट्रैप 10/एकड़; बीज उपचार थायामेथोक्साम 30 FS 10 ml/kg; प्रकोप पर थायामेथोक्साम 25 WG 40 g/एकड़।" },
-          { "nameHi": "जड़ सड़न / कोयला सड़न", "type": "disease", "remedyHi": "बीज उपचार ट्राइकोडर्मा 5 g/kg या कार्बोक्सिन + थायरम 3 g/kg; लगातार सोयाबीन न लें।" },
-          { "nameHi": "पत्ती धब्बा / एन्थ्रेक्नोज", "type": "disease", "remedyHi": "टेबुकोनाजोल 25.9 EC 250 ml/एकड़ 200 लीटर पानी में।" },
-          { "nameHi": "गर्डल बीटल व तना मक्खी", "type": "pest", "remedyHi": "ग्रसित टहनियाँ तोड़कर नष्ट करें; क्लोरएन्ट्रानिलिप्रोल 18.5 SC 60 ml/एकड़।" }
-        ]
-      },
       "varieties": [
-        { "name": "JS 20-34", "releasedBy": "JNKVV Jabalpur", "durationDays": "86–88", "yieldQtlPerAcre": "9–11", "traits": ["EARLY", "YELLOW_MOSAIC_TOLERANT", "SUITS_LATE_RAIN"], "states": ["Madhya Pradesh", "Maharashtra", "Rajasthan", "Chhattisgarh"], "noteHi": "सबसे जल्दी पकने वाली — कम वर्षा वर्ष में सुरक्षित विकल्प।", "releaseYear": 2014, "altNames": [] },
-        { "name": "JS 20-69", "releasedBy": "JNKVV Jabalpur", "durationDays": "93–95", "yieldQtlPerAcre": "10–12", "traits": ["SEMI_EARLY", "POD_SHATTER_TOLERANT"], "states": ["Madhya Pradesh", "Maharashtra", "Rajasthan"], "noteHi": "फली चटकने की समस्या कम — मशीन कटाई हेतु उत्तम।", "releaseYear": null, "altNames": [] },
-        { "name": "JS 20-116", "releasedBy": "JNKVV Jabalpur", "durationDays": "95–98", "yieldQtlPerAcre": "11–13", "traits": ["HIGH_YIELD", "RHIZOCTONIA_TOLERANT"], "states": ["Madhya Pradesh", "Maharashtra"], "noteHi": "अच्छी वर्षा व सिंचाई उपलब्ध होने पर अधिक उत्पादन।", "releaseYear": 2019, "altNames": [] },
-        { "name": "NRC 86", "releasedBy": "ICAR-NRC Soybean, Indore", "durationDays": "90–92", "yieldQtlPerAcre": "9–11", "traits": ["EARLY", "WIDE_ADAPTABILITY"], "states": ["Madhya Pradesh", "Maharashtra", "Karnataka", "Telangana"], "noteHi": "देर से बुवाई (जुलाई मध्य) में भी स्थिर उपज।", "releaseYear": null, "altNames": [] },
-        { "name": "RVS 2001-4", "releasedBy": "RVSKVV Gwalior", "durationDays": "95–100", "yieldQtlPerAcre": "10–12", "traits": ["CHARCOAL_ROT_TOLERANT"], "states": ["Madhya Pradesh", "Rajasthan"], "noteHi": "हल्की व रेतीली मिट्टी तथा कोयला सड़न प्रभावित खेतों हेतु।", "releaseYear": null, "altNames": [] },
-        { "name": "MACS 1407", "releasedBy": "ARI Pune (MACS)", "durationDays": "100–104", "yieldQtlPerAcre": "11–14", "traits": ["PEST_TOLERANT", "MECHANICAL_HARVEST"], "states": ["Maharashtra", "Madhya Pradesh", "West Bengal", "Assam"], "noteHi": "गर्डल बीटल व तना मक्खी के प्रति सहनशील।", "releaseYear": 2021, "altNames": [] }
+        { "name": "JS 20-34", "releasedBy": "JNKVV Jabalpur", "durationDays": "86–88", "yieldQtlPerAcre": "9–11", "traits": ["EARLY", "YELLOW_MOSAIC_TOLERANT", "SUITS_LATE_RAIN"], "states": ["Madhya Pradesh", "Maharashtra", "Rajasthan", "Chhattisgarh"], "noteHi": "सबसे जल्दी पकने वाली — कम वर्षा वर्ष में सुरक्षित विकल्प।" },
+        { "name": "JS 20-69", "releasedBy": "JNKVV Jabalpur", "durationDays": "93–95", "yieldQtlPerAcre": "10–12", "traits": ["SEMI_EARLY", "POD_SHATTER_TOLERANT"], "states": ["Madhya Pradesh", "Maharashtra", "Rajasthan"], "noteHi": "फली चटकने की समस्या कम — मशीन कटाई हेतु उत्तम।" },
+        { "name": "JS 20-116", "releasedBy": "JNKVV Jabalpur", "durationDays": "95–98", "yieldQtlPerAcre": "11–13", "traits": ["HIGH_YIELD", "RHIZOCTONIA_TOLERANT"], "states": ["Madhya Pradesh", "Maharashtra"], "noteHi": "अच्छी वर्षा व सिंचाई उपलब्ध होने पर अधिक उत्पादन।" },
+        { "name": "NRC 86", "releasedBy": "ICAR-NRC Soybean, Indore", "durationDays": "90–92", "yieldQtlPerAcre": "9–11", "traits": ["EARLY", "WIDE_ADAPTABILITY"], "states": ["Madhya Pradesh", "Maharashtra", "Karnataka", "Telangana"], "noteHi": "देर से बुवाई (जुलाई मध्य) में भी स्थिर उपज।" },
+        { "name": "RVS 2001-4", "releasedBy": "RVSKVV Gwalior", "durationDays": "95–100", "yieldQtlPerAcre": "10–12", "traits": ["CHARCOAL_ROT_TOLERANT"], "states": ["Madhya Pradesh", "Rajasthan"], "noteHi": "हल्की व रेतीली मिट्टी तथा कोयला सड़न प्रभावित खेतों हेतु।" },
+        { "name": "MACS 1407", "releasedBy": "ARI Pune (MACS)", "durationDays": "100–104", "yieldQtlPerAcre": "11–14", "traits": ["PEST_TOLERANT", "MECHANICAL_HARVEST"], "states": ["Maharashtra", "Madhya Pradesh", "West Bengal", "Assam"], "noteHi": "गर्डल बीटल व तना मक्खी के प्रति सहनशील।" }
       ]
     },
 
@@ -61,26 +48,14 @@
       "soilFit": ["ALLUVIAL", "BLACK_COTTON", "MEDIUM_BLACK", "TERAI_ALLUVIAL"], "phRange": "6.5–7.8",
       "waterNeed": "IRRIGATED", "droughtBand": "LOW",
       "rotationAdviceHi": "धान–गेहूँ चक्र में हैप्पी सीडर से बुवाई करें; पराली न जलाएं।",
-      "agronomy": {
-        "npkKgPerAcre": "48 : 24 : 16",
-        "fertiliserPlanHi": "बुवाई पर DAP 52 kg + MOP 27 kg + यूरिया 45 kg; पहली सिंचाई (20–25 दिन) पर यूरिया 40 kg; दूसरी सिंचाई पर यूरिया 20 kg प्रति एकड़।",
-        "mineralsHi": "जिंक सल्फेट 10 kg/एकड़ बुवाई पर; रेतीली मिट्टी में मैंगनीज कमी पर मैंगनीज सल्फेट 0.5% छिड़काव (पहली सिंचाई से 2–4 दिन पहले)।",
-        "waterHi": "4–6 सिंचाई। सबसे ज़रूरी: शीर्ष जड़ (CRI) 20–25 दिन पर। फिर कल्ले, गाँठ, फूल, दूधिया व दाना भरने की अवस्था।",
-        "keyDiseases": [
-          { "nameHi": "पीला / भूरा रतुआ (रस्ट)", "type": "disease", "remedyHi": "लक्षण दिखते ही प्रोपिकोनाजोल 25 EC 200 ml/एकड़ 200 लीटर पानी में; 15 दिन बाद दोहराएँ।" },
-          { "nameHi": "अनावृत कंडुआ (लूज स्मट)", "type": "disease", "remedyHi": "बीज उपचार कार्बोक्सिन 75 WP 2.5 g/kg या टेबुकोनाजोल 2 DS 1.25 g/kg।" },
-          { "nameHi": "करनाल बंट", "type": "disease", "remedyHi": "बाली निकलते समय प्रोपिकोनाजोल 25 EC 200 ml/एकड़; प्रमाणित बीज ही लें।" },
-          { "nameHi": "दीमक", "type": "pest", "remedyHi": "बीज उपचार फिप्रोनिल 5 SC 6 ml/kg; कच्ची गोबर खाद न डालें।" }
-        ]
-      },
       "varieties": [
-        { "name": "DBW 303 (Karan Vaishnavi)", "releasedBy": "ICAR-IIWBR Karnal", "durationDays": "140–145", "yieldQtlPerAcre": "26–32", "traits": ["HIGH_YIELD", "TIMELY_SOWN", "RUST_RESISTANT", "IRRIGATED"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Rajasthan", "Uttarakhand"], "noteHi": "उत्तर-पश्चिमी मैदानी क्षेत्र हेतु अधिक उपज; समय से बुवाई आवश्यक।", "releaseYear": 2021, "altNames": ["Karan Vaishnavi"] },
-        { "name": "DBW 187 (Karan Vandana)", "releasedBy": "ICAR-IIWBR Karnal", "durationDays": "120–125", "yieldQtlPerAcre": "22–26", "traits": ["EARLY", "BLAST_TOLERANT", "LATE_SOWN_OK"], "states": ["Uttar Pradesh", "Bihar", "West Bengal", "Jharkhand", "Odisha"], "noteHi": "पूर्वी भारत व देर से बुवाई हेतु; गेहूँ ब्लास्ट जोखिम वाले बंगाल/बिहार में उपयुक्त।", "releaseYear": 2019, "altNames": ["Karan Vandana"] },
-        { "name": "HD 3086 (Pusa Gautami)", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "140–145", "yieldQtlPerAcre": "24–29", "traits": ["RUST_RESISTANT", "LODGING_TOLERANT", "IRRIGATED"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Rajasthan", "Madhya Pradesh"], "noteHi": "व्यापक अनुकूलन; पीला रतुआ प्रतिरोधी।", "releaseYear": 2014, "altNames": ["Pusa Gautami"] },
-        { "name": "HD 3226 (Pusa Yashasvi)", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "142–147", "yieldQtlPerAcre": "25–30", "traits": ["HIGH_PROTEIN", "RUST_RESISTANT", "CHAPATI_QUALITY"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Rajasthan"], "noteHi": "रोटी गुणवत्ता व प्रोटीन अधिक — घरेलू उपयोग व आटा मिल हेतु।", "releaseYear": 2019, "altNames": ["Pusa Yashasvi"] },
-        { "name": "GW 322", "releasedBy": "SDAU Gujarat", "durationDays": "115–120", "yieldQtlPerAcre": "20–24", "traits": ["EARLY", "HEAT_TOLERANT", "LIMITED_IRRIGATION"], "states": ["Gujarat", "Madhya Pradesh", "Rajasthan", "Maharashtra"], "noteHi": "2–3 सिंचाई में भी स्थिर उपज; मध्य भारत हेतु।", "releaseYear": 2002, "altNames": [] },
-        { "name": "HI 8759 (Pusa Tejas, Durum)", "releasedBy": "ICAR-IARI Indore", "durationDays": "117–125", "yieldQtlPerAcre": "22–27", "traits": ["DURUM", "HIGH_PROTEIN_ZINC", "SOOJI_QUALITY"], "states": ["Madhya Pradesh", "Gujarat", "Maharashtra", "Rajasthan"], "noteHi": "कठिया (दुरुम) गेहूँ — सूजी/दलिया हेतु अधिक भाव मिलता है।", "releaseYear": 2017, "altNames": [] },
-        { "name": "DBW 222 (Karan Narendra)", "releasedBy": "ICAR-IIWBR Karnal", "durationDays": "140–143", "yieldQtlPerAcre": "25–30", "traits": ["HIGH_YIELD", "RUST_RESISTANT", "IRRIGATED"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Delhi", "Rajasthan"], "noteHi": "समय से बुवाई, पूर्ण सिंचाई वाली परिस्थिति हेतु।", "releaseYear": 2020, "altNames": ["Karan Narendra"] }
+        { "name": "DBW 303 (Karan Vaishnavi)", "releasedBy": "ICAR-IIWBR Karnal", "durationDays": "140–145", "yieldQtlPerAcre": "26–32", "traits": ["HIGH_YIELD", "TIMELY_SOWN", "RUST_RESISTANT", "IRRIGATED"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Rajasthan", "Uttarakhand"], "noteHi": "उत्तर-पश्चिमी मैदानी क्षेत्र हेतु अधिक उपज; समय से बुवाई आवश्यक।" },
+        { "name": "DBW 187 (Karan Vandana)", "releasedBy": "ICAR-IIWBR Karnal", "durationDays": "120–125", "yieldQtlPerAcre": "22–26", "traits": ["EARLY", "BLAST_TOLERANT", "LATE_SOWN_OK"], "states": ["Uttar Pradesh", "Bihar", "West Bengal", "Jharkhand", "Odisha"], "noteHi": "पूर्वी भारत व देर से बुवाई हेतु; गेहूँ ब्लास्ट जोखिम वाले बंगाल/बिहार में उपयुक्त।" },
+        { "name": "HD 3086 (Pusa Gautami)", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "140–145", "yieldQtlPerAcre": "24–29", "traits": ["RUST_RESISTANT", "LODGING_TOLERANT", "IRRIGATED"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Rajasthan", "Madhya Pradesh"], "noteHi": "व्यापक अनुकूलन; पीला रतुआ प्रतिरोधी।" },
+        { "name": "HD 3226 (Pusa Yashasvi)", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "142–147", "yieldQtlPerAcre": "25–30", "traits": ["HIGH_PROTEIN", "RUST_RESISTANT", "CHAPATI_QUALITY"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Rajasthan"], "noteHi": "रोटी गुणवत्ता व प्रोटीन अधिक — घरेलू उपयोग व आटा मिल हेतु।" },
+        { "name": "GW 322", "releasedBy": "SDAU Gujarat", "durationDays": "115–120", "yieldQtlPerAcre": "20–24", "traits": ["EARLY", "HEAT_TOLERANT", "LIMITED_IRRIGATION"], "states": ["Gujarat", "Madhya Pradesh", "Rajasthan", "Maharashtra"], "noteHi": "2–3 सिंचाई में भी स्थिर उपज; मध्य भारत हेतु।" },
+        { "name": "HI 8759 (Pusa Tejas, Durum)", "releasedBy": "ICAR-IARI Indore", "durationDays": "117–125", "yieldQtlPerAcre": "22–27", "traits": ["DURUM", "HIGH_PROTEIN_ZINC", "SOOJI_QUALITY"], "states": ["Madhya Pradesh", "Gujarat", "Maharashtra", "Rajasthan"], "noteHi": "कठिया (दुरुम) गेहूँ — सूजी/दलिया हेतु अधिक भाव मिलता है।" },
+        { "name": "DBW 222 (Karan Narendra)", "releasedBy": "ICAR-IIWBR Karnal", "durationDays": "140–143", "yieldQtlPerAcre": "25–30", "traits": ["HIGH_YIELD", "RUST_RESISTANT", "IRRIGATED"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Delhi", "Rajasthan"], "noteHi": "समय से बुवाई, पूर्ण सिंचाई वाली परिस्थिति हेतु।" }
       ]
     },
 
@@ -92,28 +67,16 @@
       "soilFit": ["ALLUVIAL", "TERAI_ALLUVIAL", "COASTAL_SALINE", "RED_LATERITIC", "CLAY_LOAM"], "phRange": "5.5–7.5",
       "waterNeed": "IRRIGATED", "droughtBand": "LOW",
       "rotationAdviceHi": "लम्बी अवधि की किस्में (जैसे Pusa 44) भूजल व पराली समस्या बढ़ाती हैं — कम अवधि की PR किस्में चुनें।",
-      "agronomy": {
-        "npkKgPerAcre": "48 : 24 : 16 (बासमती 36 : 12 : 12)",
-        "fertiliserPlanHi": "रोपाई पर DAP 52 kg + MOP 27 kg; यूरिया 85 kg तीन भाग में — रोपाई के 7, 21 व 42 दिन (गभोट से पहले) पर। बासमती में यूरिया कम (60 kg) रखें।",
-        "mineralsHi": "खैरा रोग (जिंक कमी) से बचाव हेतु जिंक सल्फेट 10 kg/एकड़ रोपाई पर। सीधी बुवाई (DSR) में आयरन कमी पर फेरस सल्फेट 1% छिड़काव।",
-        "waterHi": "रोपाई के बाद 2 सप्ताह 2–5 cm पानी भरा रखें, फिर सूखा-गीला (AWD) — पानी सूखने के 2 दिन बाद सिंचाई। कटाई से 10–15 दिन पहले पानी बंद।",
-        "keyDiseases": [
-          { "nameHi": "झोंका (ब्लास्ट)", "type": "disease", "remedyHi": "ट्राइसाइक्लाजोल 75 WP 120 g/एकड़ 200 लीटर पानी में; नाइट्रोजन ज़्यादा न दें।" },
-          { "nameHi": "जीवाणु झुलसा (BLB)", "type": "disease", "remedyHi": "प्रतिरोधी किस्म; नाइट्रोजन रोकें, खेत का पानी निकालें; कॉपर हाइड्रॉक्साइड 77 WP 500 g/एकड़। (एंटीबायोटिक प्रयोग न करें।)" },
-          { "nameHi": "शीथ ब्लाइट (आवरण झुलसा)", "type": "disease", "remedyHi": "हेक्साकोनाजोल 5 EC 400 ml/एकड़ या वैलिडामाइसिन 3 L 400 ml/एकड़, तने के निचले हिस्से पर।" },
-          { "nameHi": "भूरा फुदका (BPH)", "type": "pest", "remedyHi": "हर 8–10 कतार पर 20 cm पगडंडी छोड़ें; पाइमेट्रोज़ीन 50 WG 120 g/एकड़ जड़ के पास।" }
-        ]
-      },
       "varieties": [
-        { "name": "PR 126", "priorityStates": ["Punjab", "Haryana"], "releasedBy": "PAU Ludhiana", "durationDays": "120–125 (nursery to harvest)", "yieldQtlPerAcre": "30–32", "traits": ["SHORT_DURATION", "WATER_SAVING", "LOW_STUBBLE"], "states": ["Punjab", "Haryana"], "noteHi": "पूसा-44 की तुलना में ~3–4 सिंचाई व ~25 दिन बचाते हैं — पराली भी कम।", "releaseYear": 2016, "altNames": [] },
-        { "name": "PR 131", "releasedBy": "PAU Ludhiana", "durationDays": "140–143", "yieldQtlPerAcre": "32–34", "traits": ["BACTERIAL_BLIGHT_RESISTANT", "HIGH_YIELD"], "states": ["Punjab", "Haryana"], "noteHi": "जीवाणु झुलसा (BLB) प्रभावित क्षेत्रों हेतु।", "releaseYear": 2022, "altNames": [] },
-        { "name": "Pusa Basmati 1509", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "115–120", "yieldQtlPerAcre": "20–22", "traits": ["BASMATI", "EARLY", "EXPORT_PREMIUM"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Uttarakhand"], "noteHi": "निर्यात भाव अधिक; जल्दी खाली होकर आलू/सरसों हेतु खेत तैयार।", "releaseYear": 2013, "altNames": [] },
-        { "name": "Pusa Basmati 1847", "priorityStates": ["Punjab", "Haryana"], "releasedBy": "ICAR-IARI New Delhi", "durationDays": "125–130", "yieldQtlPerAcre": "22–24", "traits": ["BASMATI", "BLAST_AND_BLB_RESISTANT", "LOW_PESTICIDE"], "states": ["Punjab", "Haryana", "Uttar Pradesh"], "noteHi": "1509 का रोग-प्रतिरोधी सुधार — कीटनाशक अवशेष (MRL) समस्या घटती है।", "releaseYear": 2021, "altNames": [] },
-        { "name": "Improved Samba Mahsuri (RP Bio 226)", "releasedBy": "ICAR-IIRR Hyderabad", "durationDays": "135–140", "yieldQtlPerAcre": "22–26", "traits": ["BLB_RESISTANT", "FINE_GRAIN"], "states": ["Telangana", "Andhra Pradesh", "Karnataka", "Tamil Nadu", "Odisha"], "noteHi": "बारीक दाना, बाजार में माँग अधिक, BLB प्रतिरोधी।", "releaseYear": 2008, "altNames": ["RP Bio 226","ISM"] },
-        { "name": "Sahbhagi Dhan", "releasedBy": "ICAR-NRRI / IRRI", "durationDays": "105–110", "yieldQtlPerAcre": "16–20", "traits": ["DROUGHT_TOLERANT", "RAINFED_UPLAND", "SHORT_DURATION"], "states": ["Jharkhand", "Odisha", "Chhattisgarh", "Bihar", "West Bengal"], "noteHi": "असिंचित/ऊपरी भूमि व सूखा जोखिम वाले क्षेत्रों हेतु।", "releaseYear": 2010, "altNames": ["IR 74371-70-1-1"] },
-        { "name": "Swarna Sub-1", "releasedBy": "ICAR-NRRI Cuttack / IRRI", "durationDays": "140–145", "yieldQtlPerAcre": "20–24", "traits": ["FLOOD_SUBMERGENCE_TOLERANT"], "states": ["Bihar", "Odisha", "West Bengal", "Uttar Pradesh", "Assam"], "noteHi": "बाढ़ में 12–17 दिन डूबने के बाद भी जीवित रहती है।", "releaseYear": 2009, "altNames": ["Swarna Sub1"] },
-        { "name": "CR Dhan 801", "releasedBy": "ICAR-NRRI Cuttack", "durationDays": "145–150", "yieldQtlPerAcre": "22–25", "traits": ["FLOOD_AND_DROUGHT_TOLERANT"], "states": ["Odisha", "West Bengal", "Assam", "Bihar"], "noteHi": "बाढ़ + सूखा दोनों सहनशील (dual-tolerance)।", "releaseYear": 2019, "altNames": [] },
-        { "name": "DRR Dhan 45", "releasedBy": "ICAR-IIRR Hyderabad", "durationDays": "125–130", "yieldQtlPerAcre": "20–24", "traits": ["HIGH_ZINC", "BIOFORTIFIED"], "states": ["Telangana", "Andhra Pradesh", "Odisha", "Chhattisgarh", "Tamil Nadu"], "noteHi": "जिंक-समृद्ध बायोफोर्टिफाइड — घर की पोषण सुरक्षा हेतु।", "releaseYear": 2016, "altNames": [] }
+        { "name": "PR 126", "priorityStates": ["Punjab", "Haryana"], "releasedBy": "PAU Ludhiana", "durationDays": "120–125 (nursery to harvest)", "yieldQtlPerAcre": "30–32", "traits": ["SHORT_DURATION", "WATER_SAVING", "LOW_STUBBLE"], "states": ["Punjab", "Haryana"], "noteHi": "पूसा-44 की तुलना में ~3–4 सिंचाई व ~25 दिन बचाते हैं — पराली भी कम।" },
+        { "name": "PR 131", "releasedBy": "PAU Ludhiana", "durationDays": "140–143", "yieldQtlPerAcre": "32–34", "traits": ["BACTERIAL_BLIGHT_RESISTANT", "HIGH_YIELD"], "states": ["Punjab", "Haryana"], "noteHi": "जीवाणु झुलसा (BLB) प्रभावित क्षेत्रों हेतु।" },
+        { "name": "Pusa Basmati 1509", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "115–120", "yieldQtlPerAcre": "20–22", "traits": ["BASMATI", "EARLY", "EXPORT_PREMIUM"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Uttarakhand"], "noteHi": "निर्यात भाव अधिक; जल्दी खाली होकर आलू/सरसों हेतु खेत तैयार।" },
+        { "name": "Pusa Basmati 1847", "priorityStates": ["Punjab", "Haryana"], "releasedBy": "ICAR-IARI New Delhi", "durationDays": "125–130", "yieldQtlPerAcre": "22–24", "traits": ["BASMATI", "BLAST_AND_BLB_RESISTANT", "LOW_PESTICIDE"], "states": ["Punjab", "Haryana", "Uttar Pradesh"], "noteHi": "1509 का रोग-प्रतिरोधी सुधार — कीटनाशक अवशेष (MRL) समस्या घटती है।" },
+        { "name": "Improved Samba Mahsuri (RP Bio 226)", "releasedBy": "ICAR-IIRR Hyderabad", "durationDays": "135–140", "yieldQtlPerAcre": "22–26", "traits": ["BLB_RESISTANT", "FINE_GRAIN"], "states": ["Telangana", "Andhra Pradesh", "Karnataka", "Tamil Nadu", "Odisha"], "noteHi": "बारीक दाना, बाजार में माँग अधिक, BLB प्रतिरोधी।" },
+        { "name": "Sahbhagi Dhan", "releasedBy": "ICAR-NRRI / IRRI", "durationDays": "105–110", "yieldQtlPerAcre": "16–20", "traits": ["DROUGHT_TOLERANT", "RAINFED_UPLAND", "SHORT_DURATION"], "states": ["Jharkhand", "Odisha", "Chhattisgarh", "Bihar", "West Bengal"], "noteHi": "असिंचित/ऊपरी भूमि व सूखा जोखिम वाले क्षेत्रों हेतु।" },
+        { "name": "Swarna Sub-1", "releasedBy": "ICAR-NRRI Cuttack / IRRI", "durationDays": "140–145", "yieldQtlPerAcre": "20–24", "traits": ["FLOOD_SUBMERGENCE_TOLERANT"], "states": ["Bihar", "Odisha", "West Bengal", "Uttar Pradesh", "Assam"], "noteHi": "बाढ़ में 12–17 दिन डूबने के बाद भी जीवित रहती है।" },
+        { "name": "CR Dhan 801", "releasedBy": "ICAR-NRRI Cuttack", "durationDays": "145–150", "yieldQtlPerAcre": "22–25", "traits": ["FLOOD_AND_DROUGHT_TOLERANT"], "states": ["Odisha", "West Bengal", "Assam", "Bihar"], "noteHi": "बाढ़ + सूखा दोनों सहनशील (dual-tolerance)।" },
+        { "name": "DRR Dhan 45", "releasedBy": "ICAR-IIRR Hyderabad", "durationDays": "125–130", "yieldQtlPerAcre": "20–24", "traits": ["HIGH_ZINC", "BIOFORTIFIED"], "states": ["Telangana", "Andhra Pradesh", "Odisha", "Chhattisgarh", "Tamil Nadu"], "noteHi": "जिंक-समृद्ध बायोफोर्टिफाइड — घर की पोषण सुरक्षा हेतु।" }
       ]
     },
 
@@ -125,24 +88,12 @@
       "soilFit": ["BLACK_COTTON", "MEDIUM_BLACK", "ALLUVIAL"], "phRange": "6.5–8.2",
       "waterNeed": "RAINFED_OK", "droughtBand": "MEDIUM",
       "rotationAdviceHi": "गुलाबी सुंडी तोड़ने हेतु कपास–कपास लगातार न लें; दलहन/ज्वार के साथ चक्र अपनाएं और 31 दिसम्बर तक खेत साफ करें।",
-      "agronomy": {
-        "npkKgPerAcre": "24–32 : 12–16 : 12–16",
-        "fertiliserPlanHi": "बुवाई पर DAP 35 kg + MOP 25 kg; यूरिया 50 kg दो भाग में — 30 दिन (निराई के बाद) व 60 दिन (फूल आने पर) प्रति एकड़।",
-        "mineralsHi": "पत्ती लाल होने पर मैग्नीशियम सल्फेट 1% छिड़काव; फूल पर बोरॉन 0.1% (बोरेक्स 1 g/लीटर); जिंक कमी पर जिंक सल्फेट 10 kg/एकड़।",
-        "waterHi": "वर्षा आधारित; सूखा हो तो फूल व टिंडे बनते समय 1–2 सिंचाई। ड्रिप सबसे अच्छी। पानी भराव से बचें।",
-        "keyDiseases": [
-          { "nameHi": "गुलाबी सुंडी (पिंक बॉलवर्म)", "type": "pest", "remedyHi": "फेरोमोन ट्रैप 5/एकड़; ग्रसित फूल (रोज़ेट) तोड़ें; दिसंबर तक फसल समाप्त करें, छोड़ा हुआ कपास न रखें।" },
-          { "nameHi": "रस चूसक कीट (सफेद मक्खी, जैसिड)", "type": "pest", "remedyHi": "पीले ट्रैप; नीम तेल 1500 ppm 1 लीटर/एकड़; ज़रूरत पर फ्लोनिकामिड 50 WG 60 g/एकड़।" },
-          { "nameHi": "जीवाणु झुलसा / अल्टरनेरिया पत्ती धब्बा", "type": "disease", "remedyHi": "कॉपर ऑक्सीक्लोराइड 50 WP 600 g + मैंकोज़ेब 75 WP 500 g/एकड़।" },
-          { "nameHi": "उकठा (विल्ट)", "type": "disease", "remedyHi": "सहनशील किस्म; ट्राइकोडर्मा 2 kg + 100 kg गोबर खाद/एकड़ मिट्टी में; फसल चक्र।" }
-        ]
-      },
       "varieties": [
-        { "name": "Suraj", "releasedBy": "ICAR-CICR Nagpur", "durationDays": "150–160", "yieldQtlPerAcre": "8–10", "traits": ["NON_BT", "HDPS", "SEED_SAVEABLE", "LOW_COST"], "states": ["Maharashtra", "Madhya Pradesh", "Telangana", "Karnataka", "Gujarat"], "noteHi": "सीधी किस्म — बीज खुद बचा सकते हैं; उच्च घनत्व रोपण (HDPS) में अच्छी उपज।", "releaseYear": null, "altNames": [] },
-        { "name": "PA 812 / PA 528 (CICR HDPS)", "releasedBy": "ICAR-CICR", "durationDays": "140–150", "yieldQtlPerAcre": "7–9", "traits": ["NON_BT", "HDPS", "COMPACT_PLANT", "RAINFED"], "states": ["Maharashtra", "Telangana", "Karnataka"], "noteHi": "असिंचित काली मिट्टी में HDPS हेतु विकसित; लागत बहुत कम।", "releaseYear": null, "altNames": [] },
-        { "name": "AKH 081", "releasedBy": "PDKV Akola", "durationDays": "150–165", "yieldQtlPerAcre": "7–9", "traits": ["NON_BT", "RAINFED", "SUCKING_PEST_TOLERANT"], "states": ["Maharashtra", "Madhya Pradesh"], "noteHi": "विदर्भ की वर्षा आधारित स्थिति हेतु परखी हुई किस्म।", "releaseYear": null, "altNames": [] },
-        { "name": "Phule Dhanwantary", "releasedBy": "MPKV Rahuri", "durationDays": "150–160", "yieldQtlPerAcre": "8–10", "traits": ["NON_BT", "WILT_TOLERANT"], "states": ["Maharashtra", "Karnataka"], "noteHi": "उकठा (विल्ट) प्रभावित खेतों हेतु।", "releaseYear": null, "altNames": [] },
-        { "name": "Desi Cotton — PA 08 / AKA 8", "releasedBy": "ICAR-CICR / PDKV", "durationDays": "140–150", "yieldQtlPerAcre": "6–8", "traits": ["DESI_ARBOREUM", "PINK_BOLLWORM_ESCAPE", "ORGANIC_PREMIUM"], "states": ["Maharashtra", "Madhya Pradesh", "Gujarat", "Rajasthan", "Punjab", "Haryana"], "noteHi": "देसी कपास में गुलाबी सुंडी का हमला बहुत कम; जैविक कपास का भाव अधिक मिलता है।", "releaseYear": null, "altNames": [] }
+        { "name": "Suraj", "releasedBy": "ICAR-CICR Nagpur", "durationDays": "150–160", "yieldQtlPerAcre": "8–10", "traits": ["NON_BT", "HDPS", "SEED_SAVEABLE", "LOW_COST"], "states": ["Maharashtra", "Madhya Pradesh", "Telangana", "Karnataka", "Gujarat"], "noteHi": "सीधी किस्म — बीज खुद बचा सकते हैं; उच्च घनत्व रोपण (HDPS) में अच्छी उपज।" },
+        { "name": "PA 812 / PA 528 (CICR HDPS)", "releasedBy": "ICAR-CICR", "durationDays": "140–150", "yieldQtlPerAcre": "7–9", "traits": ["NON_BT", "HDPS", "COMPACT_PLANT", "RAINFED"], "states": ["Maharashtra", "Telangana", "Karnataka"], "noteHi": "असिंचित काली मिट्टी में HDPS हेतु विकसित; लागत बहुत कम।" },
+        { "name": "AKH 081", "releasedBy": "PDKV Akola", "durationDays": "150–165", "yieldQtlPerAcre": "7–9", "traits": ["NON_BT", "RAINFED", "SUCKING_PEST_TOLERANT"], "states": ["Maharashtra", "Madhya Pradesh"], "noteHi": "विदर्भ की वर्षा आधारित स्थिति हेतु परखी हुई किस्म।" },
+        { "name": "Phule Dhanwantary", "releasedBy": "MPKV Rahuri", "durationDays": "150–160", "yieldQtlPerAcre": "8–10", "traits": ["NON_BT", "WILT_TOLERANT"], "states": ["Maharashtra", "Karnataka"], "noteHi": "उकठा (विल्ट) प्रभावित खेतों हेतु।" },
+        { "name": "Desi Cotton — PA 08 / AKA 8", "releasedBy": "ICAR-CICR / PDKV", "durationDays": "140–150", "yieldQtlPerAcre": "6–8", "traits": ["DESI_ARBOREUM", "PINK_BOLLWORM_ESCAPE", "ORGANIC_PREMIUM"], "states": ["Maharashtra", "Madhya Pradesh", "Gujarat", "Rajasthan", "Punjab", "Haryana"], "noteHi": "देसी कपास में गुलाबी सुंडी का हमला बहुत कम; जैविक कपास का भाव अधिक मिलता है।" }
       ]
     },
 
@@ -154,25 +105,13 @@
       "soilFit": ["BLACK_COTTON", "MEDIUM_BLACK", "ALLUVIAL", "RED_LATERITIC"], "phRange": "6.0–8.0",
       "waterNeed": "RAINFED_OK", "droughtBand": "HIGH",
       "rotationAdviceHi": "चना नाइट्रोजन स्थिर करता है — अगली फसल गेहूँ/कपास में 25% तक यूरिया बचता है। राइजोबियम + PSB बीजोपचार अवश्य करें।",
-      "agronomy": {
-        "npkKgPerAcre": "8 : 16 : 8 (+ सल्फर 8)",
-        "fertiliserPlanHi": "पूरी खाद बुवाई पर: DAP 35 kg + MOP 13 kg + जिप्सम 40 kg प्रति एकड़, बीज के नीचे कूँड़ में।",
-        "mineralsHi": "बीज उपचार: ट्राइकोडर्मा 4 g + राइजोबियम + PSB 5 g/kg बीज। जिंक कमी पर जिंक सल्फेट 10 kg/एकड़।",
-        "waterHi": "अधिकतर असिंचित। सिंचाई हो तो 1–2 हल्की: फूल से पहले (40–45 दिन) व फली भरते समय (70–75 दिन)। भारी सिंचाई से उकठा बढ़ता है।",
-        "keyDiseases": [
-          { "nameHi": "उकठा (फ्यूज़ेरियम विल्ट)", "type": "disease", "remedyHi": "प्रतिरोधी किस्म; गर्मी की गहरी जुताई; बीज उपचार ट्राइकोडर्मा 4 g + कार्बेन्डाजिम 1 g/kg।" },
-          { "nameHi": "शुष्क जड़ सड़न", "type": "disease", "remedyHi": "समय पर बुवाई, नमी की कमी न होने दें; ऊपर बताया बीज उपचार।" },
-          { "nameHi": "एस्कोकाइटा झुलसा (उत्तर भारत)", "type": "disease", "remedyHi": "मैंकोज़ेब 75 WP 2.5 g/लीटर पानी, 10 दिन के अंतर पर 2 छिड़काव।" },
-          { "nameHi": "फली छेदक (हेलिकोवर्पा)", "type": "pest", "remedyHi": "फेरोमोन ट्रैप 5/एकड़, पक्षी बैठने हेतु T-आकार खूँटी 20/एकड़; इमामेक्टिन बेंज़ोएट 5 SG 88 g/एकड़।" }
-        ]
-      },
       "varieties": [
-        { "name": "JG 14", "releasedBy": "JNKVV Jabalpur", "durationDays": "100–110", "yieldQtlPerAcre": "7–9", "traits": ["DESI", "WILT_RESISTANT", "RAINFED"], "states": ["Madhya Pradesh", "Maharashtra", "Chhattisgarh", "Uttar Pradesh"], "noteHi": "उकठा प्रतिरोधी, असिंचित हेतु उत्तम।", "releaseYear": 2009, "altNames": [] },
-        { "name": "JAKI 9218", "releasedBy": "JNKVV / Akola", "durationDays": "105–115", "yieldQtlPerAcre": "8–10", "traits": ["DESI", "WILT_RESISTANT", "MACHINE_HARVEST"], "states": ["Maharashtra", "Madhya Pradesh", "Karnataka", "Telangana"], "noteHi": "मशीन कटाई योग्य ऊँचा पौधा; बाजार में माँग अधिक।", "releaseYear": 2006, "altNames": [] },
-        { "name": "RVG 202", "releasedBy": "RVSKVV Gwalior", "durationDays": "100–110", "yieldQtlPerAcre": "7–9", "traits": ["DESI", "EARLY", "HEAT_TOLERANT"], "states": ["Madhya Pradesh", "Rajasthan", "Uttar Pradesh"], "noteHi": "देर से बुवाई व गर्मी वाले वर्षों हेतु सुरक्षित।", "releaseYear": null, "altNames": [] },
-        { "name": "Pusa 372", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "120–130", "yieldQtlPerAcre": "7–9", "traits": ["DESI", "WIDE_ADAPTABILITY"], "states": ["Uttar Pradesh", "Haryana", "Punjab", "Rajasthan", "Bihar"], "noteHi": "उत्तर भारत के मैदानों हेतु परखी किस्म।", "releaseYear": 1993, "altNames": [] },
-        { "name": "Phule Vikram", "releasedBy": "MPKV Rahuri", "durationDays": "100–105", "yieldQtlPerAcre": "8–11", "traits": ["DESI", "WILT_RESISTANT", "MECHANICAL_HARVEST"], "states": ["Maharashtra", "Karnataka"], "noteHi": "अधिक उपज व यंत्र कटाई हेतु।", "releaseYear": 2016, "altNames": [] },
-        { "name": "PKV Kabuli 4", "releasedBy": "PDKV Akola", "durationDays": "105–115", "yieldQtlPerAcre": "6–8", "traits": ["KABULI", "BOLD_SEED", "PRICE_PREMIUM"], "states": ["Maharashtra", "Madhya Pradesh", "Karnataka"], "noteHi": "काबुली चना — भाव देसी से ~40% अधिक, पर सिंचाई चाहिए।", "releaseYear": null, "altNames": [] }
+        { "name": "JG 14", "releasedBy": "JNKVV Jabalpur", "durationDays": "100–110", "yieldQtlPerAcre": "7–9", "traits": ["DESI", "WILT_RESISTANT", "RAINFED"], "states": ["Madhya Pradesh", "Maharashtra", "Chhattisgarh", "Uttar Pradesh"], "noteHi": "उकठा प्रतिरोधी, असिंचित हेतु उत्तम।" },
+        { "name": "JAKI 9218", "releasedBy": "JNKVV / Akola", "durationDays": "105–115", "yieldQtlPerAcre": "8–10", "traits": ["DESI", "WILT_RESISTANT", "MACHINE_HARVEST"], "states": ["Maharashtra", "Madhya Pradesh", "Karnataka", "Telangana"], "noteHi": "मशीन कटाई योग्य ऊँचा पौधा; बाजार में माँग अधिक।" },
+        { "name": "RVG 202", "releasedBy": "RVSKVV Gwalior", "durationDays": "100–110", "yieldQtlPerAcre": "7–9", "traits": ["DESI", "EARLY", "HEAT_TOLERANT"], "states": ["Madhya Pradesh", "Rajasthan", "Uttar Pradesh"], "noteHi": "देर से बुवाई व गर्मी वाले वर्षों हेतु सुरक्षित।" },
+        { "name": "Pusa 372", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "120–130", "yieldQtlPerAcre": "7–9", "traits": ["DESI", "WIDE_ADAPTABILITY"], "states": ["Uttar Pradesh", "Haryana", "Punjab", "Rajasthan", "Bihar"], "noteHi": "उत्तर भारत के मैदानों हेतु परखी किस्म।" },
+        { "name": "Phule Vikram", "releasedBy": "MPKV Rahuri", "durationDays": "100–105", "yieldQtlPerAcre": "8–11", "traits": ["DESI", "WILT_RESISTANT", "MECHANICAL_HARVEST"], "states": ["Maharashtra", "Karnataka"], "noteHi": "अधिक उपज व यंत्र कटाई हेतु।" },
+        { "name": "PKV Kabuli 4", "releasedBy": "PDKV Akola", "durationDays": "105–115", "yieldQtlPerAcre": "6–8", "traits": ["KABULI", "BOLD_SEED", "PRICE_PREMIUM"], "states": ["Maharashtra", "Madhya Pradesh", "Karnataka"], "noteHi": "काबुली चना — भाव देसी से ~40% अधिक, पर सिंचाई चाहिए।" }
       ]
     },
 
@@ -184,24 +123,12 @@
       "soilFit": ["ALLUVIAL", "SANDY_ARID", "MEDIUM_BLACK", "SALINE_SODIC"], "phRange": "6.5–8.5",
       "waterNeed": "LIMITED_IRRIGATION", "droughtBand": "HIGH",
       "rotationAdviceHi": "सरसों को गंधक (सल्फर) 8 kg/एकड़ अवश्य दें — तेल की मात्रा व उपज दोनों बढ़ती है।",
-      "agronomy": {
-        "npkKgPerAcre": "32 : 16 : 16 (+ सल्फर 16)",
-        "fertiliserPlanHi": "बुवाई पर SSP 100 kg (सल्फर भी देता है) + MOP 27 kg + यूरिया 35 kg; पहली सिंचाई पर यूरिया 35 kg प्रति एकड़। असिंचित में आधी मात्रा।",
-        "mineralsHi": "सल्फर ज़रूरी — SSP न हो तो जिप्सम 100 kg/एकड़। बोरॉन कमी पर बोरेक्स 4 kg/एकड़ बुवाई पर।",
-        "waterHi": "2 सिंचाई: शाखा बनते समय (30–35 दिन) व फली भरते समय (60–65 दिन)। फूल पर सिंचाई से बचें।",
-        "keyDiseases": [
-          { "nameHi": "सफेद रतुआ", "type": "disease", "remedyHi": "मेटालैक्सिल + मैंकोज़ेब 72 WP 600 g/एकड़ 200 लीटर पानी में; बीज उपचार मेटालैक्सिल 6 g/kg।" },
-          { "nameHi": "अल्टरनेरिया झुलसा", "type": "disease", "remedyHi": "मैंकोज़ेब 75 WP 2.5 g/लीटर, 45 व 60 दिन पर।" },
-          { "nameHi": "तना सड़न (स्क्लेरोटिनिया)", "type": "disease", "remedyHi": "कार्बेन्डाजिम 50 WP 1 g/लीटर, 45–50 व 65–70 दिन पर; गहरी जुताई व फसल चक्र।" },
-          { "nameHi": "माहू (एफिड)", "type": "pest", "remedyHi": "शुरुआत में ग्रसित टहनियाँ तोड़ें; ज़रूरत पर थायामेथोक्साम 25 WG 40 g/एकड़ (शाम को, मधुमक्खी बचाएँ)।" }
-        ]
-      },
       "varieties": [
-        { "name": "Pusa Mustard 31 (PM 31)", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "135–140", "yieldQtlPerAcre": "9–11", "traits": ["HIGH_OIL", "TIMELY_SOWN", "IRRIGATED"], "states": ["Rajasthan", "Haryana", "Uttar Pradesh", "Madhya Pradesh", "Punjab"], "noteHi": "तेल मात्रा ~41%; सिंचित दशा हेतु।", "releaseYear": null, "altNames": ["PM 31"] },
-        { "name": "Giriraj (DRMRIJ 31)", "releasedBy": "ICAR-DRMR Bharatpur", "durationDays": "135–142", "yieldQtlPerAcre": "10–12", "traits": ["HIGH_YIELD", "MANY_BRANCHES", "IRRIGATED"], "states": ["Rajasthan", "Haryana", "Madhya Pradesh", "Uttar Pradesh", "Gujarat"], "noteHi": "अधिक शाखाएं व फलियां — समय से बुवाई में सर्वाधिक उपज।", "releaseYear": 2013, "altNames": ["DRMRIJ 31"] },
-        { "name": "RH 749", "releasedBy": "CCS HAU Hisar", "durationDays": "135–140", "yieldQtlPerAcre": "9–11", "traits": ["WHITE_RUST_TOLERANT", "IRRIGATED"], "states": ["Haryana", "Punjab", "Rajasthan", "Uttar Pradesh"], "noteHi": "सफेद रोली (White Rust) सहनशील।", "releaseYear": 2013, "altNames": [] },
-        { "name": "NRCHB 101", "releasedBy": "ICAR-DRMR Bharatpur", "durationDays": "110–115", "yieldQtlPerAcre": "7–9", "traits": ["EARLY", "RAINFED", "SALINITY_TOLERANT"], "states": ["Rajasthan", "Haryana", "Gujarat", "Uttar Pradesh"], "noteHi": "असिंचित व खारे पानी वाले क्षेत्र हेतु; जल्दी पकती है।", "releaseYear": 2008, "altNames": [] },
-        { "name": "CS 58 / CS 60 (Salt tolerant)", "releasedBy": "ICAR-CSSRI Karnal", "durationDays": "130–135", "yieldQtlPerAcre": "7–9", "traits": ["SALINITY_SODICITY_TOLERANT"], "states": ["Haryana", "Rajasthan", "Uttar Pradesh", "Gujarat"], "noteHi": "खारी/ऊसर भूमि व खारे सिंचाई जल (EC 6–9 dS/m) हेतु विशेष।", "releaseYear": null, "altNames": [] }
+        { "name": "Pusa Mustard 31 (PM 31)", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "135–140", "yieldQtlPerAcre": "9–11", "traits": ["HIGH_OIL", "TIMELY_SOWN", "IRRIGATED"], "states": ["Rajasthan", "Haryana", "Uttar Pradesh", "Madhya Pradesh", "Punjab"], "noteHi": "तेल मात्रा ~41%; सिंचित दशा हेतु।" },
+        { "name": "Giriraj (DRMRIJ 31)", "releasedBy": "ICAR-DRMR Bharatpur", "durationDays": "135–142", "yieldQtlPerAcre": "10–12", "traits": ["HIGH_YIELD", "MANY_BRANCHES", "IRRIGATED"], "states": ["Rajasthan", "Haryana", "Madhya Pradesh", "Uttar Pradesh", "Gujarat"], "noteHi": "अधिक शाखाएं व फलियां — समय से बुवाई में सर्वाधिक उपज।" },
+        { "name": "RH 749", "releasedBy": "CCS HAU Hisar", "durationDays": "135–140", "yieldQtlPerAcre": "9–11", "traits": ["WHITE_RUST_TOLERANT", "IRRIGATED"], "states": ["Haryana", "Punjab", "Rajasthan", "Uttar Pradesh"], "noteHi": "सफेद रोली (White Rust) सहनशील।" },
+        { "name": "NRCHB 101", "releasedBy": "ICAR-DRMR Bharatpur", "durationDays": "110–115", "yieldQtlPerAcre": "7–9", "traits": ["EARLY", "RAINFED", "SALINITY_TOLERANT"], "states": ["Rajasthan", "Haryana", "Gujarat", "Uttar Pradesh"], "noteHi": "असिंचित व खारे पानी वाले क्षेत्र हेतु; जल्दी पकती है।" },
+        { "name": "CS 58 / CS 60 (Salt tolerant)", "releasedBy": "ICAR-CSSRI Karnal", "durationDays": "130–135", "yieldQtlPerAcre": "7–9", "traits": ["SALINITY_SODICITY_TOLERANT"], "states": ["Haryana", "Rajasthan", "Uttar Pradesh", "Gujarat"], "noteHi": "खारी/ऊसर भूमि व खारे सिंचाई जल (EC 6–9 dS/m) हेतु विशेष।" }
       ]
     },
 
@@ -213,22 +140,11 @@
       "soilFit": ["ALLUVIAL", "RED_LATERITIC", "MEDIUM_BLACK", "TERAI_ALLUVIAL"], "phRange": "5.8–7.8",
       "waterNeed": "LIMITED_IRRIGATION", "droughtBand": "MEDIUM",
       "rotationAdviceHi": "फॉल आर्मीवर्म हेतु बुवाई के 15वें दिन से भुट्टे की गोफ (whorl) की जांच करें; धान के बदले मक्का भूजल बचाता है।",
-      "agronomy": {
-        "npkKgPerAcre": "48–60 : 24 : 16",
-        "fertiliserPlanHi": "बुवाई पर DAP 52 kg + MOP 27 kg + यूरिया 25 kg; घुटने तक ऊँचाई (25–30 दिन) पर यूरिया 45 kg; नर मंजरी से पहले यूरिया 30 kg प्रति एकड़।",
-        "mineralsHi": "जिंक सल्फेट 10 kg/एकड़ बुवाई पर (मक्का जिंक के प्रति संवेदनशील)।",
-        "waterHi": "रबी/जायद में 5–7 सिंचाई; खरीफ में सूखा हो तो। सबसे ज़रूरी: नर-मादा फूल (सिल्किंग) व दाना भरना। जल भराव से बचें।",
-        "keyDiseases": [
-          { "nameHi": "फॉल आर्मीवर्म", "type": "pest", "remedyHi": "गोभ में रेत + चूना (9:1) डालें; फेरोमोन ट्रैप 5/एकड़; इमामेक्टिन बेंज़ोएट 5 SG 80 g/एकड़ या स्पिनेटोरम 11.7 SC 100 ml/एकड़ गोभ में।" },
-          { "nameHi": "टर्सिकम / मेडिस पत्ती झुलसा", "type": "disease", "remedyHi": "मैंकोज़ेब 75 WP 2.5 g/लीटर, लक्षण दिखते ही।" },
-          { "nameHi": "फूल के बाद तना सड़न", "type": "disease", "remedyHi": "फूल के समय नमी की कमी न होने दें; ट्राइकोडर्मा मिट्टी में; पोटाश पूरी दें।" }
-        ]
-      },
       "varieties": [
-        { "name": "Pusa HQPM 5 Improved", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "90–95", "yieldQtlPerAcre": "28–34", "traits": ["BIOFORTIFIED_LYSINE_TRYPTOPHAN", "HYBRID"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Bihar", "Madhya Pradesh", "Rajasthan"], "noteHi": "प्रोटीन गुणवत्ता उच्च — पशु आहार व घरेलू पोषण दोनों हेतु उत्तम।", "releaseYear": 2020, "altNames": [] },
-        { "name": "PMH 1 / PMH 11", "releasedBy": "PAU Ludhiana", "durationDays": "95–100", "yieldQtlPerAcre": "28–32", "traits": ["HYBRID", "HIGH_YIELD"], "states": ["Punjab", "Haryana", "Himachal Pradesh"], "noteHi": "उत्तर-पश्चिम हेतु; धान विकल्प (crop diversification) में प्रमुख।", "releaseYear": null, "altNames": [] },
-        { "name": "DHM 117", "releasedBy": "ICAR-IIMR", "durationDays": "100–110", "yieldQtlPerAcre": "26–30", "traits": ["HYBRID", "WIDE_ADAPTABILITY"], "states": ["Telangana", "Andhra Pradesh", "Karnataka", "Maharashtra", "Bihar"], "noteHi": "प्रायद्वीपीय भारत में व्यापक रूप से परखी।", "releaseYear": null, "altNames": [] },
-        { "name": "Pratap Makka Chari 6", "releasedBy": "MPUAT Udaipur", "durationDays": "60–70 (fodder)", "yieldQtlPerAcre": "180–220 (green fodder)", "traits": ["FODDER", "FAST_GROWING"], "states": ["Rajasthan", "Madhya Pradesh", "Gujarat", "Maharashtra"], "noteHi": "हरा चारा — दुधारू पशु हेतु 60 दिन में तैयार।", "releaseYear": null, "altNames": [] }
+        { "name": "Pusa HQPM 5 Improved", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "90–95", "yieldQtlPerAcre": "28–34", "traits": ["BIOFORTIFIED_LYSINE_TRYPTOPHAN", "HYBRID"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Bihar", "Madhya Pradesh", "Rajasthan"], "noteHi": "प्रोटीन गुणवत्ता उच्च — पशु आहार व घरेलू पोषण दोनों हेतु उत्तम।" },
+        { "name": "PMH 1 / PMH 11", "releasedBy": "PAU Ludhiana", "durationDays": "95–100", "yieldQtlPerAcre": "28–32", "traits": ["HYBRID", "HIGH_YIELD"], "states": ["Punjab", "Haryana", "Himachal Pradesh"], "noteHi": "उत्तर-पश्चिम हेतु; धान विकल्प (crop diversification) में प्रमुख।" },
+        { "name": "DHM 117", "releasedBy": "ICAR-IIMR", "durationDays": "100–110", "yieldQtlPerAcre": "26–30", "traits": ["HYBRID", "WIDE_ADAPTABILITY"], "states": ["Telangana", "Andhra Pradesh", "Karnataka", "Maharashtra", "Bihar"], "noteHi": "प्रायद्वीपीय भारत में व्यापक रूप से परखी।" },
+        { "name": "Pratap Makka Chari 6", "releasedBy": "MPUAT Udaipur", "durationDays": "60–70 (fodder)", "yieldQtlPerAcre": "180–220 (green fodder)", "traits": ["FODDER", "FAST_GROWING"], "states": ["Rajasthan", "Madhya Pradesh", "Gujarat", "Maharashtra"], "noteHi": "हरा चारा — दुधारू पशु हेतु 60 दिन में तैयार।" }
       ]
     },
 
@@ -240,23 +156,11 @@
       "soilFit": ["BLACK_COTTON", "MEDIUM_BLACK", "RED_LATERITIC"], "phRange": "6.0–8.0",
       "waterNeed": "RAINFED_OK", "droughtBand": "HIGH",
       "rotationAdviceHi": "जल भराव अरहर की सबसे बड़ी दुश्मन है — मेड़ पर बोएं। सोयाबीन/कपास के साथ 4:2 अंतरवर्तीय लें।",
-      "agronomy": {
-        "npkKgPerAcre": "8 : 20 : 8 (+ सल्फर 8)",
-        "fertiliserPlanHi": "पूरी खाद बुवाई पर: DAP 44 kg + MOP 13 kg + जिप्सम 40 kg प्रति एकड़।",
-        "mineralsHi": "बीज उपचार राइजोबियम + PSB 5 g/kg + ट्राइकोडर्मा 4 g/kg। जिंक कमी पर जिंक सल्फेट 10 kg/एकड़।",
-        "waterHi": "वर्षा आधारित। सूखा हो तो फूल व फली बनते समय 1 सिंचाई। मेड़ पर बुवाई करें — जल निकास न हो तो फाइटोफ्थोरा झुलसा।",
-        "keyDiseases": [
-          { "nameHi": "उकठा (विल्ट)", "type": "disease", "remedyHi": "प्रतिरोधी किस्म; ज्वार के साथ फसल चक्र/अंतरफसल; ट्राइकोडर्मा बीज उपचार।" },
-          { "nameHi": "बाँझपन मोज़ेक (माइट से)", "type": "disease", "remedyHi": "प्रतिरोधी किस्म; रोगी पौधे शुरू में उखाड़ें; माइट हेतु घुलनशील सल्फर 80 WP 2.5 g/लीटर।" },
-          { "nameHi": "फाइटोफ्थोरा झुलसा", "type": "disease", "remedyHi": "मेड़ पर बुवाई; बीज उपचार मेटालैक्सिल 35 SD 2 g/kg।" },
-          { "nameHi": "फली छेदक", "type": "pest", "remedyHi": "फेरोमोन ट्रैप; फूल पर NPV 250 LE/एकड़ या इमामेक्टिन बेंज़ोएट 5 SG 88 g/एकड़।" }
-        ]
-      },
       "varieties": [
-        { "name": "BDN 711", "releasedBy": "VNMKV Parbhani", "durationDays": "165–175", "yieldQtlPerAcre": "7–9", "traits": ["WILT_AND_STERILITY_MOSAIC_RESISTANT"], "states": ["Maharashtra", "Karnataka", "Telangana", "Madhya Pradesh"], "noteHi": "उकठा व बंध्य मोजेक दोनों प्रतिरोधी — मराठवाड़ा हेतु प्रमुख।", "releaseYear": 2016, "altNames": [] },
-        { "name": "Pusa Arhar 16", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "120–125", "yieldQtlPerAcre": "6–8", "traits": ["EARLY", "DWARF", "MACHINE_HARVEST", "DOUBLE_CROP"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Madhya Pradesh", "Bihar"], "noteHi": "जल्दी पकने वाली बौनी किस्म — बाद में गेहूँ समय से बो सकते हैं।", "releaseYear": null, "altNames": [] },
-        { "name": "ICPL 87119 (Asha)", "releasedBy": "ICRISAT / ICAR", "durationDays": "180–190", "yieldQtlPerAcre": "7–10", "traits": ["WILT_RESISTANT", "LONG_DURATION"], "states": ["Telangana", "Karnataka", "Maharashtra", "Andhra Pradesh", "Madhya Pradesh"], "noteHi": "गहरी काली मिट्टी व अच्छी वर्षा वाले क्षेत्रों हेतु।", "releaseYear": 1993, "altNames": ["Asha"] },
-        { "name": "Rajeshwari (WRGE 97)", "releasedBy": "PJTSAU Telangana", "durationDays": "155–165", "yieldQtlPerAcre": "7–9", "traits": ["WILT_TOLERANT", "BOLD_SEED"], "states": ["Telangana", "Andhra Pradesh", "Karnataka"], "noteHi": "मोटा दाना, दाल मिल में अधिक भाव।", "releaseYear": null, "altNames": ["WRGE 97"] }
+        { "name": "BDN 711", "releasedBy": "VNMKV Parbhani", "durationDays": "165–175", "yieldQtlPerAcre": "7–9", "traits": ["WILT_AND_STERILITY_MOSAIC_RESISTANT"], "states": ["Maharashtra", "Karnataka", "Telangana", "Madhya Pradesh"], "noteHi": "उकठा व बंध्य मोजेक दोनों प्रतिरोधी — मराठवाड़ा हेतु प्रमुख।" },
+        { "name": "Pusa Arhar 16", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "120–125", "yieldQtlPerAcre": "6–8", "traits": ["EARLY", "DWARF", "MACHINE_HARVEST", "DOUBLE_CROP"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Madhya Pradesh", "Bihar"], "noteHi": "जल्दी पकने वाली बौनी किस्म — बाद में गेहूँ समय से बो सकते हैं।" },
+        { "name": "ICPL 87119 (Asha)", "releasedBy": "ICRISAT / ICAR", "durationDays": "180–190", "yieldQtlPerAcre": "7–10", "traits": ["WILT_RESISTANT", "LONG_DURATION"], "states": ["Telangana", "Karnataka", "Maharashtra", "Andhra Pradesh", "Madhya Pradesh"], "noteHi": "गहरी काली मिट्टी व अच्छी वर्षा वाले क्षेत्रों हेतु।" },
+        { "name": "Rajeshwari (WRGE 97)", "releasedBy": "PJTSAU Telangana", "durationDays": "155–165", "yieldQtlPerAcre": "7–9", "traits": ["WILT_TOLERANT", "BOLD_SEED"], "states": ["Telangana", "Andhra Pradesh", "Karnataka"], "noteHi": "मोटा दाना, दाल मिल में अधिक भाव।" }
       ]
     },
 
@@ -268,23 +172,11 @@
       "soilFit": ["SANDY_ARID", "RED_LATERITIC", "MEDIUM_BLACK", "COASTAL_SANDY"], "phRange": "6.0–7.5",
       "waterNeed": "RAINFED_OK", "droughtBand": "MEDIUM",
       "rotationAdviceHi": "जिप्सम 100 kg/एकड़ फूल आते समय दें — फलियां भरती हैं व कैल्शियम/सल्फर पूरा होता है।",
-      "agronomy": {
-        "npkKgPerAcre": "8 : 16 : 16",
-        "fertiliserPlanHi": "बुवाई पर DAP 35 kg + MOP 27 kg प्रति एकड़। खूँटी (पेगिंग) शुरू होने पर (30–35 दिन) जिप्सम 200 kg/एकड़ पौधों के पास।",
-        "mineralsHi": "जिप्सम से कैल्शियम + सल्फर — दाने भरने हेतु ज़रूरी। जिंक सल्फेट 10 kg/एकड़; चूना-मिट्टी में आयरन कमी पर फेरस सल्फेट 0.5% छिड़काव।",
-        "waterHi": "खरीफ में वर्षा आधारित; गर्मी की फसल में 8–10 सिंचाई। सबसे ज़रूरी: खूँटी बनना व फली भरना।",
-        "keyDiseases": [
-          { "nameHi": "टिक्का (अगेती/पछेती पत्ती धब्बा)", "type": "disease", "remedyHi": "टेबुकोनाजोल 25.9 EC 1 ml/लीटर या क्लोरोथैलोनिल 75 WP 2 g/लीटर, 35 व 50 दिन पर।" },
-          { "nameHi": "तना / कॉलर सड़न", "type": "disease", "remedyHi": "बीज उपचार ट्राइकोडर्मा 4 g + कार्बेन्डाजिम 2 g/kg; गर्मी की गहरी जुताई।" },
-          { "nameHi": "रतुआ (रस्ट)", "type": "disease", "remedyHi": "हेक्साकोनाजोल 5 EC 2 ml/लीटर।" },
-          { "nameHi": "सफेद लट (व्हाइट ग्रब)", "type": "pest", "remedyHi": "पहली बारिश पर प्रकाश प्रपंच; बीज उपचार क्लोरपायरीफॉस 20 EC 12 ml/kg।" }
-        ]
-      },
       "varieties": [
-        { "name": "Girnar 4 / Girnar 5 (High Oleic)", "releasedBy": "ICAR-DGR Junagadh", "durationDays": "120–125", "yieldQtlPerAcre": "10–13", "traits": ["HIGH_OLEIC", "EXPORT_PREMIUM", "LONG_SHELF_LIFE"], "states": ["Gujarat", "Rajasthan", "Andhra Pradesh", "Karnataka", "Tamil Nadu"], "noteHi": "हाई-ओलिक तेल — निर्यात व तेल मिल में प्रीमियम भाव।", "releaseYear": 2020, "altNames": [] },
-        { "name": "GJG 31 / GJG 32", "releasedBy": "JAU Junagadh", "durationDays": "110–120", "yieldQtlPerAcre": "10–12", "traits": ["SEMI_SPREADING", "HIGH_OIL"], "states": ["Gujarat", "Rajasthan", "Maharashtra"], "noteHi": "सौराष्ट्र/कच्छ की रेतीली भूमि हेतु।", "releaseYear": null, "altNames": [] },
-        { "name": "TAG 24", "releasedBy": "BARC Mumbai", "durationDays": "100–110", "yieldQtlPerAcre": "9–11", "traits": ["EARLY", "BUNCH", "DROUGHT_ESCAPE"], "states": ["Maharashtra", "Karnataka", "Gujarat", "Andhra Pradesh"], "noteHi": "जल्दी पकने वाली — कम वर्षा वर्ष में सुरक्षित।", "releaseYear": 1991, "altNames": [] },
-        { "name": "Dh 86 (Dharani)", "releasedBy": "UAS Dharwad", "durationDays": "105–110", "yieldQtlPerAcre": "9–12", "traits": ["LEAF_SPOT_TOLERANT", "RAINFED"], "states": ["Karnataka", "Andhra Pradesh", "Telangana", "Maharashtra"], "noteHi": "टिक्का रोग (leaf spot) सहनशील।", "releaseYear": null, "altNames": ["Dharani"] }
+        { "name": "Girnar 4 / Girnar 5 (High Oleic)", "releasedBy": "ICAR-DGR Junagadh", "durationDays": "120–125", "yieldQtlPerAcre": "10–13", "traits": ["HIGH_OLEIC", "EXPORT_PREMIUM", "LONG_SHELF_LIFE"], "states": ["Gujarat", "Rajasthan", "Andhra Pradesh", "Karnataka", "Tamil Nadu"], "noteHi": "हाई-ओलिक तेल — निर्यात व तेल मिल में प्रीमियम भाव।" },
+        { "name": "GJG 31 / GJG 32", "releasedBy": "JAU Junagadh", "durationDays": "110–120", "yieldQtlPerAcre": "10–12", "traits": ["SEMI_SPREADING", "HIGH_OIL"], "states": ["Gujarat", "Rajasthan", "Maharashtra"], "noteHi": "सौराष्ट्र/कच्छ की रेतीली भूमि हेतु।" },
+        { "name": "TAG 24", "releasedBy": "BARC Mumbai", "durationDays": "100–110", "yieldQtlPerAcre": "9–11", "traits": ["EARLY", "BUNCH", "DROUGHT_ESCAPE"], "states": ["Maharashtra", "Karnataka", "Gujarat", "Andhra Pradesh"], "noteHi": "जल्दी पकने वाली — कम वर्षा वर्ष में सुरक्षित।" },
+        { "name": "Dh 86 (Dharani)", "releasedBy": "UAS Dharwad", "durationDays": "105–110", "yieldQtlPerAcre": "9–12", "traits": ["LEAF_SPOT_TOLERANT", "RAINFED"], "states": ["Karnataka", "Andhra Pradesh", "Telangana", "Maharashtra"], "noteHi": "टिक्का रोग (leaf spot) सहनशील।" }
       ]
     },
 
@@ -296,24 +188,12 @@
       "soilFit": ["ALLUVIAL", "TERAI_ALLUVIAL", "MEDIUM_BLACK", "BLACK_COTTON"], "phRange": "6.5–7.8",
       "waterNeed": "IRRIGATED", "droughtBand": "LOW",
       "rotationAdviceHi": "Co 0238 में लाल सड़न (Red Rot) का प्रकोप उ.प्र./बिहार में तेजी से बढ़ा है — नई किस्मों पर क्षेत्र बदलें और बीज गर्म-जल/ट्राइकोडर्मा उपचार करें।",
-      "agronomy": {
-        "npkKgPerAcre": "60–100 : 24–46 : 24–46",
-        "fertiliserPlanHi": "रोपाई पर DAP 50–100 kg + MOP 40–75 kg; यूरिया 130–220 kg तीन भाग में — रोपाई, 60 व 90–120 दिन पर (उपोष्ण क्षेत्र में कम, दक्षिण में अधिक)। प्रेसमड/FYM 4 टन।",
-        "mineralsHi": "जिंक सल्फेट 10 kg/एकड़; चूना-मिट्टी में पीलापन (आयरन कमी) पर फेरस सल्फेट 1% छिड़काव।",
-        "waterHi": "उत्तर में 8–10, दक्षिण में 25–30 सिंचाई। सबसे ज़रूरी: कल्ले बनने की अवस्था (60–150 दिन)। ड्रिप से 40% पानी बचत।",
-        "keyDiseases": [
-          { "nameHi": "लाल सड़न (रेड रॉट)", "type": "disease", "remedyHi": "प्रतिरोधी किस्म व स्वस्थ बीज (गन्ने के टुकड़े); टुकड़ों को कार्बेन्डाजिम 0.1% में 15 मिनट डुबोएँ; ग्रसित झुंड जलाएँ।" },
-          { "nameHi": "कंडुआ (स्मट)", "type": "disease", "remedyHi": "चाबुक जैसी संरचना निकलते ही थैली में बंद कर नष्ट करें; बीज टुकड़े 50°C गर्म पानी में 2 घंटे।" },
-          { "nameHi": "पोक्का बोईंग", "type": "disease", "remedyHi": "कॉपर ऑक्सीक्लोराइड 50 WP 2 g/लीटर छिड़काव।" },
-          { "nameHi": "अगोला/तना बेधक", "type": "pest", "remedyHi": "प्रकोपित पौधे काटें; क्लोरएन्ट्रानिलिप्रोल 18.5 SC 150 ml/एकड़ जड़ के पास।" }
-        ]
-      },
       "varieties": [
-        { "name": "Co 15023 (Karan 13)", "priorityStates": ["Uttar Pradesh", "Bihar", "Uttarakhand"], "releasedBy": "ICAR-SBI / IISR", "durationDays": "Early (300–330)", "yieldQtlPerAcre": "320–380", "traits": ["EARLY_MATURING", "RED_ROT_TOLERANT", "HIGH_SUCROSE"], "states": ["Uttar Pradesh", "Uttarakhand", "Bihar", "Haryana", "Punjab"], "noteHi": "Co 0238 का प्रमुख विकल्प — लाल सड़न के प्रति अधिक सहनशील।", "releaseYear": 2021, "altNames": ["Karan 13"] },
-        { "name": "CoLk 14201 (Ikshu 5)", "priorityStates": ["Uttar Pradesh"], "releasedBy": "ICAR-IISR Lucknow", "durationDays": "Early", "yieldQtlPerAcre": "300–360", "traits": ["EARLY", "RED_ROT_TOLERANT", "GOOD_RATOON"], "states": ["Uttar Pradesh", "Bihar", "Uttarakhand"], "noteHi": "पेड़ी (ratoon) उपज अच्छी; उ.प्र. मध्य क्षेत्र हेतु संस्तुत।", "releaseYear": 2019, "altNames": ["Ikshu 5"] },
-        { "name": "Co 118", "releasedBy": "ICAR-SBI Coimbatore", "durationDays": "Mid-late", "yieldQtlPerAcre": "320–400", "traits": ["MID_LATE", "HIGH_TONNAGE"], "states": ["Uttar Pradesh", "Haryana", "Punjab", "Uttarakhand"], "noteHi": "अधिक टनेज; शरदकालीन बुवाई में सर्वोत्तम।", "releaseYear": 2009, "altNames": [] },
-        { "name": "Co 86032", "releasedBy": "ICAR-SBI Coimbatore", "durationDays": "Mid-late", "yieldQtlPerAcre": "340–420", "traits": ["HIGH_SUCROSE", "GOOD_RATOON", "PENINSULAR"], "states": ["Maharashtra", "Karnataka", "Tamil Nadu", "Andhra Pradesh", "Gujarat"], "noteHi": "प्रायद्वीपीय भारत की मुख्य किस्म; चीनी परता अधिक।", "releaseYear": null, "altNames": [] },
-        { "name": "Co 11015 (Atulya)", "releasedBy": "ICAR-SBI Coimbatore", "durationDays": "Mid-late", "yieldQtlPerAcre": "350–430", "traits": ["HIGH_YIELD", "WATERLOGGING_TOLERANT"], "states": ["Maharashtra", "Karnataka", "Tamil Nadu"], "noteHi": "जल भराव सहनशील; दक्षिण के भारी क्षेत्रों हेतु।", "releaseYear": null, "altNames": ["Atulya"] }
+        { "name": "Co 15023 (Karan 13)", "priorityStates": ["Uttar Pradesh", "Bihar", "Uttarakhand"], "releasedBy": "ICAR-SBI / IISR", "durationDays": "Early (300–330)", "yieldQtlPerAcre": "320–380", "traits": ["EARLY_MATURING", "RED_ROT_TOLERANT", "HIGH_SUCROSE"], "states": ["Uttar Pradesh", "Uttarakhand", "Bihar", "Haryana", "Punjab"], "noteHi": "Co 0238 का प्रमुख विकल्प — लाल सड़न के प्रति अधिक सहनशील।" },
+        { "name": "CoLk 14201 (Ikshu 5)", "priorityStates": ["Uttar Pradesh"], "releasedBy": "ICAR-IISR Lucknow", "durationDays": "Early", "yieldQtlPerAcre": "300–360", "traits": ["EARLY", "RED_ROT_TOLERANT", "GOOD_RATOON"], "states": ["Uttar Pradesh", "Bihar", "Uttarakhand"], "noteHi": "पेड़ी (ratoon) उपज अच्छी; उ.प्र. मध्य क्षेत्र हेतु संस्तुत।" },
+        { "name": "Co 118", "releasedBy": "ICAR-SBI Coimbatore", "durationDays": "Mid-late", "yieldQtlPerAcre": "320–400", "traits": ["MID_LATE", "HIGH_TONNAGE"], "states": ["Uttar Pradesh", "Haryana", "Punjab", "Uttarakhand"], "noteHi": "अधिक टनेज; शरदकालीन बुवाई में सर्वोत्तम।" },
+        { "name": "Co 86032", "releasedBy": "ICAR-SBI Coimbatore", "durationDays": "Mid-late", "yieldQtlPerAcre": "340–420", "traits": ["HIGH_SUCROSE", "GOOD_RATOON", "PENINSULAR"], "states": ["Maharashtra", "Karnataka", "Tamil Nadu", "Andhra Pradesh", "Gujarat"], "noteHi": "प्रायद्वीपीय भारत की मुख्य किस्म; चीनी परता अधिक।" },
+        { "name": "Co 11015 (Atulya)", "releasedBy": "ICAR-SBI Coimbatore", "durationDays": "Mid-late", "yieldQtlPerAcre": "350–430", "traits": ["HIGH_YIELD", "WATERLOGGING_TOLERANT"], "states": ["Maharashtra", "Karnataka", "Tamil Nadu"], "noteHi": "जल भराव सहनशील; दक्षिण के भारी क्षेत्रों हेतु।" }
       ]
     },
 
@@ -325,23 +205,11 @@
       "soilFit": ["ALLUVIAL", "TERAI_ALLUVIAL", "SANDY_LOAM"], "phRange": "5.5–6.8",
       "waterNeed": "IRRIGATED", "droughtBand": "LOW",
       "rotationAdviceHi": "पछेती झुलसा (Late Blight) हेतु मौसम आधारित पूर्वानुमान देखें; बादल+नमी वाले 3 दिन लगातार हों तो बचाव छिड़काव करें।",
-      "agronomy": {
-        "npkKgPerAcre": "60–72 : 32 : 40",
-        "fertiliserPlanHi": "बुवाई पर DAP 70 kg + MOP 65 kg + यूरिया 50 kg; मिट्टी चढ़ाते समय (25–30 दिन) यूरिया 50 kg प्रति एकड़।",
-        "mineralsHi": "जिंक सल्फेट 10 kg/एकड़; रेतीली मिट्टी में मैग्नीशियम सल्फेट 10 kg/एकड़।",
-        "waterHi": "8–10 हल्की सिंचाई। पहली बुवाई के 7–10 दिन में; कंद बनते समय नमी की कमी न हो। खुदाई से 10 दिन पहले बंद।",
-        "keyDiseases": [
-          { "nameHi": "पछेती झुलसा (लेट ब्लाइट)", "type": "disease", "remedyHi": "बादल/कोहरे से पहले मैंकोज़ेब 75 WP 2.5 g/लीटर; रोग दिखने पर साइमोक्सानिल + मैंकोज़ेब 3 g/लीटर, 7–10 दिन पर।" },
-          { "nameHi": "अगेती झुलसा", "type": "disease", "remedyHi": "मैंकोज़ेब 75 WP 2.5 g/लीटर।" },
-          { "nameHi": "काली रूसी (ब्लैक स्कर्फ)", "type": "disease", "remedyHi": "बीज कंद बोरिक एसिड 3% घोल में 20 मिनट डुबोएँ।" },
-          { "nameHi": "विषाणु रोग (माहू से)", "type": "disease", "remedyHi": "प्रमाणित बीज; माहू दिखने पर (जनवरी) डंठल काटें; थायामेथोक्साम 25 WG 40 g/एकड़।" }
-        ]
-      },
       "varieties": [
-        { "name": "Kufri Pukhraj", "releasedBy": "ICAR-CPRI Shimla", "durationDays": "70–80", "yieldQtlPerAcre": "100–130", "traits": ["EARLY", "HIGH_YIELD", "TABLE_PURPOSE"], "states": ["Uttar Pradesh", "Bihar", "West Bengal", "Punjab", "Gujarat", "Madhya Pradesh"], "noteHi": "जल्दी तैयार — अक्टूबर बुवाई में दिसम्बर का ऊँचा भाव मिलता है।", "releaseYear": 1998, "altNames": [] },
-        { "name": "Kufri Chipsona-1 / Chipsona-3", "releasedBy": "ICAR-CPRI Shimla", "durationDays": "90–100", "yieldQtlPerAcre": "110–140", "traits": ["PROCESSING_CHIPS", "LOW_SUGAR", "CONTRACT_DEMAND"], "states": ["Punjab", "Uttar Pradesh", "Gujarat", "Madhya Pradesh", "Maharashtra"], "noteHi": "चिप्स/प्रसंस्करण हेतु — कंपनियों से अनुबंध भाव अधिक।", "releaseYear": null, "releaseYearText": "Chipsona-1: 1998 • Chipsona-3: 2006", "altNames": [] },
-        { "name": "Kufri Mohan", "releasedBy": "ICAR-CPRI Shimla", "durationDays": "80–90", "yieldQtlPerAcre": "110–140", "traits": ["HIGH_YIELD", "LATE_BLIGHT_MODERATE"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Bihar"], "noteHi": "आकर्षक सफेद कंद, मैदानी क्षेत्रों हेतु।", "releaseYear": null, "altNames": [] },
-        { "name": "Kufri Bahar", "releasedBy": "ICAR-CPRI Shimla", "durationDays": "90–100", "yieldQtlPerAcre": "100–130", "traits": ["LONG_STORAGE", "TABLE_PURPOSE"], "states": ["Uttar Pradesh", "Bihar", "Haryana", "Punjab"], "noteHi": "भंडारण क्षमता अच्छी — कोल्ड स्टोर रखने हेतु उपयुक्त।", "releaseYear": 1980, "altNames": [] }
+        { "name": "Kufri Pukhraj", "releasedBy": "ICAR-CPRI Shimla", "durationDays": "70–80", "yieldQtlPerAcre": "100–130", "traits": ["EARLY", "HIGH_YIELD", "TABLE_PURPOSE"], "states": ["Uttar Pradesh", "Bihar", "West Bengal", "Punjab", "Gujarat", "Madhya Pradesh"], "noteHi": "जल्दी तैयार — अक्टूबर बुवाई में दिसम्बर का ऊँचा भाव मिलता है।" },
+        { "name": "Kufri Chipsona-1 / Chipsona-3", "releasedBy": "ICAR-CPRI Shimla", "durationDays": "90–100", "yieldQtlPerAcre": "110–140", "traits": ["PROCESSING_CHIPS", "LOW_SUGAR", "CONTRACT_DEMAND"], "states": ["Punjab", "Uttar Pradesh", "Gujarat", "Madhya Pradesh", "Maharashtra"], "noteHi": "चिप्स/प्रसंस्करण हेतु — कंपनियों से अनुबंध भाव अधिक।" },
+        { "name": "Kufri Mohan", "releasedBy": "ICAR-CPRI Shimla", "durationDays": "80–90", "yieldQtlPerAcre": "110–140", "traits": ["HIGH_YIELD", "LATE_BLIGHT_MODERATE"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Bihar"], "noteHi": "आकर्षक सफेद कंद, मैदानी क्षेत्रों हेतु।" },
+        { "name": "Kufri Bahar", "releasedBy": "ICAR-CPRI Shimla", "durationDays": "90–100", "yieldQtlPerAcre": "100–130", "traits": ["LONG_STORAGE", "TABLE_PURPOSE"], "states": ["Uttar Pradesh", "Bihar", "Haryana", "Punjab"], "noteHi": "भंडारण क्षमता अच्छी — कोल्ड स्टोर रखने हेतु उपयुक्त।" }
       ]
     },
 
@@ -353,22 +221,11 @@
       "soilFit": ["MEDIUM_BLACK", "ALLUVIAL", "RED_LATERITIC", "SANDY_LOAM"], "phRange": "6.0–7.5",
       "waterNeed": "IRRIGATED", "droughtBand": "LOW",
       "rotationAdviceHi": "रबी प्याज ही भंडारण योग्य है — खरीफ प्याज तुरंत बेचें। गंधक व बोरोन की कमी से कंद फटते हैं।",
-      "agronomy": {
-        "npkKgPerAcre": "40 : 20 : 20 (+ सल्फर 20)",
-        "fertiliserPlanHi": "रोपाई पर DAP 44 kg + MOP 33 kg + यूरिया 25 kg + बेंटोनाइट सल्फर 20 kg; यूरिया 35 kg दो भाग में — 30 व 45 दिन पर। 60 दिन बाद नाइट्रोजन न दें (भंडारण घटता है)।",
-        "mineralsHi": "सल्फर से तीखापन व भंडारण क्षमता बढ़ती है। जिंक सल्फेट 10 kg/एकड़; बोरॉन कमी पर बोरेक्स 0.1% छिड़काव।",
-        "waterHi": "हल्की व बार-बार सिंचाई (10–15), ड्रिप सर्वोत्तम। कंद बनते समय नमी ज़रूरी। खुदाई से 15 दिन पहले बंद।",
-        "keyDiseases": [
-          { "nameHi": "बैंगनी धब्बा / स्टेमफिलियम झुलसा", "type": "disease", "remedyHi": "टेबुकोनाजोल 25.9 EC 1 ml/लीटर या मैंकोज़ेब 2.5 g/लीटर + चिपकने वाला पदार्थ।" },
-          { "nameHi": "थ्रिप्स", "type": "pest", "remedyHi": "नीले चिपचिपे ट्रैप; फिप्रोनिल 5 SC 1.5 ml/लीटर या स्पिनोसैड 45 SC 0.3 ml/लीटर।" },
-          { "nameHi": "आधार सड़न (बेसल रॉट)", "type": "disease", "remedyHi": "पौध की जड़ें कार्बेन्डाजिम 1 g/लीटर में डुबोकर रोपें; ट्राइकोडर्मा मिट्टी में।" }
-        ]
-      },
       "varieties": [
-        { "name": "Bhima Super", "releasedBy": "ICAR-DOGR Rajgurunagar", "durationDays": "100–110", "yieldQtlPerAcre": "100–120", "traits": ["KHARIF_AND_LATE_KHARIF", "DARK_RED"], "states": ["Maharashtra", "Karnataka", "Madhya Pradesh", "Gujarat", "Rajasthan", "Haryana"], "noteHi": "खरीफ व लेट-खरीफ दोनों हेतु संस्तुत।", "releaseYear": null, "altNames": [] },
-        { "name": "Bhima Kiran", "releasedBy": "ICAR-DOGR Rajgurunagar", "durationDays": "110–120", "yieldQtlPerAcre": "110–130", "traits": ["RABI", "LONG_STORAGE_5_MONTH"], "states": ["Maharashtra", "Karnataka", "Madhya Pradesh", "Gujarat", "Rajasthan"], "noteHi": "5 माह तक भंडारण — भाव बढ़ने पर बेच सकते हैं।", "releaseYear": null, "altNames": [] },
-        { "name": "Bhima Shakti", "releasedBy": "ICAR-DOGR Rajgurunagar", "durationDays": "110–125", "yieldQtlPerAcre": "110–130", "traits": ["LATE_KHARIF_AND_RABI", "GOOD_STORAGE"], "states": ["Maharashtra", "Karnataka", "Madhya Pradesh", "Bihar", "Haryana"], "noteHi": "लेट खरीफ + रबी दोनों में; भंडारण अच्छा।", "releaseYear": null, "altNames": [] },
-        { "name": "Agrifound Light Red", "releasedBy": "NHRDF Nashik", "durationDays": "110–120", "yieldQtlPerAcre": "100–120", "traits": ["RABI", "EXPORT_GRADE"], "states": ["Maharashtra", "Gujarat", "Madhya Pradesh", "Rajasthan"], "noteHi": "निर्यात ग्रेड — नासिक पट्टी की परखी किस्म।", "releaseYear": null, "altNames": [] }
+        { "name": "Bhima Super", "releasedBy": "ICAR-DOGR Rajgurunagar", "durationDays": "100–110", "yieldQtlPerAcre": "100–120", "traits": ["KHARIF_AND_LATE_KHARIF", "DARK_RED"], "states": ["Maharashtra", "Karnataka", "Madhya Pradesh", "Gujarat", "Rajasthan", "Haryana"], "noteHi": "खरीफ व लेट-खरीफ दोनों हेतु संस्तुत।" },
+        { "name": "Bhima Kiran", "releasedBy": "ICAR-DOGR Rajgurunagar", "durationDays": "110–120", "yieldQtlPerAcre": "110–130", "traits": ["RABI", "LONG_STORAGE_5_MONTH"], "states": ["Maharashtra", "Karnataka", "Madhya Pradesh", "Gujarat", "Rajasthan"], "noteHi": "5 माह तक भंडारण — भाव बढ़ने पर बेच सकते हैं।" },
+        { "name": "Bhima Shakti", "releasedBy": "ICAR-DOGR Rajgurunagar", "durationDays": "110–125", "yieldQtlPerAcre": "110–130", "traits": ["LATE_KHARIF_AND_RABI", "GOOD_STORAGE"], "states": ["Maharashtra", "Karnataka", "Madhya Pradesh", "Bihar", "Haryana"], "noteHi": "लेट खरीफ + रबी दोनों में; भंडारण अच्छा।" },
+        { "name": "Agrifound Light Red", "releasedBy": "NHRDF Nashik", "durationDays": "110–120", "yieldQtlPerAcre": "100–120", "traits": ["RABI", "EXPORT_GRADE"], "states": ["Maharashtra", "Gujarat", "Madhya Pradesh", "Rajasthan"], "noteHi": "निर्यात ग्रेड — नासिक पट्टी की परखी किस्म।" }
       ]
     },
 
@@ -380,22 +237,11 @@
       "soilFit": ["SANDY_ARID", "RED_LATERITIC", "MEDIUM_BLACK"], "phRange": "6.5–8.5",
       "waterNeed": "RAINFED_OK", "droughtBand": "VERY_HIGH",
       "rotationAdviceHi": "सबसे कम पानी में उपज देने वाला अनाज — 350 mm वर्षा में भी सफल। श्री अन्न (millet) मिशन में MSP व माँग दोनों बढ़ रहे हैं।",
-      "agronomy": {
-        "npkKgPerAcre": "24 : 12 : 0 (सिंचित 32 : 16 : 16)",
-        "fertiliserPlanHi": "बुवाई पर DAP 26 kg + यूरिया 20 kg; 25–30 दिन पर (नमी होने पर) यूरिया 22 kg प्रति एकड़।",
-        "mineralsHi": "जिंक सल्फेट 10 kg/एकड़ रेतीली मिट्टी में।",
-        "waterHi": "वर्षा आधारित। सूखा हो तो कल्ले व फूल (बाली) निकलते समय 1–2 सिंचाई।",
-        "keyDiseases": [
-          { "nameHi": "हरित बाली (डाउनी मिल्ड्यू)", "type": "disease", "remedyHi": "प्रतिरोधी किस्म; बीज उपचार मेटालैक्सिल 35 SD 6 g/kg; रोगी पौधे उखाड़ें।" },
-          { "nameHi": "अरगट (चेपा)", "type": "disease", "remedyHi": "बीज 10% नमक के घोल में डुबोकर तैरते दाने हटाएँ; समय पर बुवाई।" },
-          { "nameHi": "कंडुआ (स्मट)", "type": "disease", "remedyHi": "प्रमाणित बीज, फसल चक्र।" }
-        ]
-      },
       "varieties": [
-        { "name": "HHB 67 Improved", "releasedBy": "CCS HAU Hisar", "durationDays": "62–70", "yieldQtlPerAcre": "8–10", "traits": ["EXTRA_EARLY", "DOWNY_MILDEW_RESISTANT", "DROUGHT_ESCAPE"], "states": ["Rajasthan", "Haryana", "Gujarat", "Uttar Pradesh"], "noteHi": "65 दिन में तैयार — देर से मानसून या सूखे वर्ष हेतु सबसे सुरक्षित।", "releaseYear": 2005, "altNames": [] },
-        { "name": "HHB 299", "releasedBy": "CCS HAU Hisar", "durationDays": "75–80", "yieldQtlPerAcre": "11–13", "traits": ["BIOFORTIFIED_IRON_ZINC", "HIGH_YIELD"], "states": ["Rajasthan", "Haryana", "Gujarat", "Maharashtra"], "noteHi": "आयरन व जिंक समृद्ध — कुपोषण व एनीमिया हेतु लाभकारी।", "releaseYear": 2018, "altNames": [] },
-        { "name": "Dhanashakti (ICMV 221 Fe)", "releasedBy": "ICRISAT / MPKV", "durationDays": "75–80", "yieldQtlPerAcre": "8–10", "traits": ["BIOFORTIFIED_IRON", "OPV_SEED_SAVEABLE"], "states": ["Maharashtra", "Rajasthan", "Karnataka", "Gujarat"], "noteHi": "खुली परागित किस्म — बीज हर साल खुद रख सकते हैं।", "releaseYear": 2014, "altNames": ["ICMV 221 Fe","ICTP 8203 Fe"] },
-        { "name": "Pusa Composite 701", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "80–85", "yieldQtlPerAcre": "9–11", "traits": ["OPV", "DOWNY_MILDEW_RESISTANT"], "states": ["Rajasthan", "Haryana", "Uttar Pradesh", "Gujarat"], "noteHi": "हरित बाली रोग प्रतिरोधी संकुल किस्म।", "releaseYear": null, "altNames": [] }
+        { "name": "HHB 67 Improved", "releasedBy": "CCS HAU Hisar", "durationDays": "62–70", "yieldQtlPerAcre": "8–10", "traits": ["EXTRA_EARLY", "DOWNY_MILDEW_RESISTANT", "DROUGHT_ESCAPE"], "states": ["Rajasthan", "Haryana", "Gujarat", "Uttar Pradesh"], "noteHi": "65 दिन में तैयार — देर से मानसून या सूखे वर्ष हेतु सबसे सुरक्षित।" },
+        { "name": "HHB 299", "releasedBy": "CCS HAU Hisar", "durationDays": "75–80", "yieldQtlPerAcre": "11–13", "traits": ["BIOFORTIFIED_IRON_ZINC", "HIGH_YIELD"], "states": ["Rajasthan", "Haryana", "Gujarat", "Maharashtra"], "noteHi": "आयरन व जिंक समृद्ध — कुपोषण व एनीमिया हेतु लाभकारी।" },
+        { "name": "Dhanashakti (ICMV 221 Fe)", "releasedBy": "ICRISAT / MPKV", "durationDays": "75–80", "yieldQtlPerAcre": "8–10", "traits": ["BIOFORTIFIED_IRON", "OPV_SEED_SAVEABLE"], "states": ["Maharashtra", "Rajasthan", "Karnataka", "Gujarat"], "noteHi": "खुली परागित किस्म — बीज हर साल खुद रख सकते हैं।" },
+        { "name": "Pusa Composite 701", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "80–85", "yieldQtlPerAcre": "9–11", "traits": ["OPV", "DOWNY_MILDEW_RESISTANT"], "states": ["Rajasthan", "Haryana", "Uttar Pradesh", "Gujarat"], "noteHi": "हरित बाली रोग प्रतिरोधी संकुल किस्म।" }
       ]
     },
 
@@ -407,20 +253,10 @@
       "soilFit": ["RED_LATERITIC", "HILL_ACIDIC", "SANDY_LOAM"], "phRange": "5.0–7.0",
       "waterNeed": "RAINFED_OK", "droughtBand": "VERY_HIGH",
       "rotationAdviceHi": "कैल्शियम से भरपूर श्री अन्न — आंगनवाड़ी/ICDS की खरीद माँग बढ़ी है।",
-      "agronomy": {
-        "npkKgPerAcre": "20 : 16 : 10",
-        "fertiliserPlanHi": "बुवाई पर DAP 35 kg + MOP 17 kg + यूरिया 10 kg; 30 दिन पर यूरिया 20 kg प्रति एकड़। गोबर खाद 3–4 टन।",
-        "mineralsHi": "जिंक कमी पर जिंक सल्फेट 5–10 kg/एकड़। बीज उपचार एज़ोस्पिरिलम + PSB।",
-        "waterHi": "वर्षा आधारित। सूखा हो तो कल्ले व बाली निकलते समय सिंचाई।",
-        "keyDiseases": [
-          { "nameHi": "झोंका (ब्लास्ट) — गर्दन व बाली", "type": "disease", "remedyHi": "प्रतिरोधी किस्म (जैसे GPU 28); ट्राइसाइक्लाजोल 75 WP 0.6 g/लीटर बाली निकलते समय।" },
-          { "nameHi": "भूरा धब्बा", "type": "disease", "remedyHi": "मैंकोज़ेब 75 WP 2.5 g/लीटर।" }
-        ]
-      },
       "varieties": [
-        { "name": "GPU 28", "releasedBy": "UAS Bengaluru", "durationDays": "105–110", "yieldQtlPerAcre": "10–13", "traits": ["BLAST_RESISTANT", "HIGH_YIELD"], "states": ["Karnataka", "Tamil Nadu", "Andhra Pradesh", "Odisha", "Maharashtra"], "noteHi": "झुलसा (blast) प्रतिरोधी — सर्वाधिक लोकप्रिय।", "releaseYear": null, "altNames": [] },
-        { "name": "ML 365", "releasedBy": "UAS Bengaluru", "durationDays": "100–110", "yieldQtlPerAcre": "9–12", "traits": ["DROUGHT_TOLERANT", "FODDER_BONUS"], "states": ["Karnataka", "Tamil Nadu", "Maharashtra", "Jharkhand"], "noteHi": "दाना + पशु चारा दोनों अच्छा।", "releaseYear": null, "altNames": [] },
-        { "name": "VL Mandua 352", "releasedBy": "ICAR-VPKAS Almora", "durationDays": "95–105", "yieldQtlPerAcre": "8–10", "traits": ["HILL_ADAPTED", "EARLY"], "states": ["Uttarakhand", "Himachal Pradesh", "Jharkhand"], "noteHi": "पहाड़ी व अम्लीय मिट्टी हेतु।", "releaseYear": null, "altNames": [] }
+        { "name": "GPU 28", "releasedBy": "UAS Bengaluru", "durationDays": "105–110", "yieldQtlPerAcre": "10–13", "traits": ["BLAST_RESISTANT", "HIGH_YIELD"], "states": ["Karnataka", "Tamil Nadu", "Andhra Pradesh", "Odisha", "Maharashtra"], "noteHi": "झुलसा (blast) प्रतिरोधी — सर्वाधिक लोकप्रिय।" },
+        { "name": "ML 365", "releasedBy": "UAS Bengaluru", "durationDays": "100–110", "yieldQtlPerAcre": "9–12", "traits": ["DROUGHT_TOLERANT", "FODDER_BONUS"], "states": ["Karnataka", "Tamil Nadu", "Maharashtra", "Jharkhand"], "noteHi": "दाना + पशु चारा दोनों अच्छा।" },
+        { "name": "VL Mandua 352", "releasedBy": "ICAR-VPKAS Almora", "durationDays": "95–105", "yieldQtlPerAcre": "8–10", "traits": ["HILL_ADAPTED", "EARLY"], "states": ["Uttarakhand", "Himachal Pradesh", "Jharkhand"], "noteHi": "पहाड़ी व अम्लीय मिट्टी हेतु।" }
       ]
     },
 
@@ -432,22 +268,11 @@
       "soilFit": ["ALLUVIAL", "MEDIUM_BLACK", "SANDY_LOAM", "RED_LATERITIC"], "phRange": "6.2–7.8",
       "waterNeed": "LIMITED_IRRIGATION", "droughtBand": "HIGH",
       "rotationAdviceHi": "60–65 दिन की जायद मूँग खेत में 8–10 kg/एकड़ नाइट्रोजन छोड़ती है — अगली फसल की यूरिया घटाएं।",
-      "agronomy": {
-        "npkKgPerAcre": "8 : 16 : 8 (+ सल्फर 8)",
-        "fertiliserPlanHi": "पूरी खाद बुवाई पर: DAP 35 kg + MOP 13 kg + जिप्सम 40 kg प्रति एकड़।",
-        "mineralsHi": "बीज उपचार राइजोबियम + PSB 5 g/kg। जिंक कमी पर जिंक सल्फेट 10 kg/एकड़।",
-        "waterHi": "गर्मी की मूँग में 3–4 सिंचाई (फूल व फली पर ज़रूरी); खरीफ में वर्षा आधारित, जल निकास रखें।",
-        "keyDiseases": [
-          { "nameHi": "पीला मोज़ेक (सफेद मक्खी से)", "type": "disease", "remedyHi": "प्रतिरोधी किस्म; बीज उपचार इमिडाक्लोप्रिड 48 FS 5 ml/kg; पीले ट्रैप; रोगी पौधे उखाड़ें।" },
-          { "nameHi": "सर्कोस्पोरा पत्ती धब्बा", "type": "disease", "remedyHi": "कार्बेन्डाजिम 50 WP 1 g/लीटर।" },
-          { "nameHi": "चूर्णिल आसिता (पाउडरी मिल्ड्यू)", "type": "disease", "remedyHi": "घुलनशील सल्फर 80 WP 2.5 g/लीटर।" }
-        ]
-      },
       "varieties": [
-        { "name": "IPM 02-3", "releasedBy": "ICAR-IIPR Kanpur", "durationDays": "62–68", "yieldQtlPerAcre": "4–5", "traits": ["EARLY", "YELLOW_MOSAIC_RESISTANT", "SYNCHRONOUS_MATURITY"], "states": ["Uttar Pradesh", "Bihar", "Punjab", "Haryana", "Madhya Pradesh"], "noteHi": "पीला मोजेक प्रतिरोधी; एक साथ पकती है (एक तुड़ाई)।", "releaseYear": null, "altNames": [] },
-        { "name": "Virat (IPM 205-7)", "releasedBy": "ICAR-IIPR Kanpur", "durationDays": "52–60", "yieldQtlPerAcre": "4–5", "traits": ["EXTRA_EARLY", "SUMMER_FIT", "MOSAIC_RESISTANT"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Madhya Pradesh", "Rajasthan"], "noteHi": "सबसे जल्दी — गेहूँ व धान के बीच का 55 दिन का खाली समय भर देती है।", "releaseYear": null, "altNames": ["IPM 205-7"] },
-        { "name": "SML 668", "releasedBy": "PAU Ludhiana", "durationDays": "60–65", "yieldQtlPerAcre": "4–5", "traits": ["SUMMER_MUNG", "SHINY_GREEN_SEED"], "states": ["Punjab", "Haryana", "Rajasthan"], "noteHi": "ग्रीष्मकालीन मूँग हेतु मानक किस्म।", "releaseYear": null, "altNames": [] },
-        { "name": "Pusa Vishal", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "65–70", "yieldQtlPerAcre": "4–6", "traits": ["BOLD_SEED", "PRICE_PREMIUM"], "states": ["Uttar Pradesh", "Madhya Pradesh", "Maharashtra", "Gujarat"], "noteHi": "मोटा चमकदार दाना — मंडी में अधिक भाव।", "releaseYear": 2000, "altNames": [] }
+        { "name": "IPM 02-3", "releasedBy": "ICAR-IIPR Kanpur", "durationDays": "62–68", "yieldQtlPerAcre": "4–5", "traits": ["EARLY", "YELLOW_MOSAIC_RESISTANT", "SYNCHRONOUS_MATURITY"], "states": ["Uttar Pradesh", "Bihar", "Punjab", "Haryana", "Madhya Pradesh"], "noteHi": "पीला मोजेक प्रतिरोधी; एक साथ पकती है (एक तुड़ाई)।" },
+        { "name": "Virat (IPM 205-7)", "releasedBy": "ICAR-IIPR Kanpur", "durationDays": "52–60", "yieldQtlPerAcre": "4–5", "traits": ["EXTRA_EARLY", "SUMMER_FIT", "MOSAIC_RESISTANT"], "states": ["Punjab", "Haryana", "Uttar Pradesh", "Madhya Pradesh", "Rajasthan"], "noteHi": "सबसे जल्दी — गेहूँ व धान के बीच का 55 दिन का खाली समय भर देती है।" },
+        { "name": "SML 668", "releasedBy": "PAU Ludhiana", "durationDays": "60–65", "yieldQtlPerAcre": "4–5", "traits": ["SUMMER_MUNG", "SHINY_GREEN_SEED"], "states": ["Punjab", "Haryana", "Rajasthan"], "noteHi": "ग्रीष्मकालीन मूँग हेतु मानक किस्म।" },
+        { "name": "Pusa Vishal", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "65–70", "yieldQtlPerAcre": "4–6", "traits": ["BOLD_SEED", "PRICE_PREMIUM"], "states": ["Uttar Pradesh", "Madhya Pradesh", "Maharashtra", "Gujarat"], "noteHi": "मोटा चमकदार दाना — मंडी में अधिक भाव।" }
       ]
     },
 
@@ -459,23 +284,11 @@
       "soilFit": ["ALLUVIAL", "RED_LATERITIC", "MEDIUM_BLACK", "SANDY_LOAM"], "phRange": "6.0–7.0",
       "waterNeed": "IRRIGATED", "droughtBand": "LOW",
       "rotationAdviceHi": "टमाटर–मिर्च–बैंगन (एक ही कुल) लगातार न लें — जीवाणु उकठा व सूत्रकृमि बढ़ते हैं। गेंदा की सीमावर्ती फसल लगाएं।",
-      "agronomy": {
-        "npkKgPerAcre": "40–72 : 24–40 : 24–40 (संकर में अधिक)",
-        "fertiliserPlanHi": "रोपाई पर DAP 50–85 kg + MOP 40–65 kg; यूरिया 50–100 kg तीन भाग में — रोपाई के 20, 40 व 60 दिन पर। ड्रिप हो तो घुलनशील खाद (फर्टिगेशन)।",
-        "mineralsHi": "फल के निचले सिरे की सड़न पर कैल्शियम नाइट्रेट 0.5% छिड़काव; बोरॉन 0.1% फूल पर; जिंक सल्फेट 10 kg/एकड़।",
-        "waterHi": "ड्रिप सर्वोत्तम; नियमित नमी रखें — अनियमित सिंचाई से फल फटते हैं। गर्मी में 4–5 दिन, सर्दी में 8–10 दिन पर।",
-        "keyDiseases": [
-          { "nameHi": "पत्ती मोड़क विषाणु (सफेद मक्खी से)", "type": "disease", "remedyHi": "प्रतिरोधी किस्म; नर्सरी नेट (40 मेश) में; पीले ट्रैप; रोगी पौधे उखाड़ें।" },
-          { "nameHi": "अगेती / पछेती झुलसा", "type": "disease", "remedyHi": "मैंकोज़ेब 75 WP 2.5 g/लीटर; पछेती में मेटालैक्सिल + मैंकोज़ेब 2.5 g/लीटर।" },
-          { "nameHi": "जीवाणु मुरझान (बैक्टीरियल विल्ट)", "type": "disease", "remedyHi": "प्रतिरोधी किस्म; बैंगन/मिर्च के बाद न लगाएँ; जल निकास रखें।" },
-          { "nameHi": "फल छेदक", "type": "pest", "remedyHi": "फेरोमोन ट्रैप; गेंदा ट्रैप फसल; इमामेक्टिन बेंज़ोएट 5 SG 0.4 g/लीटर।" }
-        ]
-      },
       "varieties": [
-        { "name": "Arka Rakshak (F1)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "140–150", "yieldQtlPerAcre": "300–400", "traits": ["TRIPLE_DISEASE_RESISTANT", "HYBRID", "FIRM_FRUIT"], "states": ["Karnataka", "Maharashtra", "Andhra Pradesh", "Telangana", "Tamil Nadu", "Madhya Pradesh"], "noteHi": "पत्ती मोड़ वायरस + जीवाणु उकठा + अगेती झुलसा तीनों प्रतिरोधी — छिड़काव खर्च बहुत घटता है।", "releaseYear": 2010, "altNames": [] },
-        { "name": "Arka Samrat (F1)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "140–145", "yieldQtlPerAcre": "300–380", "traits": ["TRIPLE_DISEASE_RESISTANT", "HYBRID", "LONG_DISTANCE_TRANSPORT"], "states": ["Karnataka", "Maharashtra", "Telangana", "Andhra Pradesh", "Odisha"], "noteHi": "कड़ा फल — दूर मंडी भेजने में टूट-फूट कम।", "releaseYear": null, "altNames": [] },
-        { "name": "Arka Vikas", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "120–130", "yieldQtlPerAcre": "140–180", "traits": ["OPV_SEED_SAVEABLE", "HEAT_TOLERANT"], "states": ["Karnataka", "Maharashtra", "Tamil Nadu", "Madhya Pradesh"], "noteHi": "खुली परागित — बीज खुद रख सकते हैं, लागत कम।", "releaseYear": null, "altNames": [] },
-        { "name": "Pusa Rohini", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "125–135", "yieldQtlPerAcre": "180–240", "traits": ["OPV", "WIDE_ADAPTABILITY"], "states": ["Uttar Pradesh", "Haryana", "Punjab", "Bihar", "Madhya Pradesh"], "noteHi": "उत्तर भारत के मैदानों हेतु; बीज सस्ता।", "releaseYear": null, "altNames": [] }
+        { "name": "Arka Rakshak (F1)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "140–150", "yieldQtlPerAcre": "300–400", "traits": ["TRIPLE_DISEASE_RESISTANT", "HYBRID", "FIRM_FRUIT"], "states": ["Karnataka", "Maharashtra", "Andhra Pradesh", "Telangana", "Tamil Nadu", "Madhya Pradesh"], "noteHi": "पत्ती मोड़ वायरस + जीवाणु उकठा + अगेती झुलसा तीनों प्रतिरोधी — छिड़काव खर्च बहुत घटता है।" },
+        { "name": "Arka Samrat (F1)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "140–145", "yieldQtlPerAcre": "300–380", "traits": ["TRIPLE_DISEASE_RESISTANT", "HYBRID", "LONG_DISTANCE_TRANSPORT"], "states": ["Karnataka", "Maharashtra", "Telangana", "Andhra Pradesh", "Odisha"], "noteHi": "कड़ा फल — दूर मंडी भेजने में टूट-फूट कम।" },
+        { "name": "Arka Vikas", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "120–130", "yieldQtlPerAcre": "140–180", "traits": ["OPV_SEED_SAVEABLE", "HEAT_TOLERANT"], "states": ["Karnataka", "Maharashtra", "Tamil Nadu", "Madhya Pradesh"], "noteHi": "खुली परागित — बीज खुद रख सकते हैं, लागत कम।" },
+        { "name": "Pusa Rohini", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "125–135", "yieldQtlPerAcre": "180–240", "traits": ["OPV", "WIDE_ADAPTABILITY"], "states": ["Uttar Pradesh", "Haryana", "Punjab", "Bihar", "Madhya Pradesh"], "noteHi": "उत्तर भारत के मैदानों हेतु; बीज सस्ता।" }
       ]
     },
 
@@ -487,23 +300,11 @@
       "soilFit": ["MEDIUM_BLACK", "RED_LATERITIC", "ALLUVIAL"], "phRange": "6.0–7.5",
       "waterNeed": "IRRIGATED", "droughtBand": "MEDIUM",
       "rotationAdviceHi": "थ्रिप्स व चुरड़ा-मुरड़ा (leaf curl) हेतु नीले-पीले चिपचिपे ट्रैप 15/एकड़ लगाएं; मक्का की बॉर्डर फसल लें।",
-      "agronomy": {
-        "npkKgPerAcre": "48 : 24 : 24",
-        "fertiliserPlanHi": "रोपाई पर DAP 52 kg + MOP 40 kg; यूरिया 85 kg तीन भाग में — 30, 60 व 90 दिन पर प्रति एकड़।",
-        "mineralsHi": "फूल झड़ने पर बोरॉन 0.1% छिड़काव; जिंक सल्फेट 10 kg/एकड़; मैग्नीशियम कमी पर मैग्नीशियम सल्फेट 1%।",
-        "waterHi": "ड्रिप/हल्की सिंचाई 7–10 दिन पर; फूल-फल पर नमी ज़रूरी। जल भराव से जड़ सड़न।",
-        "keyDiseases": [
-          { "nameHi": "पत्ती मोड़क (थ्रिप्स, माइट, सफेद मक्खी)", "type": "disease", "remedyHi": "नर्सरी नेट में; नीले व पीले ट्रैप; थ्रिप्स हेतु फिप्रोनिल 5 SC 1.5 ml/लीटर, माइट हेतु घुलनशील सल्फर 2.5 g/लीटर।" },
-          { "nameHi": "डाई-बैक / फल सड़न (एन्थ्रेक्नोज)", "type": "disease", "remedyHi": "प्रोपिकोनाजोल 25 EC 1 ml/लीटर या एज़ोक्सीस्ट्रोबिन 23 SC 1 ml/लीटर।" },
-          { "nameHi": "चूर्णिल आसिता", "type": "disease", "remedyHi": "हेक्साकोनाजोल 5 EC 2 ml/लीटर या घुलनशील सल्फर 2.5 g/लीटर।" },
-          { "nameHi": "नर्सरी में आर्द्र गलन", "type": "disease", "remedyHi": "उठी हुई क्यारी; ट्राइकोडर्मा 4 g/kg बीज उपचार; कम पानी।" }
-        ]
-      },
       "varieties": [
-        { "name": "Arka Meghana (F1)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "150–165", "yieldQtlPerAcre": "110–140 (green)", "traits": ["HYBRID", "POWDERY_MILDEW_TOLERANT", "HIGH_PUNGENCY"], "states": ["Karnataka", "Andhra Pradesh", "Telangana", "Maharashtra", "Tamil Nadu"], "noteHi": "हरी व सूखी दोनों हेतु; तीखापन अधिक।", "releaseYear": null, "altNames": [] },
-        { "name": "Arka Khyati (F1)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "150–160", "yieldQtlPerAcre": "120–150 (green)", "traits": ["HYBRID", "HIGH_YIELD", "GREEN_CHILLI"], "states": ["Karnataka", "Maharashtra", "Andhra Pradesh", "Telangana"], "noteHi": "हरी मिर्च बाजार हेतु सर्वाधिक उपज।", "releaseYear": null, "altNames": [] },
-        { "name": "LCA 334 (Guntur)", "releasedBy": "ANGRAU Lam, Guntur", "durationDays": "165–180", "yieldQtlPerAcre": "20–28 (dry)", "traits": ["DRY_CHILLI", "HIGH_COLOUR_VALUE", "EXPORT"], "states": ["Andhra Pradesh", "Telangana", "Karnataka"], "noteHi": "गुंटूर सूखी मिर्च — निर्यात व ओलेओरेसिन माँग।", "releaseYear": null, "altNames": [] },
-        { "name": "Byadgi Dabbi (Local selection / KA)", "releasedBy": "UAS Dharwad", "durationDays": "170–180", "yieldQtlPerAcre": "15–20 (dry)", "traits": ["DRY_CHILLI", "LOW_PUNGENCY_HIGH_COLOUR", "GI_TAG"], "states": ["Karnataka", "Maharashtra"], "noteHi": "ब्याडगी — रंग (colour value) के लिए सर्वोच्च भाव।", "releaseYear": null, "altNames": ["Byadgi"] }
+        { "name": "Arka Meghana (F1)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "150–165", "yieldQtlPerAcre": "110–140 (green)", "traits": ["HYBRID", "POWDERY_MILDEW_TOLERANT", "HIGH_PUNGENCY"], "states": ["Karnataka", "Andhra Pradesh", "Telangana", "Maharashtra", "Tamil Nadu"], "noteHi": "हरी व सूखी दोनों हेतु; तीखापन अधिक।" },
+        { "name": "Arka Khyati (F1)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "150–160", "yieldQtlPerAcre": "120–150 (green)", "traits": ["HYBRID", "HIGH_YIELD", "GREEN_CHILLI"], "states": ["Karnataka", "Maharashtra", "Andhra Pradesh", "Telangana"], "noteHi": "हरी मिर्च बाजार हेतु सर्वाधिक उपज।" },
+        { "name": "LCA 334 (Guntur)", "releasedBy": "ANGRAU Lam, Guntur", "durationDays": "165–180", "yieldQtlPerAcre": "20–28 (dry)", "traits": ["DRY_CHILLI", "HIGH_COLOUR_VALUE", "EXPORT"], "states": ["Andhra Pradesh", "Telangana", "Karnataka"], "noteHi": "गुंटूर सूखी मिर्च — निर्यात व ओलेओरेसिन माँग।" },
+        { "name": "Byadgi Dabbi (Local selection / KA)", "releasedBy": "UAS Dharwad", "durationDays": "170–180", "yieldQtlPerAcre": "15–20 (dry)", "traits": ["DRY_CHILLI", "LOW_PUNGENCY_HIGH_COLOUR", "GI_TAG"], "states": ["Karnataka", "Maharashtra"], "noteHi": "ब्याडगी — रंग (colour value) के लिए सर्वोच्च भाव।" }
       ]
     },
 
@@ -515,23 +316,11 @@
       "soilFit": ["ALLUVIAL", "MEDIUM_BLACK", "RED_LATERITIC", "COASTAL_SANDY"], "phRange": "6.0–7.5",
       "waterNeed": "IRRIGATED", "droughtBand": "LOW",
       "rotationAdviceHi": "पनामा विल्ट (TR4) प्रभावित खेत में 3 वर्ष केला न लगाएं। केला पोटाश का सबसे भूखा पौधा है — 1 kg K2O/पौधा दें।",
-      "agronomy": {
-        "npkKgPerAcre": "प्रति पौधा/वर्ष 200 g N : 60 g P : 300 g K (≈ 1,200 पौधे/एकड़)",
-        "fertiliserPlanHi": "प्रति पौधा 10 kg गोबर खाद रोपाई पर; यूरिया ~430 g + SSP ~375 g + MOP ~500 g प्रति पौधा 4–5 भाग में (2वें से 7वें माह) — ड्रिप फर्टिगेशन सर्वोत्तम।",
-        "mineralsHi": "जिंक सल्फेट 0.5% + बोरेक्स 0.1% छिड़काव 3वें व 5वें माह; केले हेतु ICAR-NRCB का \"बनाना शक्ति\" सूक्ष्म पोषक मिश्रण।",
-        "waterHi": "ड्रिप से रोज़ 8–15 लीटर/पौधा (अवस्था व मौसम अनुसार)। गर्मी में नमी की कमी से गुच्छा छोटा।",
-        "keyDiseases": [
-          { "nameHi": "पनामा उकठा (फ्यूज़ेरियम, TR4)", "type": "disease", "remedyHi": "रोगमुक्त टिश्यू-कल्चर पौधे; ग्रसित पौधे निकालकर गड्ढे में चूना; दूषित खेत से पानी/औज़ार न लाएँ; ICAR-फ्यूसिकॉन्ट (ट्राइकोडर्मा) प्रयोग।" },
-          { "nameHi": "सिगाटोका पत्ती धब्बा", "type": "disease", "remedyHi": "ग्रसित पत्तियाँ काटें; प्रोपिकोनाजोल 25 EC 1 ml/लीटर + मिनरल ऑयल 10 ml/लीटर।" },
-          { "nameHi": "बंची टॉप विषाणु", "type": "disease", "remedyHi": "विषाणु-मुक्त प्रमाणित पौधे; रोगी पौधे जड़ सहित नष्ट करें; माहू नियंत्रण।" },
-          { "nameHi": "तना/प्रकंद घुन", "type": "pest", "remedyHi": "स्वच्छ पौधे; कटे तनों के ट्रैप; ग्रसित पौधे नष्ट करें।" }
-        ]
-      },
       "varieties": [
-        { "name": "Grand Naine (G9)", "releasedBy": "Tissue-culture, ICAR-NRCB recommended", "durationDays": "11–12 months", "yieldQtlPerAcre": "500–650", "traits": ["HIGH_YIELD", "UNIFORM_BUNCH", "EXPORT_GRADE"], "states": ["Maharashtra", "Gujarat", "Madhya Pradesh", "Tamil Nadu", "Andhra Pradesh", "Bihar", "Uttar Pradesh"], "noteHi": "भारत का प्रमुख व्यापारिक केला; ऊतक संवर्धित (TC) पौधे ही लगाएं।", "releaseYear": null, "altNames": ["G9","G-9","Grande Naine"] },
-        { "name": "Ney Poovan", "releasedBy": "ICAR-NRCB Trichy", "durationDays": "12–14 months", "yieldQtlPerAcre": "300–400", "traits": ["SIGATOKA_TOLERANT", "LOCAL_PREMIUM", "HARDY"], "states": ["Tamil Nadu", "Karnataka", "Kerala", "Andhra Pradesh"], "noteHi": "सिगाटोका सहनशील; दक्षिण में अच्छा भाव।", "releaseYear": null, "altNames": ["Elakki Bale","Safed Velchi"] },
-        { "name": "Udhayam (Rasthali improved)", "releasedBy": "TNAU / ICAR-NRCB", "durationDays": "12–13 months", "yieldQtlPerAcre": "300–380", "traits": ["PANAMA_WILT_TOLERANT"], "states": ["Tamil Nadu", "Kerala", "Karnataka"], "noteHi": "पनामा विल्ट प्रभावित क्षेत्रों हेतु विकल्प।", "releaseYear": null, "altNames": ["Rasthali improved"] },
-        { "name": "Bhusavali Keli / Ardhapuri (Local)", "releasedBy": "Regional selection", "durationDays": "12–13 months", "yieldQtlPerAcre": "350–450", "traits": ["GI_TAG", "LOCAL_TASTE_PREMIUM"], "states": ["Maharashtra", "Madhya Pradesh"], "noteHi": "जलगाँव पट्टी की पारंपरिक किस्म — स्वाद हेतु अलग भाव।", "releaseYear": null, "altNames": ["Jalgaon Banana (GI)"] }
+        { "name": "Grand Naine (G9)", "releasedBy": "Tissue-culture, ICAR-NRCB recommended", "durationDays": "11–12 months", "yieldQtlPerAcre": "500–650", "traits": ["HIGH_YIELD", "UNIFORM_BUNCH", "EXPORT_GRADE"], "states": ["Maharashtra", "Gujarat", "Madhya Pradesh", "Tamil Nadu", "Andhra Pradesh", "Bihar", "Uttar Pradesh"], "noteHi": "भारत का प्रमुख व्यापारिक केला; ऊतक संवर्धित (TC) पौधे ही लगाएं।" },
+        { "name": "Ney Poovan", "releasedBy": "ICAR-NRCB Trichy", "durationDays": "12–14 months", "yieldQtlPerAcre": "300–400", "traits": ["SIGATOKA_TOLERANT", "LOCAL_PREMIUM", "HARDY"], "states": ["Tamil Nadu", "Karnataka", "Kerala", "Andhra Pradesh"], "noteHi": "सिगाटोका सहनशील; दक्षिण में अच्छा भाव।" },
+        { "name": "Udhayam (Rasthali improved)", "releasedBy": "TNAU / ICAR-NRCB", "durationDays": "12–13 months", "yieldQtlPerAcre": "300–380", "traits": ["PANAMA_WILT_TOLERANT"], "states": ["Tamil Nadu", "Kerala", "Karnataka"], "noteHi": "पनामा विल्ट प्रभावित क्षेत्रों हेतु विकल्प।" },
+        { "name": "Bhusavali Keli / Ardhapuri (Local)", "releasedBy": "Regional selection", "durationDays": "12–13 months", "yieldQtlPerAcre": "350–450", "traits": ["GI_TAG", "LOCAL_TASTE_PREMIUM"], "states": ["Maharashtra", "Madhya Pradesh"], "noteHi": "जलगाँव पट्टी की पारंपरिक किस्म — स्वाद हेतु अलग भाव।" }
       ]
     },
 
@@ -543,23 +332,11 @@
       "soilFit": ["SANDY_LOAM", "ALLUVIAL", "SANDY_ARID"], "phRange": "6.0–7.5",
       "waterNeed": "IRRIGATED", "droughtBand": "LOW",
       "rotationAdviceHi": "गेहूँ कटाई के बाद खाली खेत में 90 दिन की नकदी फसल — ड्रिप + मल्चिंग से 40% पानी बचता है।",
-      "agronomy": {
-        "npkKgPerAcre": "32 : 20 : 20",
-        "fertiliserPlanHi": "बुवाई पर DAP 44 kg + MOP 33 kg + गोबर खाद 4 टन; यूरिया 50 kg दो भाग में — बेल बढ़ते समय व फूल पर प्रति एकड़।",
-        "mineralsHi": "फूल व फल हेतु बोरॉन 0.1% छिड़काव; जिंक कमी पर जिंक सल्फेट 10 kg/एकड़।",
-        "waterHi": "गर्मी में 4–6 दिन पर हल्की सिंचाई, ड्रिप सर्वोत्तम। खरबूज में पकने से 7–10 दिन पहले सिंचाई कम करें (मिठास बढ़ती है)।",
-        "keyDiseases": [
-          { "nameHi": "चूर्णिल आसिता (पाउडरी मिल्ड्यू)", "type": "disease", "remedyHi": "हेक्साकोनाजोल 5 EC 1 ml/लीटर या घुलनशील सल्फर 2 g/लीटर (खरबूज में सल्फर कम मात्रा)।" },
-          { "nameHi": "मृदुरोमिल आसिता (डाउनी मिल्ड्यू)", "type": "disease", "remedyHi": "मेटालैक्सिल + मैंकोज़ेब 2.5 g/लीटर।" },
-          { "nameHi": "भिंडी का पीला शिरा मोज़ेक", "type": "disease", "remedyHi": "प्रतिरोधी/सहनशील किस्म; सफेद मक्खी हेतु पीले ट्रैप; रोगी पौधे उखाड़ें।" },
-          { "nameHi": "फल मक्खी", "type": "pest", "remedyHi": "क्यू-ल्यूर ट्रैप 6/एकड़; गिरे व सड़े फल गड्ढे में दबाएँ।" }
-        ]
-      },
       "varieties": [
-        { "name": "Pusa Madhuras / Arka Jeet (Muskmelon)", "releasedBy": "ICAR-IARI / IIHR", "durationDays": "80–90", "yieldQtlPerAcre": "70–100", "traits": ["HIGH_TSS_SWEET", "SUMMER"], "states": ["Uttar Pradesh", "Punjab", "Haryana", "Rajasthan", "Madhya Pradesh"], "noteHi": "मिठास (TSS) अधिक — स्थानीय मंडी में तेज बिक्री।", "releaseYear": null, "altNames": [] },
-        { "name": "Arka Manik (Watermelon)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "90–100", "yieldQtlPerAcre": "180–250", "traits": ["POWDERY_MILDEW_TOLERANT", "GOOD_TRANSPORT"], "states": ["Karnataka", "Maharashtra", "Andhra Pradesh", "Tamil Nadu", "Madhya Pradesh"], "noteHi": "भभूतिया रोग सहनशील; ढुलाई में सुरक्षित।", "releaseYear": null, "altNames": [] },
-        { "name": "Pusa Sawani / Arka Anamika (Okra)", "releasedBy": "ICAR-IARI / IIHR", "durationDays": "50–55 to first pick", "yieldQtlPerAcre": "60–90", "traits": ["YVMV_TOLERANT", "SPINELESS"], "states": ["Uttar Pradesh", "Bihar", "Maharashtra", "Karnataka", "Madhya Pradesh"], "noteHi": "पीला शिरा मोजेक सहनशील; कांटे रहित फल।", "releaseYear": null, "altNames": [] },
-        { "name": "Pusa Naveen (Bottle gourd)", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "55–60 to first pick", "yieldQtlPerAcre": "140–180", "traits": ["EARLY", "STRAIGHT_FRUIT"], "states": ["Uttar Pradesh", "Haryana", "Punjab", "Bihar", "Rajasthan"], "noteHi": "जल्दी व लम्बे सीधे फल — मंडी ग्रेड उत्तम।", "releaseYear": null, "altNames": [] }
+        { "name": "Pusa Madhuras / Arka Jeet (Muskmelon)", "releasedBy": "ICAR-IARI / IIHR", "durationDays": "80–90", "yieldQtlPerAcre": "70–100", "traits": ["HIGH_TSS_SWEET", "SUMMER"], "states": ["Uttar Pradesh", "Punjab", "Haryana", "Rajasthan", "Madhya Pradesh"], "noteHi": "मिठास (TSS) अधिक — स्थानीय मंडी में तेज बिक्री।" },
+        { "name": "Arka Manik (Watermelon)", "releasedBy": "ICAR-IIHR Bengaluru", "durationDays": "90–100", "yieldQtlPerAcre": "180–250", "traits": ["POWDERY_MILDEW_TOLERANT", "GOOD_TRANSPORT"], "states": ["Karnataka", "Maharashtra", "Andhra Pradesh", "Tamil Nadu", "Madhya Pradesh"], "noteHi": "भभूतिया रोग सहनशील; ढुलाई में सुरक्षित।" },
+        { "name": "Pusa Sawani / Arka Anamika (Okra)", "releasedBy": "ICAR-IARI / IIHR", "durationDays": "50–55 to first pick", "yieldQtlPerAcre": "60–90", "traits": ["YVMV_TOLERANT", "SPINELESS"], "states": ["Uttar Pradesh", "Bihar", "Maharashtra", "Karnataka", "Madhya Pradesh"], "noteHi": "पीला शिरा मोजेक सहनशील; कांटे रहित फल।" },
+        { "name": "Pusa Naveen (Bottle gourd)", "releasedBy": "ICAR-IARI New Delhi", "durationDays": "55–60 to first pick", "yieldQtlPerAcre": "140–180", "traits": ["EARLY", "STRAIGHT_FRUIT"], "states": ["Uttar Pradesh", "Haryana", "Punjab", "Bihar", "Rajasthan"], "noteHi": "जल्दी व लम्बे सीधे फल — मंडी ग्रेड उत्तम।" }
       ]
     }
   },
