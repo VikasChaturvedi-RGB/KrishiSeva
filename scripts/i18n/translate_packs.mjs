@@ -20,7 +20,7 @@ const BATCH_CHARS = 3500;
 
 // code → [language name for the prompt, script regex the answer must use]
 export const LANGS = {
-  en: ['simple Indian English for farmers', /[A-Za-z]/],
+  en: ['English (Latin script, simple everyday words; the output must contain NO Hindi/Devanagari)', /[A-Za-z]/],
   mr: ['Marathi', /[ऀ-ॿ]/],
   pa: ['Punjabi (Gurmukhi script)', /[਀-੿]/],
   gu: ['Gujarati', /[઀-૿]/],
@@ -58,8 +58,13 @@ const SCRIPT_BLOCKS = {
 const LANG_SCRIPT = { en: 'latn', mr: 'deva', pa: 'guru', gu: 'gujr', bn: 'beng', te: 'telu', ta: 'taml', kn: 'knda', ml: 'mlym', or: 'orya',
   as: 'beng', ur: 'arab', bho: 'deva', mai: 'deva', hne: 'deva', raj: 'deva', bgc: 'deva', kok: 'deva', ne: 'deva', doi: 'deva', sat: 'olck' };
 
+// Romanized Hindi ("App install karein") is not English
+const HINGLISH = /\b(karein|karen|kare|karo|hai|hain|nahi|nahin|bhi|mein|aur|va|ke liye|ki|ka|ko|se|kami|jankari|jaankari|dein|lein|kya|apna|apne|aapka|aapke|hoga|hota|wala|wali|jal|khet|fasal|mitti|beej|kheti|sinchai|keet|rog|upay|samay|din|mahine)\b/gi;
+export function looksHinglish(s) { return (String(s).match(HINGLISH) || []).length >= 2; }
+
 export function validTranslation(src, tgt, lang) {
   if (typeof tgt !== 'string' || !tgt.trim()) return false;
+  if (lang === 'en' && looksHinglish(tgt)) return false;
   if (placeholders(src) !== placeholders(tgt)) return false;
   const want = LANG_SCRIPT[lang];
   const letters = tgt.replace(/\{\d+\}|[0-9₹%.,:;!?()\-–—/+&*'"|•\s\[\]]/g, '');
@@ -88,6 +93,7 @@ function prompt(lang, batch) {
     '- Keep numbers, ₹ amounts, %, units (kg, g, ml, L, km, ppm, qtl), dates and emoji unchanged.',
     '- Keep chemical/product names, variety codes (e.g. DBW 303, HD-2967), scheme names (PM-KISAN, KCC, PMFBY) and English words in brackets as they are; you may transliterate common crop names.',
     '- Phone numbers stay exactly the same. Do not add explanations.',
+    ...(lang === 'en' ? ['- Write real English sentences. NEVER transliterate Hindi into Latin letters: "App install karein" is WRONG, "Install the app" is right.'] : []),
     'Return ONLY a JSON object mapping each id to its translation.',
     '',
     JSON.stringify(Object.fromEntries(batch.map((s) => [s.key, s.text])))
@@ -160,6 +166,7 @@ async function main() {
           if (validTranslation(s.text, res[s.key], lang)) pack.strings[s.key] = String(res[s.key]).trim();
           else failed++;
         }
+        if (process.env.I18N_DEBUG) console.log('\nDEBUG', JSON.stringify(res).slice(0, 600));
         pack.model = activeModel;
         writePack(lang, pack, sourceByKey);
         process.stdout.write(`  ${lang} ${Object.keys(pack.strings).length}/${strings.length}\r`);

@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-30T11:54:59.659Z",
- "count": 2852,
+ "generatedAt": "2026-12-01T08:47:05.696Z",
+ "count": 3299,
  "strings": [
   {
    "key": "1dut0xa",
@@ -104,6 +104,14 @@
    "placeholders": 0,
    "files": [
     "mandi-daily.js"
+   ]
+  },
+  {
+   "key": "ghfwd9",
+   "text": "(ऑफ़लाइन कॉपी)",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -777,6 +785,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "18n8ort",
+   "text": "• मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -2063,6 +2079,22 @@
    ]
   },
   {
+   "key": "r6xvc8",
+   "text": "10:26:26 = 10% N, 26% P₂O₅, 26% K₂O। 12:32:16 = 12% N, 32% P₂O₅, 16% K₂O। 20:20:0:13 (अमोनियम फॉस्फेट सल्फेट) = 20% N, 20% P₂O₅, 13% सल्फर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "18s7kg6",
+   "text": "10% गुड़ के ठंडे घोल में मिलाकर बीज पर लेप करें, छाया में सुखाकर उसी दिन बोएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1r0cxdv",
    "text": "100 किलो बीज हेतु 20 लीटर बीजामृत घोल",
    "placeholders": 0,
@@ -2079,8 +2111,8 @@
    ]
   },
   {
-   "key": "1r2h1mz",
-   "text": "100% निःशुल्क ग्राहक लॉगिन • कोई OTP प्रतीक्षा नहीं",
+   "key": "17i929g",
+   "text": "100% निःशुल्क किसान लॉगिन • सुरक्षित",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -2216,11 +2248,59 @@
    ]
   },
   {
+   "key": "1xinvan",
+   "text": "16% पानी में घुलनशील फॉस्फोरस (P₂O₅) + लगभग 11% सल्फर + लगभग 19–21% कैल्शियम।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "l5ckt6",
+   "text": "18:46:0 • 50 kg बोरी",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1ba1251",
+   "text": "18% नाइट्रोजन + 46% फॉस्फोरस (P₂O₅)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1u1fubd",
    "text": "1800-180-1551 (सरकारी)",
    "placeholders": 0,
    "files": [
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "1tnud7w",
+   "text": "19:19:19 (तीनों बराबर), 12:61:0 (मोनो-अमोनियम फॉस्फेट), 0:52:34 (मोनो-पोटैशियम फॉस्फेट), 13:0:45 (पोटैशियम नाइट्रेट)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1n59mip",
+   "text": "19:19:19 व 12:61:0 — शुरुआती/बढ़वार अवस्था; 0:52:34 — फूल आने पर; 13:0:45 — फूल, फल बनने व दाना भरने पर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "bh5kwh",
+   "text": "19% लोहा (Fe) + लगभग 10.5% सल्फर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -2261,6 +2341,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "zkou9b",
+   "text": "2–4 ml प्रति लीटर पानी; आम तौर पर एक बोतल (500 ml) प्रति एकड़ प्रति छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -2521,6 +2609,14 @@
    ]
   },
   {
+   "key": "1srtpbb",
+   "text": "20.6% नाइट्रोजन (अमोनियम रूप) + 24% सल्फर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "12zoidn",
    "text": "2026-10-19 शाम 05:30 बजे",
    "placeholders": 0,
@@ -2542,6 +2638,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "wa80t2",
+   "text": "21% Zn (हेप्टा) • 33% Zn (मोनो)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -2575,6 +2679,14 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "16r6sru",
+   "text": "25% N + कैल्शियम",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -2763,6 +2875,31 @@
    ]
   },
   {
+   "key": "1k22dsz",
+   "text": "4 अंकों का MPIN",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "oj40ig",
+   "text": "4 अंकों का MPIN बनाएं",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "me935f",
+   "text": "4 सही नियम (4R)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "4vcivg",
    "text": "4 से 5 दिन (गर्मी) / 7 दिन (सर्दी)",
    "placeholders": 0,
@@ -2812,6 +2949,14 @@
    ]
   },
   {
+   "key": "jbo8l9",
+   "text": "4% N • 500 ml बोतल",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1dz7slq",
    "text": "4% ब्याज ऋण",
    "placeholders": 0,
@@ -2841,6 +2986,22 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "zwlzg6",
+   "text": "46% N • 45 kg बोरी",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "m678y7",
+   "text": "46% नाइट्रोजन (एमाइड रूप)। नीम लेपन से नाइट्रोजन धीरे निकलती है और नुकसान कम होता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -2913,6 +3074,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "170wcs0",
+   "text": "50% पोटाश (K₂O) + लगभग 17–18% सल्फर, क्लोराइड रहित।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -3009,6 +3178,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1va724w",
+   "text": "60% K₂O • 50 kg बोरी",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "2t5p99",
+   "text": "60% पोटाश (K₂O), पोटैशियम क्लोराइड के रूप में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -3185,6 +3370,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1fanea6",
+   "text": "90% तात्विक सल्फर, बेंटोनाइट मिट्टी के साथ दानेदार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -3479,6 +3672,30 @@
    ]
   },
   {
+   "key": "142s22b",
+   "text": "DAP (डाई-अमोनियम फॉस्फेट)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1j230v0",
+   "text": "DAP, SSP, NPK मिश्रित, नैनो DAP, PSB जैव उर्वरक।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1fazsbw",
+   "text": "DAP/फॉस्फेट खाद में मिलाकर न डालें — दोनों का असर घटता है। हर फसल में मिट्टी में डालना ज़रूरी नहीं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "3no09g",
    "text": "Day 0 (बुवाई व बीज उपचार)",
    "placeholders": 0,
@@ -3639,6 +3856,14 @@
    ]
   },
   {
+   "key": "1lw8gcr",
+   "text": "ICAR • KVK • विश्वविद्यालय",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1unod8x",
    "text": "ICAR-IIPR कानपुर / BHU वाराणसी / RPCAU पूसा (उ.प्र.-बिहार)",
    "placeholders": 0,
@@ -3660,6 +3885,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "3r2t3r",
+   "text": "ICAR, कृषि विश्वविद्यालयों, KVK और कृषि कंपनियों की ताज़ा खबरें — हर कार्ड में छोटा सारांश और मूल स्रोत का लिंक।",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -3969,6 +4202,94 @@
    ]
   },
   {
+   "key": "qdg8i1",
+   "text": "MOP (म्यूरेट ऑफ पोटाश), SOP, NPK मिश्रित, KMB जैव उर्वरक।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1povif2",
+   "text": "MOP से महंगा — उपयोग फसल की ज़रूरत देखकर करें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "egqya1",
+   "text": "MPIN / अन्य तरीकों से लॉगिन",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1xty7",
+   "text": "MPIN गलत है।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "131o1ej",
+   "text": "MPIN ठीक 4 अंकों का होना चाहिए।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1p89rrk",
+   "text": "MPIN दोबारा डालें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "le0rtl",
+   "text": "MPIN बदलने के लिए नीचे Google, ईमेल लिंक या पासकी से लॉगिन करें — फिर नया MPIN बनाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "fhhr5b",
+   "text": "MPIN भूल गए?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "zz2s33",
+   "text": "MPIN सहेजा जा रहा है...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1ynxs5c",
+   "text": "MPIN सहेजें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1aiat2b",
+   "text": "MPIN से लॉगिन करें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1jpb9tm",
    "text": "mridak.com • 22 भारतीय भाषाओं में बोलकर फसल रोग जांच, नकली खाद परख, जैविक जीवामृत एवं मंडी भाव।",
    "placeholders": 0,
@@ -4001,6 +4322,22 @@
    ]
   },
   {
+   "key": "17ymlmt",
+   "text": "NPK मिश्रित",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1907qg3",
+   "text": "NPK मिश्रित उर्वरक",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1x0vm1k",
    "text": "OTP प्राप्त करें",
    "placeholders": 0,
@@ -4014,6 +4351,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1uifbe8",
+   "text": "P, K, Zn की उपलब्धता",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -4116,6 +4461,14 @@
    ]
   },
   {
+   "key": "uv69hw",
+   "text": "PSB, KMB व ZSB",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "vx9oj",
    "text": "Pusa 44 व लम्बी अवधि किस्में भूजल व पराली समस्या दोनों बढ़ाती हैं।",
    "placeholders": 0,
@@ -4190,6 +4543,14 @@
    ]
   },
   {
+   "key": "wo1tfi",
+   "text": "SSP, जिप्सम, बेंटोनाइट सल्फर, अमोनियम सल्फेट, 20:20:0:13।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "pvqeha",
    "text": "Tarakeswar Hooghly Regulated Mandi (प. बंगाल)",
    "placeholders": 0,
@@ -4227,6 +4588,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "1aejbji",
+   "text": "Zn, Fe, Mn, Cu, B मिश्रण",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -4296,6 +4665,14 @@
    ]
   },
   {
+   "key": "1j3dpp9",
+   "text": "अगली बार केवल यह MPIN डालकर लॉगिन करें। इसे किसी से साझा न करें।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "palnxk",
    "text": "अगले सीजन मोजेक-प्रतिरोधी किस्म बोएं (जैसे मूँग IPM 02-3, सोयाबीन JS 20-34)।",
    "placeholders": 0,
@@ -4351,6 +4728,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "57jd5p",
+   "text": "अच्छी सड़ी गोबर खाद में लगभग 0.5% नाइट्रोजन, 0.2% फॉस्फोरस, 0.5% पोटाश + सूक्ष्म पोषक व जैविक कार्बन।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -4484,6 +4869,14 @@
    ]
   },
   {
+   "key": "mj9kqx",
+   "text": "अधिक उपयोग से मिट्टी अम्लीय हो सकती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1hc1iw2",
    "text": "अधिक टनेज; शरदकालीन बुवाई में सर्वोत्तम।",
    "placeholders": 0,
@@ -4604,6 +4997,14 @@
    ]
   },
   {
+   "key": "t2i17s",
+   "text": "अनाज/सब्ज़ी — नाइट्रोजन",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1fm2x7g",
    "text": "अनावश्यक रसायन न खरीदकर शुद्ध बचत!",
    "placeholders": 0,
@@ -4694,6 +5095,14 @@
    ]
   },
   {
+   "key": "41p05n",
+   "text": "अपडेट:",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
+   ]
+  },
+  {
    "key": "yh62rl",
    "text": "अपना क्षेत्र",
    "placeholders": 0,
@@ -4759,6 +5168,14 @@
    ]
   },
   {
+   "key": "ehpcjy",
+   "text": "अपने खेत की जानकारी",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "3l8dsn",
    "text": "अपने खेत प्रोफाइल, जांच इतिहास व डायरी की JSON प्रति डाउनलोड कर सकते हैं।",
    "placeholders": 0,
@@ -4772,6 +5189,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1cyt7zl",
+   "text": "अपने नज़दीकी कृषि विज्ञान केंद्र (KVK) या राज्य कृषि अधिकारी से सलाह अवश्य लें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -4809,6 +5234,14 @@
    ]
   },
   {
+   "key": "4y5fkq",
+   "text": "अभी नहीं",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "4w61xu",
    "text": "अभी बारिश",
    "placeholders": 0,
@@ -4830,6 +5263,22 @@
    "placeholders": 0,
    "files": [
     "weather-live.js"
+   ]
+  },
+  {
+   "key": "csmnt4",
+   "text": "अमोनियम मॉलिब्डेट, सोडियम मॉलिब्डेट (बहुत कम मात्रा)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "f3zsl5",
+   "text": "अमोनियम सल्फेट",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -4889,11 +5338,27 @@
    ]
   },
   {
+   "key": "1aestb0",
+   "text": "अम्लीय मिट्टी (pH लगभग 5.5 से कम — पूर्वोत्तर, पहाड़ी, तटीय क्षेत्र) का pH सुधारना, पोषक उपलब्धता बढ़ाना।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "buz4w2",
    "text": "अम्लीय मिट्टी में चूना देने से उपलब्धता बढ़ती है।",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "peyfhg",
+   "text": "अम्लीय मिट्टी में डोलोमाइट से भी मैग्नीशियम मिलता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -4918,6 +5383,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1o67seq",
+   "text": "अम्लीय मिट्टी सुधार",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -5147,6 +5620,14 @@
    ]
   },
   {
+   "key": "mbjj8e",
+   "text": "अस्वीकरण (Disclaimer)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "13owteg",
    "text": "अहमदनगर-सोलापुर के न्यून वर्षा (scarcity) क्षेत्र हेतु सबसे सुरक्षित अनाज।",
    "placeholders": 0,
@@ -5195,6 +5676,14 @@
    ]
   },
   {
+   "key": "g9ku8c",
+   "text": "आगे बढ़ें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1717wjj",
    "text": "आज",
    "placeholders": 0,
@@ -5224,6 +5713,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1cs0cx0",
+   "text": "आज के ईमेल लिंक की सीमा पूरी हो गई। कृपया Google से लॉगिन करें या कल प्रयास करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -5335,11 +5832,19 @@
    ]
   },
   {
-   "key": "1q2r8ym",
-   "text": "आप सफलतापूर्वक लॉगआउट हो गए हैं। कृपया मोबाइल नंबर व जन्मतिथि से लॉगिन करें।",
+   "key": "ur0k80",
+   "text": "आप सफलतापूर्वक लॉगआउट हो गए हैं। कृपया MPIN से दोबारा लॉगिन करें।",
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "11ys70c",
+   "text": "आपका MPIN कभी सादे रूप में सहेजा नहीं जाता • एक बार लॉगिन के बाद फोन में स्वतः खुला रहेगा।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -5391,6 +5896,14 @@
    ]
   },
   {
+   "key": "f4451k",
+   "text": "आपका नाम:",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1jylcf0",
    "text": "आपका राज्य",
    "placeholders": 0,
@@ -5400,11 +5913,11 @@
    ]
   },
   {
-   "key": "1rq97jv",
-   "text": "आपकी जन्मतिथि एन्क्रिप्टेड (SHA-256 / PBKDF2) रहती है • एक बार लॉगिन के बाद फोन में स्वतः खुला रहेगा।",
+   "key": "1qqb4rp",
+   "text": "आपका लॉगिन सत्र समाप्त हो गया है। कृपया एक बार Google से लॉगिन करें (या \"MPIN भूल गए?\" दबाएं)।",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "auth-hub.js"
    ]
   },
   {
@@ -5468,6 +5981,7 @@
    "text": "आपकी लोकेशन पता की जा रही है...",
    "placeholders": 0,
    "files": [
+    "auth-hub.js",
     "google-cloud-client.js"
    ]
   },
@@ -5621,6 +6135,30 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "n8hbs0",
+   "text": "आम तौर पर 4–6 टन प्रति एकड़ (10–15 टन/हेक्टेयर)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "15fqiw0",
+   "text": "आम तौर पर 8–10 kg/एकड़ (20–25 kg/हेक्टेयर)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1jba1um",
+   "text": "आम तौर पर 80–100 kg प्रति एकड़।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -5844,6 +6382,14 @@
    ]
   },
   {
+   "key": "6h2fr5",
+   "text": "इंटरनेट कनेक्शन नहीं है। नेटवर्क जांचकर पुनः प्रयास करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "nhwmia",
    "text": "इंदौर",
    "placeholders": 0,
@@ -5916,6 +6462,22 @@
    ]
   },
   {
+   "key": "bh4d3z",
+   "text": "इस ईमेल पर बहुत अधिक कोड भेजे गए।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "fa7mw8",
+   "text": "इस ईमेल से पहले से खाता है (शायद Google से)। कृपया Google से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "rfzxo9",
    "text": "इस निदान में छिड़काव की आवश्यकता नहीं",
    "placeholders": 0,
@@ -5940,6 +6502,14 @@
    ]
   },
   {
+   "key": "1xpio8g",
+   "text": "इस फ़ोन पर अभी MPIN सेट नहीं है। पहले Google से लॉगिन करें या नया खाता बनाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "i78hqg",
    "text": "इस ब्राउज़र में बोलकर पूछने की सुविधा उपलब्ध नहीं है — कृपया प्रश्न टाइप करें या Chrome/मृदक Android ऐप इस्तेमाल करें।",
    "placeholders": 0,
@@ -5953,6 +6523,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "1k8pws4",
+   "text": "इस श्रेणी में पिछले 45 दिनों की कोई खबर अभी नहीं मिली। नई खबरें आते ही यहाँ दिखेंगी।",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -5994,6 +6572,87 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "ro0xmx",
+   "text": "ईमेल नहीं भेजा जा सका। कृपया थोड़ी देर बाद प्रयास करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "4ffstm",
+   "text": "ईमेल पता",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1umu6fq",
+   "text": "ईमेल पता (वैकल्पिक)",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "69qwvd",
+   "text": "ईमेल पता सही नहीं है — सुधारें या खाली छोड़ दें (ईमेल वैकल्पिक है)।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "10esif7",
+   "text": "ईमेल पता सही नहीं है — सुधारें या खाली छोड़ दें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1yxhtn0",
+   "text": "ईमेल लिंक",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "lrjpq",
+   "text": "ईमेल लिंक से लॉगिन हो रहा है...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "fmrswu",
+   "text": "ईमेल से लॉगिन",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1jh6xpy",
+   "text": "ईमेल से लॉगिन करें",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "krrflk",
+   "text": "ईमेल:",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -6481,11 +7140,35 @@
    ]
   },
   {
+   "key": "k2upcq",
+   "text": "एक बार में बहुत अधिक न डालें — फसल गिरती है, कीट-रोग बढ़ते हैं। बीज के सीधे संपर्क में न डालें। ओस से गीली पत्तियों पर न गिरे।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1mst7wl",
    "text": "एक समान पीलापन",
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "xort2g",
+   "text": "एक से अधिक सूक्ष्म पोषक की कमी वाली मिट्टी में सुविधाजनक।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "11xudtc",
+   "text": "एक ही दाने में कई पोषक — बुवाई पर संतुलित शुरुआत। 20:20:0:13 तिलहन-दलहन में सल्फर भी देता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -6541,11 +7224,35 @@
    ]
   },
   {
+   "key": "3bsmg3",
+   "text": "एंजाइम, बीज बनना।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "xsewo5",
+   "text": "एंजाइम, हार्मोन व बढ़वार; धान, मक्का, गेहूँ के लिए अहम।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1jrns4q",
    "text": "एजोक्सीस्ट्रोबिन 18.2% + डाइफेनोकोनाजोल 11.4% SC @ 1 मिली/लीटर पानी (CIB&RC स्वीकृत)।",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1loph5m",
+   "text": "एज़ोटोबैक्टर व एज़ोस्पिरिलम",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -6710,6 +7417,38 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "ktpbuz",
+   "text": "कई बार गलत MPIN — इस फ़ोन से सहेजा MPIN हटा दिया गया है। कृपया मोबाइल नंबर/ईमेल व MPIN दोबारा डालें या दूसरे तरीके से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "105kmew",
+   "text": "कई बार गलत MPIN डाला गया।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "mtzbq6",
+   "text": "कई बार गलत कोड डाला गया। कृपया नया कोड मंगाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1m90vdd",
+   "text": "कच्ची (बिना सड़ी) खाद से दीमक, खरपतवार व रोग बढ़ते हैं — केवल अच्छी सड़ी खाद डालें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -6998,6 +7737,14 @@
    ]
   },
   {
+   "key": "nw7ip",
+   "text": "कब डालें (When)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "12nimm2",
    "text": "कम",
    "placeholders": 0,
@@ -7031,6 +7778,14 @@
    ]
   },
   {
+   "key": "tnxswh",
+   "text": "कम मात्रा में ढुलाई व भंडारण आसान।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1i24m65",
    "text": "कम वर्षा, लवणीय भूजल एवं पाला/शीतलहर से जीरा व सरसों में क्षति।",
    "placeholders": 0,
@@ -7053,6 +7808,14 @@
    "files": [
     "area-intelligence.js",
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "10rd49m",
+   "text": "कमी के लक्षण (Deficiency signs)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -7332,6 +8095,14 @@
    ]
   },
   {
+   "key": "1xxp6qp",
+   "text": "किसान कॉल सेंटर (निःशुल्क):",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1yycsug",
    "text": "किसान कॉल सेंटर (भारत सरकार — कृषि मंत्रालय)",
    "placeholders": 0,
@@ -7361,9 +8132,18 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "auth-hub.js",
     "b2c-consumer.js",
     "google-cloud-client.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "1dxl74z",
+   "text": "किसान मित्र (+91-",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -7412,6 +8192,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "12jue4v",
+   "text": "किसी कीटनाशक/दवा के साथ मिलाने से पहले जार टेस्ट करें। बच्चों व खाद्य पदार्थों से दूर, ठंडी जगह रखें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -7489,6 +8277,14 @@
    ]
   },
   {
+   "key": "feaowk",
+   "text": "कुल मात्रा का 1/3 से 1/2 भाग बुवाई पर, बाकी 1–2 बार खड़ी फसल में — गेहूँ में पहली सिंचाई (21–25 दिन) व दूसरी सिंचाई पर; धान में कल्ले निकलते समय व बाली बनने की शुरुआत पर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "eyjpey",
    "text": "कुल मात्रा:",
    "placeholders": 0,
@@ -7510,6 +8306,30 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1bfhnce",
+   "text": "कूंड में या जुताई के समय मिट्टी में मिलाएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1x2fbg7",
+   "text": "कूंड या पौधों के पास मिट्टी में मिलाएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "27qh4k",
+   "text": "कृपया",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -7537,6 +8357,30 @@
    ]
   },
   {
+   "key": "1ybgltg",
+   "text": "कृपया GPS से लोकेशन लें या अपने खेत का 6 अंकों का पिन कोड डालें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1f6gjex",
+   "text": "कृपया अपना 4 अंकों का MPIN डालें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "jnle1r",
+   "text": "कृपया अपना पंजीकृत मोबाइल नंबर या ईमेल डालें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "i5mnex",
    "text": "कृपया अपनी पूरी जन्मतिथि (दिन, महीना और वर्ष) चुनें।",
    "placeholders": 0,
@@ -7545,11 +8389,51 @@
    ]
   },
   {
+   "key": "16xn38k",
+   "text": "कृपया ईमेल में आया 6 अंकों का कोड डालें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "uj73cy",
+   "text": "कृपया प्रतीक्षा करें...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "1vdyq19",
    "text": "कृपया मान्य 6-अंकों का OTP दर्ज करें।",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "106b4b8",
+   "text": "कृपया सही 10 अंकों का मोबाइल नंबर डालें (6, 7, 8 या 9 से शुरू)।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "esi1sg",
+   "text": "कृपया सही 10 अंकों का मोबाइल नंबर डालें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "f4wxwm",
+   "text": "कृपया सही ईमेल पता डालें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -7566,6 +8450,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "vaeaq7",
+   "text": "कृषि कंपनियाँ",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -7590,6 +8482,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1opw1mp",
+   "text": "कृषि समाचार",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -7654,6 +8554,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "gr3t7g",
+   "text": "केंचुओं द्वारा बनी खाद — लगभग 1–1.5% नाइट्रोजन, 0.5–1% फॉस्फोरस, 0.8–1.2% पोटाश, हार्मोन व लाभकारी जीवाणु।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "10a9h2",
+   "text": "केंद्रीय विश्वविद्यालय",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -7910,6 +8826,46 @@
    ]
   },
   {
+   "key": "8pb8kh",
+   "text": "केवल मिट्टी जांच की \"चूना आवश्यकता\" के अनुसार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "pwvnan",
+   "text": "केवल मिट्टी/पत्ती जांच में कमी हो तब। मॉलिब्डेनम ग्राम में दिया जाता है — बीज उपचार या 0.05–0.1% छिड़काव, KVK की सलाह से।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1am75fq",
+   "text": "केवल यूरिया-DAP नहीं — पोटाश, सल्फर, ज़िंक व जैविक खाद को साथ जोड़ें (एकीकृत पोषक प्रबंधन)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1t4lpmx",
+   "text": "केवल राज्य-अधिसूचित (FCO पंजीकृत) ग्रेड खरीदें; \"टॉनिक\" के नाम पर बिकने वाले बिना पंजीकरण उत्पादों से बचें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "19rnby9",
+   "text": "केवल लाइसेंसी दुकान से पक्के बिल के साथ खरीदें। बोरी पर FCO ग्रेड, बैच नंबर, निर्माण तिथि व MRP देखें। MRP से अधिक कीमत न दें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1q8iae4",
    "text": "केवल सरकारी/ICAR/कृषि विश्वविद्यालय द्वारा विकसित किस्में दिखाई गई हैं — किसी कंपनी ब्रांड का प्रचार नहीं। बीज केवल प्रमाणित (नीला/सफेद टैग) व पक्के बिल के साथ लें।",
    "placeholders": 0,
@@ -7942,6 +8898,22 @@
    ]
   },
   {
+   "key": "1fdvl9u",
+   "text": "कैल्शियम (Ca)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1pn3odz",
+   "text": "कैल्शियम अमोनियम नाइट्रेट (CAN)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "ttg5l",
    "text": "कैल्शियम नाइट्रेट + बोरॉन",
    "placeholders": 0,
@@ -7958,6 +8930,14 @@
    ]
   },
   {
+   "key": "1tj8fan",
+   "text": "कैल्शियम सल्फेट — लगभग 19–23% कैल्शियम व 13–18% सल्फर (शुद्धता अनुसार)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "vmudgv",
    "text": "कैल्शियम से भरपूर श्री अन्न — आंगनवाड़ी/ICDS की खरीद माँग बढ़ी है।",
    "placeholders": 0,
@@ -7971,6 +8951,38 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1k4nyd9",
+   "text": "कैसे डालें (Method)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "ifola",
+   "text": "कॉपर सल्फेट — केवल मिट्टी जांच में कमी हो तब।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "rn0hmu",
+   "text": "कॉपर सल्फेट ≈ 24% तांबा। अमोनियम मॉलिब्डेट ≈ 52% मॉलिब्डेनम, सोडियम मॉलिब्डेट ≈ 39%।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "13x7j43",
+   "text": "कॉपर सल्फेट व मॉलिब्डेनम",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -7995,6 +9007,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1plzrh5",
+   "text": "कोई जानकारी नहीं मिली। दूसरा शब्द खोजें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -8070,6 +9090,30 @@
    ]
   },
   {
+   "key": "1qx5me2",
+   "text": "कोड की समय-सीमा खत्म हो गई। \"दोबारा भेजें\" दबाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1uxamis",
+   "text": "कोड गलत है।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1kwypvl",
+   "text": "कोड भेजें",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "e7mafx",
    "text": "कोयम्बत्तूर, तिरुनेलवेली, विरुधुनगर",
    "placeholders": 0,
@@ -8107,6 +9151,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "qtb81h",
+   "text": "कोशिका भित्ति, बढ़ते सिरे, फल की गुणवत्ता, मूँगफली में दाना भराव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -8174,11 +9226,51 @@
    ]
   },
   {
+   "key": "11bxznb",
+   "text": "क्लोराइड संवेदनशील फसलों (तम्बाकू, कुछ फल-सब्ज़ियाँ) में SOP बेहतर। बीज के सीधे संपर्क में न रखें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1fofifd",
+   "text": "क्लोराइड संवेदनशील फसलों, फलों, सब्ज़ियों व तिलहन की गुणवत्ता के लिए।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "6ajo94",
    "text": "क्लोरोपायरीफॉस (निर्यात मिर्च पर), मोनोक्रोटोफॉस, ट्राइजोफॉस (EU MRL अलर्ट)",
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "1xkijcr",
+   "text": "क्लोरोफिल का केंद्र, प्रकाश संश्लेषण।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "lncfcn",
+   "text": "क्लोरोफिल बनना, श्वसन।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "o40iql",
+   "text": "क्लोरोफिल व प्रकाश संश्लेषण; कपास में पत्ती लाल होना, फल-सब्ज़ियों में पुरानी पत्तियों का पीलापन ठीक करना।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -8296,6 +9388,14 @@
    ]
   },
   {
+   "key": "53skfx",
+   "text": "खड़ी फसल में टॉप ड्रेसिंग।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "6soeaj",
    "text": "खत गणक व हवामान",
    "placeholders": 0,
@@ -8336,11 +9436,27 @@
    ]
   },
   {
+   "key": "15qtpvw",
+   "text": "खबरें व सारांश संबंधित प्रकाशकों (कृषि जागरण, कृषक जगत, BusinessLine, Economic Times, The Hindu, AgroSpectrum, Agriculture Post, Agri News) की फ़ीड से लिए गए हैं; अधिकार उन्हीं के हैं।",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
+   ]
+  },
+  {
    "key": "ps6qe6",
    "text": "खम्मम-वारंगल मिर्च पट्टी; थ्रिप्स निगरानी अनिवार्य।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1bhrlpq",
+   "text": "खरीद में सावधानी",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -8424,11 +9540,28 @@
    ]
   },
   {
+   "key": "13i44vf",
+   "text": "खाता बन रहा है...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "yi8k1g",
    "text": "खाता बनाएं",
    "placeholders": 0,
    "files": [
-    "google-cloud-client.js"
+    "google-cloud-client.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "j8owlj",
+   "text": "खाता बनाने की सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद प्रयास करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -8440,11 +9573,51 @@
    ]
   },
   {
+   "key": "1jkq2r8",
+   "text": "खाद की मात्रा = पोषक की ज़रूरत ÷ खाद में पोषक का प्रतिशत। उदाहरण: 120:60:40 kg/हेक्टेयर सिफारिश पर प्रति एकड़ लगभग 52 kg DAP + 85 kg यूरिया + 27 kg MOP। (1 हेक्टेयर = 2.47 एकड़)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "hdnjrl",
    "text": "खाद गणक व मौसम",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "16hqxis",
+   "text": "खाद ज्ञान",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1w551fb",
+   "text": "खाद बोरी गणक",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "4b8gpb",
+   "text": "खाद व दवा की सही मात्रा फसल, किस्म, मिट्टी जांच और क्षेत्र के अनुसार बदलती है। कोई भी रासायनिक खाद, कीटनाशक या अन्य इनपुट डालने से पहले",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "12adzr4",
+   "text": "खाद व पोषक तत्व ज्ञान",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -8518,6 +9691,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "41xfg0",
+   "text": "खुल रहा है...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -8620,11 +9801,35 @@
    ]
   },
   {
+   "key": "1c8gd9q",
+   "text": "खेत में नमी व जैविक पदार्थ हो तभी अच्छा असर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1395hd0",
+   "text": "खेत में पानी बना रहना चाहिए; उस समय कीटनाशक छिड़काव से बचें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1cdsw3g",
    "text": "खेत में फैलाव कैसा है?",
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1k7rsbj",
+   "text": "खेत में लगभग 1–2 टन प्रति एकड़; नर्सरी/गमले में मिट्टी का लगभग 20–25%।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -9289,6 +10494,14 @@
    ]
   },
   {
+   "key": "2f21x9",
+   "text": "गेहूँ, मक्का, बाजरा, धान, गन्ना, कपास, सब्ज़ियों में नाइट्रोजन की आंशिक बचत व जड़ विकास।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "14i38uc",
    "text": "गेहूँ: जिंक व नाइट्रोजन कमी एवं पीला रतुआ सुरक्षा",
    "placeholders": 0,
@@ -9399,6 +10612,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "158oja5",
+   "text": "गोबर की खाद (FYM)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -9514,6 +10735,14 @@
    ]
   },
   {
+   "key": "1l5ieif",
+   "text": "ग्रेड का चुनाव मिट्टी जांच से करें — बिना ज़रूरत पोटाश/फॉस्फोरस डालना पैसे की बर्बादी है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "19tge0w",
    "text": "ग्वालियर-चंबल (भिंड, मुरैना)",
    "placeholders": 0,
@@ -9527,6 +10756,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "tbg385",
+   "text": "घंटे पहले",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -9616,6 +10853,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "8fdxtg",
+   "text": "घोल भूरा पड़ जाए तो असर घटता है — हमेशा ताज़ा बनाएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -10500,11 +11745,27 @@
    ]
   },
   {
+   "key": "p5gll3",
+   "text": "चूना / डोलोमाइट",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1h73gkd",
    "text": "चूना + जैविक खाद।",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "50ske6",
+   "text": "चूना = कैल्शियम कार्बोनेट; डोलोमाइट = कैल्शियम + मैग्नीशियम कार्बोनेट।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -10654,6 +11915,14 @@
    ]
   },
   {
+   "key": "1vbc14q",
+   "text": "छिड़काव / ड्रिप",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1hqb82t",
    "text": "छिड़काव के लिए उत्तम समय",
    "placeholders": 0,
@@ -10670,11 +11939,35 @@
    ]
   },
   {
+   "key": "kpj00x",
+   "text": "छिड़काव में दस्ताने व मास्क पहनें, हवा की दिशा में खड़े हों। खाद-दवा बच्चों, पशुओं व खाने-पीने के सामान से दूर रखें। बाद में हाथ-मुँह धोएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1fq15a1",
    "text": "छिड़काव हेतु उत्तम समय ( सुबह 6:30-9:30 ) →",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "180utkd",
+   "text": "छिड़काव: 0.5–1% (5–10 g/लीटर) + 0.1% साइट्रिक एसिड (1 g/लीटर) या नींबू का रस।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1pzaoat",
+   "text": "छिड़काव: 0.5% (5 g/लीटर)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -10691,6 +11984,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "q2m3lb",
+   "text": "जड़ के पास मिट्टी में मिलाएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -10715,6 +12016,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "2n8hnv",
+   "text": "जड़ों का तेज़ विकास, शुरुआती बढ़वार, फूल व दाना बनना।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1e6vlnm",
+   "text": "जड़ों का विकास, ऊर्जा, फूल, दाना व बीज बनना, जल्दी पकना।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -10808,6 +12125,14 @@
    ]
   },
   {
+   "key": "19n5wja",
+   "text": "ज़मीन में डाली जाने वाली मुख्य खाद का विकल्प नहीं — केवल पूरक। दूसरी दवा के साथ मिलाने से पहले छोटे बर्तन में घोल-परीक्षण (जार टेस्ट) करें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "te4f11",
    "text": "जम्मू-कश्मीर",
    "placeholders": 0,
@@ -10821,6 +12146,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "zyf5c0",
+   "text": "ज़रूर पढ़ें",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "6y4046",
+   "text": "ज़रूरी व हानिकारक मात्रा में बहुत कम अंतर है — तय मात्रा से अधिक बिल्कुल न डालें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -11017,6 +12358,14 @@
    ]
   },
   {
+   "key": "1xvbept",
+   "text": "जांच हो रही है...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "16pmzoi",
    "text": "जायद",
    "placeholders": 0,
@@ -11171,6 +12520,14 @@
    ]
   },
   {
+   "key": "kg06y1",
+   "text": "ज़िंक सल्फेट",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "4j7zvd",
    "text": "जिंक सल्फेट (21%) 10 kg/एकड़ बुवाई/रोपाई पर — हर 2–3 सीजन में एक बार।",
    "placeholders": 0,
@@ -11277,6 +12634,14 @@
    ]
   },
   {
+   "key": "144mgby",
+   "text": "ज़िंक सल्फेट, चिलेटेड ज़िंक (Zn-EDTA), ZSB जैव उर्वरक।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1nbwliv",
    "text": "जिंक सोल्युबिलाइजिंग बायो-बैक्टीरिया (ZSB) 2.0 किग्रा/एकड़ गोबर खाद के साथ मृदा में दें।",
    "placeholders": 0,
@@ -11323,6 +12688,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "pmnoow",
+   "text": "ज़िंक/जस्ता (Zn)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "m0zjsj",
+   "text": "जिप्सम",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -11398,6 +12779,14 @@
    ]
   },
   {
+   "key": "1lm2ifz",
+   "text": "जिप्सम, चूना/डोलोमाइट (अम्लीय मिट्टी), SSP, CAN।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1e08tyf",
    "text": "जिस रात पाला पड़ने की संभावना हो (आसमान साफ और हवा बिल्कुल बंद हो), खेत में हल्की सिंचाई अवश्य करें — गीली मिट्टी का तापमान सूखी मिट्टी से 1.5°C–2°C अधिक रहता है।",
    "placeholders": 0,
@@ -11446,6 +12835,14 @@
    ]
   },
   {
+   "key": "13ef9s0",
+   "text": "जीवित लाभकारी जीवाणु। FCO मानक: पाउडर (कैरियर) में कम से कम 5×10⁷ और तरल में 1×10⁸ जीवित कोशिकाएं प्रति ग्राम/मि.ली.।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "k59sbm",
    "text": "जुलाई",
    "placeholders": 0,
@@ -11471,6 +12868,30 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "16ndwym",
+   "text": "जैव • नैनो • सूक्ष्म पोषक",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1ab9w14",
+   "text": "जैव उर्वरक",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "10ps13e",
+   "text": "जैव उर्वरक — सामान्य नियम",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -11530,6 +12951,14 @@
    ]
   },
   {
+   "key": "d0zb2y",
+   "text": "जैविक खाद",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "ynvxtm",
    "text": "जैविक खाद अधिक; ड्रिप फर्टिगेशन; मल्चिंग।",
    "placeholders": 0,
@@ -11551,6 +12980,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "xicwc0",
+   "text": "ज़्यादा मात्रा पशुओं के चारे को नुकसानदायक बना सकती है। बिना जांच न डालें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -12147,6 +13584,22 @@
    ]
   },
   {
+   "key": "w5e26z",
+   "text": "ढैंचा बीज लगभग 20 kg प्रति एकड़।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1jab0ai",
+   "text": "ढैंचा, सनई, मूँग जैसी फसलें जिन्हें हरी अवस्था में मिट्टी में दबाया जाता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "lbw7b3",
    "text": "तक की आवक",
    "placeholders": 0,
@@ -12317,11 +13770,36 @@
    ]
   },
   {
+   "key": "or59eu",
+   "text": "ताज़ा कृषि समाचार लोड हो रहे हैं...",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
+   ]
+  },
+  {
+   "key": "8kpt3n",
+   "text": "ताज़ा घोल बनाकर तुरंत छिड़कें; क्षारीय मिट्टी में मिट्टी में डालने से कम लाभ।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "17faqr8",
    "text": "तांबा (Cu)",
    "placeholders": 0,
    "files": [
+    "fertilizer-guide.js",
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1qtjcwj",
+   "text": "तांबे की कमी बहुत कम मिलती है। मॉलिब्डेनम दलहन की गांठों व फूलगोभी (व्हिपटेल) के लिए ज़रूरी, खासकर अम्लीय मिट्टी में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -12381,6 +13859,14 @@
    ]
   },
   {
+   "key": "1j6pdgk",
+   "text": "तिलहन में तेल की मात्रा, प्रोटीन, दलहन में गांठें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1o3hawk",
    "text": "तिलहन व दलहन क्षेत्र",
    "placeholders": 0,
@@ -12430,6 +13916,14 @@
    ]
   },
   {
+   "key": "3l4919",
+   "text": "तुरंत असर; बढ़वार के अहम चरणों में कमी पूरी करना। ड्रिप वाली फसलों में फर्टिगेशन।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1nfln9v",
    "text": "तुरंत बेचें (SELL)",
    "placeholders": 0,
@@ -12451,6 +13945,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "1w75el9",
+   "text": "तेज़ हरी बढ़वार, कल्ले/शाखाएं, पत्तियों का हरापन व दाने में प्रोटीन।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -12728,6 +14230,14 @@
    ]
   },
   {
+   "key": "1ineadu",
+   "text": "दलहन — नाइट्रोजन",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1wslpxz",
    "text": "दलहन (अरहर, मसूर)",
    "placeholders": 0,
@@ -12744,11 +14254,27 @@
    ]
   },
   {
+   "key": "1mmekjy",
+   "text": "दलहन की जड़ों में गांठें बनाकर हवा से नाइट्रोजन लेता है — नाइट्रोजन खाद की कुछ बचत, मिट्टी की उर्वरता।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "d19vub",
    "text": "दलहन में नाइट्रोजन जैसी पीली पत्तियाँ + गांठें कम",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "p6a1nm",
+   "text": "दलहन में नाइट्रोजन स्थिरीकरण, नाइट्रेट का उपयोग।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -12773,6 +14299,30 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "nnqn37",
+   "text": "दाने व फल का भराव, तना मज़बूत, सूखा-पाला-रोग सहनशीलता, फल-सब्ज़ी की गुणवत्ता व भंडारण।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "j7ra5f",
+   "text": "दाने/फल का भराव, तना मज़बूत, सूखा-पाला-रोग सहनशीलता, गुणवत्ता।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "kl9m7n",
+   "text": "दानेदार, बेसल",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -12814,6 +14364,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "80m0as",
+   "text": "दिन पहले",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -12889,6 +14447,14 @@
    "placeholders": 1,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "h208y8",
+   "text": "देर से दबाने पर तना सख्त हो जाता है और गलने में समय लगता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -13004,6 +14570,22 @@
    ]
   },
   {
+   "key": "1wjfhk3",
+   "text": "दो छिड़काव — कल्ले/शाखाएं निकलते समय (बुवाई/रोपाई के लगभग 30–35 दिन बाद) और उसके 20–25 दिन बाद (फूल आने से पहले)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "ct3oue",
+   "text": "दोनों MPIN एक जैसे नहीं हैं। कृपया दोबारा डालें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "xj5uhh",
    "text": "दोबारा फोटो लें",
    "placeholders": 0,
@@ -13018,6 +14600,14 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "e7a8rb",
+   "text": "दोबारा भेजें",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -13051,6 +14641,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "lg1oo7",
+   "text": "द्वितीयक पोषक",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -13111,6 +14709,14 @@
     "google-cloud-client.js",
     "index.html",
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "a93lcy",
+   "text": "धान — नाइट्रोजन",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -13226,6 +14832,14 @@
    ]
   },
   {
+   "key": "1yielcz",
+   "text": "धान का खैरा रोग, मक्का की सफेद पट्टी व गेहूँ में ज़िंक कमी दूर करना; दाने में ज़िंक बढ़ाना।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "3xjs2l",
    "text": "धान का झोंका (Blast) रोग",
    "placeholders": 0,
@@ -13247,6 +14861,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1dk8v69",
+   "text": "धान के खेत में नाइट्रोजन जोड़ते हैं, खरपतवार दबाते हैं; अजोला पशु आहार भी।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -13330,6 +14952,14 @@
    ]
   },
   {
+   "key": "15jzdg7",
+   "text": "धान में \"खैरा\" (पत्तियों पर कत्थई धब्बे), मक्का में सफेद पट्टी, पत्तियाँ छोटी व गुच्छे में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "16pgi7f",
    "text": "धान में जिंक की कमी से \"खैरा\" रोग; हल्की मिट्टी व सूखी नर्सरी में आयरन कमी।",
    "placeholders": 0,
@@ -13375,6 +15005,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1w1wq3j",
+   "text": "धान से पहले गर्मी में बुवाई; 45–50 दिन पर (फूल आने से पहले) मिट्टी में दबाएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -13594,11 +15232,35 @@
    ]
   },
   {
+   "key": "4utqt4",
+   "text": "धीरे-धीरे पोषण; मिट्टी के सूत्रकृमि (नेमाटोड) व कुछ कीटों को दबाती है; यूरिया का नुकसान घटाती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "3x6844",
    "text": "धुंधली",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1b6yc6s",
+   "text": "धूप तेज़ हो तो दोपहर में छिड़काव न करें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "chx0m0",
+   "text": "धूप, गर्मी व रसायनों से दूर ठंडी छायादार जगह रखें। रासायनिक खाद या फफूंदनाशक में सीधे न मिलाएं। उपचारित बीज धूप में न सुखाएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -13618,6 +15280,14 @@
    ]
   },
   {
+   "key": "18pjxt1",
+   "text": "नई (ऊपर की) पत्तियाँ समान रूप से पीली, सरसों/प्याज़ में कम पैदावार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "ow9b91",
    "text": "नई (ऊपर की) पत्तियाँ समान रूप से हल्की पीली — नाइट्रोजन जैसी पर ऊपर से शुरू; तिलहन में तेल कम।",
    "placeholders": 0,
@@ -13626,11 +15296,35 @@
    ]
   },
   {
+   "key": "1sn4v59",
+   "text": "नई पत्तियाँ नसों के बीच पीली-सफेद (क्षारीय/चूनेदार मिट्टी व सूखे धान खेत में ज़्यादा)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "ukuzck",
+   "text": "नई पत्तियाँ मुड़ना व सिरे सफेद पड़ना (कमी बहुत कम मिलती है)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1ib929i",
    "text": "नई पत्तियाँ सफेद-पीली, शिराएं बारीक हरी",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "yryo2s",
+   "text": "नई पत्तियों का पीला-सफेद होना (आयरन क्लोरोसिस) — क्षारीय/चूनेदार मिट्टी, सूखे धान, गन्ना, मूँगफली, फलदार पेड़।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -13699,6 +15393,22 @@
    ]
   },
   {
+   "key": "diuvar",
+   "text": "नम मिट्टी में छिड़ककर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1kao8qj",
+   "text": "नम मिट्टी में बराबर छिड़ककर डालें (टॉप ड्रेसिंग), फिर हल्की सिंचाई। धान में खेत का पानी कम करके डालें और 2–3 दिन पानी बाहर न निकालें। कमी दिखने पर 2% घोल (20 g/लीटर) का पत्तियों पर छिड़काव भी होता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "kytq3l",
    "text": "नमस्ते किसान मित्र! 10 सेकंड में अपना खेत चुनें",
    "placeholders": 0,
@@ -13728,6 +15438,22 @@
    "placeholders": 1,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "8d8of4",
+   "text": "नमी व छाया में रखें; तेज़ धूप में फैलाकर न छोड़ें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "ublx70",
+   "text": "नमी सोखता है — बंद बोरी में सूखी जगह रखें। धान के भरे पानी में नाइट्रेट बह जाती है, वहाँ कम उपयुक्त।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -13811,8 +15537,40 @@
    ]
   },
   {
+   "key": "yryuww",
+   "text": "नया MPIN",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1pshyar",
+   "text": "नया MPIN बनाएं",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "t6z0bu",
+   "text": "नया कोड भेज दिया गया है।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "2fjze1",
    "text": "नया खाता (Sign up)",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1wtvtg7",
+   "text": "नया खाता बनाएं",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -13832,6 +15590,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "11zz3gi",
+   "text": "नर्सरी तैयार करते समय या रोपाई पर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -13885,6 +15651,14 @@
    ]
   },
   {
+   "key": "1yc78wk",
+   "text": "नहीं मिला। कृपया दोबारा जांचें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "cje8k9",
    "text": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
    "placeholders": 0,
@@ -13894,11 +15668,28 @@
    ]
   },
   {
+   "key": "wvxlf1",
+   "text": "नाइट्रेट तुरंत उपलब्ध — अम्लीय मिट्टी व टॉप ड्रेसिंग के लिए उपयुक्त; मिट्टी को अम्लीय नहीं बनाता।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "vjemjd",
+   "text": "नाइट्रोजन",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "110w46c",
    "text": "नाइट्रोजन (N)",
    "placeholders": 0,
    "files": [
     "app.js",
+    "fertilizer-guide.js",
     "index.html",
     "soil-zone-atlas.json"
    ]
@@ -13925,6 +15716,38 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "11sm5xu",
+   "text": "नाइट्रोजन के साथ सल्फर भी देता है — तिलहन, प्याज़, लहसुन, चाय के लिए अच्छा। क्षारीय मिट्टी में उपयोगी।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1fpiv",
+   "text": "नाइट्रोजन सिफारिश ÷ 0.206। यूरिया की तुलना में लगभग सवा दो गुना मात्रा लगती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "scjai0",
+   "text": "नाइट्रोजन सिफारिश ÷ 0.25।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1d8xjg5",
+   "text": "नाइट्रोजन स्थिर करने वाले शैवाल (सायनोबैक्टीरिया) व पानी में तैरने वाली फर्न।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -14122,6 +15945,14 @@
    ]
   },
   {
+   "key": "15ajcx3",
+   "text": "नीचे की (पुरानी) पत्तियाँ पूरी हल्की पीली पड़ती हैं, पौधा छोटा व पतला रहता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "150vhwx",
    "text": "नीचे की धब्बेदार पत्तियां हटाएं व 8 फेरोमोन ट्रैप/एकड़ लगाएं।",
    "placeholders": 0,
@@ -14146,11 +15977,27 @@
    ]
   },
   {
+   "key": "141pe1q",
+   "text": "नीम के बीज की खली — लगभग 4–5% नाइट्रोजन, 1% फॉस्फोरस, 1–1.5% पोटाश।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "z6ttgu",
    "text": "नीम कोटेड यूरिया एवं पोटाश (MOP) जांच व MRP हक",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "xos2ol",
+   "text": "नीम खली",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -14210,6 +16057,22 @@
    ]
   },
   {
+   "key": "kgjii2",
+   "text": "नील-हरित शैवाल व अजोला",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "144wz5l",
+   "text": "नील-हरित शैवाल: लगभग 4 kg (मिट्टी आधारित) प्रति एकड़। अजोला: लगभग 200 kg ताज़ा प्रति एकड़ बीज के रूप में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "19ct969",
    "text": "नीला ट्रैप + सूक्ष्म पोषण",
    "placeholders": 0,
@@ -14239,6 +16102,46 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "2s4t6s",
+   "text": "नैनो DAP (तरल)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1pcbozk",
+   "text": "नैनो उर्वरक",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1ifgkwl",
+   "text": "नैनो उर्वरक — छिड़काव नियम",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1hl42qu",
+   "text": "नैनो उर्वरक पत्तियों से काम करते हैं — सही छिड़काव ही असर तय करता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "7g6nm0",
+   "text": "नैनो यूरिया (तरल)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -14421,6 +16324,30 @@
    ]
   },
   {
+   "key": "1ei7ved",
+   "text": "पत्तियों की हरी बढ़वार, कल्ले/शाखाएं, प्रोटीन व क्लोरोफिल बनाना।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "oqlcxm",
+   "text": "पत्तियों पर आम तौर पर 0.5–1% (5–10 g/लीटर); 13:0:45 का 1–2% तक। ड्रिप में फसल-चरण अनुसार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1rx3qik",
+   "text": "पत्तियों पर छिड़काव (मिट्टी में डालने से अधिक असरदार)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "3b9qxu",
    "text": "पत्तियों पर पीले और हरे रंग के चितकबरे धब्बे, सफेद मक्खी (Whitefly) वाहक द्वारा तीव्र प्रसार।",
    "placeholders": 0,
@@ -14434,6 +16361,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "100l2b3",
+   "text": "पत्तियों से नाइट्रोजन सीधे लेने के लिए — खड़ी फसल में टॉप-ड्रेसिंग यूरिया का आंशिक विकल्प बताया जाता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -14621,11 +16556,27 @@
    ]
   },
   {
+   "key": "1lx46du",
+   "text": "पर 6 अंकों का कोड भेजा गया है। (स्पैम फ़ोल्डर भी देखें)",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "jww6f5",
    "text": "पर टैप करें (या अपने फोन के",
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "nj9t8h",
+   "text": "पर लॉगिन लिंक भेजा गया है। ईमेल खोलकर लिंक दबाएं — इसी फ़ोन पर लॉगिन हो जाएगा।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -14848,6 +16799,14 @@
    ]
   },
   {
+   "key": "1agagtm",
+   "text": "पहली सिंचाई से 2–4 दिन पहले/लक्षण दिखने पर, सप्ताह के अंतर पर 2–3 बार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1c9reh0",
    "text": "पहले पत्ती की फोटो या वीडियो लें, या \"गैलरी\" से चुनें — बिना फोटो के जांच नहीं हो सकती।",
    "placeholders": 0,
@@ -14856,11 +16815,27 @@
    ]
   },
   {
+   "key": "1ok9mp",
+   "text": "पहले मिट्टी जांच",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1iws6d6",
    "text": "पहले से खाता है? केवल मोबाइल नंबर और जन्मतिथि डालें — आपका खेत व क्षेत्र अपने आप खुल जाएगा।",
    "placeholders": 0,
    "files": [
     "google-cloud-client.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "101x417",
+   "text": "पहले से खाता है? लॉगिन करें",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -14902,6 +16877,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1qbe6v1",
+   "text": "पाउडर व दानेदार दोनों मिलते हैं — दानेदार बेहतर। नकली SSP से बचें, केवल लाइसेंसी दुकान से बिल के साथ खरीदें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -14961,6 +16944,14 @@
    ]
   },
   {
+   "key": "dk8vz3",
+   "text": "पानी में घुलनशील उर्वरक",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1g0n188",
    "text": "पाला एवं शीतलहर (Frost <4°C) — सरसों, आलू, चना व सब्जी बचाव",
    "placeholders": 0,
@@ -14985,6 +16976,54 @@
    ]
   },
   {
+   "key": "di6rhy",
+   "text": "पासकी",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1nxfjn",
+   "text": "पासकी की जांच नहीं हो सकी। कृपया दोबारा प्रयास करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "ok7h4f",
+   "text": "पासकी खुल रही है...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1m99qmj",
+   "text": "पासकी जोड़ें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1q9v7lm",
+   "text": "पासकी बन रही है...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1hc24x3",
+   "text": "पासकी से अगली बार फ़ोन के फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से तुरंत लॉगिन होगा — कोई कोड या MPIN नहीं।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "h5li75",
    "text": "पासवर्ड शिवाय फक्त १० अंकी मोबाइल नंबर टाका",
    "placeholders": 0,
@@ -15006,6 +17045,14 @@
    "placeholders": 1,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "135ru8t",
+   "text": "पिन कोड",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -15045,6 +17092,7 @@
    "text": "पिन कोड 6 अंकों का होना चाहिए और 0 से शुरू नहीं होता।",
    "placeholders": 0,
    "files": [
+    "auth-hub.js",
     "google-cloud-client.js"
    ]
   },
@@ -15234,11 +17282,27 @@
    ]
   },
   {
+   "key": "pxy006",
+   "text": "पुराना खाता? मोबाइल नंबर + जन्मतिथि से लॉगिन",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "ryf4fr",
    "text": "पुरानी (नीचे की) पत्तियाँ पूरी पीली — नोक से शुरू होकर बीच की शिरा तक; पौधा छोटा व पतला।",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1kbri8x",
+   "text": "पुरानी पत्तियाँ गहरी हरी या बैंगनी-लाल, जड़ें कमज़ोर, फसल देर से पकती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -15250,11 +17314,27 @@
    ]
   },
   {
+   "key": "14p9o7z",
+   "text": "पुरानी पत्तियों के किनारे व सिरे भूरे होकर झुलसे दिखते हैं, फसल गिरती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1gk9d1z",
    "text": "पुरानी पत्तियों पर बैंगनी/लाल रंगत",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "ghowng",
+   "text": "पुरानी पत्तियों में नसों के बीच पीलापन या लालिमा (कपास में पत्ती लाल होना), नसें हरी रहती हैं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -15282,6 +17362,14 @@
    ]
   },
   {
+   "key": "1tdtqrw",
+   "text": "पुष्टि के लिए अपना ईमेल पता डालें (Confirm your email):",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "umkpf9",
    "text": "पूरा पठार",
    "placeholders": 0,
@@ -15295,6 +17383,38 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1tq6tja",
+   "text": "पूरी खबर पढ़ें —",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
+   ]
+  },
+  {
+   "key": "1hyf4ka",
+   "text": "पूरी मात्रा बुवाई पर (बेसल)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "o0uih3",
+   "text": "पूरी मात्रा बुवाई/रोपाई के समय (बेसल)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "17zlb1k",
+   "text": "पूरी व सही जानकारी के लिए मूल खबर पढ़ें — मृदक इन खबरों की सत्यता की पुष्टि नहीं करता। अधिकतर अंग्रेज़ी खबरें मूल भाषा में दिखाई जाती हैं।",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -15319,6 +17439,22 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1dmqf7e",
+   "text": "पूरे खेत में फैलाकर जुताई से मिलाएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "16qpcqs",
+   "text": "पूरे खेत में बराबर फैलाकर जुताई से मिलाएं; कूंड में थोड़ी मात्रा भी दी जाती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -15434,11 +17570,44 @@
    ]
   },
   {
+   "key": "ilbfxa",
+   "text": "पैकेट अनुसार — नर्सरी मिश्रण में या रोपाई पर जड़ क्षेत्र में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "vewc0r",
+   "text": "पैकेट निर्देश अनुसार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1y5991s",
+   "text": "पैकेट पर लिखी मात्रा; एक्सपायरी तिथि ज़रूर देखें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "fn91mc",
+   "text": "पैकेट पर लिखे ग्रेड व मात्रा के अनुसार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "t45ef",
    "text": "पोटाश",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -15447,6 +17616,7 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "fertilizer-guide.js",
     "index.html",
     "soil-zone-atlas.json"
    ]
@@ -15481,6 +17651,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1jkk4h9",
+   "text": "पोटाश सिफारिश ÷ 0.50। पानी में घुलनशील ग्रेड का पत्तियों पर 1% (10 g/लीटर) छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "8eq6pu",
+   "text": "पोटाश सिफारिश ÷ 0.60। उदाहरण: गेहूँ (40 kg K₂O/हेक्टेयर) ≈ 27 kg प्रति एकड़। आलू, गन्ना, केला में अधिक लगता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -15537,6 +17723,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1k775n8",
+   "text": "पोषक तत्व (खनिज)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "11w3i1t",
+   "text": "पोषक तत्व (खनिज) — भूमिका व कमी के लक्षण",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -15615,6 +17817,14 @@
    ]
   },
   {
+   "key": "8wbwk3",
+   "text": "पौधों के पास जड़ क्षेत्र में डालकर गुड़ाई से मिलाएं। ऊसर सुधार में मिलाकर पानी भरें व निकालें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1jj9037",
    "text": "पौधों को जमीन से 20 सेमी ऊपर सहारा दें और ट्राइकोडर्मा 5g/L का ड्रेंच करें।",
    "placeholders": 0,
@@ -15653,6 +17863,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1zwbh6",
+   "text": "प्रकाश संश्लेषण व एंजाइम।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -15793,6 +18011,14 @@
    ]
   },
   {
+   "key": "1tu9c52",
+   "text": "प्रयास बाकी।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "1fvnquv",
    "text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
    "placeholders": 0,
@@ -15908,6 +18134,14 @@
    ]
   },
   {
+   "key": "pgq35p",
+   "text": "फफूंद — फॉस्फोरस व पानी",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "y1bfkp",
    "text": "फरवरी",
    "placeholders": 0,
@@ -16004,6 +18238,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1289jnd",
+   "text": "फसल की नाइट्रोजन सिफारिश ÷ 0.46 = यूरिया की मात्रा। उदाहरण: गेहूँ (120 kg N/हेक्टेयर) में DAP के साथ लगभग 85 kg यूरिया प्रति एकड़।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -16132,11 +18374,35 @@
    ]
   },
   {
+   "key": "caoa4w",
+   "text": "फसल-विशेष होता है — चना, मसूर, सोयाबीन, मूँग आदि के लिए उसी फसल का पैकेट लें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "uf9fyi",
    "text": "फाइल खोलें (Open File)",
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "15qih8h",
+   "text": "फायदे (Benefits)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "u987mu",
+   "text": "फ़िंगरप्रिंट से लॉगिन चालू करें?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -16148,11 +18414,51 @@
    ]
   },
   {
+   "key": "164ymrc",
+   "text": "फूल व परागण, फल-दाना बनना — फूलगोभी, सरसों, सूरजमुखी, मूँगफली, दलहन, फलदार पेड़।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "q363hi",
+   "text": "फूल, परागण, फल व दाना बनना।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "9ph0vo",
+   "text": "फूलगोभी में पत्ती पतली पट्टी जैसी (व्हिपटेल), दलहन में पीलापन; अम्लीय मिट्टी में अधिक।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "tjmpcd",
    "text": "फेरस + जिंक सूक्ष्म पोषण",
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "rurztw",
+   "text": "फेरस सल्फेट (पत्तियों पर छिड़काव अधिक असरदार), चिलेटेड Fe।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "rbwpsi",
+   "text": "फेरस सल्फेट (हरा कसीस)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -16172,10 +18478,19 @@
    ]
   },
   {
+   "key": "17vmlr4",
+   "text": "फॉस्फोरस",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "8n9fyb",
    "text": "फॉस्फोरस (P)",
    "placeholders": 0,
    "files": [
+    "fertilizer-guide.js",
     "soil-zone-atlas.json"
    ]
   },
@@ -16193,6 +18508,46 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "l9oizr",
+   "text": "फॉस्फोरस की कमी वाली मिट्टी में बेसल फॉस्फोरस पूरी तरह न हटाएं। केवल असली पैक, बिल सहित खरीदें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "q7udnb",
+   "text": "फॉस्फोरस के साथ सल्फर व कैल्शियम — सरसों, मूँगफली, सोयाबीन, दलहन के लिए बहुत उपयोगी।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1srqa99",
+   "text": "फॉस्फोरस व पानी का बेहतर अवशोषण, सूखा सहनशीलता — नर्सरी, सब्ज़ी, फलदार पौधे।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "uzdomd",
+   "text": "फॉस्फोरस सिफारिश ÷ 0.16। 1 बोरी DAP जितना फॉस्फोरस ≈ लगभग 3 बोरी SSP (तब नाइट्रोजन यूरिया से अलग दें)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "yuoqcq",
+   "text": "फॉस्फोरस सिफारिश ÷ 0.46। उदाहरण: गेहूँ (60 kg P₂O₅/हेक्टेयर) ≈ 52 kg (लगभग 1 बोरी) प्रति एकड़।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -16295,6 +18650,14 @@
    ]
   },
   {
+   "key": "1lk7vfz",
+   "text": "फ्लैट-फैन नोज़ल से सुबह या शाम पत्तियों पर बराबर छिड़काव; छिड़काव के 12 घंटे में बारिश हो तो दोबारा करें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "x45fwu",
    "text": "बंगाल में ₹10,000/एकड़ वार्षिक सहायता + निःशुल्क बीमा तथा ओडिशा में धान ₹3,100/क्विंटल बोनस खरीद।",
    "placeholders": 0,
@@ -16384,6 +18747,22 @@
    ]
   },
   {
+   "key": "1v95och",
+   "text": "बढ़ते सिरे मरना, फूल-फल झड़ना, फूलगोभी का तना खोखला व फूल भूरा, सूरजमुखी में खाली मुंडक।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1e94q48",
+   "text": "बढ़ते सिरे/कलियाँ मरती हैं, टमाटर में फल का निचला सिरा सड़ना, मूँगफली में खाली फलियाँ।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "dmr4vj",
    "text": "बढ़वार बिंदु (शिखर) मर जाता है; नई पत्तियाँ मुड़ी/मोटी; फूल-फल झड़ते हैं; फल/कंद फटते हैं; सरसों/चने में दाना कम।",
    "placeholders": 0,
@@ -16404,7 +18783,8 @@
    "text": "बदलें",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "index.html"
    ]
   },
   {
@@ -16528,12 +18908,28 @@
    ]
   },
   {
+   "key": "163e6ue",
+   "text": "बहुत अधिक फॉस्फोरस खाद के साथ लाभ घटता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1c3lkym",
    "text": "बहुत कम",
    "placeholders": 0,
    "files": [
     "area-intelligence.js",
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1uqmy2b",
+   "text": "बहुत कम मात्रा होने से रेत में मिलाकर बराबर फैलाएं; छिड़काव गुनगुने पानी में घोलकर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -16754,6 +19150,14 @@
    ]
   },
   {
+   "key": "s7akrl",
+   "text": "बारीक पिसा जिप्सम जल्दी असर करता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "37lbrk",
    "text": "बालाघाट, जबलपुर व पूर्वी म.प्र. की भारी मिट्टी में।",
    "placeholders": 0,
@@ -16876,11 +19280,123 @@
    ]
   },
   {
+   "key": "lljxhl",
+   "text": "बीच व नई पत्तियों में नसों के बीच पीलापन, धूसर धब्बे (रेतीली मिट्टी में गेहूँ)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "7rzwui",
+   "text": "बीज उपचार / पत्तियों पर छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "lm4mjg",
+   "text": "बीज उपचार का क्रम: पहले फफूंदनाशक, फिर कीटनाशक, अंत में जैव उर्वरक।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "4xig3b",
+   "text": "बीज उपचार बुवाई के दिन; छिड़काव शुरुआती बढ़वार/कल्ले निकलते समय (लगभग 30–35 दिन)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1po6p8x",
+   "text": "बीज उपचार या गोबर खाद के साथ कूंड में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "yiimat",
+   "text": "बीज उपचार हमेशा बुवाई के दिन।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1mbx561",
+   "text": "बीज उपचार, जड़ डुबोना या गोबर खाद के साथ मिट्टी में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1a5k9",
+   "text": "बीज उपचार: 200 g पाउडर प्रति 10 kg बीज; तरल — पैकेट अनुसार (आम तौर पर 5–10 ml प्रति kg बीज)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1fp457v",
+   "text": "बीज उपचार: 200 g प्रति 10 kg बीज। मिट्टी में: 2–2.5 kg प्रति एकड़ सड़ी गोबर खाद में मिलाकर। तरल — पैकेट अनुसार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "m8fpgg",
+   "text": "बीज उपचार: 200 g प्रति 10 kg बीज। मिट्टी में: 2–4 kg प्रति एकड़, 40–50 kg सड़ी गोबर खाद में मिलाकर। धान पौध: लगभग 400 g को 15–20 लीटर पानी में घोलकर एक एकड़ की पौध की जड़ें 15–30 मिनट डुबोएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "jezo07",
+   "text": "बीज उपचार: 3–5 ml प्रति kg बीज। पौध/कंद की जड़ डुबोना: 3–5 ml प्रति लीटर पानी। छिड़काव: 2–4 ml प्रति लीटर पानी।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "o6kz96",
    "text": "बीज एवं बुवाई (Seed & Sowing)",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "xydjd0",
+   "text": "बीज के सीधे संपर्क में न रखें (अंकुरण पर असर)। ज़िंक सल्फेट के साथ मिलाकर न डालें — अलग-अलग डालें। DAP में मिली नाइट्रोजन को यूरिया की मात्रा से घटाएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1k0b627",
+   "text": "बीज पर बराबर लेप कर छाया में सुखाएं; रोपाई से पहले जड़ें 20–30 मिनट डुबोएं; पत्तियों पर छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1xa3rmk",
+   "text": "बीज व जड़ों को शुरुआती फॉस्फोरस-नाइट्रोजन; दानेदार DAP की कुछ मात्रा घटाने के लिए बताया जाता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -16980,6 +19496,14 @@
    ]
   },
   {
+   "key": "xs5ifr",
+   "text": "बुवाई के दिन बीज उपचार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "14gt50p",
    "text": "बुवाई के समय (Basal Dose)",
    "placeholders": 0,
@@ -16996,6 +19520,14 @@
    ]
   },
   {
+   "key": "1n0rtkt",
+   "text": "बुवाई पर — मिट्टी में बदलने में कुछ सप्ताह लगते हैं, इसलिए खड़ी फसल में देर से डालना कम असरदार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "noc9um",
    "text": "बुवाई पर कूंड़ में",
    "placeholders": 0,
@@ -17004,11 +19536,43 @@
    ]
   },
   {
+   "key": "wt7wl",
+   "text": "बुवाई पर दी जाने वाली मूल नाइट्रोजन खाद बंद न करें। शोध परिणाम मिले-जुले हैं — कुछ अध्ययनों में यूरिया पूरी तरह हटाने पर पैदावार घटी। पहले छोटे हिस्से में आज़माएं और KVK से सलाह लें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "pcvx91",
+   "text": "बुवाई पर या खड़ी फसल में टॉप ड्रेसिंग के रूप में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "2nh85z",
    "text": "बुवाई पर, 2 वर्ष में एक बार; या फूल से पहले 0.2% पर्णीय",
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "s3vtkg",
+   "text": "बुवाई पर; घुलनशील ग्रेड फूल व फल बनते समय छिड़काव/ड्रिप से।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1uzh4zl",
+   "text": "बुवाई पर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -17033,6 +19597,22 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "1p6hu30",
+   "text": "बुवाई से 2–3 सप्ताह पहले।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "95993j",
+   "text": "बुवाई से 2–4 सप्ताह पहले।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -17061,6 +19641,14 @@
    ]
   },
   {
+   "key": "nex7cl",
+   "text": "बुवाई से पहले मिट्टी में मिलाएं या ड्रिल करें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "vjirh6",
    "text": "बुवाई, कल्ले/शाखा व फूल से पहले",
    "placeholders": 0,
@@ -17074,6 +19662,30 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "khz2yq",
+   "text": "बुवाई/रोपाई के समय।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "92hzk1",
+   "text": "बुवाई/रोपाई पर (बेसल)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "mg40pt",
+   "text": "बुवाई/रोपाई पर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -17098,7 +19710,8 @@
    "text": "बेंटोनाइट सल्फर",
    "placeholders": 0,
    "files": [
-    "area-intelligence-engine.js"
+    "area-intelligence-engine.js",
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -17107,6 +19720,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1v269su",
+   "text": "बेसल खाद के साथ मिट्टी में मिलाकर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "qdkubu",
+   "text": "बेसल में अलग से रेत/मिट्टी में मिलाकर छिटकें; पत्तियों पर घोल का छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -17123,6 +19752,22 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1fqycji",
+   "text": "बोतल अच्छी तरह हिलाएं; पहले थोड़े पानी में घोलें फिर टंकी भरें; पत्तियों के दोनों ओर बराबर छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "9075om",
+   "text": "बोतल पर लिखी मात्रा से अधिक नहीं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -17150,6 +19795,22 @@
    ]
   },
   {
+   "key": "1vnb5ei",
+   "text": "बोरेक्स / बोरिक एसिड",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1f4o7be",
+   "text": "बोरेक्स ≈ 10.5–11% बोरॉन; बोरिक एसिड ≈ 17% बोरॉन; डाइसोडियम ऑक्टाबोरेट ≈ 20% बोरॉन।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1q1i1yf",
    "text": "बोरेक्स 4 kg/एकड़ (2 वर्ष में एक बार) — अधिक न दें, विषाक्त होता है।",
    "placeholders": 0,
@@ -17171,6 +19832,22 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "19n2v4k",
+   "text": "बोरेक्स, बोरिक एसिड, डाइसोडियम ऑक्टाबोरेट (20% B)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "kdldko",
+   "text": "बोरॉन (B)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -17286,6 +19963,14 @@
    ]
   },
   {
+   "key": "c7q2c5",
+   "text": "ब्राउज़र ने लॉगिन विंडो रोक दी। कृपया पॉप-अप की अनुमति देकर दोबारा दबाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "1fypwp6",
    "text": "ब्लास्ट",
    "placeholders": 0,
@@ -17323,6 +20008,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1sskjcn",
+   "text": "भरे पानी में छिटकें; अजोला बढ़ने पर निराई के समय मिट्टी में दबा दें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -17462,11 +20155,27 @@
    ]
   },
   {
+   "key": "1bzpshl",
+   "text": "भूमिका (Role)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "188450s",
    "text": "भूरी-धूसर, गीली होने पर लम्बा रिबन बनता है पर काली मिट्टी जैसी गहरी दरारें नहीं।",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1qeoigh",
+   "text": "भेजा जा रहा है...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -17969,6 +20678,14 @@
    ]
   },
   {
+   "key": "f4za2",
+   "text": "माइकोराइज़ा (VAM)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "j85uhc",
    "text": "माइक्रोफोन / आवाज़ (Microphone — Optional):",
    "placeholders": 0,
@@ -17982,6 +20699,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "g368xk",
+   "text": "मात्रा (Dosage)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "17r7wqt",
+   "text": "मात्रा कैसे निकालें",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -18093,6 +20826,30 @@
    ]
   },
   {
+   "key": "1n7ps2k",
+   "text": "मिट्टी की बनावट, नमी रोकने की क्षमता व सूक्ष्मजीव बढ़ाती है; रासायनिक खाद का असर बेहतर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "xj302k",
+   "text": "मिट्टी को अम्लीय बनाता है — अम्लीय मिट्टी में लगातार उपयोग न करें। चूने के साथ मिलाकर न डालें (अमोनिया उड़ जाती है)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "14eam59",
+   "text": "मिट्टी जांच की P व K सिफारिश के अनुसार; बाकी नाइट्रोजन यूरिया से पूरी करें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1h5635k",
    "text": "मिट्टी पर नींबू रस/सिरका डालें — झाग (बुलबुले) उठें तो चूना अधिक है।",
    "placeholders": 0,
@@ -18109,11 +20866,35 @@
    ]
   },
   {
+   "key": "r0myks",
+   "text": "मिट्टी में N व जैविक पदार्थ",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "829o60",
    "text": "मिट्टी में कम प्रभावी — पर्णीय छिड़काव।",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "17a4jy4",
+   "text": "मिट्टी में नाइट्रोजन (लगभग 40–60 kg/हेक्टेयर तक) व जैविक पदार्थ जुड़ते हैं; ऊसर मिट्टी सुधार में भी मदद (ढैंचा)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "j663ph",
+   "text": "मिट्टी में पहले से मौजूद पोषक तत्व पौधे को मिलने लगते हैं — रासायनिक खाद का बेहतर उपयोग।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -18125,11 +20906,107 @@
    ]
   },
   {
+   "key": "1mkamp3",
+   "text": "मिट्टी में बंधे फॉस्फोरस, पोटाश व ज़िंक को घुलनशील बनाने वाले जीवाणु।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "17x6h6n",
+   "text": "मिट्टी में बुवाई पर; छिड़काव कमी के लक्षण दिखने पर, 10–15 दिन के अंतर पर 1–2 बार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "ht6fvs",
+   "text": "मिट्टी में बुवाई पर; छिड़काव कली/फूल बनने से पहले व फूल आने पर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1lea8ir",
+   "text": "मिट्टी में बुवाई/रोपाई पर — असर आम तौर पर 2–3 फसलों तक रहता है। छिड़काव लक्षण दिखने पर, 10–15 दिन के अंतर पर 2–3 बार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1vix1fj",
+   "text": "मिट्टी में बोरेक्स लगभग 4 kg/एकड़ (10 kg/हेक्टेयर)। छिड़काव: बोरिक एसिड 0.1–0.2% (1–2 g/लीटर)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "b2fnaa",
+   "text": "मिट्टी में मिलाकर या कूंड में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "18suhh5",
+   "text": "मिट्टी में मिलाकर या नम मिट्टी में छिड़ककर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "866vo",
+   "text": "मिट्टी में मिलाकर या पत्तियों पर छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1l4wvig",
+   "text": "मिट्टी में लगभग 10 kg/एकड़; पत्तियों पर 1% (10 g/लीटर)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1j735ca",
+   "text": "मिट्टी में, ड्रिप (फर्टिगेशन) या पत्तियों पर छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1t1261b",
+   "text": "मिट्टी में: 21% वाला लगभग 10 kg/एकड़ (25 kg/हेक्टेयर)। छिड़काव: 0.5% ज़िंक सल्फेट (5 g/लीटर) + 0.25% बुझा चूना (2.5 g/लीटर)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "a47ral",
    "text": "मिट्टी व पानी की समस्या",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1uoh5zc",
+   "text": "मिट्टी वाला ग्रेड बुवाई पर; छिड़काव वाला बढ़वार की अवस्था में।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -18153,7 +21030,24 @@
    "text": "मिनट पहले",
    "placeholders": 0,
    "files": [
+    "agri-news.js",
     "weather-live.js"
+   ]
+  },
+  {
+   "key": "5i7ul3",
+   "text": "मिनट बाद प्रयास करें, या \"MPIN भूल गए?\" से नया बनाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "9joupz",
+   "text": "मिनट बाद प्रयास करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -18249,11 +21143,27 @@
    ]
   },
   {
+   "key": "16jhrne",
+   "text": "मुक्त-जीवी नाइट्रोजन स्थिर करने वाले जीवाणु।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1pgrj04",
    "text": "मुख्य ऐप (Web App)",
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "a6x7d9",
+   "text": "मुख्य पोषक",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -18399,6 +21309,30 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "1abi6ri",
+   "text": "मूँगफली में आम तौर पर लगभग 200 kg/एकड़; सरसों आदि में सल्फर के लिए लगभग 100 kg/एकड़। ऊसर सुधार की मात्रा मिट्टी जांच (जिप्सम आवश्यकता) से तय होती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "15zq4lg",
+   "text": "मूँगफली में फलियों का भराव, तिलहन में तेल; क्षारीय (ऊसर/सोडिक) मिट्टी का सुधार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1284h7f",
+   "text": "मूँगफली में फूल आने/सुइयां बनने (लगभग 40–45 दिन) पर; तिलहन में बुवाई पर; ऊसर सुधार बुवाई से पहले।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -18784,6 +21718,14 @@
    ]
   },
   {
+   "key": "1biiew9",
+   "text": "मेरी मिट्टी की कमियाँ",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "dw3ej9",
    "text": "मेरी मिट्टी व पोषक कमी",
    "placeholders": 0,
@@ -18832,11 +21774,35 @@
    ]
   },
   {
+   "key": "qluvnu",
+   "text": "मैंगनीज़ (Mn)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1234dns",
    "text": "मैंगनीज की कमी",
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "3uwy9k",
+   "text": "मैंगनीज़ सल्फेट",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "5ib6c",
+   "text": "मैंगनीज़ सल्फेट।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -18848,11 +21814,27 @@
    ]
   },
   {
+   "key": "ardcg",
+   "text": "मैग्नीशियम (Mg)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "osc1hh",
    "text": "मैग्नीशियम की कमी (लाल पत्ती)",
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "kweh63",
+   "text": "मैग्नीशियम सल्फेट",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -18864,6 +21846,14 @@
    ]
   },
   {
+   "key": "jdnewi",
+   "text": "मैग्नीशियम सल्फेट, डोलोमाइट।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "at9ttw",
    "text": "मैदानी: 10 अक्टूबर – 25 नवम्बर • पहाड़ी: मार्च–अप्रैल",
    "placeholders": 0,
@@ -18872,10 +21862,19 @@
    ]
   },
   {
+   "key": "17q2yeu",
+   "text": "मॉलिब्डेनम — बुवाई पर बीज उपचार या शुरुआती बढ़वार पर छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1c9xkcx",
    "text": "मॉलिब्डेनम (Mo)",
    "placeholders": 0,
    "files": [
+    "fertilizer-guide.js",
     "soil-zone-atlas.json"
    ]
   },
@@ -18960,6 +21959,14 @@
    ]
   },
   {
+   "key": "1b7bf15",
+   "text": "मोबाइल नंबर",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "hu42xr",
    "text": "मोबाइल नंबर (10 अंक) *",
    "placeholders": 0,
@@ -18977,6 +21984,22 @@
    ]
   },
   {
+   "key": "1vc41jg",
+   "text": "मोबाइल नंबर और 4 अंकों का MPIN दें — फिर खेत का स्थान। ईमेल वैकल्पिक है। अगली बार केवल MPIN से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1h1x0tx",
+   "text": "मोबाइल नंबर या ईमेल",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "17mg00e",
    "text": "मोबाइल नंबर या जन्मतिथि मेल नहीं खाती, या यह नंबर अभी पंजीकृत नहीं है। नए किसान \"नया खाता (Sign up)\" से खाता बनाएं।",
    "placeholders": 0,
@@ -18985,11 +22008,27 @@
    ]
   },
   {
+   "key": "1xcxunx",
+   "text": "मोबाइल नंबर से लॉगिन करें",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "1x0yi8c",
    "text": "मोबाइल नंबर, जन्मतिथि और अपने खेत का स्थान (GPS या पिन कोड) दें — आपके क्षेत्र की फसल, किस्म, मिट्टी व मंडी सलाह अपने आप दिखेगी।",
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "ppswve",
+   "text": "मोबाइल नंबर/ईमेल और MPIN जांचें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -19061,7 +22100,8 @@
    "text": "म्यूरेट ऑफ पोटाश (MOP)",
    "placeholders": 0,
    "files": [
-    "area-intelligence-engine.js"
+    "area-intelligence-engine.js",
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -19113,6 +22153,46 @@
    ]
   },
   {
+   "key": "ri3eba",
+   "text": "यह MPIN बहुत आसान है (जैसे 1111 या 1234)। कृपया कोई दूसरा चुनें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1clvdp9",
+   "text": "यह MPIN बहुत आसान है। कृपया कोई दूसरा 4 अंकों का MPIN चुनें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "42b98g",
+   "text": "यह ईमेल किसी दूसरे खाते से जुड़ा है। उसी खाते से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "6lww5n",
+   "text": "यह ईमेल पहले से दूसरे तरीके (जैसे ईमेल कोड) से पंजीकृत है। उसी से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1fpvkp7",
+   "text": "यह ईमेल लिंक पुराना या इस्तेमाल हो चुका है। नया लिंक मंगाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "1puyhrb",
    "text": "यह एक शुद्ध सूक्ष्म पोषक तत्व विकार है। अनावश्यक कीटनाशक रसायनों के प्रयोग से बचें।",
    "placeholders": 0,
@@ -19138,11 +22218,27 @@
    ]
   },
   {
+   "key": "112dt7e",
+   "text": "यह जानकारी केवल सामान्य शैक्षिक जागरूकता के लिए है। यह प्रमाणित कृषि-वैज्ञानिक (एग्रोनॉमिक) या कानूनी सलाह नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1omigmp",
    "text": "यह नमूना पत्ती की डेमो जांच है, आपकी फसल की नहीं। सही सलाह के लिए अपनी पत्ती की फोटो लें।",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "ant2cu",
+   "text": "यह पासकी इस खाते से नहीं जुड़ी है। दूसरे तरीके से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -19178,11 +22274,35 @@
    ]
   },
   {
+   "key": "1k7tm5d",
+   "text": "यह मोबाइल नंबर किसी दूसरे खाते से जुड़ा है। उसी खाते से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "1xcgqsl",
    "text": "यह मोबाइल नंबर पहले से पंजीकृत है। कृपया \"लॉगिन\" टैब से अपनी सही जन्मतिथि के साथ लॉगिन करें।",
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "lxtzfl",
+   "text": "यह लॉगिन तरीका अभी चालू नहीं है। कृपया Google या ईमेल से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1wvuaop",
+   "text": "यह लॉगिन तरीका अभी चालू नहीं है। कृपया दूसरा तरीका चुनें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -19207,6 +22327,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "ml9c5l",
+   "text": "या Google से खाता बनाएं",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1m9fm09",
+   "text": "या इनसे लॉगिन करें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -19242,6 +22378,14 @@
    ]
   },
   {
+   "key": "9ymtit",
+   "text": "यूरिया (नीम लेपित)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1jj58xj",
    "text": "यूरिया की अगली किश्त रोक दें; खेत में 5 cm पानी बनाए रखें।",
    "placeholders": 0,
@@ -19271,6 +22415,22 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "1al5l72",
+   "text": "यूरिया, अमोनियम सल्फेट या DAP के साथ एक साथ न डालें। क्षारीय मिट्टी में कभी नहीं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1p0bb9u",
+   "text": "यूरिया, अमोनियम सल्फेट, CAN, DAP, NPK, गोबर खाद, राइज़ोबियम/एज़ोटोबैक्टर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -19508,6 +22668,14 @@
    ]
   },
   {
+   "key": "120ds1p",
+   "text": "राइज़ोबियम",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "zvahn3",
    "text": "रागी (मंडुआ)",
    "placeholders": 0,
@@ -19598,6 +22766,14 @@
    ]
   },
   {
+   "key": "y79kia",
+   "text": "राज्य कृषि विश्वविद्यालय",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
+   ]
+  },
+  {
    "key": "ogis5e",
    "text": "राज्य गाइड",
    "placeholders": 0,
@@ -19651,6 +22827,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "fidbks",
+   "text": "राज्य सरकार द्वारा अधिसूचित ग्रेड — मिट्टी में डालने वाले व छिड़काव वाले अलग-अलग।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -19800,6 +22984,22 @@
    ]
   },
   {
+   "key": "124zcm",
+   "text": "रासायनिक खाद के साथ एक ही बर्तन में न मिलाएं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1bgfpr",
+   "text": "रासायनिक, सूक्ष्म पोषक, जैव व नैनो उर्वरक तथा जैविक खाद — संरचना, फायदे, मात्रा, कब और कैसे डालें। नीचे किसी भी नाम पर दबाकर पूरी जानकारी देखें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "668ge8",
    "text": "रिकॉर्डिंग रोकने के लिए पुनः दबाएं (अधिकतम 8 सेकंड)",
    "placeholders": 0,
@@ -19888,6 +23088,14 @@
    ]
   },
   {
+   "key": "g1vxi2",
+   "text": "रेतीली मिट्टी में गेहूँ, सोयाबीन, बरसीम में मैंगनीज़ की कमी दूर करना।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1g27ga7",
    "text": "रॉक फॉस्फेट + PSB कल्चर",
    "placeholders": 0,
@@ -19953,6 +23161,14 @@
    ]
   },
   {
+   "key": "8jn99p",
+   "text": "रोपाई के 7–10 दिन बाद, जब खेत में पानी भरा हो।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "hh75lu",
    "text": "रोशनी कम है",
    "placeholders": 0,
@@ -20001,11 +23217,59 @@
    ]
   },
   {
+   "key": "19bncla",
+   "text": "लक्षण दिखते ही, 7–10 दिन के अंतर पर 2–3 छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "4gnc2h",
    "text": "लक्षण:",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "w5iqzc",
+   "text": "लगभग 25% नाइट्रोजन (आधी अमोनियम, आधी नाइट्रेट) + कुछ कैल्शियम।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "qr58ck",
+   "text": "लगभग 30.5% मैंगनीज़।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "mxs9a2",
+   "text": "लगभग 4% नाइट्रोजन (w/v), बहुत बारीक नैनो कणों के रूप में; FCO में अधिसूचित।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1jo4h3j",
+   "text": "लगभग 8% नाइट्रोजन + 16% फॉस्फोरस (P₂O₅) (w/v), नैनो रूप में; FCO में अधिसूचित।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1xg9yh5",
+   "text": "लगभग 9.5% मैग्नीशियम + 12% सल्फर (हेप्टाहाइड्रेट)।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -20175,6 +23439,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "y5fbg8",
+   "text": "लाभकारी फफूंद जो जड़ों के साथ जाल बनाती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -20365,10 +23637,35 @@
    ]
   },
   {
+   "key": "ypv93x",
+   "text": "लॉगिन पूरा नहीं हो सका। कृपया पेज दोबारा खोलें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "l6bous",
+   "text": "लॉगिन में समस्या आई। कृपया पुनः प्रयास करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "13glyf4",
    "text": "लॉगिन या नया खाता",
    "placeholders": 0,
    "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1uz6r0h",
+   "text": "लॉगिन लिंक भेजें",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js",
     "index.html"
    ]
   },
@@ -20405,6 +23702,14 @@
    ]
   },
   {
+   "key": "ijqm0l",
+   "text": "लॉगिन सेवा लोड नहीं हो सकी। इंटरनेट जांचकर पुनः प्रयास करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "1u7we83",
    "text": "लॉट मूल्य (",
    "placeholders": 0,
@@ -20425,6 +23730,7 @@
    "text": "लोकेशन की अनुमति नहीं मिली। कृपया नीचे अपना 6 अंकों का पिन कोड डालें।",
    "placeholders": 0,
    "files": [
+    "auth-hub.js",
     "google-cloud-client.js"
    ]
   },
@@ -20449,6 +23755,7 @@
    "text": "लोकेशन पता नहीं चल सकी (GPS/इंटरनेट)। कृपया नीचे पिन कोड डालें।",
    "placeholders": 0,
    "files": [
+    "auth-hub.js",
     "google-cloud-client.js"
    ]
   },
@@ -20465,6 +23772,7 @@
    "text": "लोकेशन भारत के बाहर दिख रही है। कृपया अपने खेत का पिन कोड डालें।",
    "placeholders": 0,
    "files": [
+    "auth-hub.js",
     "google-cloud-client.js"
    ]
   },
@@ -20474,6 +23782,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1uxcst3",
+   "text": "लोहा (Fe)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -20514,6 +23830,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1khlu7s",
+   "text": "वर्मी कम्पोस्ट",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -20586,6 +23910,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1kw3m3s",
+   "text": "वापस",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -21102,6 +24434,14 @@
    ]
   },
   {
+   "key": "1dd6fe6",
+   "text": "संतुलित पोषण",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1rfg13q",
    "text": "सत्यापित",
    "placeholders": 0,
@@ -21155,6 +24495,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1bl01ko",
+   "text": "संदर्भ: उर्वरक नियंत्रण आदेश (FCO) 1985 के ग्रेड तथा ICAR व राज्य कृषि विश्वविद्यालयों की सामान्य सिफारिशें। मात्रा सामान्य सीमा है — आपके खेत के लिए KVK/कृषि अधिकारी की सलाह ही मान्य है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -21246,6 +24594,14 @@
    ]
   },
   {
+   "key": "1744mzj",
+   "text": "सब्ज़ी, नर्सरी, फल व गमलों के लिए उत्तम; मिट्टी भुरभुरी बनती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1ynpbhc",
    "text": "सब्सिडी",
    "placeholders": 0,
@@ -21259,6 +24615,15 @@
    "placeholders": 0,
    "files": [
     "ai-diagnosis-pipeline.js"
+   ]
+  },
+  {
+   "key": "1m7ioca",
+   "text": "सभी",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js",
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -21276,6 +24641,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1xw86qm",
+   "text": "सभी जैव उर्वरक जीवित जीवाणु/फफूंद हैं — गलत रख-रखाव से मर जाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -21302,6 +24675,14 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "1ywortk",
+   "text": "सभी भाषा",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -21351,6 +24732,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "6s2w10",
+   "text": "समाचार लोड नहीं हो सके। इंटरनेट जांचकर दोबारा खोलें।",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
    ]
   },
   {
@@ -21428,6 +24817,14 @@
    ]
   },
   {
+   "key": "p4edvq",
+   "text": "संरचना (Composition)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1lv6zqa",
    "text": "सरसों",
    "placeholders": 0,
@@ -21482,6 +24879,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "16df0d3",
+   "text": "सरसों, मूँगफली, सोयाबीन, प्याज़, लहसुन में तेल, गंध व पैदावार।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -21606,6 +25011,14 @@
    ]
   },
   {
+   "key": "1hdbytd",
+   "text": "सल्फर (S)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "awc2h3",
    "text": "सल्फर की कमी",
    "placeholders": 0,
@@ -21622,11 +25035,27 @@
    ]
   },
   {
+   "key": "vsn1tf",
+   "text": "सल्फर, कैल्शियम, मैग्नीशियम",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "qhhnog",
    "text": "सल्फेट ऑफ पोटाश (0-0-50) @ 5 ग्राम/लीटर + बोरॉन 20% @ 1 ग्राम/लीटर छिड़कें — कंद का आकार व चमक बढ़ती है और पाला सहने की शक्ति मिलती है।",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "2swp96",
+   "text": "सल्फेट ऑफ पोटाश (SOP)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -21662,6 +25091,22 @@
    ]
   },
   {
+   "key": "c23itr",
+   "text": "सही उपयोग से रासायनिक खाद का असर बढ़ता है और मिट्टी की सेहत सुधरती है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1ws8asz",
+   "text": "सही खाद, सही मात्रा, सही समय और सही जगह — तभी खाद का पूरा लाभ मिलता है और खर्च घटता है।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "1yoha5c",
    "text": "साझा करें",
    "placeholders": 0,
@@ -21694,6 +25139,22 @@
    ]
   },
   {
+   "key": "1dhnqd8",
+   "text": "साफ पानी में घोलकर सुबह या शाम छिड़काव; ड्रिप से फर्टिगेशन।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "liey0m",
+   "text": "साफ मौसम, हवा कम, सुबह 10 बजे से पहले या शाम 4 बजे के बाद।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "dqf56x",
    "text": "सामान्य (Neutral pH 7.3)",
    "placeholders": 0,
@@ -21719,11 +25180,35 @@
    ]
   },
   {
+   "key": "1kf1pww",
+   "text": "सामान्यतः पूरी मात्रा बुवाई पर; रेतीली मिट्टी या अधिक मात्रा होने पर दो भाग — बुवाई पर व 30–45 दिन पर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "qce7y2",
    "text": "साली धान मुख्य फसल; बाढ़ क्षेत्रों में Swarna Sub-1 / CR Dhan 801।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "xa62fb",
+   "text": "सावधानी (Caution)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "ygr0v3",
+   "text": "सिंगल सुपर फॉस्फेट (SSP)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -21887,6 +25372,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1qnewmk",
+   "text": "सीड-ड्रिल या कूंड में, बीज से थोड़ा अलग।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1he8syw",
+   "text": "सीड-ड्रिल से बीज के 4–5 cm नीचे या बगल में डालें। खड़ी फसल में ऊपर छिड़कने का लाभ कम होता है क्योंकि फॉस्फोरस मिट्टी में आगे नहीं बढ़ता।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -22068,6 +25569,14 @@
    ]
   },
   {
+   "key": "zr6y6l",
+   "text": "सुरक्षा",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "8zthli",
    "text": "सुरक्षित वैकल्पिक सलाह",
    "placeholders": 0,
@@ -22089,6 +25598,22 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "9gf6uo",
+   "text": "सूक्ष्म पोषक",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "oygman",
+   "text": "सूक्ष्म पोषक मिश्रण",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -22124,6 +25649,14 @@
    ]
   },
   {
+   "key": "x1miy9",
+   "text": "सूखी जगह रखें, फफूंद लगी खली न डालें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "eq3am5",
    "text": "सूखे से पहले पक जाती है",
    "placeholders": 0,
@@ -22137,6 +25670,22 @@
    "placeholders": 0,
    "files": [
     "privacy.html"
+   ]
+  },
+  {
+   "key": "umazjy",
+   "text": "से क्षेत्र खोजा जा रहा है...",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "980yco",
+   "text": "सेकंड बाद दोबारा भेजें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -22597,6 +26146,14 @@
    ]
   },
   {
+   "key": "14h2dns",
+   "text": "स्रोत (Sources)",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "12klxbg",
    "text": "स्वस्थ हरा भाग",
    "placeholders": 0,
@@ -22635,6 +26192,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "hivcg",
+   "text": "हर 2–3 साल में मिट्टी की जांच कराएं (सॉइल हेल्थ कार्ड)। खाद की मात्रा अनुमान से नहीं, जांच रिपोर्ट से तय करें।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -22688,6 +26253,14 @@
    ]
   },
   {
+   "key": "1vy0ggy",
+   "text": "हरी खाद",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
+   ]
+  },
+  {
    "key": "umtgtp",
    "text": "हरी मिर्च बाजार हेतु सर्वाधिक उपज।",
    "placeholders": 0,
@@ -22717,6 +26290,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "vrq692",
+   "text": "हल/रोटावेटर से पलटकर पानी भरें; 1 सप्ताह बाद रोपाई।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -22922,6 +26503,14 @@
    ]
   },
   {
+   "key": "1j8i5j",
+   "text": "हिंदी",
+   "placeholders": 0,
+   "files": [
+    "agri-news.js"
+   ]
+  },
+  {
    "key": "p82r5w",
    "text": "हिन्दी",
    "placeholders": 0,
@@ -23001,6 +26590,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1o0bgsn",
+   "text": "हेप्टाहाइड्रेट: 21% ज़िंक + लगभग 10% सल्फर। मोनोहाइड्रेट: 33% ज़िंक + लगभग 15% सल्फर।",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
