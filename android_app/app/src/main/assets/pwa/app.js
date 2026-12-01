@@ -2909,7 +2909,9 @@ function switchView(viewId, pushHistory = true) {
     if (window.KrishiAreaIntel) window.KrishiAreaIntel.renderSoilAtlas();
   } else if (viewId === 'viewFertGuide') {
     if (window.KrishiFertGuide) window.KrishiFertGuide.render();
-    if (window.KrishiPersona) window.KrishiPersona.mountFert();  } else if (viewId === 'viewAgriNews') {
+    if (window.KrishiPersona) window.KrishiPersona.mountFert();  } else if (viewId === 'viewFeedback') {
+    if (window.KrishiFeedback) window.KrishiFeedback.render();
+  } else if (viewId === 'viewAgriNews') {
     if (window.KrishiAgriNews) window.KrishiAgriNews.render();
   }
 }

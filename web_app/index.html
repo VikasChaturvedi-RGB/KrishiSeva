@@ -716,6 +716,11 @@
                   <span class="tile-title" id="homeTileKvk">KVK मदद</span>
                   <span class="tile-sub" id="homeTileKvkSub">1800-180-1551</span>
                 </button>
+                <button type="button" class="quick-tile" onclick="KrishiFeedback.open()">
+                  <span class="tile-icon feedback-icon"><i class="fa-solid fa-comment-dots"></i></span>
+                  <span class="tile-title">सुझाव व प्रश्न</span>
+                  <span class="tile-sub">राय • प्रश्न • नई सुविधा</span>
+                </button>
               </div>
 
               <!-- Recent Diagnostics History -->
@@ -1854,8 +1859,27 @@
             </div>
           </section>
 
+          <!-- ================================================================ -->
+          <!-- Screen: Feedback, questions & feature requests (feedback.js)      -->
+          <!-- ================================================================ -->
+          <section id="viewFeedback" class="screen-view">
+            <div class="ecosystem-screen-card">
+              <div class="view-sub-header">
+                <button class="btn-back-pill" onclick="navigateToHome()">
+                  <i class="fa-solid fa-house"></i> <span>होम</span>
+                </button>
+                <span class="sub-header-title">सुझाव व प्रश्न</span>
+                <button class="btn-help-pill" onclick="switchView('viewMitra')" title="बोलकर पूछें">
+                  <i class="fa-solid fa-microphone"></i>
+                </button>
+              </div>
+              <div id="feedbackRoot" class="feedback-root"></div>
+            </div>
+          </section>
+
           <!-- App-wide footer: disclaimer (filled by fertilizer-guide.js) -->
           <footer id="appLegalFooter" class="app-legal-footer">
+            <p class="app-feedback-cta"><button type="button" onclick="KrishiFeedback.open('feedback')"><i class="fa-solid fa-comment-dots"></i> सुझाव दें</button><button type="button" onclick="KrishiFeedback.open('question')"><i class="fa-solid fa-circle-question"></i> प्रश्न पूछें</button><button type="button" onclick="KrishiFeedback.open('feature')"><i class="fa-solid fa-lightbulb"></i> नई सुविधा माँगें</button></p>
             <p class="app-legal-links"><a href="privacy.html">गोपनीयता नीति (DPDP Act 2023)</a> • मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी</p>
           </footer>
 
@@ -1912,6 +1936,7 @@
   <script src="fertilizer-guide.js"></script>
   <script src="agri-news.js"></script>
   <script src="personalise.js"></script>
+  <script src="feedback.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

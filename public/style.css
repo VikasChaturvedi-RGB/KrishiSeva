@@ -5508,3 +5508,30 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 .fg-foryou-crop summary small { font-weight: 500; color: #6b7280; margin-left: 6px; }
 .fg-foryou-crop p { margin: 6px 0; font-size: 0.88rem; line-height: 1.45; color: #374151; }
 .fg-foryou-note { margin: 8px 0 0; font-size: 0.8rem; color: #92400e; }
+
+/* ---------- Feedback, questions & feature requests (feedback.js) ---------- */
+.feedback-root { display: grid; gap: 12px; }
+.fb-intro { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; background: #f0fdf4; color: #166534; font-size: 0.92rem; line-height: 1.45; }
+.fb-intro i { margin-top: 3px; }
+.fb-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.fb-types button { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 72px; padding: 10px 6px; border: 1.5px solid #d1d5db; border-radius: 12px; background: #fff; color: #374151; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-align: center; }
+.fb-types button i { font-size: 1.25rem; color: #15803d; }
+.fb-types button.active { border-color: #15803d; background: #dcfce7; color: #14532d; }
+.fb-rating label { display: block; font-size: 0.9rem; font-weight: 600; color: #374151; margin-bottom: 4px; }
+.fb-stars { display: flex; gap: 4px; }
+.fb-stars button { width: 44px; height: 44px; border: none; background: none; font-size: 1.6rem; color: #d1d5db; cursor: pointer; }
+.fb-stars button.on { color: #f59e0b; }
+.fb-text { min-height: 120px; resize: vertical; font-size: 1rem; line-height: 1.5; }
+.fb-text-wrap { position: relative; }
+.fb-mic { margin-top: 6px; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid #15803d; background: #fff; color: #15803d; font-weight: 600; cursor: pointer; }
+.fb-mic.listening { background: #dc2626; border-color: #dc2626; color: #fff; }
+.fb-msg { margin: 0; font-size: 0.92rem; min-height: 1em; }
+.fb-msg.ok { color: #166534; }
+.fb-msg.err { color: #b91c1c; }
+.fb-privacy { margin: 0; font-size: 0.8rem; color: #6b7280; line-height: 1.45; }
+.feedback-icon { background: #ede9fe; color: #6d28d9; }
+.app-feedback-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 10px; }
+.app-feedback-cta button { min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid #15803d; background: #fff; color: #15803d; font-weight: 600; font-size: 0.86rem; cursor: pointer; }
+.feedback-root { padding-bottom: 72px; }
+.feedback-root input.form-control { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 1rem; background: #fff; box-sizing: border-box; }
+.feedback-root label { font-weight: 600; color: #374151; font-size: 0.9rem; }
