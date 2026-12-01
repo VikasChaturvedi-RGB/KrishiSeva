@@ -8,7 +8,7 @@
 //   status                      → which methods are configured
 //   email-send / email-verify   → 6-digit code by email (Brevo or Resend)
 //   mpin-has / mpin-set         → set or check the farmer's 4-digit MPIN (needs Firebase ID token)
-//   mpin-signup                 → new account from mobile + email + MPIN (no code)
+//   mpin-signup                 → new account from mobile + MPIN, email optional (no code)
 //   mpin-login                  → mobile number or email + MPIN (5 wrong tries → 15 min lock)
 //   passkey-reg-options / passkey-reg-verify     → add a passkey (needs Firebase ID token)
 //   passkey-login-options / passkey-login-verify → sign in with a passkey
@@ -224,20 +224,23 @@ const actions = {
     return { set: true };
   },
 
-  // Sign up without any code: mobile + email + MPIN → new Firebase user (email not verified)
+  // Sign up without any code: mobile + MPIN (+ optional email) → new Firebase user (email not verified)
   async 'mpin-signup'(req, a) {
     const mobile = normMobile(req.body.mobile);
     const email = normEmail(req.body.email);
     const mpin = String(req.body.mpin || '');
     if (!isMobile(mobile)) fail(400, 'BAD_MOBILE');
-    if (!isEmail(email)) fail(400, 'BAD_EMAIL');
+    if (email && !isEmail(email)) fail(400, 'BAD_EMAIL');
     if (weakMpin(mpin)) fail(400, 'WEAK_MPIN');
-    const keys = [idKey(mobile), idKey(email)];
+    const keys = [idKey(mobile)];
+    if (email) keys.push(idKey(email));
     const taken = await Promise.all(keys.map((k) => a.db.collection('authIds').doc(k).get()));
     if (taken[0].exists) fail(409, 'MOBILE_TAKEN');
-    if (taken[1].exists) fail(409, 'EMAIL_TAKEN');
-    try { await a.auth.getUserByEmail(email); fail(409, 'EMAIL_HAS_ACCOUNT'); } catch (e) { if (e instanceof HttpError) throw e; }
-    const user = await a.auth.createUser({ email, emailVerified: false });
+    if (taken[1] && taken[1].exists) fail(409, 'EMAIL_TAKEN');
+    if (email) {
+      try { await a.auth.getUserByEmail(email); fail(409, 'EMAIL_HAS_ACCOUNT'); } catch (e) { if (e instanceof HttpError) throw e; }
+    }
+    const user = await a.auth.createUser(email ? { email, emailVerified: false } : {});
     try {
       await storeMpin(a, user.uid, mpin, keys);
     } catch (e) {

@@ -248,14 +248,14 @@
                 <!-- Sign up: mobile + email -->
                 <div id="authScrSignup" class="auth-scr hidden">
                   <h3 class="login-gate-heading">नया खाता बनाएं</h3>
-                  <p class="auth-sub">मोबाइल नंबर, ईमेल और 4 अंकों का MPIN दें — फिर खेत का स्थान। अगली बार केवल MPIN से लॉगिन करें।</p>
+                  <p class="auth-sub">मोबाइल नंबर और 4 अंकों का MPIN दें — फिर खेत का स्थान। ईमेल वैकल्पिक है। अगली बार केवल MPIN से लॉगिन करें।</p>
                   <label for="authSignupMobile" class="login-field-label"><i class="fa-solid fa-mobile-screen-button text-green"></i> मोबाइल नंबर</label>
                   <div class="mobile-prefix-group">
                     <span class="country-code-prefix">🇮🇳 +91</span>
                     <input type="tel" id="authSignupMobile" class="form-control mobile-digits-input" inputmode="numeric" maxlength="10" autocomplete="tel-national"
                       placeholder="98XXXXXXXX" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
                   </div>
-                  <label for="authSignupEmail" class="login-field-label"><i class="fa-solid fa-envelope text-green"></i> ईमेल पता</label>
+                  <label for="authSignupEmail" class="login-field-label"><i class="fa-solid fa-envelope text-green"></i> ईमेल पता (वैकल्पिक)</label>
                   <input type="email" id="authSignupEmail" class="form-control" autocomplete="email" placeholder="naam@gmail.com" maxlength="120">
                   <label for="authSignupMpin" class="login-field-label"><i class="fa-solid fa-lock text-green"></i> 4 अंकों का MPIN बनाएं</label>
                   <input type="password" id="authSignupMpin" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="• • • •"

@@ -1,7 +1,7 @@
 // ============================================================================
 // MRIDAK — SIGN-UP & LOGIN HUB
 // ----------------------------------------------------------------------------
-//   Sign up : mobile number + email + 4-digit MPIN → farm location (no code needed)
+//   Sign up : mobile number + 4-digit MPIN (+ optional email) → farm location (no code needed)
 //   Log in  : MPIN first (mobile/email + MPIN) — it supersedes every other method
 //             or Google / Apple / passkey; email link only for "forgot MPIN"
 //   Forgot MPIN: log in any other way → set a new MPIN
@@ -579,7 +579,7 @@
     var email = String(($('authSignupEmail') || {}).value || '').trim().toLowerCase();
     var pin = ($('authSignupMpin') || {}).value || '', pin2 = ($('authSignupMpin2') || {}).value || '';
     if (!isMobile(mobile)) { message('कृपया सही 10 अंकों का मोबाइल नंबर डालें (6, 7, 8 या 9 से शुरू)।', true); return; }
-    if (!isEmail(email)) { message('कृपया सही ईमेल पता डालें।', true); return; }
+    if (email && !isEmail(email)) { message('ईमेल पता सही नहीं है — सुधारें या खाली छोड़ दें (ईमेल वैकल्पिक है)।', true); return; }
     if (!/^\d{4}$/.test(pin)) { message('MPIN ठीक 4 अंकों का होना चाहिए।', true); return; }
     if (weakMpin(pin)) { message('यह MPIN बहुत आसान है (जैसे 1111 या 1234)। कृपया कोई दूसरा चुनें।', true); return; }
     if (pin !== pin2) { message('दोनों MPIN एक जैसे नहीं हैं। कृपया दोबारा डालें।', true); return; }
@@ -587,13 +587,14 @@
     busy('authSignupBtn', true, 'खाता बन रहा है...');
     loadStatus().then(function (st) {
       if (!st.mpin) {
-        // Server not set up yet: confirm the email by Firebase link, MPIN is set after that
+        // Server not reachable: without email we can't create the account now
+        if (!email) throw Object.assign(new Error('SIGNUP_OFFLINE'), { code: 'SIGNUP_OFFLINE' });
         busy('authSignupBtn', false);
         startEmail(email); return sendEmailCode(false);
       }
-      return api('mpin-signup', { mobile: mobile, email: email, mpin: pin })
+      return api('mpin-signup', { mobile: mobile, email: email || '', mpin: pin })
         .then(function (r) { return signInWithCustomToken(r.customToken, 'MPIN'); })
-        .then(function (s) { s.method = 'MPIN'; if (!s.email) s.email = email; state.signupPin = pin; return afterSignIn(s); });
+        .then(function (s) { s.method = 'MPIN'; if (!s.email && email) s.email = email; state.signupPin = pin; return afterSignIn(s); });
     }).catch(function (e) { message(errText(e), true); })
       .then(function () { busy('authSignupBtn', false); });
   }
@@ -704,7 +705,8 @@
       case 'SESSION_REVOKED': return 'आपका लॉगिन सत्र समाप्त हो गया है। कृपया एक बार Google से लॉगिन करें (या "MPIN भूल गए?" दबाएं)।';
       case 'EMAIL_HAS_ACCOUNT': return 'इस ईमेल से पहले से खाता है (शायद Google से)। कृपया Google से लॉगिन करें।';
       case 'BAD_MOBILE': return 'कृपया सही 10 अंकों का मोबाइल नंबर डालें।';
-      case 'BAD_EMAIL': return 'कृपया सही ईमेल पता डालें।';
+      case 'BAD_EMAIL': return 'ईमेल पता सही नहीं है — सुधारें या खाली छोड़ दें।';
+      case 'SIGNUP_OFFLINE': return 'खाता बनाने की सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद प्रयास करें।';
       case 'WEAK_MPIN': return 'यह MPIN बहुत आसान है। कृपया कोई दूसरा 4 अंकों का MPIN चुनें।';
       case 'MOBILE_TAKEN': return 'यह मोबाइल नंबर किसी दूसरे खाते से जुड़ा है। उसी खाते से लॉगिन करें।';
       case 'EMAIL_TAKEN': return 'यह ईमेल किसी दूसरे खाते से जुड़ा है। उसी खाते से लॉगिन करें।';
