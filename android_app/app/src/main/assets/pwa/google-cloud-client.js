@@ -1379,6 +1379,7 @@ window.KrishiGoogleCloud = {
       loggedInAt: new Date().toISOString()
     };
     localStorage.setItem(MRIDAK_SESSION_KEY, JSON.stringify(sessionObj));
+    try { window.KrishiAnalytics && window.KrishiAnalytics.identify(authOutcome.user, { event: authOutcome.isNewUser ? 'sign_up' : 'login', method: authOutcome.method }); } catch (e) {}
     localStorage.setItem('krishi_b2c_crops', JSON.stringify(authOutcome.user.crops || [authOutcome.user.crop || fallbackCrop || 'WHEAT']));
     // Hand the farmer's exact area to the area-intelligence screens (crop/variety fit, soil)
     try {
@@ -1410,6 +1411,7 @@ window.KrishiGoogleCloud = {
 
   logoutCustomer() {
     localStorage.removeItem(MRIDAK_SESSION_KEY);
+    try { window.KrishiAnalytics && window.KrishiAnalytics.clearIdentity(); } catch (e) {}
     this.customerSession = null;
     this.firebaseIdToken = null;
     window.authToken = null;
@@ -1497,6 +1499,7 @@ window.KrishiGoogleCloud = {
     if (this.customerSession && this.customerSession.user) {
       this.customerSession.user = Object.assign({}, this.customerSession.user, profile);
       localStorage.setItem(MRIDAK_SESSION_KEY, JSON.stringify(this.customerSession));
+      try { window.KrishiAnalytics && window.KrishiAnalytics.identify(this.customerSession.user); } catch (e) {}
       const deviceVault = JSON.parse(localStorage.getItem(MRIDAK_DEVICE_VAULT_KEY) || '{}');
       if (profile.mobileNumber && deviceVault[profile.mobileNumber]) {
         deviceVault[profile.mobileNumber].user = this.customerSession.user;

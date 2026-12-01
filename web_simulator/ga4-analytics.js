@@ -101,11 +101,13 @@ window.KrishiAnalytics = {
   trackEvent(eventName, params = {}) {
     // Strip any accidental PII keys before sending to Google Analytics
     const safeParams = Object.assign(
+      {},
       {
         farmer_language: window.currentLanguage || 'hi',
         land_unit: window.KRISHI_LAND_UNIT || 'ACRE',
         platform_mode: window.AndroidBridge ? 'android_mlkit_hybrid' : 'pwa_web'
       },
+      this.userState ? { farmer_state: this.userState } : {},
       params
     );
     delete safeParams.phone;
@@ -136,6 +138,31 @@ window.KrishiAnalytics = {
     }
   },
 
+  // Tie GA4 activity to the signed-in farmer so reports can show users per state.
+  // user_id is the Firebase uid (a random id — never the mobile number, email or name).
+  // farmer_state is a user-scoped custom dimension (register it once in GA4 Admin).
+  // opts.event: 'sign_up' | 'login' | undefined (just refresh the identity)
+  identify(user, opts = {}) {
+    if (!user || !user.uid) return;
+    const st = String(user.state || '').slice(0, 60) || 'Unknown';
+    const props = { farmer_state: st, signed_in: 'yes' };
+    if (user.district) props.farmer_district = String(user.district).slice(0, 60);
+    if (opts.event === 'sign_up') props.signup_month = new Date().toISOString().slice(0, 7);
+    this.userId = user.uid;
+    this.userState = st;
+    try {
+      gtag('set', 'user_id', user.uid);
+      gtag('set', 'user_properties', props);
+      window.dataLayer.push({ user_id: user.uid, farmer_state: st });
+    } catch (e) {}
+    if (opts.event) this.trackEvent(opts.event, { method: opts.method || 'MPIN' });
+  },
+
+  clearIdentity() {
+    this.userId = null; this.userState = null;
+    try { gtag('set', 'user_id', null); gtag('set', 'user_properties', { signed_in: 'no' }); } catch (e) {}
+  },
+
   // Convenience wrapper used by the crop-fit, soil-atlas and AI-diagnosis modules
   trackTiming(eventName, startedAtMs, params = {}) {
     this.trackEvent(eventName, Object.assign({
@@ -147,6 +174,10 @@ window.KrishiAnalytics = {
 // Auto-instrument core B2C farmer journeys without Invasive Hooks
 document.addEventListener('DOMContentLoaded', () => {
   window.KrishiAnalytics.init();
+  try {
+    const sess = JSON.parse(localStorage.getItem('mridak_customer_session_v1') || 'null');
+    if (sess && sess.authenticated && sess.user) window.KrishiAnalytics.identify(sess.user);
+  } catch (e) {}
   window.KrishiAnalytics.trackEvent('b2c_app_open', {
     entry_hash: window.location.hash || '#home'
   });

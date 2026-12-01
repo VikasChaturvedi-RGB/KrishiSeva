@@ -221,7 +221,7 @@
     if (!g || typeof g.finishLogin !== 'function') { message('लॉगिन पूरा नहीं हो सका। कृपया पेज दोबारा खोलें।', true); return; }
     // Keep the encrypted vault's copy of the refresh token current
     updateVaultToken(s.uid, s.refreshToken, u);
-    g.finishLogin({ isNewUser: !!isNewUser, token: s.idToken, firebaseIdToken: s.idToken, firebaseRefreshToken: s.refreshToken, user: u }, u.crop);
+    g.finishLogin({ isNewUser: !!isNewUser, method: s.method, token: s.idToken, firebaseIdToken: s.idToken, firebaseRefreshToken: s.refreshToken, user: u }, u.crop);
     state.resetMpin = false; state.pendingSignup = null; state.pendingLocation = null;
     setTimeout(function () { show('Login'); renderLogin(); applyCapabilities(); }, 300);
   }
