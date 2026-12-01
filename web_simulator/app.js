@@ -2906,6 +2906,8 @@ function switchView(viewId, pushHistory = true) {
     if (window.KrishiAreaIntel) window.KrishiAreaIntel.renderCropFit();
   } else if (viewId === 'viewSoilAtlas') {
     if (window.KrishiAreaIntel) window.KrishiAreaIntel.renderSoilAtlas();
+  } else if (viewId === 'viewFertGuide') {
+    if (window.KrishiFertGuide) window.KrishiFertGuide.render();
   }
 }
 

@@ -682,6 +682,11 @@
                   <span class="tile-title" id="homeTileSoil">मेरी मिट्टी</span>
                   <span class="tile-sub" id="homeTileSoilSub">प्रकार व कमियाँ</span>
                 </button>
+                <button type="button" class="quick-tile" onclick="switchView('viewFertGuide')">
+                  <span class="tile-icon fert-icon"><i class="fa-solid fa-flask-vial"></i></span>
+                  <span class="tile-title">खाद ज्ञान</span>
+                  <span class="tile-sub">जैव • नैनो • सूक्ष्म पोषक</span>
+                </button>
                 <button type="button" class="quick-tile" onclick="switchNav('viewClinic', null)">
                   <span class="tile-icon clinic-icon"><i class="fa-solid fa-mortar-pestle"></i></span>
                   <span class="tile-title" id="homeTileClinic">घरेलू नुस्खे</span>
@@ -1804,6 +1809,29 @@
             </div>
           </section>
 
+          <!-- ================================================================ -->
+          <!-- Screen: Fertilizer, Mineral, Bio & Nano Fertilizer Awareness      -->
+          <!-- ================================================================ -->
+          <section id="viewFertGuide" class="screen-view">
+            <div class="ecosystem-screen-card">
+              <div class="view-sub-header">
+                <button class="btn-back-pill" onclick="navigateToHome()">
+                  <i class="fa-solid fa-house"></i> <span>होम</span>
+                </button>
+                <span class="sub-header-title">खाद व पोषक तत्व ज्ञान</span>
+                <button class="btn-help-pill" onclick="switchView('viewSoilAtlas')" title="मेरी मिट्टी">
+                  <i class="fa-solid fa-mountain-sun"></i>
+                </button>
+              </div>
+              <div id="fertGuideRoot" class="fert-guide-root"></div>
+            </div>
+          </section>
+
+          <!-- App-wide footer: disclaimer (filled by fertilizer-guide.js) -->
+          <footer id="appLegalFooter" class="app-legal-footer">
+            <p class="app-legal-links"><a href="privacy.html">गोपनीयता नीति (DPDP Act 2023)</a> • मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी</p>
+          </footer>
+
         </main>
 
         <!-- Phone Bottom Navigation Bar (5 Core Zero-Selling B2C Farmer Tabs + Voice FAB) -->
@@ -1854,6 +1882,7 @@
   <script src="ai-diagnosis-pipeline.js"></script>
   <script src="area-intelligence-engine.js"></script>
   <script src="area-intelligence.js"></script>
+  <script src="fertilizer-guide.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
