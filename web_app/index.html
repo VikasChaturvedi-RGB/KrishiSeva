@@ -682,6 +682,11 @@
                   <span class="tile-title" id="homeTileSoil">मेरी मिट्टी</span>
                   <span class="tile-sub" id="homeTileSoilSub">प्रकार व कमियाँ</span>
                 </button>
+                <button type="button" class="quick-tile" onclick="switchView('viewAgriNews')">
+                  <span class="tile-icon news-icon"><i class="fa-solid fa-newspaper"></i></span>
+                  <span class="tile-title">कृषि समाचार</span>
+                  <span class="tile-sub">ICAR • KVK • विश्वविद्यालय</span>
+                </button>
                 <button type="button" class="quick-tile" onclick="switchView('viewFertGuide')">
                   <span class="tile-icon fert-icon"><i class="fa-solid fa-flask-vial"></i></span>
                   <span class="tile-title">खाद ज्ञान</span>
@@ -1827,6 +1832,24 @@
             </div>
           </section>
 
+          <!-- ================================================================ -->
+          <!-- Screen: Agriculture News (ICAR, universities, KVK, companies)     -->
+          <!-- ================================================================ -->
+          <section id="viewAgriNews" class="screen-view">
+            <div class="ecosystem-screen-card">
+              <div class="view-sub-header">
+                <button class="btn-back-pill" onclick="navigateToHome()">
+                  <i class="fa-solid fa-house"></i> <span>होम</span>
+                </button>
+                <span class="sub-header-title">कृषि समाचार</span>
+                <button class="btn-help-pill" onclick="switchView('viewFertGuide')" title="खाद ज्ञान">
+                  <i class="fa-solid fa-flask-vial"></i>
+                </button>
+              </div>
+              <div id="agriNewsRoot" class="agri-news-root"></div>
+            </div>
+          </section>
+
           <!-- App-wide footer: disclaimer (filled by fertilizer-guide.js) -->
           <footer id="appLegalFooter" class="app-legal-footer">
             <p class="app-legal-links"><a href="privacy.html">गोपनीयता नीति (DPDP Act 2023)</a> • मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी</p>
@@ -1883,6 +1906,7 @@
   <script src="area-intelligence-engine.js"></script>
   <script src="area-intelligence.js"></script>
   <script src="fertilizer-guide.js"></script>
+  <script src="agri-news.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
