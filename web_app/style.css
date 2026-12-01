@@ -5447,3 +5447,4 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 .news-source:hover { text-decoration: underline; }
 .news-empty { padding: 18px; text-align: center; color: #6b7280; border: 1px dashed #d1d5db; border-radius: 12px; font-size: 0.9rem; }
 .news-note { margin: 6px 0 0; font-size: 0.78rem; color: #6b7280; line-height: 1.45; }
+#authHub .auth-id-mode { display: block; margin: 6px 0 0 auto; font-size: 0.85rem; }

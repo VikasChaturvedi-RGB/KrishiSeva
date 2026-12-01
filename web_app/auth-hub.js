@@ -408,6 +408,18 @@
       if (idRow) idRow.classList.remove('hidden');
     }
     if ($('authMpinInput')) $('authMpinInput').value = '';
+    toggleIdKeyboard('tel');
+  }
+
+  // Number pad by default; one tap switches to a full keyboard for email (and back)
+  function toggleIdKeyboard(forceMode) {
+    var el = $('authMpinId'), btn = $('authMpinIdMode');
+    if (!el) return;
+    var toEmail = forceMode ? forceMode === 'email' : el.getAttribute('inputmode') !== 'email';
+    el.setAttribute('inputmode', toEmail ? 'email' : 'tel');
+    el.setAttribute('placeholder', toEmail ? 'naam@gmail.com' : '98XXXXXXXX');
+    if (btn) btn.textContent = toEmail ? 'मोबाइल नंबर से लॉगिन करें' : 'ईमेल से लॉगिन करें';
+    if (!forceMode) { el.value = ''; el.blur(); setTimeout(function () { el.focus(); }, 60); }
   }
 
   function forgetDevice() {
@@ -755,7 +767,7 @@
     startSignup: startSignup, signupContinue: signupContinue, signupWithGoogle: signupWithGoogle,
     detectLocation: detectLocation, lookupPincode: lookupPincode, saveDetails: saveDetails,
     saveMpin: saveMpin, passkeyLogin: passkeyLogin, addPasskey: addPasskey, skipPasskey: skipPasskey,
-    useLegacyLogin: useLegacyLogin, signOut: signOut, _state: state
+    useLegacyLogin: useLegacyLogin, signOut: signOut, toggleIdKeyboard: toggleIdKeyboard, _state: state
   };
   // logoutCustomer() in google-cloud-client.js calls this name
   window.KrishiOtpAuth = { signOut: signOut };

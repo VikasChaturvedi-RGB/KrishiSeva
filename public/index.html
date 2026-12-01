@@ -194,7 +194,8 @@
                   </div>
                   <div id="authMpinIdRow" class="form-group">
                     <label for="authMpinId" class="login-field-label"><i class="fa-solid fa-mobile-screen-button text-green"></i> मोबाइल नंबर या ईमेल</label>
-                    <input type="text" id="authMpinId" class="form-control" autocomplete="username" inputmode="email" placeholder="98XXXXXXXX या naam@gmail.com" maxlength="120">
+                    <input type="text" id="authMpinId" class="form-control" autocomplete="username" inputmode="tel" placeholder="98XXXXXXXX" maxlength="120">
+                    <button type="button" id="authMpinIdMode" class="auth-switch-link auth-id-mode" onclick="KrishiAuth.toggleIdKeyboard()">ईमेल से लॉगिन करें</button>
                   </div>
                   <label for="authMpinInput" class="login-field-label"><i class="fa-solid fa-lock text-green"></i> 4 अंकों का MPIN</label>
                   <input type="password" id="authMpinInput" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="current-password"
