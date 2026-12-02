@@ -78,7 +78,8 @@ export function validTranslation(src, tgt, lang) {
   }
   // Non-Devanagari targets may keep only a few Devanagari letters (never untranslated Hindi)
   if (want !== 'deva') {
-    const deva = (tgt.match(new RegExp(SCRIPT_BLOCKS.deva.source, 'g')) || []).length;
+    // the danda । ॥ is shared punctuation (Punjabi, Bengali, Odia, Assamese…), not Hindi
+    const deva = (tgt.replace(/[\u0964\u0965]/g, '').match(new RegExp(SCRIPT_BLOCKS.deva.source, 'g')) || []).length;
     if (deva > letters.length * 0.1) return false;
   }
   return true;
@@ -128,7 +129,7 @@ async function callGemini(apiKey, text) {
   throw new Error(`Gemini failed: ${last}`);
 }
 
-function writePack(lang, pack, sourceByKey) {
+export function writePack(lang, pack, sourceByKey) {
   const templates = Object.keys(pack.strings)
     .filter((k) => sourceByKey.get(k) && sourceByKey.get(k).placeholders)
     .map((k) => [sourceByKey.get(k).text, pack.strings[k]]);

@@ -485,7 +485,7 @@
               <!-- Verified Mobile Session Strip + 1-Tap Logout -->
               <div class="logged-in-account-strip">
                 <div>
-                  <small style="display:block; font-size:10.5px; color:#475569; font-weight:600;">सत्यापित ग्राहक मोबाइल</small>
+                  <small style="display:block; font-size:10.5px; color:#475569; font-weight:600;">पंजीकृत मोबाइल</small>
                   <strong id="loggedInMobileDisplay" style="font-size:13.5px; color:#14532d;">+91-XXXXXX0000</strong>
                 </div>
                 <button type="button" id="customerLogoutBtn" class="btn-account-logout" onclick="window.KrishiGoogleCloud.logoutCustomer()">
@@ -930,7 +930,7 @@
               <!-- Progress Bar & Percentage Counter -->
               <div class="progress-bar-container">
                 <div class="progress-info-row">
-                  <span class="progress-label" id="procStepLabel">सिग्नल एवं शारीरिक लक्षण विश्लेषण...</span>
+                  <span class="progress-label" id="procStepLabel">फोटो पढ़ी जा रही है...</span>
                   <strong class="progress-pct" id="procPctText">25%</strong>
                 </div>
                 <div class="progress-track">
@@ -947,8 +947,8 @@
                     <div class="stage-line"></div>
                   </div>
                   <div class="stage-text-col">
-                    <h5 id="stage1Title">1. डेटा अपलोड एवं खेत प्रोफाइल सिंक</h5>
-                    <p id="stage1Desc">मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।</p>
+                    <h5 id="stage1Title">1. फोटो पढ़ना</h5>
+                    <p id="stage1Desc">आपकी फोटो/वीडियो खोली जा रही है।</p>
                   </div>
                 </div>
 
@@ -959,8 +959,8 @@
                     <div class="stage-line"></div>
                   </div>
                   <div class="stage-text-col">
-                    <h5 id="stage2Title">2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण</h5>
-                    <p id="stage2Desc">RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।</p>
+                    <h5 id="stage2Title">2. रंग व धब्बे मापना</h5>
+                    <p id="stage2Desc">फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।</p>
                   </div>
                 </div>
 
@@ -971,19 +971,19 @@
                     <div class="stage-line"></div>
                   </div>
                   <div class="stage-text-col">
-                    <h5 id="stage3Title">3. फसल के शारीरिक एवं पोषण लक्षणों की जांच</h5>
-                    <p id="stage3Desc">शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।</p>
+                    <h5 id="stage3Title">3. AI फोटो देखता है</h5>
+                    <p id="stage3Desc">फोटो इंटरनेट से AI को भेजी जाती है।</p>
                   </div>
                 </div>
 
-                <!-- Stage 4: Predicting & CIB&RC Verification -->
+                <!-- Stage 4: Likely cause & advice -->
                 <div class="stepper-stage pending" id="stage4Box">
                   <div class="stage-icon-col">
                     <div class="stage-dot" id="stage4Dot"><i class="fa-solid fa-award"></i></div>
                   </div>
                   <div class="stage-text-col">
-                    <h5 id="stage4Title">4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन</h5>
-                    <p id="stage4Desc">न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।</p>
+                    <h5 id="stage4Title">4. संभावित कारण व सलाह</h5>
+                    <p id="stage4Desc">संभावित कारण व बचाव के कदम।</p>
                   </div>
                 </div>
               </div>
@@ -1073,10 +1073,10 @@
               <div class="rx-banner">
                 <div class="rx-badge-top">
                   <span class="confidence-pill-green" id="rxConfidencePill"><i class="fa-solid fa-circle-notch fa-spin"></i> <span id="rxHighConfText">AI जांच...</span></span>
-                  <span class="cibrc-pill" id="rxSourcePill"><i class="fa-solid fa-mobile-screen"></i> ऑन-डिवाइस AI</span>
+                  <span class="cibrc-pill" id="rxSourcePill"></span>
                 </div>
-                <h2 class="rx-disease-name" id="rxDiseaseTitle">सोयाबीन: जिंक (जस्ता) की कमी</h2>
-                <p class="rx-scientific" id="rxScientificName">Zinc Deficiency (Interveinal Chlorosis) • JS 20-34</p>
+                <h2 class="rx-disease-name" id="rxDiseaseTitle"></h2>
+                <p class="rx-scientific" id="rxScientificName"></p>
                 
                 <!-- Voice Readout & PDF Buttons -->
                 <div class="tts-bar">
@@ -1121,7 +1121,7 @@
 
               <!-- State Ban Dynamic Filter Toggle -->
               <div class="state-filter-box">
-                <span class="state-filter-label"><i class="fa-solid fa-location-dot"></i> <span id="stateRegLabel">किसान राज्य विनियम (CIB&amp;RC):</span></span>
+                <span class="state-filter-label"><i class="fa-solid fa-location-dot"></i> <span id="stateRegLabel">राज्य के नियम:</span></span>
                 <div class="state-buttons" id="rxStateBanButtons">
                   <button class="btn-state active" id="rxActiveStateBtn" onclick="switchStateBan('CURRENT_STATE', this)">आपका राज्य</button>
                   <button class="btn-state" onclick="switchStateBan('Punjab', this)">पंजाब बासमती प्रतिबंध जांच</button>
@@ -1158,7 +1158,7 @@
                   <h4 class="step-title" id="step3Title">रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)</h4>
                   <p class="step-desc" id="step3ActionText">यह एक शुद्ध सूक्ष्म पोषक तत्व विकार है। अनावश्यक कीटनाशक रसायनों के प्रयोग से बचें।</p>
                   <div class="compliance-status-tag" id="step3ComplianceTag">
-                    <i class="fa-solid fa-circle-check text-green"></i> CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल
+                    
                   </div>
                 </div>
               </div>
@@ -1575,7 +1575,7 @@
                 <div class="pmfby-form-row">
                   <select id="claimReasonSelect" class="eco-select">
                     <option value="अतिवृष्टि एवं जलभराव से फसल पीलापन व जड़ गलन (Excess Rain & Waterlogging)">अतिवृष्टि एवं जलभराव (Excess Rain)</option>
-                    <option value="महामारी फफूंद/झुलसा रोग प्रकोप - AI पुष्टि (Severe Blight/Fungal Outbreak)">महामारी रोग प्रकोप (AI Verified Disease)</option>
+                    <option value="महामारी फफूंद/झुलसा रोग प्रकोप (Severe Blight/Fungal Outbreak)">महामारी रोग प्रकोप (Disease outbreak)</option>
                     <option value="ओलावृष्टि, पाला एवं तेज आंधी से फसल क्षति (Hailstorm, Frost & Lodging)">ओलावृष्टि, पाला व आंधी (Hailstorm/Frost)</option>
                   </select>
                   <button class="btn btn-primary btn-block mt-1" onclick="submitInstantPmfbyClaim()">
@@ -1663,7 +1663,7 @@
               <!-- 15km Community Pest & Disease Outbreak Radar -->
               <div class="eco-section-card">
                 <div class="eco-card-header">
-                  <h5 id="outbreakRadarHeading"><i class="fa-solid fa-tower-broadcast text-red"></i> <span id="outbreakRadarHeadingText">15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)</span></h5>
+                  <h5 id="outbreakRadarHeading"><i class="fa-solid fa-tower-broadcast text-red"></i> <span id="outbreakRadarHeadingText">15 किमी क्षेत्रीय रोग एवं कीट रडार</span></h5>
                   <button class="btn-report-outbreak" id="btnReportOutbreak" onclick="reportNewVillageOutbreak()">
                     + नया प्रकोप रिपोर्ट करें
                   </button>

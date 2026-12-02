@@ -5535,3 +5535,6 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 .feedback-root { padding-bottom: 72px; }
 .feedback-root input.form-control { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 1rem; background: #fff; box-sizing: border-box; }
 .feedback-root label { font-weight: 600; color: #374151; font-size: 0.9rem; }
+
+/* empty compliance tag (badges removed) */
+.compliance-status-tag:empty { display: none; }

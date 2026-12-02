@@ -97,14 +97,14 @@ const localizations = {
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
     "liveAnalysis": "लाइव विश्लेषण",
     "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
-    "stage1Title": "1. डेटा अपलोड एवं खेत प्रोफाइल सिंक",
-    "stage1Desc": "मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।",
-    "stage2Title": "2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण",
-    "stage2Desc": "RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।",
-    "stage3Title": "3. फसल के शारीरिक एवं पोषण लक्षणों की जांच",
-    "stage3Desc": "शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।",
-    "stage4Title": "4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन",
-    "stage4Desc": "न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।",
+    "stage1Title": "1. फोटो पढ़ना",
+    "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
+    "stage2Title": "2. रंग व धब्बे मापना",
+    "stage2Desc": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
+    "stage3Title": "3. AI फोटो देखता है",
+    "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
+    "stage4Title": "4. संभावित कारण व सलाह",
+    "stage4Desc": "संभावित कारण व बचाव के कदम।",
     "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
     "qConfidence": "प्रारंभिक सटीकता:",
     "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
@@ -117,7 +117,7 @@ const localizations = {
     "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
     "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "CIB&RC सत्यापित",
+    "cibrcVerified": "",
     "zincDef": "सोयाबीन: जिंक (जस्ता) की कमी",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "सलाह सुनें (Voice)",
@@ -133,7 +133,7 @@ const localizations = {
     "step3Badge": "चरण 3: रासायनिक कीटनाशक हस्तक्षेप (Chemical)",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "यह एक शुद्ध सूक्ष्म पोषक तत्व विकार है। अनावश्यक कीटनाशक रसायनों के प्रयोग से बचें।",
-    "step3Compliance": "CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
@@ -238,7 +238,7 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
+    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
@@ -331,14 +331,14 @@ const localizations = {
     "mediaReadyBadge": "📸 Photo Captured Successfully (1920x1080)",
     "liveAnalysis": "Live Analysis",
     "analyzingTitle": "Plant Physiological & Spectral Analysis in Progress...",
-    "stage1Title": "1. Data Ingestion & Farm Profile Sync",
-    "stage1Desc": "Multispectral image ingestion, GPS coordinates and Soil Card (Zn: 0.45 ppm) linked.",
-    "stage2Title": "2. Optical & Spectral Signal Decomposition",
-    "stage2Desc": "RGB channel separation, Chlorophyll index extraction and leaf specular normalization.",
-    "stage3Title": "3. Plant Physiological & Nutrition Feature Scan",
-    "stage3Desc": "Interveinal chlorosis detection, leaf necrosis, and pest puncture pattern scan.",
-    "stage4Title": "4. AI Prediction & CIB&RC State Compliance",
-    "stage4Desc": "Nutrition-first protocol verification & state chemical ban enforcement applied.",
+    "stage1Title": "1. Reading the photo",
+    "stage1Desc": "Opening your photo/video.",
+    "stage2Title": "2. Measuring colour and spots",
+    "stage2Desc": "Leaf colour, yellowing and spots are measured on the phone.",
+    "stage3Title": "3. AI looks at the photo",
+    "stage3Desc": "The photo is sent to the AI over the internet.",
+    "stage4Title": "4. Likely cause & advice",
+    "stage4Desc": "Likely cause and what to do.",
     "telemetryLog": "Telemetry Stream Log",
     "qConfidence": "Preliminary Accuracy:",
     "qHeading": "2 Follow-up Questions for Precision",
@@ -351,7 +351,7 @@ const localizations = {
     "q2Opt2": "Yes, reddish-brown pustules or powder visible",
     "qSubmitBtn": "Submit Answers & Generate Prescription",
     "rxHighConf": "High Accuracy Confirmed",
-    "cibrcVerified": "CIB&RC Verified",
+    "cibrcVerified": "",
     "zincDef": "Soybean: Zinc Deficiency",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "Listen Voice Advisory",
@@ -364,10 +364,10 @@ const localizations = {
     "step2Badge": "Step 2: Biological & Soil Remediation (Soil Biology)",
     "step2Title": "Zinc Solubilizing Bacteria (ZSB Bio-Fertilizer)",
     "step2Bio": "Soil application of 1 kg ZSB per acre mixed with 50 kg well-decomposed FYM.",
-    "step3Badge": "Step 3: Chemical Intervention (CIB&RC Filtered)",
+    "step3Badge": "Step 3: Chemical (only if needed)",
     "step3Title": "No Chemical Pesticide Required (Zero Chemical)",
     "step3Chem": "Pure physiological micronutrient disorder. Avoid unnecessary chemical pesticide sprays.",
-    "step3Compliance": "CIB&RC Certified Nutrition-First Protocol",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) Authorized Clinical Solution",
     "gradKitTitle": "🌿 Curative Doctor Kit Available for this Condition",
     "gradKitDesc": "Chelated nutrition + bio-protectant + approved molecules (1-click prescription delivery / Pay-After-Harvest credit)",
@@ -472,7 +472,7 @@ const localizations = {
     "mitraPrompt4": "Govt Schemes & PMFBY?",
     "mitraQueryPlaceholder": "Type here or press mic to speak...",
     "mitraAnsTag": "Kisan e-Mitra Response:",
-    "outbreakRadarHeading": "15km Community Outbreak Radar (KVK Verified)",
+    "outbreakRadarHeading": "15km Community Outbreak Radar",
     "btnReportOutbreak": "+ Report New Outbreak",
     "stateMatrixScreenTitle": "State-Wise Agro Challenges & Tech Interventions",
     "chcBookingsHeading": "Your Booked Machinery / Drone Services",
@@ -565,14 +565,14 @@ const localizations = {
     "mediaReadyBadge": "📸 ਫੋਟੋ ਸਫਲਤਾਪੂਰਵਕ ਕੈਪਚਰ ਹੋਈ (1920x1080)",
     "liveAnalysis": "ਲਾਈਵ ਵਿਸ਼ਲੇਸ਼ਣ",
     "analyzingTitle": "ਪੌਦਿਆਂ ਦੇ ਸਰੀਰਕ ਅਤੇ ਸਪੈਕਟ੍ਰਲ ਵਿਸ਼ਲੇਸ਼ਣ ਜਾਰੀ ਹੈ...",
-    "stage1Title": "1. डेटा अपलोड एवं खेत प्रोफाइल सिंक",
-    "stage1Desc": "मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।",
-    "stage2Title": "2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण",
-    "stage2Desc": "RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।",
-    "stage3Title": "3. फसल के शारीरिक एवं पोषण लक्षणों की जांच",
-    "stage3Desc": "शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।",
-    "stage4Title": "4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन",
-    "stage4Desc": "न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।",
+    "stage1Title": "1. फोटो पढ़ना",
+    "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
+    "stage2Title": "2. रंग व धब्बे मापना",
+    "stage2Desc": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
+    "stage3Title": "3. AI फोटो देखता है",
+    "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
+    "stage4Title": "4. संभावित कारण व सलाह",
+    "stage4Desc": "संभावित कारण व बचाव के कदम।",
     "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
     "qConfidence": "प्रारंभिक सटीकता:",
     "qHeading": "ਸਟੀਕ ਪੁਸ਼ਟੀ ਲਈ 2 ਸਵਾਲ",
@@ -585,7 +585,7 @@ const localizations = {
     "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
     "qSubmitBtn": "ਜਵਾਬ ਜਮ੍ਹਾਂ ਕਰੋ ਤੇ ਪਰਚਾ ਵੇਖੋ",
     "rxHighConf": "ਉੱਚ ਸ਼ੁੱਧਤਾ ਪੁਸ਼ਟੀ",
-    "cibrcVerified": "CIB&RC सत्यापित",
+    "cibrcVerified": "",
     "zincDef": "ਸੋਇਆਬੀਨ: ਜ਼ਿੰਕ ਦੀ ਘਾਟ",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "ਸਲਾਹ ਸੁਣੋ (Voice)",
@@ -601,7 +601,7 @@ const localizations = {
     "step3Badge": "ਪੜਾਅ 3: ਰਸਾਇਣਕ ਕੀਟਨਾਸ਼ਕ ਲੋੜ ਨਹੀਂ",
     "step3Title": "ਕੋਈ ਰਸਾਇਣਕ ਕੀਟਨਾਸ਼ਕ ਦੀ ਲੋੜ ਨਹੀਂ (ਜ਼ੀਰੋ ਕੈਮੀਕਲ)",
     "step3Chem": "ਇਹ ਸ਼ੁੱਧ ਪੋਸ਼ਕ ਤੱਤਾਂ ਦਾ ਵਿਗਾੜ ਹੈ। ਬੇਲੋੜੀ ਰਸਾਇਣਕ ਸਪਰੇਅ ਤੋਂ ਬਚੋ।",
-    "step3Compliance": "CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) ਅਧਿਕਾਰਤ ਕਲੀਨਿਕਲ ਹੱਲ",
     "gradKitTitle": "🌿 ਇਸ ਰੋਗ ਲਈ ਤਿਆਰ ਡਾਕਟਰ ਕਿੱਟ ਉਪਲਬਧ",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
@@ -706,7 +706,7 @@ const localizations = {
     "mitraPrompt4": "ਸਰਕਾਰੀ ਸਕੀਮਾਂ ਤੇ ਬੀਮਾ?",
     "mitraQueryPlaceholder": "ਇੱਥੇ ਲਿਖੋ ਜਾਂ ਮਾਈਕ ਦਬਾ ਕੇ ਬੋਲੋ...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
+    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "ਰਾਜ-ਵਾਰ ਖੇਤੀ ਸਮੱਸਿਆ ਤੇ ਤਕਨੀਕੀ ਹੱਲ",
     "chcBookingsHeading": "ਤੁਹਾਡੀਆਂ ਬੁੱਕ ਕੀਤੀਆਂ ਮਸ਼ੀਨਰੀ / ਡਰੋਨ ਸੇਵਾਵਾਂ",
@@ -799,14 +799,14 @@ const localizations = {
     "mediaReadyBadge": "📸 फोटो यशस्वीरीत्या कॅप्चर झाला (1920x1080)",
     "liveAnalysis": "थेट विश्लेषण",
     "analyzingTitle": "वनस्पतींच्या शारीरिक व स्पेक्ट्रल विश्लेषणाचे काम सुरू आहे...",
-    "stage1Title": "1. डेटा अपलोड एवं खेत प्रोफाइल सिंक",
-    "stage1Desc": "मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।",
-    "stage2Title": "2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण",
-    "stage2Desc": "RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।",
-    "stage3Title": "3. फसल के शारीरिक एवं पोषण लक्षणों की जांच",
-    "stage3Desc": "शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।",
-    "stage4Title": "4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन",
-    "stage4Desc": "न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।",
+    "stage1Title": "1. फोटो पढ़ना",
+    "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
+    "stage2Title": "2. रंग व धब्बे मापना",
+    "stage2Desc": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
+    "stage3Title": "3. AI फोटो देखता है",
+    "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
+    "stage4Title": "4. संभावित कारण व सलाह",
+    "stage4Desc": "संभावित कारण व बचाव के कदम।",
     "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
     "qConfidence": "प्रारंभिक सटीकता:",
     "qHeading": "अचूक पुष्टीसाठी २ प्रश्न",
@@ -819,7 +819,7 @@ const localizations = {
     "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
     "qSubmitBtn": "उत्तर सबमिट करा व प्रिस्क्रिप्शन पहा",
     "rxHighConf": "उच्च अचूकता पुष्टी",
-    "cibrcVerified": "CIB&RC सत्यापित",
+    "cibrcVerified": "",
     "zincDef": "सोयाबीन: जस्त (झिंक) ची कमतरता",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "सल्ला ऐका (Voice)",
@@ -835,7 +835,7 @@ const localizations = {
     "step3Badge": "टप्पा ३: रासायनिक कीटकनाशकाची गरज नाही",
     "step3Title": "रासायनिक कीटकनाशकाची आवश्यकता नाही (शून्य रासायनिक)",
     "step3Chem": "हा शुद्ध सूक्ष्म अन्नद्रव्यांचा विकार आहे. अनावश्यक रासायनिक फवारणी टाळा.",
-    "step3Compliance": "CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लिनिकल उपाय",
     "gradKitTitle": "🌿 या रोगासाठी डॉक्टर क्युअर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
@@ -940,7 +940,7 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व विमा?",
     "mitraQueryPlaceholder": "येथे लिहा किंवा माइक दाबून बोला...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
+    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्यनिहाय कृषी समस्या व तांत्रिक उपाय",
     "chcBookingsHeading": "आपल्या बुक केलेल्या यंत्रसामग्री / ड्रोन सेवा",
@@ -1033,14 +1033,14 @@ const localizations = {
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
     "liveAnalysis": "लाइव विश्लेषण",
     "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
-    "stage1Title": "1. डेटा अपलोड एवं खेत प्रोफाइल सिंक",
-    "stage1Desc": "मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।",
-    "stage2Title": "2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण",
-    "stage2Desc": "RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।",
-    "stage3Title": "3. फसल के शारीरिक एवं पोषण लक्षणों की जांच",
-    "stage3Desc": "शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।",
-    "stage4Title": "4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन",
-    "stage4Desc": "न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।",
+    "stage1Title": "1. फोटो पढ़ना",
+    "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
+    "stage2Title": "2. रंग व धब्बे मापना",
+    "stage2Desc": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
+    "stage3Title": "3. AI फोटो देखता है",
+    "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
+    "stage4Title": "4. संभावित कारण व सलाह",
+    "stage4Desc": "संभावित कारण व बचाव के कदम।",
     "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
     "qConfidence": "प्रारंभिक सटीकता:",
     "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
@@ -1053,7 +1053,7 @@ const localizations = {
     "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
     "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "CIB&RC सत्यापित",
+    "cibrcVerified": "",
     "zincDef": "సోయాబీన్: జింక్ లోపం",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "సలహా వినండి (Voice)",
@@ -1069,7 +1069,7 @@ const localizations = {
     "step3Badge": "దశ 3: రసాయన పురుగుమందు అవసరం లేదు",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "ఇది స్వచ్ఛమైన సూక్ష్మ పోషక లోపం. రసాయన పురుగుమందు వాడకండి.",
-    "step3Compliance": "CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
@@ -1174,7 +1174,7 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
+    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
@@ -1267,14 +1267,14 @@ const localizations = {
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
     "liveAnalysis": "लाइव विश्लेषण",
     "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
-    "stage1Title": "1. डेटा अपलोड एवं खेत प्रोफाइल सिंक",
-    "stage1Desc": "मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।",
-    "stage2Title": "2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण",
-    "stage2Desc": "RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।",
-    "stage3Title": "3. फसल के शारीरिक एवं पोषण लक्षणों की जांच",
-    "stage3Desc": "शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।",
-    "stage4Title": "4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन",
-    "stage4Desc": "न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।",
+    "stage1Title": "1. फोटो पढ़ना",
+    "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
+    "stage2Title": "2. रंग व धब्बे मापना",
+    "stage2Desc": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
+    "stage3Title": "3. AI फोटो देखता है",
+    "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
+    "stage4Title": "4. संभावित कारण व सलाह",
+    "stage4Desc": "संभावित कारण व बचाव के कदम।",
     "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
     "qConfidence": "प्रारंभिक सटीकता:",
     "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
@@ -1287,7 +1287,7 @@ const localizations = {
     "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
     "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "CIB&RC सत्यापित",
+    "cibrcVerified": "",
     "zincDef": "சோயாபீன்: துத்தநாக (ஜிங்க்) குறைபாடு",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "ஆலோசனை கேட்கவும் (Voice)",
@@ -1303,7 +1303,7 @@ const localizations = {
     "step3Badge": "படி 3: இரசாயன பூச்சிக்கொல்லி தேவையில்லை",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "இரசாயன பூச்சிக்கொல்லி தேவையில்லை (பூஜ்ஜியம் கெமிக்கல்).",
-    "step3Compliance": "CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
@@ -1408,7 +1408,7 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
+    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
@@ -1501,14 +1501,14 @@ const localizations = {
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
     "liveAnalysis": "लाइव विश्लेषण",
     "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
-    "stage1Title": "1. डेटा अपलोड एवं खेत प्रोफाइल सिंक",
-    "stage1Desc": "मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।",
-    "stage2Title": "2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण",
-    "stage2Desc": "RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।",
-    "stage3Title": "3. फसल के शारीरिक एवं पोषण लक्षणों की जांच",
-    "stage3Desc": "शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।",
-    "stage4Title": "4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन",
-    "stage4Desc": "न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।",
+    "stage1Title": "1. फोटो पढ़ना",
+    "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
+    "stage2Title": "2. रंग व धब्बे मापना",
+    "stage2Desc": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
+    "stage3Title": "3. AI फोटो देखता है",
+    "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
+    "stage4Title": "4. संभावित कारण व सलाह",
+    "stage4Desc": "संभावित कारण व बचाव के कदम।",
     "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
     "qConfidence": "प्रारंभिक सटीकता:",
     "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
@@ -1521,7 +1521,7 @@ const localizations = {
     "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
     "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "CIB&RC सत्यापित",
+    "cibrcVerified": "",
     "zincDef": "સોયાબીન: ઝિંકની ઉણપ",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "સલાહ સાંભળો (Voice)",
@@ -1537,7 +1537,7 @@ const localizations = {
     "step3Badge": "તબક્કો ૩: રાસાયણિક જંતુનાશકની જરૂર નથી",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "રાસાયણિક જંતુનાશકની જરૂર નથી (ઝીરો કેમિકલ).",
-    "step3Compliance": "CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
@@ -1642,7 +1642,7 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
+    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
@@ -1735,14 +1735,14 @@ const localizations = {
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
     "liveAnalysis": "लाइव विश्लेषण",
     "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
-    "stage1Title": "1. डेटा अपलोड एवं खेत प्रोफाइल सिंक",
-    "stage1Desc": "मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।",
-    "stage2Title": "2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण",
-    "stage2Desc": "RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।",
-    "stage3Title": "3. फसल के शारीरिक एवं पोषण लक्षणों की जांच",
-    "stage3Desc": "शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।",
-    "stage4Title": "4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन",
-    "stage4Desc": "न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।",
+    "stage1Title": "1. फोटो पढ़ना",
+    "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
+    "stage2Title": "2. रंग व धब्बे मापना",
+    "stage2Desc": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
+    "stage3Title": "3. AI फोटो देखता है",
+    "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
+    "stage4Title": "4. संभावित कारण व सलाह",
+    "stage4Desc": "संभावित कारण व बचाव के कदम।",
     "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
     "qConfidence": "प्रारंभिक सटीकता:",
     "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
@@ -1755,7 +1755,7 @@ const localizations = {
     "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
     "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "CIB&RC सत्यापित",
+    "cibrcVerified": "",
     "zincDef": "সয়াবিন: জিঙ্কের ঘাটতি",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "পরামর্শ শুনুন (Voice)",
@@ -1771,7 +1771,7 @@ const localizations = {
     "step3Badge": "ধাপ ৩: রাসায়নিক কীটনাশক অপ্রয়োজনীয়",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "রাসায়নিক কীটনাশকের প্রয়োজন নেই (জিরো কেমিক্যাল)।",
-    "step3Compliance": "CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
@@ -1876,7 +1876,7 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
+    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
@@ -1969,14 +1969,14 @@ const localizations = {
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
     "liveAnalysis": "लाइव विश्लेषण",
     "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
-    "stage1Title": "1. डेटा अपलोड एवं खेत प्रोफाइल सिंक",
-    "stage1Desc": "मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।",
-    "stage2Title": "2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण",
-    "stage2Desc": "RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।",
-    "stage3Title": "3. फसल के शारीरिक एवं पोषण लक्षणों की जांच",
-    "stage3Desc": "शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।",
-    "stage4Title": "4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन",
-    "stage4Desc": "न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।",
+    "stage1Title": "1. फोटो पढ़ना",
+    "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
+    "stage2Title": "2. रंग व धब्बे मापना",
+    "stage2Desc": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
+    "stage3Title": "3. AI फोटो देखता है",
+    "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
+    "stage4Title": "4. संभावित कारण व सलाह",
+    "stage4Desc": "संभावित कारण व बचाव के कदम।",
     "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
     "qConfidence": "प्रारंभिक सटीकता:",
     "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
@@ -1989,7 +1989,7 @@ const localizations = {
     "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
     "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "CIB&RC सत्यापित",
+    "cibrcVerified": "",
     "zincDef": "ಸೋಯಾಬೀನ್: ಸತುವಿನ (ಜಿಂಕ್) ಕೊರತೆ",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "ಸಲಹೆ ಆಲಿಸಿ (Voice)",
@@ -2005,7 +2005,7 @@ const localizations = {
     "step3Badge": "ಹಂತ 3: ರಾಸಾಯನಿಕ ಕೀಟನಾಶಕ ಅಗತ್ಯವಿಲ್ಲ",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "ರಾಸಾಯನಿಕ ಕೀಟನಾಶಕಗಳ ಅಗತ್ಯವಿಲ್ಲ (ಶೂನ್ಯ ರಾಸಾಯನಿಕ).",
-    "step3Compliance": "CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
@@ -2110,7 +2110,7 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
+    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
@@ -2203,14 +2203,14 @@ const localizations = {
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
     "liveAnalysis": "लाइव विश्लेषण",
     "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
-    "stage1Title": "1. डेटा अपलोड एवं खेत प्रोफाइल सिंक",
-    "stage1Desc": "मल्टीस्पेक्ट्रल इमेज डेटा अपलोड, GPS व मृदा कार्ड (Zn: 0.45 ppm) लिंक।",
-    "stage2Title": "2. ऑप्टिकल एवं स्पेक्ट्रल सिग्नल विश्लेषण",
-    "stage2Desc": "RGB चैनल पृथक्करण, क्लोरोफिल अवशोषण सूचकांक व पत्ती चमक सामान्यीकरण।",
-    "stage3Title": "3. फसल के शारीरिक एवं पोषण लक्षणों की जांच",
-    "stage3Desc": "शिराओं के बीच पीलापन (Interveinal Chlorosis), ऊतक क्षय व कीट प्रभाव स्कैन।",
-    "stage4Title": "4. AI रोग भविष्यवाणी एवं CIB&RC सत्यापन",
-    "stage4Desc": "न्यूट्रिशन-फर्स्ट प्रोटोकॉल व राज्य स्तरीय रसायन प्रतिबंध जांच लागू।",
+    "stage1Title": "1. फोटो पढ़ना",
+    "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
+    "stage2Title": "2. रंग व धब्बे मापना",
+    "stage2Desc": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
+    "stage3Title": "3. AI फोटो देखता है",
+    "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
+    "stage4Title": "4. संभावित कारण व सलाह",
+    "stage4Desc": "संभावित कारण व बचाव के कदम।",
     "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
     "qConfidence": "प्रारंभिक सटीकता:",
     "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
@@ -2223,7 +2223,7 @@ const localizations = {
     "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
     "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "CIB&RC सत्यापित",
+    "cibrcVerified": "",
     "zincDef": "സോയാബീൻ: സിങ്ക് കുറവ്",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "ഉപദേശം കേൾക്കുക (Voice)",
@@ -2239,7 +2239,7 @@ const localizations = {
     "step3Badge": "ഘട്ടം 3: രാസ കീടനാശിനി ആവശ്യമില്ല",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "രാസ കീടനാശിനികൾ ആവശ്യമില്ല (സീറോ കെമിക്കൽ).",
-    "step3Compliance": "CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल",
+    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
@@ -2344,7 +2344,7 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार (KVK सत्यापित)",
+    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
     "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
@@ -2946,7 +2946,7 @@ async function recordFarmerDiagnosticActivity(customDetails = {}) {
     location: customDetails.location || currentUser.location || 'ग्राम धरमपुरी, धार (म.प्र.) [GPS: 22.7196° N, 75.8577° E]',
     crop: customDetails.crop || currentUser.crop || 'सोयाबीन (Soybean JS 20-34)',
     healthStatus: customDetails.healthStatus || currentUser.healthStatus || '94.2% Confidence - शारीरिक पोषण विकार (Nutritional Disorder Detected)',
-    deficiencies: customDetails.deficiencies || currentUser.deficiencies || 'जिंक की कमी (Zinc Deficiency 0.45 ppm / Interveinal Chlorosis)',
+    deficiencies: customDetails.deficiencies || currentUser.deficiencies || '',
     suggestions: customDetails.suggestions || currentUser.suggestions || 'चरण 1: जिंक सल्फेट 21% @ 500g + 250g चूना प्रति 200L पानी। चरण 2: 1kg ZSB जैव उर्वरक मृदा में। चरण 3: शून्य रासायनिक कीटनाशक।',
     sessionId: 'sess-' + Date.now(),
     user_agent: navigator.userAgent || 'AgriScan-MobileApp'
@@ -3006,7 +3006,7 @@ async function handleAuthSubmit() {
       location: 'ग्राम धरमपुरी, धार (म.प्र.) [GPS: 22.7196° N, 75.8577° E]',
       crop: 'सोयाबीन (Soybean JS 20-34)',
       healthStatus: '94.2% Confidence - शारीरिक पोषण विकार (Nutritional Disorder Detected)',
-      deficiencies: 'जिंक की कमी (Zinc Deficiency 0.45 ppm / Interveinal Chlorosis)',
+      deficiencies: '',
       suggestions: 'चरण 1: जिंक सल्फेट 21% @ 500g + 250g चूना प्रति 200L पानी। चरण 2: 1kg ZSB जैव उर्वरक मृदा में। चरण 3: शून्य रासायनिक कीटनाशक।'
     };
 
@@ -3978,7 +3978,7 @@ async function startPhysiologicalAnalysis() {
   if (progressBar) progressBar.style.width = '10%';
   if (pctText) pctText.innerText = '10%';
   if (stepLabel) stepLabel.innerText = '1. फोटो/वीडियो पढ़ा जा रहा है...';
-  log('#22c55e', `📡 ऑन-डिवाइस AI जांच प्रारंभ (${currentCrop}) • ${currentMediaMode === 'video' ? 'वीडियो' : 'फोटो'}`);
+  log('#22c55e', `📡 फोटो जांच प्रारंभ (${currentCrop}) • ${currentMediaMode === 'video' ? 'वीडियो' : 'फोटो'}`);
 
   const pct = { 1: 30, 2: 60, 3: 85, 4: 100 };
   const onStage = (n, label, detail) => {
@@ -3990,10 +3990,8 @@ async function startPhysiologicalAnalysis() {
       const t = detail.tissue, q = detail.quality;
       log('#38bdf8', `🔬 पत्ती क्षेत्र ${(q.leafCoverage * 100).toFixed(0)}% • हरा ${(t.greenRatio * 100).toFixed(1)}% • पीला ${(t.chlorosisRatio * 100).toFixed(1)}% • सूखा ${(t.necrosisRatio * 100).toFixed(1)}%`);
       log('#38bdf8', `📊 धब्बे: ${detail.lesions.count} • रतुआ दाने: ${detail.lesions.rustPustuleCount} • स्पष्टता ${(q.blurScore * 100).toFixed(0)}%${q.issues.length ? ' • ⚠️ ' + q.issues.join(', ') : ''}`);
-    } else if (n === 3 && detail) {
-      log('#f59e0b', `🧬 ${detail.nameHi} — विश्वास ${(detail.confidence * 100).toFixed(0)}%`);
     } else if (n === 4 && detail) {
-      log(detail.ok ? '#22c55e' : '#94a3b8', detail.ok ? '🛡️ सर्वर सत्यापन पूर्ण • पर्चा सुरक्षित' : `📴 सर्वर उपलब्ध नहीं (${detail.reason}) — फोन पर निदान पूर्ण`);
+      log(detail.ok ? '#22c55e' : '#94a3b8', detail.ok ? '✅ AI ने फोटो जांच ली' : `📴 AI उपलब्ध नहीं (${detail.reason}) — केवल रंग-आधारित अनुमान`);
     } else {
       log('#22c55e', label);
     }
@@ -4011,6 +4009,7 @@ async function startPhysiologicalAnalysis() {
         crop: currentCrop,
         acres: currentAcreage,
         state: savedProfile?.state,
+        district: savedProfile?.district,
         humidity,
         fileName: currentUploadedFileName || undefined,
         offline: isSimulatedOffline
@@ -4025,8 +4024,6 @@ async function startPhysiologicalAnalysis() {
   stages.forEach(s => { if (s) s.className = 'stepper-stage completed'; });
   currentDiagnosisData = result.server || { diagnosisId: null };
   window.lastDiagnosisResult = result;
-
-  if (result.source !== 'DEVICE_AI_PLUS_SERVER') queueOfflineDiagnosis(result);
 
   renderDynamicRecommendation(result);
   persistDiagnosisResult(result, activeDiagnosisReport);
@@ -4051,7 +4048,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       crop: 'गेहूँ (Wheat HD-2967 / शरबती)',
       diseaseTitle: 'गेहूँ: जिंक व नाइट्रोजन कमी एवं पीला रतुआ सुरक्षा',
       scientificName: 'Micronutrient Chlorosis & Puccinia striiformis • Triticum aestivum',
-      confidence: '94.6% AI Confidence',
+      confidence: '',
       step1: {
         title: 'चरण 1: जिंक सल्फेट 21% + यूरिया पर्णीय पोषण',
         action: 'जिंक सल्फेट 1 किग्रा + यूरिया 2 किग्रा प्रति 200 लीटर पानी प्रति एकड़ सुबह धूप निकलने पर छिड़कें; दूधिया अवस्था में हीटवेव से बचाव हेतु 0-52-34 (1 kg/एकड़) स्प्रे करें।',
@@ -4063,9 +4060,9 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
         dose: `${(acres * 1.0).toFixed(1)} किग्रा ZSB / जीवामृत`
       },
       step3: {
-        title: 'चरण 3: CIB&RC रसायन हस्तक्षेप (केवल रतुआ दिखने पर)',
+        title: 'चरण 3: रसायन हस्तक्षेप (केवल रतुआ दिखने पर)',
         action: 'केवल पीला/भूरा रतुआ (Rust पाउडर) दिखने पर ही प्रोपिकोनाजोल 25% EC @ 1 मिली/लीटर प्रयोग करें; सामान्य पीलापन में कीटनाशक कदापि न डालें।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल'
+        tag: ''
       }
     };
   }
@@ -4074,7 +4071,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       crop: 'आलू (Potato Kufri Jyoti / 3797)',
       diseaseTitle: 'आलू: पछेती झुलसा (Late Blight) बचाव व पोटाश पोषण',
       scientificName: 'Phytophthora infestans Prevention & K-Boron Nutrition',
-      confidence: '94.8% AI Confidence',
+      confidence: '',
       step1: {
         title: 'चरण 1: कंद भराव एवं झुलसा रोधी पर्णीय पोषण',
         action: 'सल्फेट ऑफ पोटाश (0-0-50) @ 5 ग्राम/लीटर + बोरॉन 20% @ 1 ग्राम/लीटर छिड़कें — कंद का आकार व चमक बढ़ती है और पाला सहने की शक्ति मिलती है।',
@@ -4088,7 +4085,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       step3: {
         title: 'चरण 3: कोहरे में झुलसा सुरक्षा (आवश्यकता आधारित)',
         action: 'लगातार घना कोहरा व नमी (>85%) रहने पर ही सुरक्षात्मक मैनकोजेब 75% WP @ 2g/L का प्रयोग करें।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC अनुमोदित प्रोटोकॉल'
+        tag: ''
       }
     };
   }
@@ -4097,7 +4094,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       crop: 'गन्ना (Sugarcane Co-0238 / CoLk-14201)',
       diseaseTitle: 'गन्ना: लौह-जिंक पीलापन एवं लाल सड़न (Red Rot) बचाव',
       scientificName: 'Iron-Zinc Ratoon Chlorosis & Colletotrichum falcatum Shield',
-      confidence: '93.9% AI Confidence',
+      confidence: '',
       step1: {
         title: 'चरण 1: फेरस सल्फेट + जिंक सल्फेट पर्णीय छिड़काव',
         action: 'पेड़ी गन्ने में सफेद-पीली पत्तियों हेतु फेरस सल्फेट 5g/L + जिंक सल्फेट 2.5g/L + नींबू रस/सिट्रिक एसिड 0.5g/L का छिड़काव करें।',
@@ -4111,7 +4108,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       step3: {
         title: 'चरण 3: तना छेदक जैविक कार्ड (Zero Harsh Chemical)',
         action: 'चोटी बेधक/अंकुर बेधक हेतु ट्राइकोग्रामा किलोनिस परजीवी कार्ड लगाएं; अनावश्यक जहरीले दानेदार रसायनों से बचें।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC जैव-सुरक्षा प्रोटोकॉल'
+        tag: ''
       }
     };
   }
@@ -4120,7 +4117,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       crop: 'मक्का (Maize Hybrid Yellow)',
       diseaseTitle: 'मक्का: जिंक कमी (सफेद कली) एवं फॉल आर्मीवर्म बचाव',
       scientificName: 'Maize White Bud (Zn Deficiency) & Spodoptera frugiperda IPM',
-      confidence: '94.1% AI Confidence',
+      confidence: '',
       step1: {
         title: 'चरण 1: जिंक सल्फेट 21% + चूना पानी स्प्रे',
         action: 'ऊपरी पत्तियों में सफेद धारियां दिखने पर जिंक सल्फेट 500g + बुझा चूना 250g प्रति 200L पानी छिड़कें।',
@@ -4134,7 +4131,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       step3: {
         title: 'चरण 3: रासायनिक कीटनाशक आवश्यकता आधारित',
         action: 'प्रारंभिक अवस्था में नीम व जैव-एजेंट 85% प्रभावी हैं — महंगे रसायन पर खर्च बचाएं।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC IPM प्रमाणित'
+        tag: ''
       }
     };
   }
@@ -4144,7 +4141,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       crop: isChilli ? 'लाल मिर्च (Chilli Teja Hybrid)' : 'टमाटर (Tomato Hybrid)',
       diseaseTitle: isChilli ? 'मिर्च: पत्ती मरोड़ (Leaf Curl) व बोरॉन कमी' : 'टमाटर: कैल्शियम-बोरॉन कमी व अगेती झुलसा बचाव',
       scientificName: isChilli ? 'Thrips/Mite Curl Complex & Boron Deficiency' : 'Blossom-End Rot (Ca-B) & Alternaria Shield',
-      confidence: '94.3% AI Confidence',
+      confidence: '',
       step1: {
         title: 'चरण 1: कैल्शियम नाइट्रेट + बोरॉन पर्णीय पोषण',
         action: 'फूल झड़ना व फल फटना रोकने हेतु कैल्शियम नाइट्रेट 3g/L + बोरॉन (20%) 1g/L का सुबह छिड़काव करें।',
@@ -4158,7 +4155,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       step3: {
         title: 'चरण 3: निर्यात सुरक्षित MRL प्रोटोकॉल',
         action: 'सब्जी व मिर्च तुड़ाई के करीब तेज रासायनिक कीटनाशक बिल्कुल न छिड़कें; ब्यूवेरिया बेसियाना 5g/L का प्रयोग करें।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC सुरक्षित अवशेष मानक'
+        tag: ''
       }
     };
   }
@@ -4167,7 +4164,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       crop: 'केला (Banana Grand Naine / हाजीपुर चिनिया)',
       diseaseTitle: 'केला: सिगाटोका पर्ण धब्बा एवं पोटाश-जिंक पोषण',
       scientificName: 'Sigatoka (Pseudocercospora) & K-Zn Bunch Nutrition',
-      confidence: '95.4% AI Confidence',
+      confidence: '',
       step1: {
         title: 'चरण 1: घुलनशील पोटाश (0-0-50) + चिलेटेड जिंक',
         action: 'घार की लंबाई व चमक हेतु 0-0-50 @ 5g/L + चिलेटेड जिंक 1g/L का छिड़काव करें और नीचे की सूखी पत्तियां काटकर हटाएं।',
@@ -4179,9 +4176,9 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
         dose: `${(acres * 2.5).toFixed(1)} किग्रा Trichoderma`
       },
       step3: {
-        title: 'चरण 3: CIB&RC फफूंदनाशी (केवल तीव्र संक्रमण पर)',
+        title: 'चरण 3: फफूंदनाशी (केवल तीव्र संक्रमण पर)',
         action: 'अधिक आर्द्रता में धब्बे बढ़ने पर ही प्रोपिकोनाजोल 25% EC @ 1 मिली/लीटर + खनिज तेल प्रयोग करें।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल'
+        tag: ''
       }
     };
   }
@@ -4190,7 +4187,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       crop: 'धान (Paddy सांभा मंसूरी / PR-126)',
       diseaseTitle: 'धान: खैरा रोग (जिंक कमी) व शीथ/नेक ब्लास्ट सुरक्षा',
       scientificName: 'Zinc Deficiency (Khaira) & Sheath/Neck Blight Shield',
-      confidence: '93.8% AI Confidence',
+      confidence: '',
       step1: {
         title: 'चरण 1: जिंक सल्फेट 21% + बुझा चूना पर्णीय छिड़काव',
         action: 'कत्थई धब्बे व खैरा लक्षण दिखने पर यूरिया रोकें और जिंक सल्फेट 1 kg + बुझा चूना 500g प्रति 200L पानी प्रति एकड़ छिड़कें।',
@@ -4204,7 +4201,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       step3: {
         title: 'चरण 3: राज्य MRL सुरक्षित दिशानिर्देश',
         action: 'बासमती/निर्यात धान में प्रतिबंधित रसायनों से बचें; आवश्यकता होने पर ही अनुमोदित फफूंदनाशी प्रयोग करें।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC स्वीकृत प्रोटोकॉल'
+        tag: ''
       }
     };
   }
@@ -4213,7 +4210,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       crop: 'कपास (Bt Cotton Hybrid)',
       diseaseTitle: 'कपास: मैग्नीशियम कमी (लाल पत्ती) व गुलाबी सुंडी बचाव',
       scientificName: 'Magnesium Chlorosis (Lal Patti) & Pink Bollworm IPM',
-      confidence: '92.6% AI Confidence',
+      confidence: '',
       step1: {
         title: 'चरण 1: मैग्नीशियम सल्फेट 1% + 13-0-45 पोषण',
         action: 'पत्तियां लाल पड़ने व पाते झड़ने से रोकने हेतु MgSO4 (10g/L) + पोटेशियम नाइट्रेट 13-0-45 (10g/L) छिड़कें।',
@@ -4227,7 +4224,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
       step3: {
         title: 'चरण 3: रासायनिक कीटनाशक आवश्यकता आधारित',
         action: 'सिंथेटिक पायरेथ्रॉइड के अंधाधुंध मिश्रण से सफेद मक्खी बढ़ती है — केवल ETL पार होने पर ही अनुशंसित अणु चुनें।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC अनुशंसित'
+        tag: ''
       }
     };
   }
@@ -4236,7 +4233,7 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
     crop: 'सोयाबीन (Soybean JS 20-34)',
     diseaseTitle: 'सोयाबीन: जिंक (जस्ता) की कमी',
     scientificName: 'Zinc Deficiency (Interveinal Chlorosis) • JS 20-34',
-    confidence: '94.2% AI Confidence',
+    confidence: '',
     step1: {
       title: 'चरण 1: सूक्ष्म पोषक तत्व पर्णीय छिड़काव (Foliar Mineral)',
       action: 'जिंक सल्फेट 500 ग्राम + 250 ग्राम बुझा हुआ चूना (या चिलेटेड जिंक 1g/L) प्रति 200 लीटर पानी प्रति एकड़ छिड़कें।',
@@ -4250,12 +4247,14 @@ function buildCropPrescriptionReport(cropCode, acreageVal) {
     step3: {
       title: 'चरण 3: रासायनिक कीटनाशक हस्तक्षेप (Zero Chemical)',
       action: 'यह एक शुद्ध सूक्ष्म पोषक तत्व विकार है। अनावश्यक कीटनाशक रसायनों के प्रयोग से बचें।',
-      tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल'
+      tag: ''
     }
   };
 }
 
 window.syncDefaultPrescriptionCard = function(ctx) {
+  // A crop guide must not sit on the result screen looking like a diagnosis
+  if (window.lastDiagnosisResult) return;
   const report = buildCropPrescriptionReport(ctx.crop, ctx.areaAcres);
   report._autoSynced = true;
   activeDiagnosisReport = report;
@@ -4344,8 +4343,8 @@ function buildReportFromResult(result) {
   const sol = L.solution || {};
   const cropHi = CROP_LABEL_HI[result.crop] || result.crop || 'फसल';
   const pctConf = Math.round((L.confidence || 0) * 100);
-  const sourceHi = result.source === 'DEVICE_AI_PLUS_SERVER' ? 'ऑन-डिवाइस AI + सर्वर सत्यापित'
-    : result.source === 'DEVICE_AI_OFFLINE' ? 'ऑन-डिवाइस AI (ऑफ़लाइन)' : 'सुरक्षित वैकल्पिक सलाह';
+  const sourceHi = result.source === 'VISION_AI' ? 'AI फोटो जांच'
+    : result.source === 'COLOUR_ESTIMATE' ? 'रंग-आधारित मोटा अनुमान (AI नहीं)' : 'सामान्य सलाह';
   const s1 = sol.step1 || {}, s2 = sol.step2 || {}, s3 = sol.step3 || {};
   return {
     _result: result,
@@ -4354,7 +4353,7 @@ function buildReportFromResult(result) {
     // KB names like "केला: सिगाटोका…" already carry the crop — don't print it twice
     diseaseTitle: String(L.nameHi || '').startsWith(cropHi) ? L.nameHi : `${cropHi}: ${L.nameHi}`,
     scientificName: `${L.nameEn || ''} • ${sourceHi}`,
-    confidence: `${pctConf}% AI Confidence`,
+    confidence: result.source === 'VISION_AI' ? `AI ${pctConf}%` : 'मोटा अनुमान',
     confidencePct: pctConf,
     // The badge above each card already says "चरण N" — drop it from the title
     step1: { title: stripStepPrefix(s1.titleHi), action: s1.actionHi || '', dose: formatStepDose(s1.dose, currentAcreage), doseSpec: s1.dose || null },
@@ -4364,7 +4363,7 @@ function buildReportFromResult(result) {
       action: s3.actionHi || '',
       doseSpec: s3.dose || null,
       tag: s3.isRecommended
-        ? '<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i> केवल CIB&RC पंजीकृत अणु • लेबल व राज्य प्रतिबंध जांचें'
+        ? '<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i> छिड़काव से पहले लेबल, राज्य प्रतिबंध व KVK की सलाह जांचें'
         : '<i class="fa-solid fa-circle-check text-green"></i> रसायन की आवश्यकता नहीं (पोषण-प्रथम)'
     }
   };
@@ -4385,7 +4384,11 @@ function renderStaticPrescription(report) {
   setText('step3Title', report.step3.title);
   setText('step3ActionText', report.step3.action);
   const tag = document.getElementById('step3ComplianceTag');
-  if (tag) tag.innerHTML = report.step3.tag;
+  if (tag) tag.innerHTML = /CIB/.test(report.step3.tag || '') ? '' : (report.step3.tag || ''); // old saved scans carry the removed badge
+  const gc = document.getElementById('rxConfidencePill');
+  if (gc) { gc.className = 'confidence-pill-amber'; gc.textContent = report.confidence || 'सामान्य फसल मार्गदर्शिका — स्कैन नहीं'; }
+  const gs = document.getElementById('rxSourcePill');
+  if (gs) gs.textContent = report.confidence ? 'पुरानी जांच' : 'सामान्य जानकारी';
   ['rxEvidenceCard', 'rxAdaptiveQuestions'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
 }
 
@@ -4427,9 +4430,9 @@ function renderDynamicRecommendation(input) {
   }
   const srcPill = document.getElementById('rxSourcePill');
   if (srcPill) {
-    srcPill.innerHTML = result.source === 'DEVICE_AI_PLUS_SERVER'
-      ? '<i class="fa-solid fa-cloud-arrow-up"></i> सर्वर सत्यापित'
-      : result.source === 'DEVICE_AI_OFFLINE' ? '<i class="fa-solid fa-mobile-screen"></i> ऑफ़लाइन AI' : '<i class="fa-solid fa-life-ring"></i> सुरक्षित सलाह';
+    srcPill.innerHTML = result.source === 'VISION_AI'
+      ? '<i class="fa-solid fa-eye"></i> AI फोटो जांच'
+      : result.source === 'COLOUR_ESTIMATE' ? '<i class="fa-solid fa-palette"></i> रंग-आधारित अनुमान — AI नहीं' : '<i class="fa-solid fa-life-ring"></i> सामान्य सलाह';
   }
 
   renderDiagnosisEvidence(result);
@@ -4448,11 +4451,13 @@ function renderDiagnosisEvidence(result) {
   const diffs = (L.differentials || []).map(d => `<span class="rx-diff-chip">${d.nameHi} <small>${Math.round(d.score * 100)}</small></span>`).join('');
   const frames = result.frames ? `<p class="rx-ev-meta"><i class="fa-solid fa-film"></i> वीडियो: ${result.frames.analysed} फ्रेम जांचे, ${result.frames.used} सबसे स्पष्ट फ्रेम उपयोग</p>` : '';
   // Farmer-facing warnings stay visible; the technical measurements are tucked away.
+  const noAi = result.source === 'VISION_AI' ? '' : `<p class="rx-ev-warn"><i class="fa-solid fa-circle-info"></i> ${result.serverStatus === 'TOO_MANY' ? 'आज की जांच सीमा पूरी हो गई।' : result.serverStatus === 'OFFLINE' || result.serverStatus === 'NETWORK' ? 'इंटरनेट नहीं मिला।' : 'AI जांच अभी उपलब्ध नहीं है।'} यह केवल पत्ती के रंग व धब्बों से लगाया मोटा अनुमान है — इसके आधार पर दवा न खरीदें, बाद में दोबारा जांचें या KVK से पूछें।</p>`;
   box.innerHTML = `
+    ${noAi}
     ${issues.length ? `<p class="rx-ev-warn"><i class="fa-solid fa-camera-rotate"></i> ${issues.join(' • ')} — बेहतर परिणाम हेतु सादे कागज/आसमान के सामने, दिन की रोशनी में दोबारा फोटो लें।</p>` : ''}
     ${L.solution && L.solution.escalateHi ? `<p class="rx-ev-escalate"><i class="fa-solid fa-user-doctor"></i> ${L.solution.escalateHi}</p>` : ''}
     <details class="rx-ev-details">
-      <summary><i class="fa-solid fa-microscope"></i> AI ने फोटो में क्या देखा (विवरण)</summary>
+      <summary><i class="fa-solid fa-microscope"></i> फोटो में क्या दिखा (विवरण)</summary>
       <p class="rx-ev-seen">${L.seenHi || ''}</p>
       ${evidence ? `<ul class="rx-ev-list">${evidence}</ul>` : ''}
       ${frames}
@@ -4632,7 +4637,7 @@ function switchStateBan(stateName, btnElement) {
     }
     if (step3ComplianceTag) {
       step3ComplianceTag.className = 'compliance-status-tag';
-      step3ComplianceTag.innerHTML = `<i class="fa-solid fa-circle-check text-green"></i> ${ctx.stateLabelHi} CIB&RC सत्यापित`;
+      step3ComplianceTag.innerHTML = '';
     }
   }
 }
@@ -6374,7 +6379,7 @@ async function loadClinicProducts(category = 'ALL') {
       catBadgeText = t('catBioFert', 'बायो-फर्टिलाइजर (ICAR Tech)');
     } else if (p.category === 'BIO_PESTICIDE') {
       catBadgeClass = 'bio';
-      catBadgeText = t('catBioPest', 'बायो-पेस्टीसाइड (CIB&RC)');
+      catBadgeText = t('catBioPest', 'बायो-पेस्टीसाइड');
     }
 
     const prodName = (currentLanguage === 'en' && p.product_name_en) ? p.product_name_en : p.product_name_hi;
@@ -6739,141 +6744,6 @@ let allDiagnosisHistory = [];
 let currentHistoryCropFilter = 'ALL';
 let currentHistorySearchQuery = '';
 
-const DEFAULT_SEED_DIAGNOSES = [
-  {
-    id: 'diag-hist-soy-zn-01',
-    cropSpecies: 'SOYBEAN',
-    cropName: 'सोयाबीन (Soybean JS 20-34)',
-    diseaseTitle: 'जिंक (जस्ता) की कमी (Zinc Mineral Deficiency)',
-    scientificName: 'Zinc (Zn) Mineral Deficiency • Glycine max',
-    confidence: '94% AI Confidence',
-    accuracyPct: 94.0,
-    imageUrl: 'icons/icon-192.png',
-    date: '2026-10-18T09:30:00Z',
-    symptoms: 'पत्तियों की मध्य शिराओं के बीच पीलापन (Interveinal Chlorosis) और पत्तियों का मुड़ना।',
-    report: {
-      crop: 'सोयाबीन (Soybean JS 20-34)',
-      diseaseTitle: 'जिंक (जस्ता) की कमी (Zinc Deficiency)',
-      scientificName: 'Zinc (Zn) Mineral Deficiency • Glycine max',
-      confidence: '94% AI Confidence',
-      step1: {
-        title: 'चरण 1: पर्णीय पोषण सुधार (Foliar Nutrition)',
-        action: 'चिलेटेड जिंक (Zn-EDTA 12%) @ 1.0 ग्राम प्रति लीटर पानी + 0.5% यूरिया का पर्णीय छिड़काव करें।',
-        dose: '350 ग्राम / 350L पानी'
-      },
-      step2: {
-        title: 'चरण 2: जैविक कवकनाशी एवं मृदा जैव उपचार',
-        action: 'जिंक सोल्युबिलाइजिंग बायो-बैक्टीरिया (ZSB) 2.0 किग्रा/एकड़ गोबर खाद के साथ मृदा में दें।',
-        dose: '7.0 किग्रा ZSB बायो-कल्चर'
-      },
-      step3: {
-        title: 'चरण 3: रासायनिक कीटनाशक हस्तक्षेप',
-        action: 'यह एक शुद्ध सूक्ष्म पोषक तत्व विकार है। अनावश्यक रासायनिक कीटनाशकों के छिड़काव से बचें।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल'
-      }
-    }
-  },
-  {
-    id: 'diag-hist-soy-ymv-02',
-    cropSpecies: 'SOYBEAN',
-    cropName: 'सोयाबीन (Soybean JS 20-34)',
-    diseaseTitle: 'सोयाबीन पीला मोजेक वायरस (YMV)',
-    scientificName: 'Mungbean yellow mosaic India virus (MYMIV)',
-    confidence: '91% AI Confidence',
-    accuracyPct: 91.0,
-    imageUrl: 'icons/icon-192.png',
-    date: '2026-10-17T11:15:00Z',
-    symptoms: 'पत्तियों पर पीले और हरे रंग के चितकबरे धब्बे, सफेद मक्खी (Whitefly) वाहक द्वारा तीव्र प्रसार।',
-    report: {
-      crop: 'सोयाबीन (Soybean JS 20-34)',
-      diseaseTitle: 'सोयाबीन पीला मोजेक वायरस (Yellow Mosaic Virus)',
-      scientificName: 'Mungbean yellow mosaic India virus (MYMIV)',
-      confidence: '91% AI Confidence',
-      step1: {
-        title: 'चरण 1: वाहक नियंत्रण एवं पर्णीय पोषण',
-        action: 'नीम तेल 10,000 PPM @ 2 मिली/लीटर + चिलेटेड सूक्ष्म पोषक तत्व स्प्रे करें।',
-        dose: '700 मिली नीम तेल / 350L पानी'
-      },
-      step2: {
-        title: 'चरण 2: जैविक नियंत्रण',
-        action: 'पीले चिपचिपे ट्रैप (Yellow Sticky Traps) 15-20 प्रति एकड़ खेत में लगाएं।',
-        dose: '50-60 ट्रैप (3.5 एकड़)'
-      },
-      step3: {
-        title: 'चरण 3: CIB&RC कीटनाशी हस्तक्षेप',
-        action: 'इमिडाक्लोप्रिड 17.8% SL @ 0.5 मिली/लीटर अथवा थायमेथॉक्सम 25% WG @ 0.3 ग्राम/लीटर।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC अनुमोदित'
-      }
-    }
-  },
-  {
-    id: 'diag-hist-banana-sig-03',
-    cropSpecies: 'BANANA',
-    cropName: 'केला (Banana Grand Naine / G9)',
-    diseaseTitle: 'केला: ब्लैक सिगाटोका पर्ण धब्बा रोग',
-    scientificName: 'Pseudocercospora fijiensis • Grand Naine (G9)',
-    confidence: '95.4% AI Confidence',
-    accuracyPct: 95.4,
-    imageUrl: 'icons/icon-192.png',
-    date: '2026-10-16T16:40:00Z',
-    symptoms: 'केले की निचली पत्तियों पर भूरे-काले धब्बे और किनारों से पत्ती का सूखना।',
-    report: {
-      crop: 'केला (Banana Grand Naine / G9)',
-      diseaseTitle: 'केला: ब्लैक सिगाटोका पर्ण धब्बा रोग',
-      scientificName: 'Black Sigatoka (Pseudocercospora fijiensis) • Grand Naine (G9)',
-      confidence: '95.4% AI Confidence',
-      step1: {
-        title: 'पर्णीय फफूंदनाशी एवं खनिज तेल (Foliar Fungicide)',
-        action: 'प्रोपिकोनाजोल 25% EC @ 1 मिली/लीटर अथवा एजोक्सीस्ट्रोबिन + डाइफेनोकोनाजोल @ 1 मिली/लीटर + खनिज तेल (1%) का पर्णीय छिड़काव करें।',
-        dose: '700 मिली / 700L पानी'
-      },
-      step2: {
-        title: 'जैविक कवकनाशी एवं मृदा जैव उपचार (Soil Biology & Trichoderma)',
-        action: 'ट्राइकोडर्मा विरिडी (Trichoderma viride 1.5% WP) @ 2.5 किग्रा/एकड़ सड़ी हुई गोबर खाद के साथ मिलाकर पौधों की जड़ों के पास दें।',
-        dose: '8.5 किग्रा Trichoderma'
-      },
-      step3: {
-        title: 'CIB&RC पंजीकृत रासायनिक हस्तक्षेप (Registered Fungicides)',
-        action: 'एजोक्सीस्ट्रोबिन 18.2% + डाइफेनोकोनाजोल 11.4% SC @ 1 मिली/लीटर पानी (CIB&RC स्वीकृत)।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल'
-      }
-    }
-  },
-  {
-    id: 'diag-hist-paddy-khaira-04',
-    cropSpecies: 'PADDY',
-    cropName: 'धान (Paddy PB 1121)',
-    diseaseTitle: 'धान: खैरा रोग व जिंक कमी (Khaira Disease)',
-    scientificName: 'Zinc Deficiency & Magnaporthe oryzae • PB 1121',
-    confidence: '93.8% AI Confidence',
-    accuracyPct: 93.8,
-    imageUrl: 'icons/icon-192.png',
-    date: '2026-10-14T14:10:00Z',
-    symptoms: 'निचली पत्तियों पर कत्थई/तांबई रंग के धब्बे और पौधों का बौनापन।',
-    report: {
-      crop: 'धान (Paddy PB 1121)',
-      diseaseTitle: 'धान: खैरा रोग व पर्ण झुलसा (Khaira Disease)',
-      scientificName: 'Zinc Deficiency & Magnaporthe oryzae • PB 1121',
-      confidence: '93.8% AI Confidence',
-      step1: {
-        title: 'चरण 1: जिंक सल्फेट 21% + यूरिया पर्णीय छिड़काव',
-        action: 'जिंक सल्फेट 5 किग्रा + 2.5 किग्रा बुझा हुआ चूना या 1% यूरिया प्रति 500L पानी छिड़कें।',
-        dose: '12 किग्रा / 1200L पानी'
-      },
-      step2: {
-        title: 'चरण 2: स्यूडोमोनास फ्लूरोसेंस जैव उपचार (Pseudomonas)',
-        action: 'स्यूडोमोनास फ्लूरोसेंस 1 किग्रा/एकड़ मृदा में 50 किग्रा FYM के साथ दें।',
-        dose: '2.5 किग्रा बायो-एजेंट'
-      },
-      step3: {
-        title: 'चरण 3: CIB&RC पंजीकृत रसायन (झुलसा निवारण)',
-        action: 'ट्राइसाइक्लाजोल 75% WP @ 0.6 ग्राम/लीटर पानी (CIB&RC पंजीकृत)।',
-        tag: '<i class="fa-solid fa-circle-check text-green"></i> CIB&RC प्रमाणित पोषण-प्रथम प्रोटोकॉल'
-      }
-    }
-  }
-];
-
 // 20.1 Load Diagnosis & Crop Search History (Scoped Per Logged-In Customer & Selected Crop)
 function getCustomerHistoryStorageKey() {
   const uid = (typeof window.getFarmerContext === 'function' && window.getFarmerContext()?.uid) || 'default';
@@ -6891,26 +6761,8 @@ async function loadDiagnosisHistory() {
     if (stored) localItems = JSON.parse(stored);
   } catch (e) {}
 
-  // Build contextual starter guide card for the farmer's own selected crop(s) if they haven't scanned yet
+  // Only real scans are listed — no starter or sample entries
   const map = new Map();
-  if (localItems.length === 0) {
-    const rep = buildCropPrescriptionReport(ctx.crop, ctx.areaAcres);
-    const starterId = `diag-starter-${ctx.crop.toLowerCase()}`;
-    map.set(starterId, {
-      id: starterId,
-      cropSpecies: ctx.crop,
-      cropName: rep.crop,
-      diseaseTitle: rep.diseaseTitle,
-      scientificName: rep.scientificName,
-      confidence: currentLanguage === 'en' ? 'Crop guide (not a scan)' : 'फसल मार्गदर्शिका (स्कैन नहीं)',
-      accuracyPct: null,
-      isStarterGuide: true,
-      imageUrl: 'icons/icon-192.png',
-      date: new Date().toISOString(),
-      symptoms: rep.step1.action,
-      report: rep
-    });
-  }
   localItems.forEach(d => map.set(d.id, d));
 
   allDiagnosisHistory = Array.from(map.values()).sort((a, b) => new Date(b.date) - new Date(a.date));

@@ -4,10 +4,9 @@
 // Guarantees a farmer ALWAYS gets an answer from a leaf photo or video:
 //   1. Reads the real pixels (camera snapshot, gallery photo, recorded video,
 //      uploaded video, or frames grabbed live while recording).
-//   2. Runs the on-device KrishiLeafVision engine — no network needed.
-//   3. In parallel asks the server (/v1/diagnosis/diagnose/submit) to verify,
-//      persist and attach the CIB&RC/state-ban checked prescription — with a
-//      timeout and one retry. Server failure never blocks the farmer.
+//   2. Sends the photo to the real vision model (mandi-api/api/diagnose.js).
+//   3. No internet / AI busy → colour-and-spot measurement on the phone, clearly
+//      labelled as a rough estimate (never shown as AI or with high confidence).
 //   4. A watchdog guarantees completion within WATCHDOG_MS; any crash returns
 //      a safe "retake + area-common deficiencies" result instead of a spinner.
 //   5. A self-test on synthetic leaves runs at start-up and daily, exposing a
@@ -16,8 +15,9 @@
 (function () {
   'use strict';
 
-  var WATCHDOG_MS = 15000;
-  var SERVER_TIMEOUT_MS = 7000;
+  var WATCHDOG_MS = 45000;
+  var AI_TIMEOUT_MS = 29000;
+  var AI_API = 'https://mandi-api-black.vercel.app/api/diagnose';
   var MAX_ANALYSIS_SIDE = 800;
   var VIDEO_FRAMES = 6;
   var SELFTEST_KEY = 'krishi_ai_selftest_v1';
@@ -193,34 +193,64 @@
   }
 
   // --------------------------------------------------------------------------
-  // Server verification (non-blocking, timeout + one retry)
+  // Real AI: the photo itself goes to the vision model (mandi-api/api/diagnose.js)
   // --------------------------------------------------------------------------
-  async function verifyWithServer(payload) {
+  function jpegForAi(canvas, side) {
+    var scale = Math.min(1, side / Math.max(canvas.width, canvas.height));
+    var c = document.createElement('canvas');
+    c.width = Math.round(canvas.width * scale); c.height = Math.round(canvas.height * scale);
+    c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.85);
+  }
+
+  async function askAi(payload) {
     if (!navigator.onLine) return { ok: false, reason: 'OFFLINE' };
-    for (var attempt = 0; attempt < 2; attempt++) {
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, SERVER_TIMEOUT_MS);
-      try {
-        var res = await fetch(apiBase() + '/diagnosis/diagnose/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept-Language': window.currentLanguage || 'hi' },
-          body: JSON.stringify(payload),
-          signal: ctrl ? ctrl.signal : undefined
-        });
-        clearTimeout(timer);
-        if (res.ok) {
-          var data = await res.json();
-          // Only a real, persisted server diagnosis counts as verification
-          if (data && data.diagnosisId && !data.offline && data.status !== 'OFFLINE_CACHED_INFERENCE') return { ok: true, data: data };
-          return { ok: false, reason: data && data.status === 'REJECTED_POOR_QUALITY' ? 'SERVER_REJECTED_QUALITY' : 'NOT_PERSISTED' };
-        }
-        if (res.status >= 400 && res.status < 500) return { ok: false, reason: 'HTTP_' + res.status };
-      } catch (e) {
-        clearTimeout(timer);
-        if (attempt === 1) return { ok: false, reason: e && e.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK' };
-      }
-    }
-    return { ok: false, reason: 'SERVER_ERROR' };
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, AI_TIMEOUT_MS);
+    try {
+      var res = await fetch(AI_API, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (res.ok && data && data.ok && data.result) return { ok: true, data: data };
+      return { ok: false, reason: (data && data.error) || ('HTTP_' + res.status) };
+    } catch (e) {
+      return { ok: false, reason: e && e.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK' };
+    } finally { clearTimeout(timer); }
+  }
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // Vision answer → the result shape the advice screen uses. Curated knowledge-base
+  // advice when the model matched a known problem; otherwise non-chemical steps only.
+  function localFromAi(ai, model, engine, features) {
+    // AI text reaches several innerHTML templates — never let markup through
+    ai = JSON.parse(JSON.stringify(ai).replace(/[<>]/g, ''));
+    model = String(model || '').replace(/[<>]/g, '');
+    var kb = engine.KNOWLEDGE[ai.kbCode];
+    var known = kb && ai.kbCode !== 'UNCERTAIN' && ai.isPlant && ai.photoUsable;
+    var conf = ai.isPlant && ai.photoUsable ? ai.confidence : 0;
+    var un = engine.KNOWLEDGE.UNCERTAIN;
+    var name = !ai.isPlant ? 'फोटो में पौधा नहीं दिखा' : !ai.photoUsable ? 'फोटो साफ़ नहीं है — दोबारा लें' : (ai.name || (kb && kb.nameHi) || un.nameHi);
+    var join = function (a) { return (a || []).map(function (x, i) { return (i + 1) + '. ' + x; }).join(' '); };
+    var usable = ai.isPlant && ai.photoUsable;
+    var solution = known && conf >= 0.5
+      ? { step1: kb.step1, step2: kb.step2, step3: kb.step3 }
+      : usable && (ai.immediateSteps || []).length
+        ? { step1: { titleHi: 'तुरंत यह करें', actionHi: join(ai.immediateSteps), dose: null },
+            step2: { titleHi: 'जैविक व बचाव उपाय', actionHi: join(ai.organicSteps), dose: null },
+            step3: { titleHi: 'दवा खरीदने से पहले पूछें', actionHi: 'केवल फोटो के आधार पर रसायन न डालें। नज़दीकी KVK या किसान कॉल सेंटर 1800-180-1551 से पुष्टि करें।', isRecommended: true } }
+        : { step1: un.step1, step2: un.step2, step3: un.step3 };
+    var escalate = [ai.photoAdvice && !ai.photoUsable ? ai.photoAdvice : '', ai.cropMatches === 'NO' && ai.cropSeenEn ? 'चुनी गई फसल से फोटो मेल नहीं खाती — फोटो में: ' + ai.cropSeenEn : '', ai.whenToAskExpert || (kb && kb.escalateHi) || ''].filter(Boolean).map(esc).join(' • ');
+    return {
+      engineVersion: model, code: ai.kbCode, backendCode: kb ? kb.backendCode || null : null, category: ai.category,
+      nameHi: name, nameEn: ai.nameEn, seenHi: esc(ai.seen), confidence: conf, severity: ai.severity,
+      confidenceBand: conf >= 0.75 ? 'HIGH' : conf >= 0.55 ? 'MEDIUM' : 'LOW', reason: null,
+      differentials: (ai.others || []).map(function (o) { return { code: 'AI', nameHi: esc(o.name), score: o.likelihood }; }),
+      solution: Object.assign({}, solution, { escalateHi: escalate || null }),
+      needsAdaptiveQuestions: false, adaptiveQuestions: [], evidence: [], quality: features.quality
+    };
   }
 
   // --------------------------------------------------------------------------
@@ -257,58 +287,37 @@
       areaPrior: areaPrior()
     };
     var local = engine.diagnose(features, ctx);
-    onStage(3, 'संभावित कारण क्रमबद्ध: ' + local.nameHi, local);
 
-    var payload = {
-      fileName: opts.fileName || ((opts.crop || 'crop').toLowerCase() + '_' + mode + '.jpg'),
-      isLeafOnlyScan: true,
-      mediaType: mode,
-      imageUrl: thumbCanvas ? thumbnailDataUrl(thumbCanvas) : undefined,
-      qualityMetrics: {
-        blurScore: features.quality.blurScore,
-        brightnessScore: features.quality.brightnessScore,
-        isAcceptableQuality: features.quality.isAcceptableQuality,
-        issues: features.quality.issues
-      },
-      clientVision: {
-        engineVersion: local.engineVersion,
-        code: local.code,
-        backendCode: local.backendCode,
-        category: local.category,
-        nameHi: local.nameHi,
-        nameEn: local.nameEn,
-        confidence: local.confidence,
-        differentials: local.differentials,
-        tissue: features.tissue,
-        lesions: features.lesions,
-        pattern: features.pattern,
-        frames: framesInfo
-      },
-      context: {
-        cropSpecies: opts.crop,
-        affectedPlantPart: 'LEAF',
-        state: opts.state || undefined,
-        weatherContext: opts.humidity ? { relativeHumidityPercent: opts.humidity } : undefined
+    var images = [];
+    try {
+      if (mode === 'video') {
+        var fs = frames.length > 3 ? [frames[0], frames[Math.floor(frames.length / 2)], frames[frames.length - 1]] : frames;
+        images = fs.map(function (fr) { return jpegForAi(imageDataToCanvas(fr), 640); });
+      } else images = [jpegForAi(thumbCanvas, 1024)];
+    } catch (e) { images = []; }
+
+    onStage(3, 'फोटो AI को भेजी गई — जवाब की प्रतीक्षा...');
+    var ai = opts.offline || !images.length ? { ok: false, reason: 'OFFLINE' } : await askAi({
+      images: images, crop: opts.crop, state: opts.state || '', district: opts.district || '',
+      humidity: typeof opts.humidity === 'number' ? opts.humidity : undefined, lang: window.currentLanguage || 'hi'
+    });
+    var final = local;
+    if (ai.ok) final = localFromAi(ai.data.result, ai.data.model, engine, features);
+    else {
+      // Colour measurement alone must never look like a confident diagnosis
+      final = Object.assign({}, local, { confidence: Math.min(local.confidence, 0.4), confidenceBand: 'LOW' });
+      if (local.solution && local.solution.step3 && local.solution.step3.isRecommended) {
+        final.solution = Object.assign({}, local.solution, { step3: { titleHi: 'दवा खरीदने से पहले पूछें', actionHi: 'केवल फोटो के आधार पर रसायन न डालें। नज़दीकी KVK या किसान कॉल सेंटर 1800-180-1551 से पुष्टि करें।', isRecommended: true } });
       }
-    };
-
-    var server = opts.offline ? { ok: false, reason: 'OFFLINE' } : await verifyWithServer(payload);
-    onStage(4, server.ok ? 'सर्वर सत्यापन व पर्चा सुरक्षित' : 'ऑफ़लाइन — फोन पर ही निदान पूर्ण', server);
+    }
+    onStage(4, ai.ok ? 'AI ने फोटो जांच ली' : 'AI उपलब्ध नहीं — केवल रंग-आधारित अनुमान', ai);
 
     return {
-      __pipeline: true,
-      mode: mode,
-      crop: opts.crop,
-      local: local,
-      features: features,
-      frames: framesInfo,
-      server: server.ok ? server.data : null,
-      serverStatus: server.ok ? 'VERIFIED' : server.reason,
-      diagnosisId: server.ok && server.data ? server.data.diagnosisId : null,
-      serverPayload: server.ok ? null : payload,
-      source: server.ok ? 'DEVICE_AI_PLUS_SERVER' : 'DEVICE_AI_OFFLINE',
-      elapsedMs: Math.round(performance.now() - startedAt),
-      createdAt: new Date().toISOString()
+      __pipeline: true, mode: mode, crop: opts.crop, local: final, features: features, frames: framesInfo,
+      server: null, serverStatus: ai.ok ? 'AI_OK' : ai.reason, diagnosisId: null, serverPayload: null,
+      ai: ai.ok ? ai.data.result : null,
+      source: ai.ok ? 'VISION_AI' : 'COLOUR_ESTIMATE',
+      elapsedMs: Math.round(performance.now() - startedAt), createdAt: new Date().toISOString()
     };
   }
 
@@ -391,13 +400,13 @@
     var el = document.getElementById('aiEngineHealthPill');
     if (!el) return;
     var st = state.selfTest;
-    if (!st) { el.className = 'ai-health-pill pending'; el.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> AI इंजन जांच...'; return; }
+    if (!st) { el.className = 'ai-health-pill pending'; el.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> जांच तैयार हो रही है...'; return; }
     if (st.healthy) {
       el.className = 'ai-health-pill ok';
-      el.innerHTML = '<i class="fa-solid fa-shield-heart"></i> AI जांच इंजन तैयार • ऑफ़लाइन भी (' + st.passed + '/' + st.total + ')';
+      el.innerHTML = '<i class="fa-solid fa-shield-heart"></i> AI जांच इंटरनेट से • बिना इंटरनेट मोटा अनुमान';
     } else {
       el.className = 'ai-health-pill warn';
-      el.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> AI इंजन सीमित मोड (' + st.passed + '/' + st.total + ') — सर्वर सहायता से जांच जारी';
+      el.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> AI जांच के लिए इंटरनेट चाहिए';
     }
   }
 

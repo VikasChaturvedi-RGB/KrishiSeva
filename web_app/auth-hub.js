@@ -730,17 +730,29 @@
     }
   }
 
+  // Show Google/Apple only when that provider is really enabled in Firebase
+  var providerOk = { google: false, apple: false };
+  function probeProviders() {
+    ['google', 'apple'].forEach(function (p) {
+      if (!PROVIDERS[p]) return;
+      fetch('https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=' + encodeURIComponent(cfg().apiKey), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ providerId: p + '.com', continueUri: location.origin + '/' })
+      }).then(function (r) { providerOk[p] = r.ok; applyCapabilities(); }).catch(function () {});
+    });
+  }
+
   function applyCapabilities() {
     var web = isWebOrigin && !isWebView;
     var toggle = function (id, on) { var el = $(id); if (el) el.classList.toggle('hidden', !on); };
-    toggle('authGoogleBtn', web && PROVIDERS.google);
-    toggle('authAppleBtn', web && PROVIDERS.apple);
+    toggle('authGoogleBtn', web && providerOk.google);
+    toggle('authAppleBtn', web && providerOk.apple);
     toggle('authPasskeyBtn', passkeysAvailable());
     // Email: server codes work everywhere; magic links need a normal browser
     var st = state.status || {};
     toggle('authEmailBtn', !!st.emailOtp || (web && state.resetMpin));
     var lbl = $('authEmailSendLabel'); if (lbl) lbl.textContent = st.emailOtp ? 'कोड भेजें' : 'लॉगिन लिंक भेजें';
-    toggle('authSignupGoogle', web && PROVIDERS.google);
+    toggle('authSignupGoogle', web && providerOk.google);
   }
 
   function init() {
@@ -752,6 +764,7 @@
     try { hasSession = !!JSON.parse(localStorage.getItem(LEGACY_SESSION_KEY) || 'null'); } catch (e) {}
     setTimeout(function () { loadStatus(); if (!hasSession && isWebOrigin && !isWebView) sdk().catch(function () {}); }, hasSession ? 4000 : 800);
     handleMagicLinkReturn();
+    if (isWebOrigin && !isWebView && navigator.onLine) probeProviders();
   }
 
   function signOut() {
