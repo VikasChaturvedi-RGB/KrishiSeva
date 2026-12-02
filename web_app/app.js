@@ -2440,10 +2440,26 @@ let viewHistory = ['viewHome'];
 // ==========================================
 function initPWA() {
   if ('serviceWorker' in navigator) {
+    // A new version took over: reload once, but never while the farmer is typing or scanning
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloading = false;
+    const reloadWhenIdle = () => {
+      if (reloading) return;
+      const el = document.activeElement;
+      const typing = Array.from(document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea')).some(x => x.offsetParent && x.value && x.value !== x.defaultValue) || (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+      const busy = ['viewCamera', 'viewProcessing', 'viewRecommendation', 'viewQuestionnaire'].includes(document.querySelector('.screen-view.active')?.id);
+      if (typing || busy) { setTimeout(reloadWhenIdle, 15000); return; }
+      reloading = true;
+      location.reload();
+    };
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) reloadWhenIdle(); });
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js')
         .then((reg) => {
           console.log('[AgriScan PWA] Service Worker registered. Scope:', reg.scope);
+          // Look for a new version whenever the app is reopened, and every 30 minutes
+          document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+          setInterval(() => reg.update().catch(() => {}), 30 * 60000);
           const swStatus = document.getElementById('swStatusText');
           if (swStatus) {
             swStatus.innerHTML = '<i class="fa-solid fa-circle-check text-green"></i> Active & Controlling';
@@ -5394,6 +5410,15 @@ async function loadGovernmentSchemes() {
   }
 }
 
+function schemeKind(code, title) {
+  const s = `${code || ''} ${title || ''}`.toUpperCase();
+  if (/KCC|क्रेडिट/.test(s)) return { icon: 'fa-credit-card', cls: 'k-credit' };
+  if (/PMFBY|बीमा/.test(s)) return { icon: 'fa-shield-halved', cls: 'k-shield' };
+  if (/SINCH|DRIP|KUSUM|PMKSY|सिंचाई|ड्रिप|बिजली|पंप/.test(s)) return { icon: 'fa-droplet', cls: 'k-water' };
+  if (/SMAM|MACHIN|यंत्र|ट्रैक्टर/.test(s)) return { icon: 'fa-tractor', cls: 'k-machine' };
+  return { icon: 'fa-indian-rupee-sign', cls: '' };
+}
+
 function renderGovernmentSchemes(data) {
   if (!data) return;
   const kccEl = document.getElementById('kccLimitVal');
@@ -5442,14 +5467,15 @@ function renderGovernmentSchemes(data) {
       return `
         <div class="scheme-card-item">
           <div class="scheme-title-row">
+            <div class="scheme-ico ${schemeKind(code, title).cls}" aria-hidden="true"><i class="fa-solid ${schemeKind(code, title).icon}"></i></div>
             <div>
               <div class="scheme-name">${title}</div>
+              <span class="scheme-benefit-badge">${badge}</span>
             </div>
-            <span class="scheme-benefit-badge">${badge}</span>
           </div>
           <p class="scheme-desc" data-translatable="true">${desc}</p>
           <div class="scheme-footer-row">
-            <span class="scheme-docs">📄 आधार, खसरा बी-1, बैंक पासबुक</span>
+            <span class="scheme-docs"><i class="fa-regular fa-file-lines"></i> आधार, खसरा बी-1, बैंक पासबुक</span>
             <button class="btn-scheme-apply" onclick="applyForScheme('${code}', '${title}', ${benefit})">
               ${btnLbl}
             </button>

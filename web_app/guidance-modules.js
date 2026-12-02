@@ -293,7 +293,7 @@ window.renderSelfReliantGuidanceHub = function() {
             <span class="lot-pill"><i class="fa-solid fa-spray-can-sparkles"></i> <span data-translatable="true">${dose}</span></span>
           </div>
           <div class="prod-solution-note" style="white-space:pre-line; margin-bottom:8px;" data-translatable="true"><strong>${isEn ? 'Ingredients:' : 'आवश्यक घरेलू सामग्री:'}</strong>\n${ing}</div>
-          <div class="prod-solution-note" style="background:#f0fdf4; border-left:3px solid #16a34a; white-space:pre-line;" data-translatable="true"><strong>${isEn ? 'Step-by-Step Method:' : 'बनाने व प्रयोग की विधि:'}</strong>\n${steps}</div>
+          <div class="prod-solution-note" style="white-space:pre-line;" data-translatable="true"><strong>${isEn ? 'Step-by-Step Method:' : 'बनाने व प्रयोग की विधि:'}</strong>\n${steps}</div>
         </div>
       `;
     }).join('');

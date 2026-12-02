@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-02T12:22:13.787Z",
- "count": 3598,
+ "generatedAt": "2026-12-02T12:37:16.684Z",
+ "count": 3601,
  "strings": [
   {
    "key": "1dut0xa",
@@ -1287,14 +1287,6 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
-   ]
-  },
-  {
-   "key": "1m9qzqm",
-   "text": "📄 आधार, खसरा बी-1, बैंक पासबुक",
-   "placeholders": 0,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -6013,6 +6005,14 @@
    ]
   },
   {
+   "key": "1m98wlv",
+   "text": "आधार, खसरा बी-1, बैंक पासबुक",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "kvcp97",
    "text": "आंध्र प्रदेश",
    "placeholders": 0,
@@ -6905,6 +6905,14 @@
    ]
   },
   {
+   "key": "oty72q",
+   "text": "ईमेल",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "ro0xmx",
    "text": "ईमेल नहीं भेजा जा सका। कृपया थोड़ी देर बाद प्रयास करें।",
    "placeholders": 0,
@@ -6942,14 +6950,6 @@
    "placeholders": 0,
    "files": [
     "auth-hub.js"
-   ]
-  },
-  {
-   "key": "1yxhtn0",
-   "text": "ईमेल लिंक",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -7387,6 +7387,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "1vuya6t",
+   "text": "उपलब्ध नहीं",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -12992,6 +13000,14 @@
    ]
   },
   {
+   "key": "y68mf0",
+   "text": "जल्द",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "k5i2uw",
    "text": "जल्दी तैयार — अक्टूबर बुवाई में दिसम्बर का ऊँचा भाव मिलता है।",
    "placeholders": 0,
@@ -15266,14 +15282,6 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
-   ]
-  },
-  {
-   "key": "6gqpng",
-   "text": "दायरा",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
    ]
   },
   {
@@ -26775,6 +26783,14 @@
    ]
   },
   {
+   "key": "gx8wf",
+   "text": "सबसे कम",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
    "key": "17dpvoe",
    "text": "सबसे कम पानी में उपज देने वाला अनाज — 350 mm वर्षा में भी सफल। श्री अन्न (millet) मिशन में MSP व माँग दोनों बढ़ रहे हैं।",
    "placeholders": 0,
@@ -26796,6 +26812,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "9jhcwa",
+   "text": "सबसे ज़्यादा",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
    ]
   },
   {

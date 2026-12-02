@@ -307,16 +307,16 @@
     };
     var row = function (k, val) { return val ? '<div class="vc-row"><span>' + k + '</span><p>' + esc(val) + '</p></div>' : ''; };
     var diseases = (ag.keyDiseases || []).map(function (d) {
-      return '<li><strong>' + (d.type === 'pest' ? '🐛 ' : '🦠 ') + esc(d.nameHi) + '</strong><p>' + esc(d.remedyHi) + '</p></li>';
+      return '<li><strong>' + (d.type === 'pest' ? '<i class="fa-solid fa-bug"></i> ' : '<i class="fa-solid fa-virus"></i> ') + esc(d.nameHi) + '</strong><p>' + esc(d.remedyHi) + '</p></li>';
     }).join('');
     var resist = (v.resistanceHi || []).length
-      ? '<div class="vc-tags">' + v.resistanceHi.map(function (t) { return '<span class="vc-res">🛡️ ' + esc(t) + '</span>'; }).join('') + '</div>'
+      ? '<div class="vc-tags">' + v.resistanceHi.map(function (t) { return '<span class="vc-res"><i class="fa-solid fa-shield-halved"></i> ' + esc(t) + '</span>'; }).join('') + '</div>'
       : '<p class="vc-muted">विशेष रोग प्रतिरोध दर्ज नहीं — नीचे बताए रोगों पर नज़र रखें।</p>';
 
     return '<details class="ai-variety vcard"' + (idx === 0 ? ' open' : '') + '>' +
       '<summary class="vc-sum">' +
       '  <div class="ai-v-head"><strong>' + esc(v.name) + '</strong><small>' + esc(v.releasedBy) + (year ? ' • ' + esc(year) : '') + '</small></div>' +
-      '  <div class="ai-v-meta"><span>⏱ ' + esc(v.durationDays) + ' दिन</span><span>⚖️ ' + esc(v.yieldQtlPerAcre) + ' क्विं/एकड़</span></div>' +
+      '  <div class="ai-v-meta"><span><i class="fa-regular fa-clock"></i><span class="vc-stat-t">' + esc(v.durationDays) + (/month|माह/i.test(v.durationDays) ? '' : ' दिन') + '</span></span><span><i class="fa-solid fa-scale-balanced"></i><span class="vc-stat-t">' + esc(v.yieldQtlPerAcre) + ' क्विं/एकड़</span></span></div>' +
       (v.matchReasonsHi && v.matchReasonsHi.length ? '<div class="ai-v-tags">' + v.matchReasonsHi.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '</summary>' +
       '<div class="vc-body">' +
@@ -359,7 +359,7 @@
       return '<details class="ai-crop-card band-' + c.fitBand.toLowerCase() + '"' + (idx < 2 ? ' open' : '') + '>' +
         '<summary>' +
         '  <div class="ai-crop-title"><span class="ai-crop-name">' + esc(c.cropNameHi) + '</span><small>' + esc(c.cropNameEn) + ' • ' + (SEASON_HI[c.season] || c.season) + '</small></div>' +
-        '  <div class="ai-crop-score"><strong>' + c.fitScore + '</strong><small>' + BAND_HI[c.fitBand] + '</small></div>' +
+        '  <div class="ai-crop-score" style="--score:' + Number(c.fitScore) + '"><strong>' + c.fitScore + '</strong><small>' + BAND_HI[c.fitBand] + '</small></div>' +
         '</summary>' +
         '<div class="ai-crop-body">' +
         '  <span class="ai-timing ' + c.timing.toLowerCase() + '">' + TIMING_HI[c.timing] + '</span>' +

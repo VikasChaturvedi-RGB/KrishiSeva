@@ -50,6 +50,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cards.css">
 </head>
 <body class="farmer-portal-body">
 
@@ -211,10 +212,10 @@
                   <div id="authAltMethods">
                     <div class="location-or-divider"><span>या इनसे लॉगिन करें</span></div>
                     <div class="auth-method-grid">
-                      <button type="button" id="authGoogleBtn" class="btn auth-method-btn" onclick="KrishiAuth.google()"><i class="fa-brands fa-google"></i> <span>Google</span></button>
-                      <button type="button" id="authAppleBtn" class="btn auth-method-btn hidden" onclick="KrishiAuth.apple()"><i class="fa-brands fa-apple"></i> <span>Apple</span></button>
-                      <button type="button" id="authEmailBtn" class="btn auth-method-btn hidden" onclick="KrishiAuth.startEmail()"><i class="fa-solid fa-envelope"></i> <span>ईमेल लिंक</span></button>
-                      <button type="button" id="authPasskeyBtn" class="btn auth-method-btn hidden" onclick="KrishiAuth.passkeyLogin()"><i class="fa-solid fa-fingerprint"></i> <span>पासकी</span></button>
+                      <button type="button" id="authGoogleBtn" class="btn auth-method-btn" onclick="KrishiAuth.google()"><i class="fa-brands fa-google" style="color:#4285f4"></i> <span>Google</span><small class="auth-soon">जल्द</small></button>
+                      <button type="button" id="authAppleBtn" class="btn auth-method-btn" onclick="KrishiAuth.apple()"><i class="fa-brands fa-apple"></i> <span>Apple</span><small class="auth-soon">जल्द</small></button>
+                      <button type="button" id="authEmailBtn" class="btn auth-method-btn" onclick="KrishiAuth.startEmail()"><i class="fa-solid fa-envelope" style="color:#b45309"></i> <span>ईमेल</span><small class="auth-soon">जल्द</small></button>
+                      <button type="button" id="authPasskeyBtn" class="btn auth-method-btn" onclick="KrishiAuth.passkeyLogin()"><i class="fa-solid fa-fingerprint" style="color:#15803d"></i> <span>पासकी</span><small class="auth-soon">उपलब्ध नहीं</small></button>
                     </div>
                   </div>
                   <button type="button" class="auth-switch-link auth-legacy-link" onclick="KrishiAuth.useLegacyLogin()">पुराना खाता? मोबाइल नंबर + जन्मतिथि से लॉगिन</button>

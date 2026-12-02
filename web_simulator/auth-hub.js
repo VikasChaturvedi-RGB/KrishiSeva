@@ -745,12 +745,14 @@
   function applyCapabilities() {
     var web = isWebOrigin && !isWebView;
     var toggle = function (id, on) { var el = $(id); if (el) el.classList.toggle('hidden', !on); };
-    toggle('authGoogleBtn', web && providerOk.google);
-    toggle('authAppleBtn', web && providerOk.apple);
-    toggle('authPasskeyBtn', passkeysAvailable());
+    // Every method stays visible; ones not switched on yet are greyed out with a label
+    var enable = function (id, on) { var el = $(id); if (el) { el.classList.remove('hidden'); el.disabled = !on; el.classList.toggle('is-off', !on); } };
+    enable('authGoogleBtn', web && providerOk.google);
+    enable('authAppleBtn', web && providerOk.apple);
+    enable('authPasskeyBtn', passkeysAvailable());
     // Email: server codes work everywhere; magic links need a normal browser
     var st = state.status || {};
-    toggle('authEmailBtn', !!st.emailOtp || (web && state.resetMpin));
+    enable('authEmailBtn', !!st.emailOtp || (web && state.resetMpin));
     var lbl = $('authEmailSendLabel'); if (lbl) lbl.textContent = st.emailOtp ? 'कोड भेजें' : 'लॉगिन लिंक भेजें';
     toggle('authSignupGoogle', web && providerOk.google);
   }

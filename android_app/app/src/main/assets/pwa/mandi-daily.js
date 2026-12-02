@@ -212,21 +212,30 @@
       }
     }
 
+    // Where today's usual price sits between the lowest and highest price
+    function rangeBar(r) {
+      var lo = Number(r.minInrPerQtl), hi = Number(r.maxInrPerQtl), mo = Number(r.modalInrPerQtl);
+      if (!(lo > 0) || !(hi >= lo)) return '';
+      var pct = hi > lo ? Math.max(0, Math.min(100, (mo - lo) / (hi - lo) * 100)) : 50;
+      return '<div class="mandi-range"><div class="mandi-range-track" aria-hidden="true"><span class="mandi-range-dot" style="left:' + pct.toFixed(0) + '%"></span></div>' +
+        '<div class="mandi-range-ends"><span>' + (isEn() ? 'Lowest ' : 'सबसे कम ') + inr(lo) + '</span><span>' + (isEn() ? 'Highest ' : 'सबसे ज़्यादा ') + inr(hi) + '</span></div></div>';
+    }
+
     listEl.innerHTML = list.map(function (r) {
       var mine = dLower && String(r.district).toLowerCase() === dLower;
       return '' +
-        '<div class="mandi-item-card">' +
+        '<div class="mandi-item-card' + (mine ? ' is-mine' : '') + '">' +
         '  <div class="mandi-top-row">' +
         '    <div>' +
-        '      <div class="mandi-title">' + esc(r.market) + (mine ? ' <span class="mandi-mine-tag">' + (isEn() ? 'your district' : 'आपका जिला') + '</span>' : '') + '</div>' +
-        '      <div class="mandi-sub"><i class="fa-solid fa-wheat-awn"></i> ' + esc(cropLabel(r.crop)) + (r.variety && r.variety !== 'Other' ? ' (' + esc(r.variety) + ')' : '') +
-        ' • <i class="fa-solid fa-location-dot"></i> ' + esc(r.district) + ' • <i class="fa-regular fa-calendar"></i> ' + fmtDate(r.arrivalDate) + '</div>' +
+        '      <div class="mandi-title">' + esc(String(r.market).replace(/\bapmc\b/i, 'APMC')) + (mine ? ' <span class="mandi-mine-tag">' + (isEn() ? 'your district' : 'आपका जिला') + '</span>' : '') + '</div>' +
+        '      <div class="mandi-sub"><span><i class="fa-solid fa-wheat-awn"></i> ' + esc(cropLabel(r.crop)) + (r.variety && r.variety !== 'Other' ? ' (' + esc(r.variety) + ')' : '') +
+        '</span><span><i class="fa-solid fa-location-dot"></i> ' + esc(r.district) + '</span><span><i class="fa-regular fa-calendar"></i> ' + fmtDate(r.arrivalDate) + '</span></div>' +
         '    </div>' +
         '    <div>' +
         '      <div class="mandi-price-val">' + inr(r.modalInrPerQtl) + '<small>/' + (isEn() ? 'qtl' : 'क्विं') + '</small></div>' +
-        '      <div class="mandi-msp-tag">' + (isEn() ? 'Range ' : 'दायरा ') + inr(r.minInrPerQtl) + '–' + inr(r.maxInrPerQtl) + '</div>' +
         '    </div>' +
         '  </div>' +
+        rangeBar(r) +
         '  <div class="mandi-metrics-row">' +
         '    <div class="mandi-metric-box"><span>' + (isEn() ? 'Lot value (' : 'लॉट मूल्य (') + qty + (isEn() ? ' qtl, modal)' : ' क्विं, मॉडल भाव)') + '</span>' +
         '      <strong class="text-green">' + inr(Math.round(r.modalInrPerQtl * qty)) + '</strong></div>' +
