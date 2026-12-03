@@ -26,7 +26,7 @@ function add(text, file) {
       for (const m of piece.matchAll(/(?:placeholder|title|aria-label|alt)=["']([^"']+)["']/gi)) add(m[1], file);
       continue;
     }
-    piece = normalise(piece.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&'));
+    piece = normalise(piece.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&rarr;/g, '→').replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
     if (!piece || !DEVA.test(piece) || piece.length > 1200) continue;
     // skip pure placeholder noise like "{0} {1}"
     if (!piece.replace(/\{\d+\}/g, '').match(DEVA)) continue;

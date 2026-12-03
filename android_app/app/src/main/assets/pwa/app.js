@@ -2576,7 +2576,7 @@ function markSampleScanResult() {
     note = document.createElement('div');
     note.id = 'sampleScanNotice';
     note.setAttribute('role', 'status');
-    note.style.cssText = 'margin:8px 12px;padding:10px 12px;border-radius:10px;background:#fef3c7;border:1px solid #fcd34d;color:#78350f;font-size:13px;font-weight:600;';
+    note.style.cssText = 'margin:8px 12px;padding:10px 12px;border-radius:10px;background:#fef3c7;border:1px solid #fcd34d;color:#78350f;font-size:var(--t-s);font-weight:600;';
     view.insertBefore(note, view.firstChild);
   }
   note.innerHTML = currentLanguage === 'en'
@@ -5054,7 +5054,7 @@ function setMandiDataFreshness(isLive) {
     note = document.createElement('div');
     note.id = 'mandiFreshnessNote';
     note.setAttribute('role', 'status');
-    note.style.cssText = 'margin:8px 0;padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.4;background:#fef3c7;color:#78350f;border:1px solid #fcd34d;';
+    note.style.cssText = 'margin:8px 0;padding:8px 12px;border-radius:10px;font-size:var(--t-s);line-height:1.4;background:#fef3c7;color:#78350f;border:1px solid #fcd34d;';
     listEl.parentNode.insertBefore(note, listEl);
   }
   if (isLive) {
@@ -5453,7 +5453,7 @@ function renderGovernmentSchemes(data) {
         <div class="submitted-app-pill">
           <div>
             <strong>${sName}</strong>
-            <div style="font-size:0.66rem; color:#475569;">पावती: <code>${refNo}</code> • लाभ: ₹${Number(benefit).toLocaleString('en-IN')}</div>
+            <div style="font-size:var(--t-2xs); color:#475569;">पावती: <code>${refNo}</code> • लाभ: ₹${Number(benefit).toLocaleString('en-IN')}</div>
           </div>
           <span class="badge-status-valid">${app.status}</span>
         </div>
@@ -6642,7 +6642,7 @@ async function loadFarmerKhataLedger(mobileNumber = '9876543210') {
   if (ordersListEl) {
     const orders = khata.orders || [];
     if (orders.length === 0) {
-      ordersListEl.innerHTML = '<p style="color:#64748b; font-size:11px; text-align:center;">कोई पूर्व उधारी प्रविष्टि नहीं मिली।</p>';
+      ordersListEl.innerHTML = '<p style="color:#64748b; font-size:var(--t-xs); text-align:center;">कोई पूर्व उधारी प्रविष्टि नहीं मिली।</p>';
     } else {
       ordersListEl.innerHTML = orders.map(ord => `
         <div class="khata-entry-card">
@@ -6653,7 +6653,7 @@ async function loadFarmerKhataLedger(mobileNumber = '9876543210') {
           </div>
           <div class="khata-entry-amt">
             <strong>₹${Number(ord.net_payable_inr).toLocaleString('en-IN')}</strong>
-            <small style="color:#64748b; font-size:9.5px;">जमा: ₹${Number(ord.credit_settled_amount_inr || 0).toLocaleString('en-IN')}</small>
+            <small style="color:#64748b; font-size:var(--t-2xs);">जमा: ₹${Number(ord.credit_settled_amount_inr || 0).toLocaleString('en-IN')}</small>
           </div>
         </div>
       `).join('');
@@ -6744,8 +6744,8 @@ function loadRecentConsultationBookings() {
     <div class="consult-booking-card">
       <div>
         <strong>${b.type}</strong>
-        <div style="font-size:10.5px; color:#64748b;">संदर्भ: <code>${b.ref}</code> • ${b.crop}</div>
-        <div style="font-size:10.5px; color:#047857;"><i class="fa-solid fa-clock"></i> ${b.slot}</div>
+        <div style="font-size:var(--t-2xs); color:#64748b;">संदर्भ: <code>${b.ref}</code> • ${b.crop}</div>
+        <div style="font-size:var(--t-2xs); color:#047857;"><i class="fa-solid fa-clock"></i> ${b.slot}</div>
       </div>
       <span class="badge-status-valid">${b.status}</span>
     </div>
@@ -6823,7 +6823,7 @@ function renderRecentDiagnosesList() {
   if (topItems.length === 0) {
     container.innerHTML = `
       <div class="empty-history-box" style="padding:12px;">
-        <p style="font-size:11px; color:#64748b; margin:0;">कोई पूर्व जांच इतिहास नहीं मिला। नए पौधे की जांच करें।</p>
+        <p style="font-size:var(--t-xs); color:#64748b; margin:0;">कोई पूर्व जांच इतिहास नहीं मिला। नए पौधे की जांच करें।</p>
       </div>
     `;
     return;
@@ -6837,7 +6837,7 @@ function renderRecentDiagnosesList() {
       <div class="history-details">
         <h6>${item.cropName || item.cropSpecies}</h6>
         <p>${item.diseaseTitle} • <strong class="text-green">${item.confidence || ''}</strong></p>
-        <span style="font-size:9.5px; color:#94a3b8;"><i class="fa-regular fa-clock"></i> ${formatHistoryDate(item.date)}</span>
+        <span style="font-size:var(--t-2xs); color:#94a3b8;"><i class="fa-regular fa-clock"></i> ${formatHistoryDate(item.date)}</span>
       </div>
       <span class="badge-rx-step">पर्चा देखें</span>
     </div>

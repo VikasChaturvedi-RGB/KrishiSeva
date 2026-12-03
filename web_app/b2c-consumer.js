@@ -206,8 +206,8 @@ window.KrishiB2C = {
     const isEn = (window.currentLanguage || 'hi') === 'en';
     if (btnEl && btnEl.parentElement) {
       btnEl.parentElement.innerHTML = isHelpful
-        ? `<span style="color:#15803d; font-weight:700; font-size:12px;">🙏 ${isEn ? 'Thank you! Glad this helped your farm.' : 'धन्यवाद! आपकी प्रतिक्रिया से मार्गदर्शन और बेहतर होगा।'}</span>`
-        : `<span style="color:#b45309; font-weight:700; font-size:12px;">📞 ${isEn ? 'Need closer help? Call free scientist at 1800-180-1551.' : 'अधिक मदद हेतु निःशुल्क वैज्ञानिक से बात करें: 1800-180-1551'}</span>`;
+        ? `<span style="color:#15803d; font-weight:700; font-size:var(--t-xs);">🙏 ${isEn ? 'Thank you! Glad this helped your farm.' : 'धन्यवाद! आपकी प्रतिक्रिया से मार्गदर्शन और बेहतर होगा।'}</span>`
+        : `<span style="color:#b45309; font-weight:700; font-size:var(--t-xs);">📞 ${isEn ? 'Need closer help? Call free scientist at 1800-180-1551.' : 'अधिक मदद हेतु निःशुल्क वैज्ञानिक से बात करें: 1800-180-1551'}</span>`;
     }
   },
 
@@ -251,7 +251,7 @@ window.KrishiB2C = {
     if (!toast) {
       toast = document.createElement('div');
       toast.id = 'krishiB2cToast';
-      toast.style.cssText = 'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:90vw;background:#14532d;color:#fff;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:600;z-index:1200;box-shadow:0 8px 24px rgba(0,0,0,0.28);transition:opacity 0.25s ease;';
+      toast.style.cssText = 'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:90vw;background:#14532d;color:#fff;padding:10px 16px;border-radius:12px;font-size:var(--t-s);font-weight:600;z-index:1200;box-shadow:0 8px 24px rgba(0,0,0,0.28);transition:opacity 0.25s ease;';
       document.body.appendChild(toast);
     }
     toast.textContent = message;

@@ -44,13 +44,14 @@
   <meta property="og:description" content="20 भारतीय भाषाओं में बोलकर पत्ती जांच, घरेलू जीवामृत विधि, नकली खाद परख एवं मंडी-MSP मार्गदर्शन — कोई बिक्री या विज्ञापन नहीं।">
   <meta property="og:image" content="icons/icon-512.png">
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter, Noto Sans for Indian Scripts -->
+  <!-- Google Fonts: Noto Sans for every script (see typography.css) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cards.css">
+  <link rel="stylesheet" href="typography.css">
 </head>
 <body class="farmer-portal-body">
 
@@ -126,7 +127,7 @@
                 <h4><i class="fa-solid fa-seedling text-green"></i> <span data-translatable="true">नमस्ते किसान मित्र! 10 सेकंड में अपना खेत चुनें</span></h4>
                 <button class="btn-modal-close" onclick="window.KrishiB2C.dismissOnboarding()" title="बाद में / Skip"><i class="fa-solid fa-xmark"></i></button>
               </div>
-              <p style="font-size:11.5px; color:#475569; margin-top:4px;" data-translatable="true">
+              <p style="font-size:var(--t-xs); color:#475569; margin-top:4px;" data-translatable="true">
                 अपनी भाषा, राज्य और मुख्य फसलें चुनें ताकि रोज सटीक मौसम, पोषण व मंडी मार्गदर्शन मिले:
               </p>
             </div>
@@ -136,7 +137,7 @@
                 <i class="fa-solid fa-language text-green"></i> <span data-translatable="true">भाषा बदलें (20 भारतीय भाषाएं)</span> • <strong id="onboardCurrentLangHint">हिन्दी</strong>
               </button>
 
-              <label style="font-size:12px; font-weight:700; color:#14532d; display:block; margin-bottom:4px;" data-translatable="true">1. आपका राज्य / क्षेत्र:</label>
+              <label style="font-size:var(--t-xs); font-weight:700; color:#14532d; display:block; margin-bottom:4px;" data-translatable="true">1. आपका राज्य / क्षेत्र:</label>
               <select id="b2cOnboardState" class="form-select" style="margin-bottom:10px;">
                 <option value="Madhya Pradesh">मध्य प्रदेश (Madhya Pradesh)</option>
                 <option value="Punjab & Haryana">पंजाब एवं हरियाणा (Punjab & Haryana)</option>
@@ -148,7 +149,7 @@
                 <option value="Kerala & Himachal">केरल एवं हिमाचल प्रदेश</option>
               </select>
 
-              <label style="font-size:12px; font-weight:700; color:#14532d; display:block; margin-bottom:6px;" data-translatable="true">2. आपकी मुख्य फसलें चुनें (1 या अधिक):</label>
+              <label style="font-size:var(--t-xs); font-weight:700; color:#14532d; display:block; margin-bottom:6px;" data-translatable="true">2. आपकी मुख्य फसलें चुनें (1 या अधिक):</label>
               <div id="b2cCropMultiGrid" class="b2c-crop-grid"></div>
 
               <button type="button" class="btn btn-primary btn-block" style="margin-top:12px;" onclick="window.KrishiB2C.completeQuickOnboarding()">
@@ -431,11 +432,11 @@
                   </summary>
                   <div class="opt-details-body">
                     <div class="form-group">
-                      <label style="font-size:11.5px; font-weight:700; color:#1e293b;">आपका नाम (Full Name):</label>
+                      <label style="font-size:var(--t-xs); font-weight:700; color:#1e293b;">आपका नाम (Full Name):</label>
                       <input type="text" id="loginNameInput" class="form-control" maxlength="80" placeholder="उदा. रामेश्वर प्रसाद">
                     </div>
                     <div class="form-group" style="margin-top:8px;">
-                      <label for="loginCropSelect" style="font-size:11.5px; font-weight:700; color:#1e293b;">मुख्य फसल (खाली छोड़ें तो क्षेत्र की प्रमुख फसल चुनी जाएगी):</label>
+                      <label for="loginCropSelect" style="font-size:var(--t-xs); font-weight:700; color:#1e293b;">मुख्य फसल (खाली छोड़ें तो क्षेत्र की प्रमुख फसल चुनी जाएगी):</label>
                       <select id="loginCropSelect" class="form-select">
                         <option value="">-- क्षेत्र के अनुसार --</option>
                         <option value="WHEAT">गेहूँ (Wheat)</option>
@@ -486,8 +487,8 @@
               <!-- Verified Mobile Session Strip + 1-Tap Logout -->
               <div class="logged-in-account-strip">
                 <div>
-                  <small style="display:block; font-size:10.5px; color:#475569; font-weight:600;">पंजीकृत मोबाइल</small>
-                  <strong id="loggedInMobileDisplay" style="font-size:13.5px; color:#14532d;">+91-XXXXXX0000</strong>
+                  <small style="display:block; font-size:var(--t-2xs); color:#475569; font-weight:600;">पंजीकृत मोबाइल</small>
+                  <strong id="loggedInMobileDisplay" style="font-size:var(--t-s); color:#14532d;">+91-XXXXXX0000</strong>
                 </div>
                 <button type="button" id="customerLogoutBtn" class="btn-account-logout" onclick="window.KrishiGoogleCloud.logoutCustomer()">
                   <i class="fa-solid fa-right-from-bracket"></i> <span>लॉगआउट</span>
@@ -499,12 +500,12 @@
               </p>
 
               <div class="form-group mb-2" style="text-align:left;">
-                <label style="font-size:12px; font-weight:700; color:#1e293b;">किसान का नाम (वैकल्पिक):</label>
+                <label style="font-size:var(--t-xs); font-weight:700; color:#1e293b;">किसान का नाम (वैकल्पिक):</label>
                 <input type="text" id="nameInput" class="form-control" value="रामेश्वर पाटीदार" placeholder="किसान मित्र">
               </div>
 
               <div class="form-group mb-2" style="text-align:left;">
-                <label style="font-size:12px; font-weight:700; color:#1e293b;"><i class="fa-solid fa-location-dot text-green"></i> खेत का स्थान:</label>
+                <label style="font-size:var(--t-xs); font-weight:700; color:#1e293b;"><i class="fa-solid fa-location-dot text-green"></i> खेत का स्थान:</label>
                 <div id="profileLocationCurrent" class="location-result-box">—</div>
                 <button type="button" class="btn btn-secondary btn-block location-gps-btn" onclick="window.KrishiGoogleCloud.detectProfileLocationByGps()">
                   <i class="fa-solid fa-location-crosshairs"></i> <span>लोकेशन बदलें (GPS)</span>
@@ -519,7 +520,7 @@
 
               <div class="form-row-2" style="text-align:left; margin-bottom:10px;">
                 <div class="form-group">
-                  <label style="font-size:12px; font-weight:700; color:#1e293b;">मुख्य फसल:</label>
+                  <label style="font-size:var(--t-xs); font-weight:700; color:#1e293b;">मुख्य फसल:</label>
                   <select id="profileCropSelect" class="form-select">
                     <option value="SOYBEAN">सोयाबीन (Soybean)</option>
                     <option value="PADDY">धान (Paddy)</option>
@@ -534,13 +535,13 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label style="font-size:12px; font-weight:700; color:#1e293b;">रकबा (एकड़ समतुल्य):</label>
+                  <label style="font-size:var(--t-xs); font-weight:700; color:#1e293b;">रकबा (एकड़ समतुल्य):</label>
                   <input type="number" id="profileAreaInput" class="form-control" value="3.5" min="0.2" max="100" step="0.5">
                 </div>
               </div>
 
               <div class="form-group mb-2" style="text-align:left;">
-                <label style="font-size:12px; font-weight:700; color:#1e293b;">पसंदीदा जमीन माप इकाई (Land Unit):</label>
+                <label style="font-size:var(--t-xs); font-weight:700; color:#1e293b;">पसंदीदा जमीन माप इकाई (Land Unit):</label>
                 <select id="profileUnitSelect" class="form-select">
                   <option value="ACRE">एकड़ / किल्ला (Acre)</option>
                   <option value="BIGHA">बीघा / गुंठा (Bigha)</option>
@@ -580,19 +581,19 @@
                   <i class="fa-solid fa-user-shield text-green"></i>
                   <span data-translatable="true">मेरा डेटा, मेरा अधिकार (DPDP गोपनीयता सुरक्षा)</span>
                 </div>
-                <p style="font-size:11px; color:#475569; margin-bottom:8px;" data-translatable="true">
+                <p style="font-size:var(--t-xs); color:#475569; margin-bottom:8px;" data-translatable="true">
                   आपका डेटा किसी खाद-दवा कंपनी को कभी नहीं बेचा जाता। आप कभी भी अपना डेटा डाउनलोड या डिलीट कर सकते हैं:
                 </p>
                 <div style="display:flex; gap:8px;">
-                  <button type="button" class="btn btn-outline btn-sm" style="flex:1; font-size:11px;" onclick="window.KrishiB2C.exportMyFarmData()">
+                  <button type="button" class="btn btn-outline btn-sm" style="flex:1; font-size:var(--t-xs);" onclick="window.KrishiB2C.exportMyFarmData()">
                     <i class="fa-solid fa-download"></i> <span data-translatable="true">डेटा डाउनलोड</span>
                   </button>
-                  <button type="button" class="btn btn-outline btn-sm" style="flex:1; font-size:11px; color:#dc2626; border-color:#fca5a5;" onclick="window.KrishiB2C.deleteAllMyLocalData()">
+                  <button type="button" class="btn btn-outline btn-sm" style="flex:1; font-size:var(--t-xs); color:#dc2626; border-color:#fca5a5;" onclick="window.KrishiB2C.deleteAllMyLocalData()">
                     <i class="fa-solid fa-trash-can"></i> <span data-translatable="true">डेटा हटाएं</span>
                   </button>
                 </div>
                 <div style="margin-top:10px; text-align:center;">
-                  <a href="privacy.html" style="font-size:11.5px; font-weight:700; color:#15803d; text-decoration:underline;">
+                  <a href="privacy.html" style="font-size:var(--t-xs); font-weight:700; color:#15803d; text-decoration:underline;">
                     <i class="fa-solid fa-file-shield"></i> <span data-translatable="true">गोपनीयता नीति एवं डेटा सुरक्षा (Privacy Policy)</span>
                   </a>
                 </div>
@@ -1094,7 +1095,7 @@
                   </button>
                 </div>
                 <div class="b2c-feedback-row" style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,0.12); padding:6px 10px; border-radius:10px;">
-                  <small style="font-size:11px;" data-translatable="true">क्या यह सलाह उपयोगी रही?</small>
+                  <small style="font-size:var(--t-xs);" data-translatable="true">क्या यह सलाह उपयोगी रही?</small>
                   <div style="display:flex; gap:6px;">
                     <button type="button" class="acc-pill-btn" onclick="window.KrishiB2C.recordHelpfulFeedback('rx', true, this)">👍 <span data-translatable="true">हाँ</span></button>
                     <button type="button" class="acc-pill-btn" onclick="window.KrishiB2C.recordHelpfulFeedback('rx', false, this)">👎 <span data-translatable="true">और मदद</span></button>
@@ -1266,10 +1267,10 @@
               <!-- Zero-Selling Public Good Banner -->
               <div class="eco-section-card" style="background:linear-gradient(135deg,#14532d,#166534); color:#fff; border:none;">
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <i class="fa-solid fa-hand-holding-seedling" style="font-size:24px; color:#86efac;"></i>
+                  <i class="fa-solid fa-hand-holding-seedling" style="font-size:var(--t-2xl); color:#86efac;"></i>
                   <div>
-                    <strong style="font-size:13.5px;" data-translatable="true">हम कोई खाद, बीज या दवाई नहीं बेचते!</strong>
-                    <p style="font-size:11.5px; color:#dcfce7; margin-top:2px;" data-translatable="true">यह केंद्र किसानों को अनावश्यक रसायन खर्च, नकली खाद-बीज और मुनाफाखोरी से बचाने के लिए 100% निःशुल्क वैज्ञानिक व देसी तरीके सिखाता है।</p>
+                    <strong style="font-size:var(--t-s);" data-translatable="true">हम कोई खाद, बीज या दवाई नहीं बेचते!</strong>
+                    <p style="font-size:var(--t-xs); color:#dcfce7; margin-top:2px;" data-translatable="true">यह केंद्र किसानों को अनावश्यक रसायन खर्च, नकली खाद-बीज और मुनाफाखोरी से बचाने के लिए 100% निःशुल्क वैज्ञानिक व देसी तरीके सिखाता है।</p>
                   </div>
                 </div>
               </div>
@@ -1419,9 +1420,9 @@
               </div>
 
               <!-- Active Farmer State e-NAM Indicator -->
-              <div id="mandiActiveStateBanner" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:7px 10px; margin-bottom:8px; font-size:11.5px; color:#14532d;">
+              <div id="mandiActiveStateBanner" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:7px 10px; margin-bottom:8px; font-size:var(--t-xs); color:#14532d;">
                 <span><i class="fa-solid fa-location-dot text-green"></i> क्षेत्र: <strong id="mandiStateNameText">आपका चुना हुआ राज्य</strong> (e-NAM मंडियां)</span>
-                <button type="button" class="btn-link text-green" style="font-size:11px; font-weight:700;" onclick="switchView('viewAuth')">राज्य बदलें</button>
+                <button type="button" class="btn-link text-green" style="font-size:var(--t-xs); font-weight:700;" onclick="switchView('viewAuth')">राज्य बदलें</button>
               </div>
 
               <!-- Crop Filter Bar for Mandi -->

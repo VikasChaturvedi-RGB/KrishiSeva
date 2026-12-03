@@ -319,7 +319,7 @@ window.renderSelfReliantGuidanceHub = function() {
               <i class="fa-solid fa-volume-high"></i> <span>${gp('listenBtn', 'सुनें')}</span>
             </button>
           </div>
-          <p style="font-size:12px; color:#b91c1c; background:#fef2f2; padding:8px 10px; border-radius:8px; margin:8px 0;" data-translatable="true">⚠️ ${risk}</p>
+          <p style="font-size:var(--t-xs); color:#b91c1c; background:#fef2f2; padding:8px 10px; border-radius:8px; margin:8px 0;" data-translatable="true">⚠️ ${risk}</p>
           <div class="prod-solution-note" style="white-space:pre-line;" data-translatable="true">${steps}</div>
         </div>
       `;
@@ -362,8 +362,8 @@ window.renderSelfReliantGuidanceHub = function() {
         <div class="agri-product-card guidance-pure-card">
           <span class="prod-badge bio"><i class="fa-solid fa-landmark"></i> 100% ${isEn ? 'Free Govt Service' : 'निःशुल्क सरकारी सेवा'}</span>
           <h5 style="margin-top:6px;" data-translatable="true">${name}</h5>
-          <p style="font-size:12px; color:#047857; font-weight:600; margin:4px 0;" data-translatable="true"><i class="fa-regular fa-clock"></i> ${hrs}</p>
-          <p style="font-size:12px; color:#334155; margin-bottom:10px;" data-translatable="true">${h.descHi}</p>
+          <p style="font-size:var(--t-xs); color:#047857; font-weight:600; margin:4px 0;" data-translatable="true"><i class="fa-regular fa-clock"></i> ${hrs}</p>
+          <p style="font-size:var(--t-xs); color:#334155; margin-bottom:10px;" data-translatable="true">${h.descHi}</p>
           <a href="tel:${h.phone}" class="btn btn-primary btn-block" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px;">
             <i class="fa-solid fa-phone-volume"></i> <span>${isEn ? 'Call Free:' : 'निःशुल्क कॉल करें:'} ${h.displayPhone}</span>
           </a>

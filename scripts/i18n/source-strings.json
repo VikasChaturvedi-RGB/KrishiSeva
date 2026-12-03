@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-03T07:42:00.356Z",
- "count": 3601,
+ "generatedAt": "2026-12-03T09:42:48.979Z",
+ "count": 3612,
  "strings": [
   {
    "key": "1dut0xa",
@@ -43,8 +43,8 @@
    ]
   },
   {
-   "key": "1ke3jxh",
-   "text": "\"Settings &rarr; Allow from this source\" (इस स्रोत से अनुमति दें)",
+   "key": "16ptpwz",
+   "text": "\"Settings → Allow from this source\" (इस स्रोत से अनुमति दें)",
    "placeholders": 0,
    "files": [
     "download.html"
@@ -1310,7 +1310,8 @@
    "text": "📅 बुवाई",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "personalise.js"
    ]
   },
   {
@@ -3878,8 +3879,8 @@
    ]
   },
   {
-   "key": "11vjc45",
-   "text": "GitHub Release CDN से डाउनलोड करें &rarr;",
+   "key": "1slxdfp",
+   "text": "GitHub Release CDN से डाउनलोड करें →",
    "placeholders": 0,
    "files": [
     "download.html"
@@ -4713,6 +4714,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "11ns1it",
+   "text": "अकेली फसल",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
    ]
   },
   {
@@ -7910,6 +7919,14 @@
    ]
   },
   {
+   "key": "vlirep",
+   "text": "कतार में बुवाई",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "fstbe5",
    "text": "कतारों के बीच कोल्पा/डोरा (हल्की गुड़ाई) चलाएं — इससे मिट्टी की दरारें बंद होती हैं और नीचे की नमी भाप बनकर नहीं उड़ती (Dust Mulching)।",
    "placeholders": 0,
@@ -8336,6 +8353,14 @@
    ]
   },
   {
+   "key": "28b3gz",
+   "text": "काबुली",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "1qll5f2",
    "text": "काबुली चना — भाव देसी से ~40% अधिक, पर सिंचाई चाहिए।",
    "placeholders": 0,
@@ -8644,14 +8669,6 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
-   ]
-  },
-  {
-   "key": "dvtsdb",
-   "text": "किस्म व बीज अभी चुनें — बुवाई:",
-   "placeholders": 0,
-   "files": [
-    "personalise.js"
    ]
   },
   {
@@ -14086,6 +14103,14 @@
    ]
   },
   {
+   "key": "184mjr1",
+   "text": "टिशू कल्चर पौधे",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "1a9iw4w",
    "text": "टेबुकोनाजोल 25.9 EC 1 ml/लीटर या क्लोरोथैलोनिल 75 WP 2 g/लीटर, 35 व 50 दिन पर।",
    "placeholders": 0,
@@ -14818,6 +14843,14 @@
    ]
   },
   {
+   "key": "gaejqd",
+   "text": "तीन आँख के टुकड़े",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "1k9fs9f",
    "text": "तीव्र अम्लता; फॉस्फोरस स्थिरीकरण; कैल्शियम, मैग्नीशियम, बोरोन व मॉलिब्डेनम की कमी।",
    "placeholders": 0,
@@ -15261,6 +15294,14 @@
    ]
   },
   {
+   "key": "1svilgb",
+   "text": "दाना बीज",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "nnqn37",
    "text": "दाने व फल का भराव, तना मज़बूत, सूखा-पाला-रोग सहनशीलता, फल-सब्ज़ी की गुणवत्ता व भंडारण।",
    "placeholders": 0,
@@ -15511,6 +15552,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1vfn3iq",
+   "text": "देसी",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
    ]
   },
   {
@@ -16554,6 +16603,14 @@
    ]
   },
   {
+   "key": "9xxauo",
+   "text": "नर्सरी",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "11zz3gi",
    "text": "नर्सरी तैयार करते समय या रोपाई पर।",
    "placeholders": 0,
@@ -16658,7 +16715,8 @@
    "text": "नाइट्रोजन",
    "placeholders": 0,
    "files": [
-    "fertilizer-guide.js"
+    "fertilizer-guide.js",
+    "personalise.js"
    ]
   },
   {
@@ -17143,7 +17201,8 @@
    "text": "पछेती",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "personalise.js"
    ]
   },
   {
@@ -18744,7 +18803,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "fertilizer-guide.js"
+    "fertilizer-guide.js",
+    "personalise.js"
    ]
   },
   {
@@ -19894,7 +19954,8 @@
    "text": "फॉस्फोरस",
    "placeholders": 0,
    "files": [
-    "fertilizer-guide.js"
+    "fertilizer-guide.js",
+    "personalise.js"
    ]
   },
   {
@@ -20976,6 +21037,14 @@
    ]
   },
   {
+   "key": "1nsvd7k",
+   "text": "बीज कंद",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "1x4e19h",
    "text": "बीज कंद बोरिक एसिड 3% घोल में 20 मिनट डुबोएँ।",
    "placeholders": 0,
@@ -21334,14 +21403,6 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
-   ]
-  },
-  {
-   "key": "9n88r3",
-   "text": "बुवाई:",
-   "placeholders": 0,
-   "files": [
-    "personalise.js"
    ]
   },
   {
@@ -22938,6 +22999,14 @@
    ]
   },
   {
+   "key": "1moepdx",
+   "text": "मिश्रित फसल",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "16jhrne",
    "text": "मुक्त-जीवी नाइट्रोजन स्थिर करने वाले जीवाणु।",
    "placeholders": 0,
@@ -23610,8 +23679,8 @@
    ]
   },
   {
-   "key": "4yzmpb",
-   "text": "मेरे लिए सभी खबरें &rarr;",
+   "key": "bnksr",
+   "text": "मेरे लिए सभी खबरें →",
    "placeholders": 0,
    "files": [
     "personalise.js"
@@ -23843,6 +23912,14 @@
    ]
   },
   {
+   "key": "xinqon",
+   "text": "मोटा बीज",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "uovrwb",
    "text": "मोटा स्थान / राज्य (Coarse Location / State — Optional):",
    "placeholders": 0,
@@ -23960,8 +24037,7 @@
    "text": "मौसम",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "personalise.js"
+    "app.js"
    ]
   },
   {
@@ -23981,18 +24057,11 @@
    ]
   },
   {
-   "key": "1ehz14f",
-   "text": "मौसम देखकर ही स्प्रे करें &rarr;",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "jfrdqj",
    "text": "मौसम देखकर ही स्प्रे करें →",
    "placeholders": 0,
    "files": [
+    "index.html",
     "weather-live.js"
    ]
   },
@@ -25188,6 +25257,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "14tqi9w",
+   "text": "रोपाई",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
    ]
   },
   {
@@ -26964,8 +27041,8 @@
    ]
   },
   {
-   "key": "sl6wop",
-   "text": "सभी योजनाएं &rarr;",
+   "key": "1vy1bcp",
+   "text": "सभी योजनाएं →",
    "placeholders": 0,
    "files": [
     "personalise.js"
@@ -26977,6 +27054,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "vqig3m",
+   "text": "समय पर बुवाई",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
    ]
   },
   {
@@ -27607,7 +27692,8 @@
    "text": "सिंचाई",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "personalise.js"
    ]
   },
   {
@@ -27764,6 +27850,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ovpatq",
+   "text": "सीधी बुवाई",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
    ]
   },
   {
@@ -27969,8 +28063,8 @@
    ]
   },
   {
-   "key": "2ehzve",
-   "text": "सूक्ष्म कमी (&lt;0.60)",
+   "key": "14jo4gn",
+   "text": "सूक्ष्म कमी (<0.60)",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -28797,8 +28891,8 @@
    ]
   },
   {
-   "key": "6grkhp",
-   "text": "हवा की गति (9.5 km/h &lt; 12 km/h) और वर्षा संभावना कम है। पत्तियों के रंध्र खुले हैं, पर्णीय पोषण (ZnSO4) 95% अवशोषित होगा।",
+   "key": "1m1zf72",
+   "text": "हवा की गति (9.5 km/h < 12 km/h) और वर्षा संभावना कम है। पत्तियों के रंध्र खुले हैं, पर्णीय पोषण (ZnSO4) 95% अवशोषित होगा।",
    "placeholders": 0,
    "files": [
     "index.html"

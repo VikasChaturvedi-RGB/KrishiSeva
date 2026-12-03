@@ -1,0 +1,49 @@
+/* ============================================================================
+   MRIDAK — TYPOGRAPHY (loaded last)
+   One font family per script (all Noto Sans, so every language matches), one
+   size scale for the whole app, tuned per script because scripts differ in
+   width and height. Sizes are in rem so the अ+ button scales everything.
+   Use only: --t-2xs --t-xs --t-s --t-m --t-l --t-xl --t-2xl. Weights 400/600/700.
+   ============================================================================ */
+:root {
+  --f-script: 'Noto Sans Devanagari';
+  --k: 1;                /* size factor for this script */
+  --lh: 1.5;             /* line height for this script */
+}
+/* Devanagari: Hindi, Marathi, Bhojpuri, Maithili, Chhattisgarhi, Rajasthani, Haryanvi, Konkani, Nepali, Dogri */
+:root:lang(hi), :root:lang(mr), :root:lang(bho), :root:lang(mai), :root:lang(hne), :root:lang(raj), :root:lang(bgc),
+:root:lang(kok), :root:lang(ne), :root:lang(doi) { --f-script: 'Noto Sans Devanagari'; --k: 1; --lh: 1.55; }
+:root:lang(en) { --f-script: 'Noto Sans'; --k: .97; --lh: 1.48; }
+:root:lang(bn), :root:lang(as) { --f-script: 'Noto Sans Bengali'; --k: 1; --lh: 1.55; }
+:root:lang(pa) { --f-script: 'Noto Sans Gurmukhi'; --k: 1; --lh: 1.52; }
+:root:lang(gu) { --f-script: 'Noto Sans Gujarati'; --k: 1; --lh: 1.52; }
+:root:lang(or) { --f-script: 'Noto Sans Oriya'; --k: .98; --lh: 1.6; }
+:root:lang(te) { --f-script: 'Noto Sans Telugu'; --k: .98; --lh: 1.65; }
+:root:lang(kn) { --f-script: 'Noto Sans Kannada'; --k: .96; --lh: 1.6; }
+:root:lang(ta) { --f-script: 'Noto Sans Tamil'; --k: .93; --lh: 1.55; }
+:root:lang(ml) { --f-script: 'Noto Sans Malayalam'; --k: .93; --lh: 1.6; }
+
+:root {
+  --ds-font: 'Noto Sans', var(--f-script), 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati',
+             'Noto Sans Oriya', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', system-ui, sans-serif;
+  --font-main: var(--ds-font);
+  --font-mono: var(--ds-font);
+  --t-2xs: calc(.72rem * var(--k));    /* 11.5px — tiny tags only */
+  --t-xs: calc(.78rem * var(--k));     /* 12.5px — captions, tags */
+  --t-s: calc(.86rem * var(--k));      /* 13.8px — secondary text */
+  --t-m: calc(.94rem * var(--k));      /* 15px — body */
+  --t-l: calc(1.06rem * var(--k));     /* 17px — card titles */
+  --t-xl: calc(1.25rem * var(--k));    /* 20px — screen titles */
+  --t-2xl: calc(1.5rem * var(--k));    /* 24px — big numbers */
+  --fs-title: var(--t-xl); --fs-h: var(--t-l); --fs-body: var(--t-m); --fs-cap: var(--t-s); --fs-sm: var(--t-s);
+}
+body, .phone-viewport { font-family: var(--ds-font); line-height: var(--lh); }
+button, input, select, textarea, optgroup { font-family: inherit; }
+:where(button, input, select, textarea) { font-size: var(--t-m); }
+.phone-viewport :where(button, .btn) { line-height: 1.35; }
+/* Letter-spacing and capitals break joined Indian scripts */
+:root:not(:lang(en)) .phone-viewport :not(input):not(i) { letter-spacing: normal !important; }
+/* Long Tamil / Malayalam words wrap inside the 3-column tiles and buttons */
+.quick-tile, .fy-actions button, .phone-viewport .btn { overflow-wrap: anywhere; min-width: 0; }
+.quick-tile > *, .fy-actions button > span { min-width: 0; max-width: 100%; }
+:root:lang(ml) .quick-tile .tile-title, :root:lang(ta) .quick-tile .tile-title { font-size: var(--t-s); }

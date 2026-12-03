@@ -264,7 +264,7 @@
     listEl.innerHTML = '' +
       '<div class="eco-section-card mandi-unavailable" role="status">' +
       '  <p style="font-weight:700;margin:0 0 6px;"><i class="fa-solid fa-circle-info"></i> ' + head + '</p>' +
-      '  <p style="margin:0 0 10px;font-size:13px;">' + (isEn()
+      '  <p style="margin:0 0 10px;font-size:var(--t-s);">' + (isEn()
           ? 'We do not show guessed prices. Check the official rate before selling:'
           : 'हम अनुमानित भाव नहीं दिखाते। बेचने से पहले सरकारी भाव यहाँ देखें:') + '</p>' +
       '  <div style="display:flex;flex-wrap:wrap;gap:8px;">' +

@@ -80,9 +80,18 @@
     if (hit) return hit;
     hit = exact[hashKey(n + ':')];                 // "नमी" written as "नमी:" in the source
     if (hit) return hit.replace(/\s*[:：]\s*$/, '');
+    var lead = /^[^\p{L}\p{N}₹(]+/u.exec(n);       // "📅 1–25 नवम्बर": emoji + known text
+    if (lead) { hit = exact[hashKey(n.slice(lead[0].length))]; if (hit) return lead[0] + hit; }
+    var br = /^(.+?) \(([^()]+)\)$/.exec(n);        // "गेहूँ (रबी)": both parts known
+    if (br) {
+      var p1 = exact[hashKey(br[1])], p2 = DEVA.test(br[2]) ? exact[hashKey(br[2])] : br[2];
+      if (p1 && p2) return p1 + ' (' + p2 + ')';
+    }
     return null;
   }
   function translateSegments(n) {
+    var whole = lookupPiece(n);
+    if (whole) return whole;
     var parts = n.split(SEP);
     if (parts.length < 2) return null;
     var changed = false;
@@ -212,11 +221,15 @@
     return p.then(function (pk) { packs[lang] = pk; return pk; });
   }
 
+  // Cards that build themselves from translated text re-render on this event
+  function changed() { try { document.dispatchEvent(new Event('krishi:i18n')); } catch (e) {} }
+
   var applySeq = 0;
   function apply(lang) {
     var seq = ++applySeq;
     if (!lang || lang === 'hi') {
       activeLang = 'hi'; stopObserver(); restoreHindi(); exact = null; templates = [];
+      changed();
       document.documentElement.removeAttribute('data-i18n-pack');
       return Promise.resolve(false);
     }
@@ -228,6 +241,7 @@
       applying = true; walk(document.body); applying = false;
       startObserver();
       document.documentElement.setAttribute('data-i18n-pack', lang + ':' + (pack.count || 0));
+      changed();
       return true;
     }).catch(function () {
       // No pack for this language yet — leave Hindi text as it is

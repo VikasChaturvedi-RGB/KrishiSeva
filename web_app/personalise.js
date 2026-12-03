@@ -121,25 +121,75 @@
     return { id: 'OFF', season: seasons[0], crop: crop };
   }
 
+  // Translated text now (the card is built from it and re-rendered on 'krishi:i18n')
+  function T(s) { return window.KrishiI18n && window.KrishiI18n.t ? window.KrishiI18n.t(String(s)) : String(s); }
+  // Label without its emoji, bracket or colon: "🧪 खाद (N:P:K kg/एकड़):" → "खाद (N:P:K kg/एकड़)"
+  function label(s) { return T(s).replace(/^[^\p{L}\p{N}]+/u, '').replace(/\s*[:：(]\s*$/, ''); }
+
+  // Seed-rate notes are English in the dataset
+  var SEED_WORDS = [
+    [/timely sown/gi, 'समय पर बुवाई'], [/late sown/gi, 'पछेती'], [/nursery transplant/gi, 'रोपाई'], [/nursery\/tray|nursery/gi, 'नर्सरी'],
+    [/line sowing/gi, 'कतार में बुवाई'], [/transplant/gi, 'रोपाई'], [/\bDSR\b/g, 'सीधी बुवाई'], [/\bdesi\b/gi, 'देसी'], [/\bkabuli\b/gi, 'काबुली'],
+    [/\bsole\b/gi, 'अकेली फसल'], [/intercrop/gi, 'मिश्रित फसल'], [/bold seed/gi, 'मोटा बीज'], [/kharif/gi, 'खरीफ'],
+    [/kernels( \(bunch type\))?/gi, 'दाना बीज'], [/three-bud setts/gi, 'तीन आँख के टुकड़े'], [/seed tubers/gi, 'बीज कंद'],
+    [/tissue-culture plants/gi, 'टिशू कल्चर पौधे'], [/bottle gourd/gi, 'लौकी'], [/melon/gi, 'खरबूजा'], [/okra/gi, 'भिंडी'], [/, ?1\.5 inch deep on ridges/gi, '']
+  ];
+  function seedText(s) {
+    var out = String(s || '');
+    SEED_WORDS.forEach(function (w) { out = out.replace(w[0], function () { return w[1] ? T(w[1]) : ''; }); });
+    return out;
+  }
+  // "40–44 kg (note), 50 kg (note)" → value + note pairs
+  function seedHtml(s) {
+    return seedText(s).split(/,\s+(?=\d)|\s*•\s*/).map(function (p) {
+      var m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(p);
+      return '<span class="fy-val"><b>' + esc(m ? m[1] : p) + '</b>' + (m ? '<em>' + esc(m[2]) + '</em>' : '') + '</span>';
+    }).join('');
+  }
+  // "समय से: 1–25 नवम्बर • देर से: 10 दिसम्बर तक (…)" → one line per window, the bracket as a note
+  function windowHtml(hi) {
+    return T(hi).split(/\s*•\s*/).map(function (p) {
+      var note = '', m = /^(.*?)\s*\(([^()]{12,})\)\s*$/.exec(p);
+      if (m) { p = m[1]; note = m[2]; }
+      var kv = /^([^:：]{1,40})[:：]\s*(.+)$/.exec(p);
+      return '<span class="fy-val">' + (kv ? '<em>' + esc(kv[1]) + '</em><b>' + esc(kv[2]) + '</b>' : '<b>' + esc(p) + '</b>') + '</span>' +
+        (note ? '<span class="fy-note">' + esc(note) + '</span>' : '');
+    }).join('');
+  }
+  function npkHtml(raw) {
+    var t = T(raw), m = /^([\d–\-.]+)\s*:\s*([\d–\-.]+)\s*:\s*([\d–\-.]+)\s*(?:\((.*)\))?$/.exec(t);
+    if (!m) return '<span class="fy-val"><b>' + esc(t) + '</b></span>';
+    var box = function (k, v, name) { return '<span class="fy-npk-i ' + k.toLowerCase() + '"><i>' + k + '</i><b>' + esc(v) + '</b><em>' + esc(T(name)) + '</em></span>'; };
+    return '<span class="fy-npk">' + box('N', m[1], 'नाइट्रोजन') + box('P', m[2], 'फॉस्फोरस') + box('K', m[3], 'पोटाश') + '</span>' + (m[4] ? '<span class="fy-note plain">' + esc(m[4]) + '</span>' : '');
+  }
+  function factRow(icon, tone, title, body) {
+    return '<div class="fy-fact"><span class="fy-ic ' + tone + '"><i class="fa-solid ' + icon + '"></i></span><div class="fy-fact-b"><span class="fy-lbl">' + esc(title) + '</span>' + body + '</div></div>';
+  }
+  var STAGE = {
+    SOW: ['sow', '🟢 बुवाई का समय ('], GROW: ['grow', '🌱 फसल खेत में ('], PLAN: ['plan', '📋 तैयारी का समय ('], OFF: ['off', '⏳ अगला मौसम:']
+  };
+  function stageBadge(st) {
+    var s = STAGE[st.id];
+    return '<span class="fy-stage ' + s[0] + '"><i></i>' + esc(label(s[1])) + (st.season ? ' · ' + esc(T(SEASON_HI[st.season] || st.season)) : '') + '</span>';
+  }
+  function text(s) { return '<span class="fy-txt">' + esc(T(s)) + '</span>'; }
+
   function stageHtml(code, st) {
-    var c = st.crop, ag = c.agronomy || {}, dis = (ag.keyDiseases || [])[0];
-    var lines = [];
-    if (st.id === 'SOW') {
-      lines.push('<span class="fy-stage sow">🟢 बुवाई का समय (' + esc(SEASON_HI[st.season] || st.season) + ')</span>');
-      lines.push('<p>📅 ' + esc(c.sowingWindowHi) + '</p><p>🌾 बीज दर: ' + esc(c.seedRatePerAcre) + '</p>');
-      if (ag.npkKgPerAcre) lines.push('<p>🧪 खाद (N:P:K kg/एकड़): ' + esc(ag.npkKgPerAcre) + '</p>');
-    } else if (st.id === 'GROW') {
-      lines.push('<span class="fy-stage grow">🌱 फसल खेत में (' + esc(SEASON_HI[st.season] || st.season) + ')</span>');
-      if (ag.waterHi) lines.push('<p>💧 ' + esc(firstSentence(ag.waterHi)) + '</p>');
-      if (dis) lines.push('<p>⚠️ नज़र रखें: <strong>' + esc(dis.nameHi) + '</strong></p>');
-    } else if (st.id === 'PLAN') {
-      lines.push('<span class="fy-stage plan">📋 तैयारी का समय (' + esc(SEASON_HI[st.season] || st.season) + ')</span>');
-      lines.push('<p>किस्म व बीज अभी चुनें — बुवाई: ' + esc(c.sowingWindowHi) + '</p>');
-    } else {
-      lines.push('<span class="fy-stage off">⏳ अगला मौसम: ' + esc(SEASON_HI[st.season] || st.season || '') + '</span>');
-      lines.push('<p>बुवाई: ' + esc(c.sowingWindowHi) + '</p>');
+    var c = st.crop, ag = c.agronomy || {}, dis = (ag.keyDiseases || [])[0], out = [];
+    if (st.id === 'GROW') {
+      // water text is translated as a whole, then shortened to its first sentence
+      if (ag.waterHi) out.push(factRow('fa-droplet', 'blue', T('सिंचाई'), '<span class="fy-txt">' + esc(firstSentence(T(ag.waterHi))) + '</span>'));
+      if (dis) out.push(factRow('fa-triangle-exclamation', 'red', label('⚠️ नज़र रखें:'), '<span class="fy-val"><b>' + esc(T(dis.nameHi)) + '</b></span>'));
+      return out.join('');
     }
-    return lines.join('');
+    out.push(factRow('fa-calendar-days', 'amber', label('📅 बुवाई'), windowHtml(c.sowingWindowHi)));
+    if (st.id === 'SOW') {
+      out.push(factRow('fa-seedling', 'green', label('🌾 बीज दर:'), seedHtml(c.seedRatePerAcre)));
+      if (ag.npkKgPerAcre) out.push(factRow('fa-flask', 'plum', label('🧪 खाद (N:P:K kg/एकड़):'), npkHtml(ag.npkKgPerAcre)));
+    } else if (st.id === 'PLAN') {
+      out.push(factRow('fa-seedling', 'green', label('🌾 बीज दर:'), seedHtml(c.seedRatePerAcre)));
+    }
+    return out.join('');
   }
 
   // Schemes that fit the farmer's land size (central schemes; state schemes on the Schemes screen)
@@ -185,17 +235,17 @@
 
     var cropsHtml = p.crops.slice(0, 3).map(function (code) {
       var st = cropStage(code, p.month);
-      return '<div class="fy-crop">' +
-        '<div class="fy-crop-head"><span class="fy-crop-name">' + cropIcon(code) + ' ' + esc(cropName(code)) + '</span></div>' +
-        (st ? stageHtml(code, st) : '<p>इस फसल की विस्तृत सलाह जल्द जुड़ेगी — KVK 1800-180-1551 से पूछें।</p>') +
+      return '<article class="fy-crop ' + (st ? STAGE[st.id][0] : '') + '">' +
+        '<header class="fy-crop-head" data-no-i18n><span class="fy-crop-ic">' + cropIcon(code) + '</span><div><h6 class="fy-crop-name">' + esc(T(cropName(code))) + '</h6>' + (st ? stageBadge(st) : '') + '</div></header>' +
+        (st ? '<div class="fy-facts" data-no-i18n>' + stageHtml(code, st) + '</div>' : '<p>इस फसल की विस्तृत सलाह जल्द जुड़ेगी — KVK 1800-180-1551 से पूछें।</p>') +
         '<div class="fy-actions">' +
-        '<button type="button" onclick="switchView(\'viewCropFit\')"><i class="fa-solid fa-wheat-awn"></i> किस्में</button>' +
-        '<button type="button" onclick="KrishiPersona.openFertFor(\'' + code + '\')"><i class="fa-solid fa-flask"></i> खाद</button>' +
-        '<button type="button" onclick="openCameraView(\'photo\')"><i class="fa-solid fa-camera"></i> रोग जांच</button>' +
-        '</div></div>';
+        '<button type="button" onclick="switchView(\'viewCropFit\')"><i class="fa-solid fa-wheat-awn"></i><span>किस्में</span></button>' +
+        '<button type="button" onclick="KrishiPersona.openFertFor(\'' + code + '\')"><i class="fa-solid fa-flask"></i><span>खाद</span></button>' +
+        '<button type="button" onclick="openCameraView(\'photo\')"><i class="fa-solid fa-camera"></i><span>रोग जांच</span></button>' +
+        '</div></article>';
     }).join('');
 
-    var schemes = schemesFor(p).map(function (s) { return '<li><strong>' + esc(s.t) + '</strong> — ' + esc(s.d) + '</li>'; }).join('');
+    var schemes = schemesFor(p).map(function (s) { return '<li><strong>' + esc(s.t) + '</strong><span>' + esc(s.d) + '</span></li>'; }).join('');
 
     var news = cachedNews(), newsHtml = '';
     if (news && Array.isArray(news.items)) {
@@ -205,14 +255,15 @@
       }).join('') + '<button type="button" class="fy-more" onclick="KrishiPersona.openNewsMine()">मेरे लिए सभी खबरें &rarr;</button></div>';
     }
 
-    var where = [p.district, p.stateHi].filter(Boolean).join(', ');
+    var place = function (x) { return p.language === 'hi' || T(x) !== x ? T(x) : ''; };
+    var where = [p.language === 'hi' ? p.district : T(p.district), p.stateHi ? (place(p.stateHi) || p.stateEn || p.stateHi) : ''].filter(Boolean).join(', ');
     box.innerHTML =
       '<div class="fy-card">' +
-      '<div class="fy-head"><h5><i class="fa-solid fa-user-check"></i> आपके लिए — ' + MONTH_HI[p.month - 1] + '</h5>' +
+      '<div class="fy-head" data-no-i18n><h5><i class="fa-solid fa-user-check"></i><span>' + esc(T('आपके लिए —')) + ' ' + esc(T(MONTH_HI[p.month - 1])) + '</span></h5>' +
       '<div class="fy-tags">' + (where ? '<span>📍 ' + esc(where) + '</span>' : '') +
-      '<span>🧑‍🌾 ' + esc(p.land.hi) + '</span><span>🗓 ' + esc(SEASON_HI[p.season]) + ' मौसम</span></div></div>' +
+      '<span>🧑‍🌾 ' + esc(T(p.land.hi)) + '</span><span>🗓 ' + esc(T(SEASON_HI[p.season])) + '</span></div></div>' +
       '<div class="fy-crops">' + cropsHtml + '</div>' +
-      '<div class="fy-block"><h6><i class="fa-solid fa-landmark"></i> ' + esc(p.land.hi) + ' (' + esc(p.land.note) + ') के लिए योजनाएं</h6><ul class="fy-schemes">' + schemes + '</ul>' +
+      '<div class="fy-block"><h6><i class="fa-solid fa-landmark"></i> <span data-no-i18n>' + esc(T(p.land.hi)) + ' (' + esc(T(p.land.note)) + esc(T(') के लिए योजनाएं').replace(/^\)\s*/, ') ')) + '</span></h6><ul class="fy-schemes">' + schemes + '</ul>' +
       '<button type="button" class="fy-more" onclick="openEcosystemView(\'viewSchemes\')">सभी योजनाएं &rarr;</button></div>' +
       newsHtml +
       '<p class="fy-edit">फसल, ज़मीन या स्थान बदलना है? <button type="button" onclick="switchView(\'viewAuth\')">मेरा खेत बदलें</button></p>' +
@@ -293,6 +344,7 @@
     renderHome: renderHome, mountFert: mountFert, openFertFor: openFertFor, openNewsMine: openNewsMine
   };
 
+  document.addEventListener('krishi:i18n', function () { try { renderHome(); } catch (e) {} });
   function init() { wrapSync(); renderHome(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
