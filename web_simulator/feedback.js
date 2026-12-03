@@ -115,7 +115,7 @@
   function dictate() {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { message('इस फ़ोन/ब्राउज़र में बोलकर लिखने की सुविधा नहीं है — कृपया टाइप करें।'); return; }
-    var LOCALE = { hi: 'hi-IN', en: 'en-IN', mr: 'mr-IN', pa: 'pa-IN', gu: 'gu-IN', bn: 'bn-IN', te: 'te-IN', ta: 'ta-IN', kn: 'kn-IN', ml: 'ml-IN', or: 'or-IN', ur: 'ur-IN', ne: 'ne-NP', as: 'as-IN' };
+    var LOCALE = { hi: 'hi-IN', en: 'en-IN', mr: 'mr-IN', pa: 'pa-IN', gu: 'gu-IN', bn: 'bn-IN', te: 'te-IN', ta: 'ta-IN', kn: 'kn-IN', ml: 'ml-IN', or: 'or-IN', ne: 'ne-NP', as: 'as-IN' };
     var rec = new SR();
     rec.lang = LOCALE[window.currentLanguage] || 'hi-IN';
     rec.interimResults = false;

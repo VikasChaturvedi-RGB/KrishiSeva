@@ -129,16 +129,6 @@ window.KRISHI_SUPPORTED_LANGUAGES = [
     "welcome": "নমস্কাৰ কৃষক বন্ধু! কৃষি সহায়ক সম্পূৰ্ণ বিনামূলীয়া কৃষি নিৰ্দেশিকা।"
   },
   {
-    "code": "ur",
-    "native": "اردو",
-    "english": "Urdu",
-    "region": "جموں و کشمیر / شمالی ہند",
-    "voice": "ur-IN",
-    "rtl": true,
-    "mlkit": "ur",
-    "welcome": "آداب کسان بھائیو! کرشی سہایک سو فیصد مفت زرعی رہنمائی ایپ ہے۔"
-  },
-  {
     "code": "bho",
     "native": "भोजपुरी",
     "english": "Bhojpuri",
@@ -217,16 +207,6 @@ window.KRISHI_SUPPORTED_LANGUAGES = [
     "rtl": false,
     "mlkit": "hi",
     "welcome": "जय देव किसान भाइयो! कृषि सहायक बिल्कुल मुफ़्त खेती दा सलाहकार ऐ।"
-  },
-  {
-    "code": "sat",
-    "native": "ᱥᱟᱱᱛᱟᱲᱤ (संताली)",
-    "english": "Santali",
-    "region": "झारखंड, ओडिशा व बंगाल",
-    "voice": "hi-IN",
-    "rtl": false,
-    "mlkit": "hi",
-    "welcome": "ᱡᱚᱦᱟᱨ ᱪᱟᱹᱥᱤ ᱵᱚᱭᱦᱟ! ᱠᱨᱤᱥᱤ ᱥᱚᱦᱟᱭᱚᱠ ᱫᱚ ᱢᱩᱯᱷᱛ ᱪᱟᱥ ᱫᱤᱥᱟᱹ ᱩᱫᱩᱜ ᱠᱟᱱᱟ।"
   }
 ];
 
@@ -759,50 +739,6 @@ window.KRISHI_GUIDANCE_PACKS = {
     "mlkit": "as",
     "welcome": "নমস্কাৰ কৃষক বন্ধু! কৃষি সহায়ক সম্পূৰ্ণ বিনামূলীয়া কৃষি নিৰ্দেশিকা।"
   },
-  "ur": {
-    "appName": "کرشی سہایک",
-    "zeroSellPledge": "100% مفت کسان رہنما • کوئی فروخت نہیں • غیر جانبدار مشورہ",
-    "home": "ہوم",
-    "cropDoctor": "پتوں کی جانچ",
-    "selfReliant": "گھریلو و پرکھ",
-    "mandi": "منڈی بھاؤ",
-    "calendar": "کھاد و موسم",
-    "schemes": "سرکاری اسکیمیں",
-    "mitra": "آواز AI",
-    "profileBtn": "मेरा खेत",
-    "listenBtn": "سنیں",
-    "stopBtn": "روکیں",
-    "speakAskBtn": "اپنی زبان میں بول کر پوچھیں",
-    "unitAcre": "ایکڑ",
-    "unitBigha": "بیگھہ/کنال",
-    "unitHectare": "ہیکٹر",
-    "per15LPump": "فی 15 لیٹر پمپ مقدار",
-    "guideTitle": "خود کفیل کاشتکاری اور اصلی کھاد و بیج شناخت مرکز",
-    "tabDiyBio": "🌿 گھریلو حیاتیاتی نسخے",
-    "tabPurityTest": "🧪 نقلی کھاد و بیج کی پرکھ",
-    "tabClimateRescue": "⛈️ موسمی آفات سے بچاؤ",
-    "tabFarmDiary": "📒 میری ذاتی لاگت ڈائری",
-    "tabFreeHelpline": "📞 مفت سرکاری زرعی ماہرین",
-    "rxNoSellBadge": "غیر جانبدار سائنسی و قدرتی مشورہ (کوئی دوا فروخت نہیں)",
-    "rxDiyCtaTitle": "🌿 گھر پر نیم استر/جیوامرت بنائیں اور اصلی کھاد پہچانیں",
-    "rxDiyCtaDesc": "बाजार के महंगे रसायनों से बचें — नीमास्त्र/जीवामृत घर पर बनाएं व 2 मिनट में असली डीएपी/जिंक की जांच करें।",
-    "rxDiyCtaBtn": "گھریلو طریقہ اور کھاد ٹیسٹ دیکھیں",
-    "rxFreeKvkBtn": "مفت کسان کال سینٹر (1800-180-1551)",
-    "tileClinicTitle": "گھریلو نسخے و پرکھ",
-    "tileClinicSub": "جیوامرت • اصلی کھاد جانچ",
-    "tileKvkTitle": "مفت KVK مدد",
-    "tileKvkSub": "1800-180-1551",
-    "profileScreenTitle": "मेरा खेत प्रोफाइल एवं निःशुल्क क्लाउड बैकअप",
-    "profileScreenSub": "बिना किसी लॉगिन या OTP के सभी सेवाएं खुली हैं! अपनी फसल, राज्य और जमीन की इकाई (एकड़/बीघा) चुनें।",
-    "saveProfileBtn": "खेत विवरण सुरक्षित करें",
-    "langName": "اردو",
-    "langEnglish": "Urdu",
-    "region": "جموں و کشمیر / شمالی ہند",
-    "voice": "ur-IN",
-    "rtl": true,
-    "mlkit": "ur",
-    "welcome": "آداب کسان بھائیو! کرشی سہایک سو فیصد مفت زرعی رہنمائی ایپ ہے۔"
-  },
   "bho": {
     "appName": "कृषि सहायक (भोजपुरी)",
     "zeroSellPledge": "100% मुफ़्त किसान सलाहकार • कवनो दुकानदारी ना • साँच मार्गदर्शन",
@@ -1154,50 +1090,6 @@ window.KRISHI_GUIDANCE_PACKS = {
     "rtl": false,
     "mlkit": "hi",
     "welcome": "जय देव किसान भाइयो! कृषि सहायक बिल्कुल मुफ़्त खेती दा सलाहकार ऐ।"
-  },
-  "sat": {
-    "appName": "ᱠᱨᱤᱥᱤ ᱥᱚᱦᱟᱭᱚᱠ (संताली)",
-    "zeroSellPledge": "100% ᱢᱩᱯᱷᱛ ᱪᱟᱹᱥᱤ ᱫᱤᱥᱟᱹ • ᱟᱹᱠᱷᱨᱤᱧ ᱵᱟᱝ • निश्पक्ष सलाह",
-    "home": "ᱚᱲᱟᱜ (होम)",
-    "cropDoctor": "ᱥᱟᱠᱟᱢ ᱧᱮᱞ",
-    "selfReliant": "ᱚᱲᱟᱜ ᱨᱟᱱ",
-    "mandi": "ᱵᱟᱡᱟᱨ ᱫᱚᱨ",
-    "calendar": "ᱥᱟᱨ ᱟᱨ ᱦᱚᱭᱦᱤᱥᱤᱫ",
-    "schemes": "ᱥᱚᱨᱠᱟᱨᱤ ᱜᱚᱲᱚ",
-    "mitra": "ᱨᱚᱲ ᱢᱮ",
-    "profileBtn": "मेरा खेत",
-    "listenBtn": "ᱟᱸᱡᱚᱢ ᱢᱮ",
-    "stopBtn": "ᱛᱤᱸᱜᱩ",
-    "speakAskBtn": "अपनी भाषा में बोलकर पूछें",
-    "unitAcre": "एकड़",
-    "unitBigha": "बीघा",
-    "unitHectare": "हेक्टेयर",
-    "per15LPump": "प्रति 15 लीटर पंप मात्रा",
-    "guideTitle": "स्वावलंबी कृषि एवं असली खाद-बीज पहचान केंद्र",
-    "tabDiyBio": "🌿 घरेलू जैविक नुस्खे",
-    "tabPurityTest": "🧪 नकली खाद-बीज परखें",
-    "tabClimateRescue": "⛈️ मौसम आपदा बचाव",
-    "tabFarmDiary": "📒 निजी खर्च व बचत डायरी",
-    "tabFreeHelpline": "📞 निःशुल्क सरकारी वैज्ञानिक",
-    "rxNoSellBadge": "निष्पक्ष वैज्ञानिक व प्राकृतिक सलाह (कोई ब्रांड प्रचार नहीं)",
-    "rxDiyCtaTitle": "🌿 घर पर स्वयं जैविक घोल बनाएं एवं असली खाद की पहचान करें",
-    "rxDiyCtaDesc": "बाजार के महंगे रसायनों से बचें — नीमास्त्र/जीवामृत घर पर बनाएं व 2 मिनट में असली डीएपी/जिंक की जांच करें।",
-    "rxDiyCtaBtn": "घरेलू विधि एवं असली खाद पहचान देखें",
-    "rxFreeKvkBtn": "निःशुल्क किसान कॉल सेंटर (1800-180-1551)",
-    "tileClinicTitle": "घरेलू नुस्खे व परख",
-    "tileClinicSub": "जीवामृत • असली खाद जांच",
-    "tileKvkTitle": "निःशुल्क KVK मदद",
-    "tileKvkSub": "1800-180-1551 (सरकारी)",
-    "profileScreenTitle": "मेरा खेत प्रोफाइल एवं निःशुल्क क्लाउड बैकअप",
-    "profileScreenSub": "बिना किसी लॉगिन या OTP के सभी सेवाएं खुली हैं! अपनी फसल, राज्य और जमीन की इकाई (एकड़/बीघा) चुनें।",
-    "saveProfileBtn": "खेत विवरण सुरक्षित करें",
-    "langName": "ᱥᱟᱱᱛᱟᱲᱤ (संताली)",
-    "langEnglish": "Santali",
-    "region": "झारखंड, ओडिशा व बंगाल",
-    "voice": "hi-IN",
-    "rtl": false,
-    "mlkit": "hi",
-    "welcome": "ᱡᱚᱦᱟᱨ ᱪᱟᱹᱥᱤ ᱵᱚᱭᱦᱟ! ᱠᱨᱤᱥᱤ ᱥᱚᱦᱟᱭᱚᱠ ᱫᱚ ᱢᱩᱯᱷᱛ ᱪᱟᱥ ᱫᱤᱥᱟᱹ ᱩᱫᱩᱜ ᱠᱟᱱᱟ।"
   }
 };
 
@@ -1417,7 +1309,7 @@ window.cycleLandUnit = function() {
   }
 };
 
-// Render all 22 languages inside #langGrid22 with audio preview button
+// Render all supported languages inside #langGrid22 with audio preview button
 window.render22LanguageGrid = function() {
   const grid = document.getElementById('langGrid22');
   if (!grid) return;
@@ -1439,7 +1331,7 @@ window.render22LanguageGrid = function() {
   }).join('');
 };
 
-// Hydrate localizations & LANG_VOICE_MAP for all 22 languages so legacy + new screens seamlessly share state
+// Hydrate localizations & LANG_VOICE_MAP for all supported languages so legacy + new screens seamlessly share state
 window.hydrate22Localizations = function() {
   if (typeof localizations !== 'undefined') {
     window.KRISHI_SUPPORTED_LANGUAGES.forEach(meta => {

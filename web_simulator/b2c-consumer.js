@@ -170,14 +170,14 @@ window.KrishiB2C = {
       const dTitle = document.getElementById('rxDiseaseTitle')?.innerText || 'फसल पोषण सलाह';
       const s1 = document.getElementById('step1ActionText')?.innerText || '';
       const s2 = document.getElementById('step2ActionText')?.innerText || '';
-      body = `🌿 *${dTitle}*\n✅ उपाय 1: ${s1}\n🌱 उपाय 2: ${s2}\n\n(मृदक Mridak.com — 100% निःशुल्क, कोई बिक्री नहीं • 22 भारतीय भाषाएं)`;
+      body = `🌿 *${dTitle}*\n✅ उपाय 1: ${s1}\n🌱 उपाय 2: ${s2}\n\n(मृदक Mridak.com — 100% निःशुल्क, कोई बिक्री नहीं • 20 भारतीय भाषाएं)`;
     } else if (contextType === 'mandi') {
       const banner = document.getElementById('mandiBestNetBanner')?.innerText || 'आज का मंडी भाव';
       body = `📊 *मंडी व MSP मार्गदर्शन*\n${banner}\n\n(मृदक Mridak.com — निःशुल्क किसान ऐप)`;
     } else {
       body = isEn
-        ? '🌾 Try Mridak (mridak.com) — 100% Free, Ad-Free Farmer Guide in 22 Indian Languages (Leaf Scan, DIY Jeevamrut, Fake Fertilizer Test & Mandi Guide):'
-        : '🌾 किसान मित्रों के लिए 100% निःशुल्क "मृदक (Mridak.com)" ऐप — 22 भाषाओं में बोलकर पत्ती जांच, जीवामृत विधि, नकली खाद पहचान व मंडी मार्गदर्शन पाएं:';
+        ? '🌾 Try Mridak (mridak.com) — 100% Free, Ad-Free Farmer Guide in 20 Indian Languages (Leaf Scan, DIY Jeevamrut, Fake Fertilizer Test & Mandi Guide):'
+        : '🌾 किसान मित्रों के लिए 100% निःशुल्क "मृदक (Mridak.com)" ऐप — 20 भाषाओं में बोलकर पत्ती जांच, जीवामृत विधि, नकली खाद पहचान व मंडी मार्गदर्शन पाएं:';
     }
 
     const shareUrl = (window.location.origin && !window.location.origin.includes('localhost'))

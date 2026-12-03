@@ -1,6 +1,6 @@
 # कृषि सहायक (Krishi Sahayak) — 100% Free B2C Farmer Guidance App
 
-**Pure Guidance • Zero Selling • 22 Indian Languages & Dialects • Google Cloud Always-Free First**
+**Pure Guidance • Zero Selling • 20 Indian Languages & Dialects • Google Cloud Always-Free First**
 
 Krishi Sahayak is a direct-to-farmer (**B2C**) Progressive Web App (**PWA**) and **Android App** built to guide Indian smallholder farmers with unbiased scientific and traditional agricultural knowledge—without selling seeds, fertilizers, pesticides, or credit.
 
@@ -14,8 +14,8 @@ Krishi Sahayak is a direct-to-farmer (**B2C**) Progressive Web App (**PWA**) and
    - **2-Minute Home Adulteration Tests** (FAI/ICAR methods) to spot fake DAP, Zinc Sulphate, Urea, MOP, and low-germination seeds + **Statutory Govt MRP Shield** (Urea ₹266.50/45kg, DAP ₹1,350/50kg).
    - **Climate Shock 24-Hour Rescue Plans** (Waterlogging, Heatwave, Frost/*Pala*, Mid-Monsoon Dry Spell).
    - **Private Season Expense & Savings Self-Diary** + **100% Free Govt Helplines** (`1800-180-1551` Kisan Call Centre in 22 languages, `14447` PMFBY, ICAR-KVKs).
-3. **Language Is Never a Constraint (22 Indian Languages + Voice-First UX)**:
-   - Supports **Hindi, English, Marathi, Punjabi, Gujarati, Bengali, Telugu, Tamil, Kannada, Malayalam, Odia, Assamese, Urdu (RTL), Bhojpuri, Maithili, Chhattisgarhi, Rajasthani/Marwari, Haryanvi, Konkani, Nepali, Dogri, and Santali**.
+3. **Language Is Never a Constraint (20 Indian Languages + Voice-First UX)**:
+   - Supports **Hindi, English, Marathi, Punjabi, Gujarati, Bengali, Telugu, Tamil, Kannada, Malayalam, Odia, Assamese, Bhojpuri, Maithili, Chhattisgarhi, Rajasthani/Marwari, Haryanvi, Konkani, Nepali, and Dogri**.
    - **4-Tier Zero-Cost Translation**: Curated native packs -> **Google ML Kit On-Device Translation** (Android) / **Chrome W3C On-Device `Translator` API** -> **Cloud Run Gemini Flash / Cloud Translation Free Tier** with local caching.
    - **"Bolo aur Suno" Accessibility**: Audio preview in the language picker, **🔊 Listen** buttons on every card, **🎙️ Floating Voice Companion**, and `अ+` sunlight font scaling.
 4. **B2C Consumer Polish**:

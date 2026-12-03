@@ -31,7 +31,6 @@ export const LANGS = {
   ml: ['Malayalam', /[ഀ-ൿ]/],
   or: ['Odia', /[଀-୿]/],
   as: ['Assamese (Bengali-Assamese script)', /[ঀ-৿]/],
-  ur: ['Urdu (Perso-Arabic script)', /[؀-ۿ]/],
   bho: ['Bhojpuri (Devanagari script)', /[ऀ-ॿ]/],
   mai: ['Maithili (Devanagari script)', /[ऀ-ॿ]/],
   hne: ['Chhattisgarhi (Devanagari script)', /[ऀ-ॿ]/],
@@ -39,8 +38,7 @@ export const LANGS = {
   bgc: ['Haryanvi (Devanagari script)', /[ऀ-ॿ]/],
   kok: ['Konkani (Devanagari script)', /[ऀ-ॿ]/],
   ne: ['Nepali', /[ऀ-ॿ]/],
-  doi: ['Dogri (Devanagari script)', /[ऀ-ॿ]/],
-  sat: ['Santali (Ol Chiki script)', /[᱐-᱿]/]
+  doi: ['Dogri (Devanagari script)', /[ऀ-ॿ]/]
 };
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v === undefined ? true : v]; }));
@@ -56,14 +54,20 @@ const SCRIPT_BLOCKS = {
   mlym: block(0x0D00, 0x0D7F), arab: block(0x0600, 0x06FF), olck: block(0x1C50, 0x1C7F)
 };
 const LANG_SCRIPT = { en: 'latn', mr: 'deva', pa: 'guru', gu: 'gujr', bn: 'beng', te: 'telu', ta: 'taml', kn: 'knda', ml: 'mlym', or: 'orya',
-  as: 'beng', ur: 'arab', bho: 'deva', mai: 'deva', hne: 'deva', raj: 'deva', bgc: 'deva', kok: 'deva', ne: 'deva', doi: 'deva', sat: 'olck' };
+  as: 'beng', bho: 'deva', mai: 'deva', hne: 'deva', raj: 'deva', bgc: 'deva', kok: 'deva', ne: 'deva', doi: 'deva' };
 
 // Romanized Hindi ("App install karein") is not English
 const HINGLISH = /\b(karein|karen|kare|karo|hai|hain|nahi|nahin|bhi|mein|aur|va|ke liye|ki|ka|ko|se|kami|jankari|jaankari|dein|lein|kya|apna|apne|aapka|aapke|hoga|hota|wala|wali|jal|khet|fasal|mitti|beej|kheti|sinchai|keet|rog|upay|samay|din|mahine)\b/gi;
 export function looksHinglish(s) { return (String(s).match(HINGLISH) || []).length >= 2; }
 
+// Models sometimes slip in Greek, Cyrillic, Hebrew, Thai, CJK or Korean letters, or Latin letters in the middle of an Indian word
+const FOREIGN = /[\u0370-\u03FF\u0400-\u052F\u0590-\u05FF\u0E00-\u0E7F\u1100-\u11FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\u00BF\uFFFD]/;
+const LATIN_INSIDE = /[\u0900-\u0D7F][a-z]+[\u0900-\u0D7F]/;
+
 export function validTranslation(src, tgt, lang) {
   if (typeof tgt !== 'string' || !tgt.trim()) return false;
+  if (FOREIGN.test(tgt) && !FOREIGN.test(src)) return false;
+  if (lang !== 'en' && LATIN_INSIDE.test(tgt) && !LATIN_INSIDE.test(src)) return false;
   if (lang === 'en' && looksHinglish(tgt)) return false;
   if (placeholders(src) !== placeholders(tgt)) return false;
   const want = LANG_SCRIPT[lang];
@@ -76,11 +80,11 @@ export function validTranslation(src, tgt, lang) {
     if (name === want || name === 'deva') continue;
     if (re.test(tgt)) return false;
   }
-  // Non-Devanagari targets may keep only a few Devanagari letters (never untranslated Hindi)
+  // Non-Devanagari targets must contain no Devanagari letters
   if (want !== 'deva') {
     // the danda । ॥ is shared punctuation (Punjabi, Bengali, Odia, Assamese…), not Hindi
     const deva = (tgt.replace(/[\u0964\u0965]/g, '').match(new RegExp(SCRIPT_BLOCKS.deva.source, 'g')) || []).length;
-    if (deva > letters.length * 0.1) return false;
+    if (deva > 0) return false;
   }
   return true;
 }

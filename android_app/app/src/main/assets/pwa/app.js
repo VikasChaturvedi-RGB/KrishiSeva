@@ -2719,7 +2719,12 @@ document.addEventListener('DOMContentLoaded', () => {
   renderSampleJsonLog();
   startSlaTimer();
 
-  const savedLang = localStorage.getItem('agriscan_language') || 'hi';
+  let savedLang = localStorage.getItem('agriscan_language') || 'hi';
+  // A language that is no longer offered (e.g. Urdu, Santali) falls back to Hindi
+  if (window.KRISHI_SUPPORTED_LANGUAGES && !window.KRISHI_SUPPORTED_LANGUAGES.some(x => x.code === savedLang)) {
+    savedLang = 'hi';
+    try { localStorage.setItem('agriscan_language', 'hi'); } catch (e) {}
+  }
   currentLanguage = savedLang;
   window.currentLanguage = savedLang;
 
@@ -3092,6 +3097,7 @@ function closePhoneLangModal(event) {
 }
 
 function selectPhoneLanguage(langCode) {
+  if (window.KRISHI_SUPPORTED_LANGUAGES && !window.KRISHI_SUPPORTED_LANGUAGES.some(x => x.code === langCode)) langCode = 'hi';
   currentLanguage = langCode;
   window.currentLanguage = langCode;
   try {
