@@ -22,6 +22,8 @@ concurrency:
 jobs:
   refresh:
     name: Refresh area-intelligence datasets
+    # Runs only in the public KrishiSeva repo: Actions there are free; the private mirror would use the paid quota
+    if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -90,6 +92,8 @@ jobs:
   # ---------------------------------------------------------------------------
   research:
     name: Research new crop varieties (review PR)
+    # Runs only in the public KrishiSeva repo: Actions there are free; the private mirror would use the paid quota
+    if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
     needs: refresh
     runs-on: ubuntu-latest
     steps:

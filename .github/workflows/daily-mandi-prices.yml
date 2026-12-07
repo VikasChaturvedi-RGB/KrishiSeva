@@ -20,6 +20,8 @@ concurrency:
 jobs:
   prices:
     name: Fetch today's mandi prices & publish
+    # Runs only in the public KrishiSeva repo: Actions there are free; the private mirror would use the paid quota
+    if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
     runs-on: ubuntu-latest
     steps:
       # Needs: secrets.DATA_GOV_IN_API_KEY — free key from https://data.gov.in (sign in → My Account → API key)

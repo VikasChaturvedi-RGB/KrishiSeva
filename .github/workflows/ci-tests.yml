@@ -12,6 +12,8 @@ permissions:
 jobs:
   test:
     name: Build & test (Node 22)
+    # Runs only in the public KrishiSeva repo: Actions there are free; the private mirror would use the paid quota
+    if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

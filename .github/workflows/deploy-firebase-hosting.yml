@@ -27,6 +27,8 @@ concurrency:
 jobs:
   deploy:
     name: Build & deploy to kris-seva
+    # Runs only in the public KrishiSeva repo: Actions there are free; the private mirror would use the paid quota
+    if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
     runs-on: ubuntu-latest
     env:
       PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID || 'kris-seva' }}

@@ -3,6 +3,12 @@ name: Build ML Kit Hybrid Android APK & Play Store AAB
 on:
   push:
     branches: [main]
+    # Only when the app itself changes (not daily data or docs)
+    paths:
+      - 'android_app/**'
+      - 'web_simulator/**'
+      - 'scripts/build_pwa.mjs'
+      - '.github/workflows/build-mlkit-hybrid-android.yml'
   workflow_dispatch:
 
 permissions:
@@ -11,6 +17,8 @@ permissions:
 jobs:
   build-android-mlkit:
     name: Build Signed ML Kit Hybrid APK & AAB
+    # Runs only in the public KrishiSeva repo: Actions there are free; the private mirror would use the paid quota
+    if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
     runs-on: ubuntu-latest
 
     steps:
@@ -115,13 +123,6 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           ls -lh dist_android/
 
-      - name: Upload Ready-to-Install APK & Play Store AAB
-        uses: actions/upload-artifact@v4
-        with:
-          name: krishi-sahayak-mlkit-hybrid-apk-and-aab
-          path: dist_android/*
-          retention-days: 90
-
       - name: Create or Update GitHub Release with Direct APK Download
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
@@ -130,7 +131,7 @@ jobs:
           name: "कृषि सहायक v2.0.0 (Krishi Sahayak B2C Production Release)"
           body: |
             ## 📱 कृषि सहायक (Krishi Sahayak) v2.0.0 — Production Android Release
-            100% निःशुल्क किसान मार्गदर्शक (22 भारतीय भाषाएं) — फसल रोग जांच, नकली खाद पहचान, जैविक जीवामृत, मंडी भाव।
+            100% निःशुल्क किसान मार्गदर्शक (20 भारतीय भाषाएं) — फसल रोग जांच, नकली खाद पहचान, जैविक जीवामृत, मंडी भाव।
 
             ### 📥 Direct APK Download Link:
             - **[krishi-sahayak-mlkit-release.apk](https://github.com/${{ github.repository }}/releases/download/v2.0.0/krishi-sahayak-mlkit-release.apk)** (~18 MB, Signed, Android 7.0+)
@@ -139,6 +140,7 @@ jobs:
             dist_android/krishi-sahayak-mlkit-release.apk
             dist_android/krishi-sahayak-mlkit-playstore.aab
             dist_android/assetlinks.json
+            dist_android/proguard-mapping.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -13,6 +13,8 @@ env:
 jobs:
   deploy-india-always-free:
     name: Deploy PWA Hosting + Cloud Run (Mumbai asia-south1)
+    # Runs only in the public KrishiSeva repo: Actions there are free; the private mirror would use the paid quota
+    if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
     runs-on: ubuntu-latest
 
     steps:

@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   translate:
+    # Runs only in the public KrishiSeva repo: Actions there are free; the private mirror would use the paid quota
+    if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
     runs-on: ubuntu-latest
     steps:
       - name: Check Gemini key
