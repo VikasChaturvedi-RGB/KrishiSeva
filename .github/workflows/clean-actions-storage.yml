@@ -33,15 +33,14 @@ jobs:
             }
             core.summary.addRaw(`Deleted ${all.filter(a => !a.expired).length} artifacts (${(bytes / 1e6).toFixed(0)} MB).\n`);
 
-            // Build caches: keep only the newest entry of each kind (Gradle saves one per commit)
+            // Build caches: delete every entry the last 2 days of builds did not use
+            // (Gradle keys are content hashes, so "unused lately" is the reliable test)
             const caches = await github.paginate(github.rest.actions.getActionsCacheList, { owner, repo, per_page: 100 });
-            caches.sort((x, y) => new Date(y.created_at) - new Date(x.created_at));
-            const seen = new Set();
-            let n = 0, cbytes = 0;
+            const cutoff = Date.now() - 2 * 24 * 3600 * 1000;
+            let n = 0, cbytes = 0, kept = 0;
             for (const c of caches) {
-              const kind = c.key.replace(/-[0-9a-f]{40}$/, '');
-              if (!seen.has(kind)) { seen.add(kind); continue; }
+              if (new Date(c.last_accessed_at).getTime() >= cutoff) { kept++; continue; }
               await github.rest.actions.deleteActionsCacheById({ owner, repo, cache_id: c.id });
               n++; cbytes += c.size_in_bytes;
             }
-            core.summary.addRaw(`Deleted ${n} old caches (${(cbytes / 1e6).toFixed(0)} MB); kept ${seen.size} newest.`).write();
+            core.summary.addRaw(`Deleted ${n} unused caches (${(cbytes / 1e6).toFixed(0)} MB); kept ${kept} used in the last 2 days.`).write();
