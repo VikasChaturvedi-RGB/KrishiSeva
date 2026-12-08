@@ -149,8 +149,13 @@ function validate() {
   const cropCodes = Object.keys(almanac.crops);
   const soilTypes = Object.keys(atlas.soilTypes);
   const nutrients = Object.keys(atlas.nutrients);
+  // Crops recommended per state need a choice of varieties; catalog-only crops (flowers, exotic
+  // fruits, minor crops) may have a single verified public/licensed variety.
+  const recommended = new Set();
+  for (const prof of Object.values(almanac.stateSuitability)) for (const list of Object.values(prof.seasons)) for (const e of list) recommended.add(e.crop);
   for (const [code, crop] of Object.entries(almanac.crops)) {
-    if (!crop.varieties || crop.varieties.length < 2) errors.push(`${code}: fewer than 2 varieties`);
+    const min = recommended.has(code) ? 2 : 1;
+    if (!crop.varieties || crop.varieties.length < min) errors.push(`${code}: fewer than ${min} varieties`);
     for (const s of crop.soilFit || []) if (!soilTypes.includes(s)) errors.push(`${code}: unknown soil ${s}`);
     for (const v of crop.varieties || []) if (!v.name || !Array.isArray(v.states)) errors.push(`${code}: malformed variety`);
   }

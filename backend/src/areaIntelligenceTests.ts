@@ -45,9 +45,16 @@ console.log('\n--- 1. Almanac & atlas integrity ---');
       for (const e of list) if (!cropCodes.includes(e.crop)) badCropRefs.push(`${state}/${season}/${e.crop}`);
     }
   }
+  // Crops the app recommends per state need a real choice (≥3 varieties). Catalog-only crops
+  // (flowers, exotic fruits, minor crops) often have only 1–2 verified public/licensed varieties.
+  const recommended = new Set<string>();
+  for (const prof of Object.values<any>(almanac.stateSuitability)) for (const list of Object.values<any>(prof.seasons)) for (const e of list) recommended.add(e.crop);
+  const minVarieties = (code: string) => (recommended.has(code) ? 3 : 1);
   for (const [code, crop] of Object.entries<any>(almanac.crops)) {
     for (const s of crop.soilFit || []) if (!soilTypes.includes(s)) badSoilRefs.push(`${code}:${s}`);
-    assert(Array.isArray(crop.varieties) && crop.varieties.length >= 3, `Almanac: ${code} lists ≥3 public-sector varieties`);
+    const n = minVarieties(code);
+    assert(Array.isArray(crop.varieties) && crop.varieties.length >= n, `Almanac: ${code} lists ≥${n} variet${n > 1 ? 'ies' : 'y'}`);
+    assert((crop.varieties || []).every((x: any) => x.name && x.releasedBy), `Almanac: ${code} varieties name who developed them`);
   }
   assert(badCropRefs.length === 0, `Almanac: every state suitability entry points to a known crop ${badCropRefs.join(',')}`);
   assert(badSoilRefs.length === 0, `Almanac: every crop soilFit uses an atlas soil type ${badSoilRefs.join(',')}`);
