@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-08T04:46:35.044Z",
- "count": 4892,
+ "generatedAt": "2026-12-08T06:48:08.235Z",
+ "count": 4937,
  "strings": [
   {
    "key": "1dut0xa",
@@ -27,11 +27,27 @@
    ]
   },
   {
+   "key": "1yc90x5",
+   "text": ": हवा",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "18ahqmk",
    "text": "। रोज़ अपडेट।",
    "placeholders": 0,
    "files": [
     "mandi-daily.js"
+   ]
+  },
+  {
+   "key": "ijjm9x",
+   "text": "')\">खोलें",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -4560,6 +4576,14 @@
    ]
   },
   {
+   "key": "1i87zqh",
+   "text": "km/h तक",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "bn07pk",
    "text": "Kolar APMC Tomato Market (कर्नाटक)",
    "placeholders": 0,
@@ -5193,6 +5217,7 @@
    "text": "अक्टूबर",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -5276,6 +5301,7 @@
    "text": "अगस्त",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -5793,6 +5819,14 @@
    ]
   },
   {
+   "key": "2fylzy",
+   "text": "अनाज, दलहन, तिलहन, सब्ज़ी, मसाले, फल, बागान फसलें, 50 फूल व 15 विदेशी फल (ड्रैगन फ्रूट, एवोकाडो, कीवी…)। अपनी फसल चुनकर बुवाई, खाद, पानी, रोग व किस्में देखें।",
+   "placeholders": 0,
+   "files": [
+    "data/alerts-feed.json"
+   ]
+  },
+  {
    "key": "t2i17s",
    "text": "अनाज/सब्ज़ी — नाइट्रोजन",
    "placeholders": 0,
@@ -6058,6 +6092,7 @@
    "text": "अप्रैल",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -6089,12 +6124,28 @@
    ]
   },
   {
+   "key": "3btb43",
+   "text": "अब 163 फसलों की जानकारी — फूल व विदेशी फल भी",
+   "placeholders": 0,
+   "files": [
+    "data/alerts-feed.json"
+   ]
+  },
+  {
    "key": "tppuad",
    "text": "अबोली (कनकाम्बरम)",
    "placeholders": 0,
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "3th7kh",
+   "text": "अभी कोई अलर्ट नहीं — मौसम सामान्य है। नया कुछ होने पर यहाँ दिखेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -6542,6 +6593,22 @@
    ]
   },
   {
+   "key": "111op9y",
+   "text": "अलर्ट",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "lcr5h3",
+   "text": "अलर्ट जाँचे जा रहे हैं...",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "1ri40fy",
    "text": "अलसी",
    "placeholders": 0,
@@ -6628,6 +6695,7 @@
    "text": "अवधि",
    "placeholders": 0,
    "files": [
+    "alerts.js",
     "area-intelligence.js"
    ]
   },
@@ -6987,6 +7055,14 @@
    ]
   },
   {
+   "key": "d8t3ge",
+   "text": "आंधी-तूफ़ान",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "kvcp97",
    "text": "आंध्र प्रदेश",
    "placeholders": 0,
@@ -7132,6 +7208,22 @@
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "7fi7nl",
+   "text": "आपकी फसल की नई सरकारी किस्में",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "268ob7",
+   "text": "आपकी फसल पर असर डालने वाले मौसम (लू, पाला, भारी वर्षा, आंधी-ओले), नई सरकारी योजनाओं व नई किस्मों की सूचना अब यहीं मिलेगी। ऊपर घंटी पर टैप करें।",
+   "placeholders": 0,
+   "files": [
+    "data/alerts-feed.json"
    ]
   },
   {
@@ -7946,11 +8038,27 @@
    ]
   },
   {
+   "key": "13s1zw1",
+   "text": "इस फ़ोन/ब्राउज़र में सूचना (नोटिफ़िकेशन) की सुविधा नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "i78hqg",
    "text": "इस ब्राउज़र में बोलकर पूछने की सुविधा उपलब्ध नहीं है — कृपया प्रश्न टाइप करें या Chrome/मृदक Android ऐप इस्तेमाल करें।",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "6c19rm",
+   "text": "इस महीने आपकी फसल किस अवस्था में है, बुवाई का समय, बीज दर व खाद (N:P:K) — एक नज़र में।",
+   "placeholders": 0,
+   "files": [
+    "data/alerts-feed.json"
    ]
   },
   {
@@ -9041,11 +9149,27 @@
    ]
   },
   {
+   "key": "pw6z1z",
+   "text": "ऐप के बारे में राय, खेती का प्रश्न या नई सुविधा की माँग — किसी भी भाषा में लिखें या बोलें।",
+   "placeholders": 0,
+   "files": [
+    "data/alerts-feed.json"
+   ]
+  },
+  {
    "key": "bjbdeg",
    "text": "ऐप को कितने सितारे देंगे? (वैकल्पिक)",
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "u5jei1",
+   "text": "ऐप में नया",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -9147,6 +9271,22 @@
     "area-intelligence-engine.js",
     "area-intelligence.js",
     "location-resolver.js"
+   ]
+  },
+  {
+   "key": "ncre5k",
+   "text": "ओलावृष्टि के साथ आंधी",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1f9q1fn",
+   "text": "ओलावृष्टि से नुकसान हो तो 72 घंटे में फसल बीमा (PMFBY) हेल्पलाइन 14447 पर सूचना दें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -10484,6 +10624,14 @@
    ]
   },
   {
+   "key": "78c5mz",
+   "text": "की नई किस्म:",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "1fjqk7t",
    "text": "की सलाह •",
    "placeholders": 0,
@@ -11170,6 +11318,14 @@
    ]
   },
   {
+   "key": "12rlklg",
+   "text": "केला, गन्ना, पपीता व सब्ज़ी की बेलों को सहारा दें; छिड़काव टालें; पकी फसल व भूसा सुरक्षित करें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1hkebok",
    "text": "केला: सिगाटोका पर्ण धब्बा",
    "placeholders": 0,
@@ -11772,6 +11928,14 @@
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "1bq523q",
+   "text": "कौन-से अलर्ट चाहिए",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -12714,6 +12878,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "vofxfk",
+   "text": "खेत से पानी निकलने की नालियाँ साफ करें; खाद व दवा का छिड़काव टालें (बह जाएगा); पकी फसल जल्दी काटकर सुरक्षित जगह रखें; मंडी ले जाने वाली उपज ढककर रखें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -13906,6 +14078,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "i1m7ai",
+   "text": "गेहूँ में दाना भराव पर गर्मी:",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -16098,6 +16278,7 @@
    "text": "जनवरी",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -17499,6 +17680,7 @@
    "text": "जुलाई",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -17623,6 +17805,7 @@
    "text": "जून",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -19570,6 +19753,14 @@
    ]
   },
   {
+   "key": "kvj1cw",
+   "text": "तेज़ हवा",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1unu9yq",
    "text": "तेज हवा टेस्ट",
    "placeholders": 0,
@@ -20218,6 +20409,7 @@
    "text": "दिसंबर",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -21212,6 +21404,14 @@
    ]
   },
   {
+   "key": "5vpqxf",
+   "text": "नई किस्में",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "xjmw1o",
    "text": "नई कोपल पर नीम तेल 5 ml/लीटर।",
    "placeholders": 0,
@@ -21293,6 +21493,14 @@
    ]
   },
   {
+   "key": "s1p1s8",
+   "text": "नई योजनाएं",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "1wb55as",
    "text": "नई सुविधा चाहिए",
    "placeholders": 0,
@@ -21306,6 +21514,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "pnqgno",
+   "text": "नई सुविधाएं",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -21573,6 +21789,14 @@
    ]
   },
   {
+   "key": "muu3ei",
+   "text": "नया: अलर्ट — मौसम, योजना, नई किस्म",
+   "placeholders": 0,
+   "files": [
+    "data/alerts-feed.json"
+   ]
+  },
+  {
    "key": "1bmkbij",
    "text": "नरम (कच्चा) नारियल हेतु।",
    "placeholders": 0,
@@ -21681,6 +21905,7 @@
    "text": "नवंबर",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -23600,6 +23825,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "i5g11k",
+   "text": "पाला गिरने की आशंका:",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -25796,6 +26029,7 @@
    "text": "फरवरी",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -26856,12 +27090,36 @@
    ]
   },
   {
+   "key": "1fpjgmw",
+   "text": "फ़ोन की सेटिंग में इस ऐप/वेबसाइट की सूचनाएं बंद हैं — वहाँ से चालू करें।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "1q1fpud",
    "text": "फोन पर पत्ती का रंग, पीलापन व धब्बे मापे जाते हैं।",
    "placeholders": 0,
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "npzp82",
+   "text": "फ़ोन पर सूचना चालू है।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "z4ex2w",
+   "text": "फ़ोन पर सूचना पाएं",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -27400,11 +27658,27 @@
    ]
   },
   {
+   "key": "1yusvw6",
+   "text": "बहुत ठंडी रात:",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "bnk84h",
    "text": "बहुत तेज रोशनी",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1r4obuv",
+   "text": "बहुत भारी वर्षा:",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -29606,6 +29880,22 @@
    ]
   },
   {
+   "key": "tapidd",
+   "text": "भारी ओलावृष्टि के साथ आंधी",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "8pngzv",
+   "text": "भारी वर्षा:",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "12z7umd",
    "text": "भाल व मध्य गुजरात में अवशिष्ट नमी पर।",
    "placeholders": 0,
@@ -29780,6 +30070,7 @@
    "text": "मई",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -30523,6 +30814,7 @@
    "text": "मार्च",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -32503,6 +32795,14 @@
    ]
   },
   {
+   "key": "12drw05",
+   "text": "मौसम चेतावनी",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "1qiqiwa",
    "text": "मौसम छिड़काव के लिए अनुकूल है।",
    "placeholders": 0,
@@ -32533,6 +32833,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1g6b1l6",
+   "text": "मौसम: Open-Meteo पूर्वानुमान (अगले 5 दिन), IMD चेतावनी सीमा के अनुसार • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -34914,6 +35222,22 @@
    ]
   },
   {
+   "key": "1e7bdeu",
+   "text": "लू / अधिक गर्मी:",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "5j6cer",
+   "text": "लू, पाला, भारी वर्षा, आंधी-ओले",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "vtmlfk",
    "text": "लेजर लैंड लेवलर + जीरो-टिल सीड ड्रिल",
    "placeholders": 0,
@@ -35921,6 +36245,22 @@
    ]
   },
   {
+   "key": "1skcg9r",
+   "text": "शाम को हल्की सिंचाई करें (नमी से पाला कम लगता है); खेत की मेड़ पर रात में धुआँ करें; नर्सरी व छोटे पौधों को पुआल/पॉलीथीन से ढकें। घुलनशील सल्फर 0.1% का छिड़काव बचाव में सहायक।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1jhtq6i",
+   "text": "शाम को हल्की सिंचाई करें, खेत में नमी बनाए रखें, मल्चिंग करें। दोपहर (11–4 बजे) में छिड़काव व खाद न डालें। पशुओं को छाया व पानी दें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1g9cplu",
    "text": "शारीरिक लक्षणांची तपासणी सुरू करा",
    "placeholders": 0,
@@ -36639,6 +36979,7 @@
    "placeholders": 0,
    "files": [
     "agri-news.js",
+    "alerts.js",
     "fertilizer-guide.js"
    ]
   },
@@ -36902,6 +37243,14 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "qdwmhr",
+   "text": "सरकारी योजना, अनुदान, किस्त",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -37686,6 +38035,7 @@
    "text": "सितंबर",
    "placeholders": 0,
    "files": [
+    "alerts-rules.js",
     "app.js",
     "area-intelligence.js",
     "index.html",
@@ -37995,6 +38345,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "15pyhtx",
+   "text": "सुझाव दें, प्रश्न पूछें",
+   "placeholders": 0,
+   "files": [
+    "data/alerts-feed.json"
    ]
   },
   {
@@ -39190,6 +39548,14 @@
    ]
   },
   {
+   "key": "1wsf5q9",
+   "text": "हल्की सिंचाई करें (तेज़ हवा में नहीं); पोटैशियम नाइट्रेट (13-0-45) 1% या 0-52-34 का छिड़काव दाना भराव में मदद करता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "11mubwt",
    "text": "हल्की, सफेद-भूरी रेत; गोला नहीं बनता।",
    "placeholders": 0,
@@ -39596,6 +39962,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "t5gzcu",
+   "text": "होम पर आपकी फसल का नया कार्ड",
+   "placeholders": 0,
+   "files": [
+    "data/alerts-feed.json"
    ]
   },
   {

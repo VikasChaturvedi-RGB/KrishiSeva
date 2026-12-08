@@ -260,3 +260,35 @@ button:focus-visible, summary:focus-visible, .news-card a:focus-visible { outlin
 .ai-any-crop h6 { margin: 0 0 10px; font-size: var(--t-m); color: var(--c-ink); display: flex; gap: 8px; align-items: center; } .ai-any-crop h6 i { color: var(--c-green); }
 .ai-any-crop select { width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--c-line); background: #fff; font: inherit; font-size: var(--t-m); }
 #cfAnyCropOut .ai-crop-card { margin-top: 12px; }
+
+/* ---------- Alerts (alerts.js) ---------- */
+.hdr-alerts-btn { position: relative; }
+.hdr-alerts-btn .alerts-badge { position: absolute; top: 2px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: #dc2626; color: #fff; font-size: 10.5px; font-weight: 700; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px var(--c-green-deep, #14532d); }
+.hdr-alerts-btn.has-alert i { animation: al-ring 1.6s ease-in-out 3; }
+@keyframes al-ring { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(14deg); } 40% { transform: rotate(-12deg); } 60% { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .hdr-alerts-btn.has-alert i { animation: none; } }
+.alerts-root { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 16px; }
+.al-filters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+.al-chip { flex: 0 0 auto; min-height: 38px !important; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--c-line); background: #fff; color: var(--c-body); font: inherit; font-size: var(--t-s); font-weight: 600; }
+.al-chip b { margin-left: 4px; color: var(--c-mute); font-weight: 600; } .al-chip.active { background: var(--c-green-deep); border-color: var(--c-green-deep); color: #fff; } .al-chip.active b { color: #d1fae5; }
+.al-card { display: flex; gap: 12px; padding: 14px; border: 1px solid var(--c-line); border-radius: var(--c-r); background: var(--c-card); box-shadow: var(--c-sh); --tone: var(--c-green); --wash: var(--c-green-wash); }
+.al-card.unread { border-left: 4px solid var(--tone); }
+.al-weather { --tone: var(--c-amber); --wash: var(--c-amber-wash); } .al-weather.sev-high { --tone: var(--c-red); --wash: var(--c-red-wash); background: linear-gradient(180deg, var(--c-red-wash), #fff 60%); }
+.al-scheme { --tone: var(--c-blue); --wash: var(--c-blue-wash); } .al-variety { --tone: var(--c-green); --wash: var(--c-green-wash); } .al-feature { --tone: var(--c-plum); --wash: var(--c-plum-wash); }
+.al-ic { flex: 0 0 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--wash); color: var(--tone); font-size: 17px; }
+.al-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.al-top { display: flex; justify-content: space-between; gap: 8px; } .al-type { font-size: var(--t-xs); font-weight: 700; color: var(--tone); text-transform: none; } .al-date { font-size: var(--t-xs); color: var(--c-mute); }
+.al-b h6 { margin: 0; font-size: var(--t-m); font-weight: 700; color: var(--c-ink); line-height: 1.4; } .al-b p { margin: 0; font-size: var(--t-s); color: var(--c-body); line-height: 1.5; }
+.al-crops { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; } .al-crops span { padding: 2px 9px; border-radius: 99px; background: var(--wash); color: var(--c-ink); font-size: var(--t-xs); }
+.al-src { color: var(--c-mute); font-size: var(--t-xs); }
+.al-link { align-self: flex-start; margin-top: 4px; min-height: 36px !important; padding: 6px 0; border: 0; background: none; color: var(--c-green-deep); font: inherit; font-size: var(--t-s); font-weight: 700; text-decoration: none; cursor: pointer; }
+.al-empty { padding: 28px 16px; text-align: center; color: var(--c-mute); border: 1px dashed var(--c-line); border-radius: var(--c-r); background: var(--c-sunk); } .al-empty i { font-size: 28px; color: var(--c-green); margin-bottom: 8px; } .al-empty p { margin: 0; font-size: var(--t-s); }
+.al-settings { margin-top: 8px; padding: 14px; border: 1px solid var(--c-line); border-radius: var(--c-r); background: var(--c-card); display: flex; flex-direction: column; gap: 4px; }
+.al-settings h6 { margin: 0 0 6px; font-size: var(--t-m); color: var(--c-ink); display: flex; gap: 8px; align-items: center; } .al-settings h6 i { color: var(--c-green); }
+.al-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--c-line-soft); cursor: pointer; }
+.al-toggle > span { display: flex; gap: 10px; align-items: center; min-width: 0; } .al-toggle > span > i { width: 20px; text-align: center; color: var(--c-green); }
+.al-toggle b { display: block; font-size: var(--t-m); color: var(--c-ink); } .al-toggle small { display: block; font-size: var(--t-xs); color: var(--c-mute); }
+.al-toggle input { flex: 0 0 auto; width: 44px; height: 24px; accent-color: var(--c-green); }
+.al-perm { margin: 8px 0 0; font-size: var(--t-s); color: var(--c-amber); } .al-perm.ok { color: var(--c-green-deep); }
+.al-settings .btn-block { margin-top: 10px; }
+.al-note { margin: 8px 0 0; font-size: var(--t-xs); color: var(--c-mute); line-height: 1.5; }

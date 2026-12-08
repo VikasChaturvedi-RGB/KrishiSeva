@@ -116,6 +116,8 @@ for (const f of fs.readdirSync(WEB)) {
 for (const f of ['crop-variety-almanac.json', 'soil-zone-atlas.json']) {
   walkData(JSON.parse(fs.readFileSync(path.join(root, 'backend/src/data', f), 'utf8')), f);
 }
+// Hand-written alerts (features, schemes) shown in the Alerts screen
+walkData(JSON.parse(fs.readFileSync(path.join(WEB, 'data/alerts-feed.json'), 'utf8')).items, 'data/alerts-feed.json');
 
 const strings = [...out.entries()].map(([key, e]) => ({ key, text: e.text, placeholders: e.placeholders, files: [...e.files].sort() }))
   .sort((a, b) => a.text.localeCompare(b.text));

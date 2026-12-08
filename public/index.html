@@ -80,6 +80,9 @@
             <div class="header-right">
             <!-- Compact 1-tap accessibility controls (were a separate row) -->
             <span id="hdrViewAction" class="hdr-view-action hidden"></span>
+            <button type="button" class="hdr-icon-btn hdr-alerts-btn" id="hdrAlertsBtn" onclick="KrishiAlerts.open()" title="अलर्ट" aria-label="अलर्ट">
+              <i class="fa-solid fa-bell"></i><span class="alerts-badge" hidden>0</span>
+            </button>
             <button type="button" class="hdr-icon-btn" onclick="headerListen()" title="पूरा पन्ना सुनें / Listen" aria-label="पूरा पन्ना सुनें / Listen">
               <i class="fa-solid fa-volume-high"></i><span id="headerListenBtnText" class="sr-only">सुनें</span>
             </button>
@@ -1864,6 +1867,21 @@
           <!-- ================================================================ -->
           <!-- Screen: Feedback, questions & feature requests (feedback.js)      -->
           <!-- ================================================================ -->
+          <section id="viewAlerts" class="screen-view">
+            <div class="ecosystem-screen-card">
+              <div class="view-sub-header">
+                <button class="btn-back-pill" onclick="navigateToHome()">
+                  <i class="fa-solid fa-house"></i> <span>होम</span>
+                </button>
+                <span class="sub-header-title">अलर्ट</span>
+              </div>
+              <div id="alertsRoot" class="alerts-root"></div>
+            </div>
+          </section>
+
+          <!-- ================================================================ -->
+          <!-- Screen: Feedback, questions & feature requests (feedback.js)      -->
+          <!-- ================================================================ -->
           <section id="viewFeedback" class="screen-view">
             <div class="ecosystem-screen-card">
               <div class="view-sub-header">
@@ -1941,6 +1959,8 @@
   <script src="agri-news.js"></script>
   <script src="personalise.js"></script>
   <script src="feedback.js"></script>
+  <script src="alerts-rules.js"></script>
+  <script src="alerts.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

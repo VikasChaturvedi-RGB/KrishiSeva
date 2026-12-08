@@ -1,7 +1,9 @@
 // Krishi Sahayak - Offline-First Google-First PWA Service Worker
 // CACHE_NAME is re-stamped by scripts/build_pwa.mjs with a content hash on every
 // build, so installed apps pick up new code and the monthly datasets automatically.
-const CACHE_NAME = 'mridak-krishi-sahayak-pwa-4080efceb8';
+const CACHE_NAME = 'mridak-krishi-sahayak-pwa-c091fd6f44';
+importScripts('./alerts-rules.js');
+
 const STATIC_ASSETS = [
   './',
   './style.css',
@@ -12,6 +14,8 @@ const STATIC_ASSETS = [
   './google-cloud-client.js',
   './crop-catalog-data.js',
   './crop-catalog.js',
+  './alerts-rules.js',
+  './alerts.js',
   './b2c-consumer.js',
   './ga4-analytics.js',
   './leaf-vision-engine.js',
@@ -58,7 +62,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.map((k) => (k !== CACHE_NAME ? caches.delete(k) : Promise.resolve())))
+      Promise.all(keys.map((k) => (k !== CACHE_NAME && k !== 'mridak-alerts-ctx' ? caches.delete(k) : Promise.resolve())))
     ).then(() => self.clients.claim())
   );
 });
@@ -148,4 +152,43 @@ self.addEventListener('sync', (event) => {
       });
     })
   );
+});
+
+// ---------------------------------------------------------------------------
+// Alerts: tap a notification → open the app on the Alerts screen
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || (self.registration.scope + '#alerts');
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const c of list) { if ('focus' in c) { c.navigate(url).catch(() => {}); return c.focus(); } }
+      return self.clients.openWindow(url);
+    })
+  );
+});
+
+// Android Chrome (installed app): check crop weather about twice a day even when
+// the app is closed. The page stores location, crops and choices in a small cache entry.
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag !== 'mridak-alerts') return;
+  event.waitUntil((async () => {
+    const cache = await caches.open('mridak-alerts-ctx');
+    const res = await cache.match(self.registration.scope + 'alerts-ctx');
+    if (!res) return;
+    const ctx = await res.json();
+    if (!ctx.lat || !ctx.prefs || !ctx.prefs.weather) return;
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + Number(ctx.lat).toFixed(2) + '&longitude=' + Number(ctx.lon).toFixed(2) +
+      '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max,weather_code&forecast_days=6&timezone=Asia%2FKolkata';
+    const d = await (await fetch(url)).json();
+    const month = new Date().getMonth() + 1;
+    const alerts = self.MridakAlertRules.weatherAlerts(d.daily, ctx.crops || [], month, ctx.label || '');
+    const done = new Set(ctx.notified || []);
+    const fresh = alerts.filter((a) => !done.has(a.id)).slice(0, 2);
+    for (const a of fresh) {
+      await self.registration.showNotification(a.titleHi, { body: a.bodyHi.slice(0, 180), tag: a.id, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: self.registration.scope + '#alerts' } });
+      done.add(a.id);
+    }
+    ctx.notified = [...done].slice(-200);
+    await cache.put(self.registration.scope + 'alerts-ctx', new Response(JSON.stringify(ctx), { headers: { 'Content-Type': 'application/json' } }));
+  })().catch(() => {}));
 });

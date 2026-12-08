@@ -74,7 +74,8 @@ function applyOverrides(o) {
     } else if (missing.length) {
       summary.notes.push(`skip new variety ${u.variety.name}: missing ${missing.join(',')}`);
     } else {
-      crop.varieties.push(u.variety);
+      // addedAt drives the in-app 'new variety' alert (alerts.js) for farmers growing this crop
+      crop.varieties.push(Object.assign({ addedAt: new Date().toISOString().slice(0, 10) }, u.variety));
       summary.varietiesAdded++;
     }
   }

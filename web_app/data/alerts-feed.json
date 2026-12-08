@@ -1,0 +1,40 @@
+{
+  "_note": "Hand-written alerts for all farmers. type: feature | scheme | variety. states: [\"ALL\"] or state names. crops: optional crop codes. view: screen to open. Newest first. Keep titles short; Hindi text is translated by the i18n pipeline.",
+  "items": [
+    {
+      "id": "feat-2026-12-08-163-crops",
+      "type": "feature",
+      "date": "2026-12-08",
+      "titleHi": "अब 163 फसलों की जानकारी — फूल व विदेशी फल भी",
+      "bodyHi": "अनाज, दलहन, तिलहन, सब्ज़ी, मसाले, फल, बागान फसलें, 50 फूल व 15 विदेशी फल (ड्रैगन फ्रूट, एवोकाडो, कीवी…)। अपनी फसल चुनकर बुवाई, खाद, पानी, रोग व किस्में देखें।",
+      "states": ["ALL"],
+      "view": "viewCropFit"
+    },
+    {
+      "id": "feat-2026-12-08-alerts",
+      "type": "feature",
+      "date": "2026-12-08",
+      "titleHi": "नया: अलर्ट — मौसम, योजना, नई किस्म",
+      "bodyHi": "आपकी फसल पर असर डालने वाले मौसम (लू, पाला, भारी वर्षा, आंधी-ओले), नई सरकारी योजनाओं व नई किस्मों की सूचना अब यहीं मिलेगी। ऊपर घंटी पर टैप करें।",
+      "states": ["ALL"]
+    },
+    {
+      "id": "feat-2026-12-03-crop-card",
+      "type": "feature",
+      "date": "2026-12-03",
+      "titleHi": "होम पर आपकी फसल का नया कार्ड",
+      "bodyHi": "इस महीने आपकी फसल किस अवस्था में है, बुवाई का समय, बीज दर व खाद (N:P:K) — एक नज़र में।",
+      "states": ["ALL"],
+      "view": "viewHome"
+    },
+    {
+      "id": "feat-2026-12-01-feedback",
+      "type": "feature",
+      "date": "2026-12-01",
+      "titleHi": "सुझाव दें, प्रश्न पूछें",
+      "bodyHi": "ऐप के बारे में राय, खेती का प्रश्न या नई सुविधा की माँग — किसी भी भाषा में लिखें या बोलें।",
+      "states": ["ALL"],
+      "view": "viewFeedback"
+    }
+  ]
+}
