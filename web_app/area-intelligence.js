@@ -228,10 +228,10 @@
     }
     if (opts.crop) {
       html += '<div class="ai-row"><label>मेरी फसल<select id="' + prefix + 'Crop" onchange="KrishiAreaIntel.onAreaChange(\'' + prefix + '\')">' +
-        CROP_OPTIONS.map(function (c) {
+        (window.KrishiCrops ? window.KrishiCrops.optionsHtml(ctx.crop) : CROP_OPTIONS.map(function (c) {
           var name = datasets.almanac && datasets.almanac.crops[c] ? datasets.almanac.crops[c].cropNameHi : c;
           return '<option value="' + c + '"' + (c === ctx.crop ? ' selected' : '') + '>' + esc(name) + '</option>';
-        }).join('') + '</select></label>' +
+        }).join('')) + '</select></label>' +
         '<label>जमीन (एकड़)<input id="' + prefix + 'Acres" type="number" min="0.1" max="500" step="0.5" value="' + esc(ctx.acres) + '" onchange="KrishiAreaIntel.onAreaChange(\'' + prefix + '\')"></label></div>';
     }
     if (opts.month) {
@@ -298,6 +298,9 @@
   // One variety = one expandable card with the 6 sections farmers asked for:
   // 1 name/year/developer • 2 commercial names • 3 fertiliser, minerals, water, resistance
   // 4 key diseases & remedy • 5 duration • 6 yield
+  // Unit only after a plain number range ("26–32"); tree crops give their own unit ("nuts/palm/year")
+  function yieldText(y, unit) { y = String(y == null ? '' : y); return /^[0-9–\-\s.,]+$/.test(y) ? y + unit : y; }
+
   function varietyCard(v, c, idx) {
     var ag = c.agronomy || {};
     var year = v.releaseYearText || (v.releaseYear ? String(v.releaseYear) : '');
@@ -316,7 +319,7 @@
     return '<details class="ai-variety vcard"' + (idx === 0 ? ' open' : '') + '>' +
       '<summary class="vc-sum">' +
       '  <div class="ai-v-head"><strong>' + esc(v.name) + '</strong><small>' + esc(v.releasedBy) + (year ? ' • ' + esc(year) : '') + '</small></div>' +
-      '  <div class="ai-v-meta"><span><i class="fa-regular fa-clock"></i><span class="vc-stat-t">' + esc(v.durationDays) + (/month|माह/i.test(v.durationDays) ? '' : ' दिन') + '</span></span><span><i class="fa-solid fa-scale-balanced"></i><span class="vc-stat-t">' + esc(v.yieldQtlPerAcre) + ' क्विं/एकड़</span></span></div>' +
+      '  <div class="ai-v-meta"><span><i class="fa-regular fa-clock"></i><span class="vc-stat-t">' + esc(v.durationDays) + (/^[0-9–\-\s.]+$/.test(String(v.durationDays)) ? ' दिन' : '') + '</span></span><span><i class="fa-solid fa-scale-balanced"></i><span class="vc-stat-t">' + esc(yieldText(v.yieldQtlPerAcre, ' क्विं/एकड़</span></span></div>')) +
       (v.matchReasonsHi && v.matchReasonsHi.length ? '<div class="ai-v-tags">' + v.matchReasonsHi.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '</summary>' +
       '<div class="vc-body">' +
@@ -334,8 +337,8 @@
         '<div class="vc-row"><span>रोग प्रतिरोध</span>' + resist + '</div>') +
       sec(4, 'fa-shield-virus', 'मुख्य रोग / कीट व उपचार', diseases ? '<ul class="vc-dis">' + diseases + '</ul>' : '<p class="vc-muted">जानकारी जल्द जुड़ेगी — KVK से संपर्क करें।</p>') +
       sec(5, 'fa-hourglass-half', 'अवधि (बुवाई से कटाई)',
-        row('अवधि', v.durationDays + (/month|माह/i.test(v.durationDays) ? '' : ' दिन')) + row('📅 बुवाई का समय', c.sowingWindowHi)) +
-      sec(6, 'fa-scale-balanced', 'उपज', row('औसत उपज', v.yieldQtlPerAcre + ' क्विंटल/एकड़') +
+        row('अवधि', v.durationDays + (/^[0-9–\-\s.]+$/.test(String(v.durationDays)) ? ' दिन' : '')) + row('📅 बुवाई का समय', c.sowingWindowHi)) +
+      sec(6, 'fa-scale-balanced', 'उपज', row('औसत उपज', yieldText(v.yieldQtlPerAcre, ' क्विंटल/एकड़')) +
         '<p class="vc-muted">अच्छे प्रबंधन में; मिट्टी, पानी व मौसम से कम-ज़्यादा हो सकती है।</p>') +
       '</div></details>';
   }
@@ -380,7 +383,32 @@
     }).join('') + '</ul></details>';
 
     var agNote = '<p class="ai-note vc-disclaimer"><i class="fa-solid fa-circle-info"></i> खाद, सिंचाई व रोग-उपचार ICAR/राज्य कृषि विश्वविद्यालयों की सामान्य सलाह (प्रति एकड़) है। मिट्टी जाँच (सॉयल हेल्थ कार्ड) व नज़दीकी KVK (1800-180-1551) की सलाह से मात्रा तय करें; रसायन लेबल अनुसार ही प्रयोग करें।</p>';
-    box.innerHTML = head + cards + agNote + srcs;
+    // Any of the 100 crops, not only the ones suggested for this area
+    var anyCrop = window.KrishiCrops ? '<div class="ai-any-crop"><h6><i class="fa-solid fa-magnifying-glass"></i> किसी भी फसल की किस्में व सलाह देखें</h6>' +
+      '<select id="cfAnyCrop" aria-label="फसल चुनें" onchange="KrishiAreaIntel.lookupCrop(this.value)"><option value="">-- फसल चुनें (कुल ' + window.KrishiCrops.list.length + ') --</option>' +
+      window.KrishiCrops.optionsHtml('') + '</select><div id="cfAnyCropOut"></div></div>' : '';
+    box.innerHTML = head + cards + anyCrop + agNote + srcs;
+  }
+
+  function lookupCrop(code) {
+    var out = document.getElementById('cfAnyCropOut');
+    if (!out) return;
+    if (!code) { out.innerHTML = ''; return; }
+    loadDatasets().then(function () {
+      var c = datasets.almanac.crops[code];
+      if (!c) { out.innerHTML = ''; return; }
+      var seasons = (c.seasons || []).map(function (s) { return SEASON_HI[s] || s; }).join(' + ');
+      out.innerHTML = '<div class="ai-crop-card band-good"><div class="ai-crop-title" style="padding:14px 14px 0"><span class="ai-crop-name">' + esc(c.cropNameHi) + '</span><small>' + esc(c.cropNameEn) + ' • ' + esc(seasons) + '</small></div>' +
+        '<div class="ai-crop-body">' +
+        '  <div class="ai-kv"><span>📅 बुवाई</span><p>' + esc(c.sowingWindowHi) + '</p></div>' +
+        '  <div class="ai-kv"><span>🌾 बीज दर</span><p>' + esc(c.seedRatePerAcre) + '</p></div>' +
+        '  <div class="ai-kv"><span>🔄 फसल चक्र</span><p>' + esc(c.rotationAdviceHi) + '</p></div>' +
+        '  <h6>सरकारी/ICAR किस्में <small>(किस्म पर टैप करें — पूरी जानकारी)</small></h6><div class="ai-variety-list">' +
+        (c.varieties || []).map(function (v, i) { return varietyCard(v, c, i); }).join('') + '</div>' +
+        '  <p class="ai-note"><i class="fa-solid fa-circle-info"></i> यह फसल आपके क्षेत्र की सुझाई सूची में नहीं है — बोने से पहले नज़दीकी KVK से अपने ज़िले हेतु पुष्टि करें।</p>' +
+        '</div></div>';
+      track('crop_lookup', { crop: code });
+    });
   }
 
   // ------------------------------------------------------------------ Soil atlas screen
@@ -539,6 +567,7 @@
     setIrrigation: setIrrigation,
     lookupPincode: lookupPincode,
     openSoilForCrop: openSoilForCrop,
+    lookupCrop: lookupCrop,
     getSoilDeficiencyPrior: getSoilDeficiencyPrior,
     getContext: getContext,
     loadDatasets: loadDatasets,

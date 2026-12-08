@@ -44,7 +44,10 @@ window.KrishiB2C = {
     const box = document.getElementById('b2cCropMultiGrid');
     if (!box) return;
     const isEn = (window.currentLanguage || 'hi') === 'en';
-    box.innerHTML = B2C_CROPS.map(c => {
+    const shown = {};
+    B2C_CROPS.forEach(c => { shown[c.code] = 1; });
+    const extra = this.selectedCrops.filter(c => !shown[c]);
+    box.innerHTML = B2C_CROPS.concat(extra.map(code => ({ code, icon: window.KrishiCrops ? window.KrishiCrops.icon(code) : '🌱', hi: window.KrishiCrops ? window.KrishiCrops.name(code) : code, en: code }))).map(c => {
       const active = this.selectedCrops.includes(c.code);
       return `
         <button type="button" class="b2c-crop-pill ${active ? 'active' : ''}" onclick="window.KrishiB2C.toggleOnboardingCrop('${c.code}', this)">
@@ -52,7 +55,10 @@ window.KrishiB2C = {
           <span data-translatable="true">${isEn ? c.en : c.hi}</span>
         </button>
       `;
-    }).join('');
+    }).join('') + (window.KrishiCrops ? `
+        <select class="b2c-more-crops crop-more-select" aria-label="अन्य फसलें" onchange="if (this.value) { window.KrishiB2C.toggleOnboardingCrop(this.value); window.KrishiB2C.renderCropChipsInOnboarding(); }">
+          <option value="">+ अन्य फसलें (कुल ${window.KrishiCrops.list.length})</option>${window.KrishiCrops.optionsHtml('', Object.assign({}, shown, Object.fromEntries(this.selectedCrops.map(c => [c, 1]))))}
+        </select>` : '');
   },
 
   toggleOnboardingCrop(cropCode, btn) {

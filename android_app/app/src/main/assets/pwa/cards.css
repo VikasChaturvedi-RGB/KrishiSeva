@@ -251,3 +251,12 @@ button:focus-visible, summary:focus-visible, .news-card a:focus-visible { outlin
 .guidance-pure-card .prod-meta-tags .quality-pill { font-weight: 700; color: var(--c-green-deep); }
 .card-listen-chip { min-height: 40px; border-radius: 99px; padding: 6px 14px; border: 1px solid var(--c-line); background: #fff; color: var(--c-green-deep); box-shadow: none; }
 .guidance-pure-card .prod-badge { display: inline-flex; gap: 6px; align-items: baseline; border-radius: 12px; line-height: 1.35; }
+
+/* ---------- "+ more crops" picker beside crop chips ---------- */
+.crop-more-select { flex: 0 0 auto; min-height: 40px; max-width: 220px; padding: 6px 30px 6px 12px; border-radius: 999px; border: 1px dashed var(--c-green-line); background-color: var(--c-green-wash); color: var(--c-green-deep); font: inherit; font-size: var(--t-s); font-weight: 600; cursor: pointer; }
+.crop-more-select.active { border-style: solid; border-color: var(--c-green); background-color: var(--c-green); color: #fff; }
+.b2c-crop-grid .b2c-more-crops { grid-column: 1 / -1; max-width: none; width: 100%; }
+.ai-any-crop { margin: 16px 0; padding: 14px; border: 1px solid var(--c-line); border-radius: var(--c-r); background: var(--c-card); box-shadow: var(--c-sh); }
+.ai-any-crop h6 { margin: 0 0 10px; font-size: var(--t-m); color: var(--c-ink); display: flex; gap: 8px; align-items: center; } .ai-any-crop h6 i { color: var(--c-green); }
+.ai-any-crop select { width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--c-line); background: #fff; font: inherit; font-size: var(--t-m); }
+#cfAnyCropOut .ai-crop-card { margin-top: 12px; }
