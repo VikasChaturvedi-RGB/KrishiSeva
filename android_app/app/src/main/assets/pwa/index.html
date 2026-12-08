@@ -575,7 +575,7 @@
                 </label>
                 <label class="consent-row">
                   <input type="checkbox" id="alertToggle_outbreak" checked onchange="window.KrishiB2C.toggleSmartPushAlerts('outbreak', this)">
-                  <span data-translatable="true">15 किमी क्षेत्र में कीट/रोग प्रकोप चेतावनी</span>
+                  <span data-translatable="true">आपके ज़िले में कीट/रोग प्रकोप चेतावनी</span>
                 </label>
               </div>
 
@@ -1491,6 +1491,8 @@
               </div>
 
               <!-- Section B: Soil-Health Linked NPK & Micronutrient Bag Calculator -->
+              <div class="eco-section-card" id="sprayDiaryRoot"><!-- spray-diary.js --></div>
+
               <div class="eco-section-card">
                 <div class="eco-card-header">
                   <h5><i class="fa-solid fa-calculator text-green"></i> <span id="npkSectionTitleText">संतुलित खाद (NPK + जिंक) बोरी गणक</span></h5>
@@ -1668,13 +1670,13 @@
               <!-- 15km Community Pest & Disease Outbreak Radar -->
               <div class="eco-section-card">
                 <div class="eco-card-header">
-                  <h5 id="outbreakRadarHeading"><i class="fa-solid fa-tower-broadcast text-red"></i> <span id="outbreakRadarHeadingText">15 किमी क्षेत्रीय रोग एवं कीट रडार</span></h5>
+                  <h5 id="outbreakRadarHeading"><i class="fa-solid fa-tower-broadcast text-red"></i> <span id="outbreakRadarHeadingText">किसान-रिपोर्ट रोग एवं कीट रडार</span></h5>
                   <button class="btn-report-outbreak" id="btnReportOutbreak" onclick="reportNewVillageOutbreak()">
-                    + नया प्रकोप रिपोर्ट करें
+                    + फोटो से जाँचें व रिपोर्ट करें
                   </button>
                 </div>
                 <div id="outbreakRadarList" class="ecosystem-list-container">
-                  <!-- Populated dynamically from /v1/community/outbreaks -->
+                  <!-- outbreak-radar.js: farmer photo-check clusters from /api/outbreaks -->
                 </div>
               </div>
             </div>
@@ -1961,6 +1963,8 @@
   <script src="personalise.js"></script>
   <script src="feedback.js"></script>
   <script src="alerts-rules.js"></script>
+  <script src="outbreak-radar.js"></script>
+  <script src="spray-diary.js"></script>
   <script src="alerts.js"></script>
   <script src="app.js"></script>
 </body>

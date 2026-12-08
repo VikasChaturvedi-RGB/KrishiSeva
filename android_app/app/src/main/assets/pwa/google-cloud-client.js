@@ -614,18 +614,7 @@ window.syncAllModulesToFarmerContext = function() {
     })
     .catch(() => {});
 
-  fetch(`${apiBase}/community/outbreaks?state=${encodeURIComponent(ctx.state)}`)
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      const first = d && Array.isArray(d.outbreaks) && d.outbreaks[0];
-      if (first && tileMitraSub) {
-        const shortDist = String(first.district || '').split(/[ ,/&]/)[0];
-        tileMitraSub.innerText = isEn
-          ? `${shortDist}: ${first.affected_farms_count} farms alert`
-          : `${shortDist}: ${first.affected_farms_count} खेतों में अलर्ट`;
-      }
-    })
-    .catch(() => {});
+  if (window.KrishiOutbreaks) window.KrishiOutbreaks.paintHomeTile();
 };
 
 async function sha256Hex(input) {

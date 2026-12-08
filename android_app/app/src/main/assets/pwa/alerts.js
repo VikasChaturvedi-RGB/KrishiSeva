@@ -8,6 +8,8 @@
 //   3. New varieties — varieties of the farmer's crops added by the monthly
 //      almanac refresh (addedAt) or released last/this year
 //   4. New app features — data/alerts-feed.json
+//   5. Disease/pest outbreaks — farmers' photo checks clustered by district
+//      (outbreak-radar.js → /api/outbreaks)
 // Shown in the bell (header) and the Alerts screen. With permission, new alerts
 // also appear as phone notifications (and the service worker checks weather in
 // the background on Android where Periodic Background Sync is available).
@@ -22,13 +24,15 @@
   var NEWS_API = 'https://mandi-api-black.vercel.app/api/news';
   var TYPES = [
     { id: 'weather', icon: 'fa-cloud-bolt', label: 'मौसम चेतावनी', sub: 'लू, पाला, भारी वर्षा, आंधी-ओले' },
+    { id: 'diary', icon: 'fa-book-open', label: 'डायरी याद', sub: 'दोबारा छिड़काव, कटाई की सुरक्षित तारीख' },
+    { id: 'outbreak', icon: 'fa-bug', label: 'रोग-कीट प्रकोप', sub: 'आपके ज़िले/फसल में किसानों की रिपोर्ट' },
     { id: 'scheme', icon: 'fa-landmark', label: 'नई योजनाएं', sub: 'सरकारी योजना, अनुदान, किस्त' },
     { id: 'variety', icon: 'fa-seedling', label: 'नई किस्में', sub: 'आपकी फसल की नई सरकारी किस्में' },
     { id: 'feature', icon: 'fa-wand-magic-sparkles', label: 'ऐप में नया', sub: 'नई सुविधाएं' }
   ];
   var TYPE = {}; TYPES.forEach(function (t) { TYPE[t.id] = t; });
   var SCHEME_RE = /(योजना|स्कीम|अनुदान|सब्सिडी|किस्त|पीएम[-\s]?किसान|फसल बीमा|किसान क्रेडिट|scheme|yojana|subsidy|instal?lment|PM[-\s]?KISAN|PMFBY|Kisan Credit Card|\bMSP\b)/i;
-  var MAX_AGE_DAYS = { weather: 6, scheme: 30, variety: 120, feature: 45 };
+  var MAX_AGE_DAYS = { weather: 6, diary: 2, outbreak: 14, scheme: 30, variety: 120, feature: 45 };
 
   var state = { list: [], loading: null, filter: 'all' };
 
@@ -41,7 +45,7 @@
   function today() { var n = new Date(); return new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 5.5 * 3600000).toISOString().slice(0, 10); }
   function daysAgo(iso) { return Math.floor((Date.parse(today()) - Date.parse(String(iso).slice(0, 10))) / 86400000); }
 
-  function prefs() { return Object.assign({ weather: true, scheme: true, variety: true, feature: true }, readJson(PREF_KEY, {})); }
+  function prefs() { return Object.assign({ weather: true, diary: true, outbreak: true, scheme: true, variety: true, feature: true }, readJson(PREF_KEY, {})); }
   function setPref(id, on) { var p = prefs(); p[id] = !!on; writeJson(PREF_KEY, p); saveSwContext(); paint(); track('alert_pref_changed', { alert_type: id, on: on ? 'yes' : 'no' }); }
 
   function profile() {
@@ -64,6 +68,10 @@
         return window.MridakAlertRules.weatherAlerts(d.daily, pr.crops, pr.month, g.label || pr.district);
       });
     }).catch(function () { return null; }); // null = keep last known weather alerts
+  }
+
+  function outbreakSource() {
+    return window.KrishiOutbreaks ? window.KrishiOutbreaks.alertItems().catch(function () { return null; }) : Promise.resolve([]);
   }
 
   function feedSource() {
@@ -111,7 +119,7 @@
   // ------------------------------------------------------------------ assemble
   function fitsFarmer(it, pr) {
     if (it.states && it.states.length && it.states.indexOf('ALL') < 0 && pr.stateEn && it.states.indexOf(pr.stateEn) < 0) return false;
-    if (it.crops && it.crops.length && it.type !== 'weather' && !it.crops.some(function (c) { return pr.crops.indexOf(c) >= 0; })) return false;
+    if (it.crops && it.crops.length && it.type !== 'weather' && it.type !== 'outbreak' && it.type !== 'diary' && !it.crops.some(function (c) { return pr.crops.indexOf(c) >= 0; })) return false;
     return daysAgo(it.date) <= (MAX_AGE_DAYS[it.type] || 30) && daysAgo(it.date) >= -10;
   }
 
@@ -119,16 +127,17 @@
     if (state.loading) return state.loading;
     var pr = profile();
     var cache = readJson(CACHE_KEY, { parts: {} });
-    state.loading = Promise.all([weatherSource(pr), feedSource(), newsSchemes(pr), varietySource(pr)]).then(function (r) {
-      var parts = { weather: r[0], feed: r[1], news: r[2], variety: r[3] };
+    state.loading = Promise.all([weatherSource(pr), feedSource(), newsSchemes(pr), varietySource(pr), outbreakSource()]).then(function (r) {
+      var parts = { weather: r[0], feed: r[1], news: r[2], variety: r[3], outbreak: r[4] };
       Object.keys(parts).forEach(function (k) { if (parts[k] === null) parts[k] = cache.parts[k] || []; });
       writeJson(CACHE_KEY, { at: Date.now(), parts: parts });
-      var all = [].concat(parts.weather, parts.feed, parts.news, parts.variety).filter(function (it) { return it && it.type && fitsFarmer(it, pr); });
+      var diary = window.KrishiSprayDiary ? window.KrishiSprayDiary.alertItems() : [];
+      var all = [].concat(diary, parts.weather, parts.outbreak, parts.feed, parts.news, parts.variety).filter(function (it) { return it && it.type && fitsFarmer(it, pr); });
       var sevRank = { high: 0, medium: 1 };
       all.sort(function (a, b) {
-        if (a.type === 'weather' && b.type !== 'weather') return -1;
-        if (b.type === 'weather' && a.type !== 'weather') return 1;
-        if (a.type === 'weather') return (sevRank[a.sev] || 2) - (sevRank[b.sev] || 2) || (a.date < b.date ? -1 : 1);
+        var urg = function (x) { return x.type === 'weather' ? 0 : x.type === 'diary' ? 1 : x.type === 'outbreak' ? 2 : 3; };
+        if (urg(a) !== urg(b)) return urg(a) - urg(b);
+        if (a.type === 'weather' || a.type === 'outbreak' || a.type === 'diary') return (sevRank[a.sev] || 2) - (sevRank[b.sev] || 2) || (a.date < b.date ? -1 : 1);
         return a.date < b.date ? 1 : -1;
       });
       state.list = all;
@@ -196,13 +205,13 @@
   function paintBadge() {
     var n = unreadCount();
     document.querySelectorAll('.alerts-badge').forEach(function (b) { b.textContent = n > 9 ? '9+' : String(n); b.hidden = !n; });
-    var btn = $('hdrAlertsBtn'); if (btn) btn.classList.toggle('has-alert', enabledList().some(function (it) { return it.type === 'weather' && it.sev === 'high'; }));
+    var btn = $('hdrAlertsBtn'); if (btn) btn.classList.toggle('has-alert', enabledList().some(function (it) { return (it.type === 'weather' || it.type === 'outbreak' || it.type === 'diary') && it.sev === 'high'; }));
   }
   function card(it, seen) {
     var t = TYPE[it.type];
     var open = it.url ? '<a class="al-link" href="' + esc(/^https?:\/\//.test(it.url) ? it.url : '#') + '" target="_blank" rel="noopener noreferrer">पूरी खबर पढ़ें <i class="fa-solid fa-arrow-up-right-from-square"></i></a>'
       : it.view ? '<button type="button" class="al-link" onclick="switchView(\'' + esc(it.view) + '\')">खोलें <i class="fa-solid fa-arrow-right"></i></button>' : '';
-    var when = it.type === 'weather' ? '' : '<span class="al-date">' + esc(window.MridakAlertRules.fmtDay(it.date)) + '</span>';
+    var when = it.type === 'weather' || it.type === 'diary' ? '' : '<span class="al-date">' + esc(window.MridakAlertRules.fmtDay(it.date)) + '</span>';
     return '<article class="al-card al-' + it.type + (it.sev ? ' sev-' + it.sev : '') + (seen ? '' : ' unread') + '"' + (it.lang === 'en' ? ' data-no-i18n' : '') + '>' +
       '<span class="al-ic"><i class="fa-solid ' + t.icon + '"></i></span><div class="al-b">' +
       '<div class="al-top"><span class="al-type">' + esc(t.label) + '</span>' + when + '</div>' +
@@ -231,7 +240,7 @@
       (perm === 'granted' ? '<p class="al-perm ok"><i class="fa-solid fa-circle-check"></i> फ़ोन पर सूचना चालू है।</p>'
         : perm === 'denied' ? '<p class="al-perm"><i class="fa-solid fa-bell-slash"></i> फ़ोन की सेटिंग में इस ऐप/वेबसाइट की सूचनाएं बंद हैं — वहाँ से चालू करें।</p>'
         : perm === 'none' ? '' : '<button type="button" class="btn btn-primary btn-block" onclick="KrishiAlerts.askPermission()"><i class="fa-solid fa-bell"></i> फ़ोन पर सूचना पाएं</button>') +
-      '<p class="al-note">मौसम: Open-Meteo पूर्वानुमान (अगले 5 दिन), IMD चेतावनी सीमा के अनुसार • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।</p>' +
+      '<p class="al-note">मौसम: Open-Meteo पूर्वानुमान (अगले 5 दिन), IMD चेतावनी सीमा के अनुसार • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।</p>' +
       '<p id="alertsMsg" class="al-note" hidden></p></section>';
   }
 
@@ -249,7 +258,7 @@
 
   function init() {
     var cache = readJson(CACHE_KEY, null);
-    if (cache && cache.parts) state.list = [].concat(cache.parts.weather || [], cache.parts.feed || [], cache.parts.news || [], cache.parts.variety || []).filter(function (it) { return fitsFarmer(it, profile()); });
+    if (cache && cache.parts) state.list = [].concat(window.KrishiSprayDiary ? window.KrishiSprayDiary.alertItems() : [], cache.parts.weather || [], cache.parts.outbreak || [], cache.parts.feed || [], cache.parts.news || [], cache.parts.variety || []).filter(function (it) { return fitsFarmer(it, profile()); });
     paintBadge();
     setTimeout(refresh, 3500);
     setInterval(refresh, 3 * 3600 * 1000);

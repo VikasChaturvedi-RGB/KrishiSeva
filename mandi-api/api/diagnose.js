@@ -2,6 +2,8 @@
 // POST /api/diagnose — real AI look at a crop photo (Gemini vision)
 // Body: { images: ["data:image/jpeg;base64,…"] (1–3), crop, state, district, lang, humidity }
 // Returns what the model saw in THIS photo. Photos are not stored here.
+// A confident disease/pest result is also counted (anonymously, district level)
+// in the outbreak radar — see lib/outbreak-core.js.
 // Safety: the answer schema has no field for pesticide names or doses. When the
 // problem matches the app's curated knowledge base (kbCode) the app shows that
 // advice; otherwise only non-chemical steps + "ask KVK".
@@ -11,6 +13,7 @@
 import crypto from 'node:crypto';
 import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
+import { reportFrom, reporterKey, addReport, weekOf } from '../lib/outbreak-core.js';
 
 const ALLOWED_ORIGINS = [
   'https://mridak.com', 'https://www.mridak.com', 'https://kris-seva.web.app', 'https://kris-seva.firebaseapp.com',
@@ -128,6 +131,22 @@ async function allow(db, secret, ip) {
   });
 }
 
+// Confident disease/pest result → +1 in the district's outbreak cluster (never fails the diagnosis)
+async function recordOutbreak(db, secret, ip, body, result) {
+  try {
+    const rep = reportFrom(body, result);
+    if (!rep) return false;
+    const now = Date.now(), week = weekOf(now);
+    const ref = db.collection('outbreakAgg').doc(`${rep.stateSlug}_${week}`);
+    const who = reporterKey(secret, ip, week);
+    await db.runTransaction(async (t) => {
+      const snap = await t.get(ref);
+      t.set(ref, addReport(snap.exists ? snap.data() : null, rep, who, now));
+    });
+    return true;
+  } catch (e) { console.error('outbreak record', e.message); return false; }
+}
+
 export default async function handler(req, res) {
   const origin = req.headers.origin || '';
   if (ALLOWED_ORIGINS.includes(origin)) {
@@ -151,7 +170,9 @@ export default async function handler(req, res) {
     const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     if (!(await allow(db, secret, ip))) return res.status(429).json({ error: 'TOO_MANY' });
     const { model, data } = await askGemini([{ text: buildPrompt(b) }, ...images], key);
-    return res.status(200).json({ ok: true, model, result: clean(data) });
+    const result = clean(data);
+    const counted = await recordOutbreak(db, secret, ip, b, result);
+    return res.status(200).json({ ok: true, model, result, outbreakCounted: counted });
   } catch (e) {
     console.error('diagnose', e.code || e.message);
     return res.status(e.code ? 502 : 500).json({ error: e.code || 'SERVER_ERROR' });

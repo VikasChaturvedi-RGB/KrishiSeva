@@ -238,8 +238,8 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
+    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
+    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "फसल जांच एवं पर्चा इतिहास",
@@ -472,8 +472,8 @@ const localizations = {
     "mitraPrompt4": "Govt Schemes & PMFBY?",
     "mitraQueryPlaceholder": "Type here or press mic to speak...",
     "mitraAnsTag": "Kisan e-Mitra Response:",
-    "outbreakRadarHeading": "15km Community Outbreak Radar",
-    "btnReportOutbreak": "+ Report New Outbreak",
+    "outbreakRadarHeading": "Farmer-reported Outbreak Radar",
+    "btnReportOutbreak": "+ Check by photo & report",
     "stateMatrixScreenTitle": "State-Wise Agro Challenges & Tech Interventions",
     "chcBookingsHeading": "Your Booked Machinery / Drone Services",
     "historyScreenTitle": "Crop Diagnoses & Rx History",
@@ -706,8 +706,8 @@ const localizations = {
     "mitraPrompt4": "ਸਰਕਾਰੀ ਸਕੀਮਾਂ ਤੇ ਬੀਮਾ?",
     "mitraQueryPlaceholder": "ਇੱਥੇ ਲਿਖੋ ਜਾਂ ਮਾਈਕ ਦਬਾ ਕੇ ਬੋਲੋ...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
+    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
+    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "ਰਾਜ-ਵਾਰ ਖੇਤੀ ਸਮੱਸਿਆ ਤੇ ਤਕਨੀਕੀ ਹੱਲ",
     "chcBookingsHeading": "ਤੁਹਾਡੀਆਂ ਬੁੱਕ ਕੀਤੀਆਂ ਮਸ਼ੀਨਰੀ / ਡਰੋਨ ਸੇਵਾਵਾਂ",
     "historyScreenTitle": "ਫ਼ਸਲ ਜਾਂਚ ਤੇ ਪਰਚਾ ਇਤਿਹਾਸ",
@@ -940,8 +940,8 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व विमा?",
     "mitraQueryPlaceholder": "येथे लिहा किंवा माइक दाबून बोला...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
+    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
+    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्यनिहाय कृषी समस्या व तांत्रिक उपाय",
     "chcBookingsHeading": "आपल्या बुक केलेल्या यंत्रसामग्री / ड्रोन सेवा",
     "historyScreenTitle": "पीक तपासणी व सल्ला इतिहास",
@@ -1174,8 +1174,8 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
+    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
+    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "పంట పరీక్ష & ప్రిస్క్రిప్షన్ చరిత్ర",
@@ -1408,8 +1408,8 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
+    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
+    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "பயிர் ஆய்வு & மருந்துச்சீட்டு வரலாறு",
@@ -1642,8 +1642,8 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
+    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
+    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "પાક તપાસ અને પ્રિસ્ક્રિપ્શન ઇતિહાસ",
@@ -1876,8 +1876,8 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
+    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
+    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "ফসল পরীক্ষা ও প্রেসক্রিপশন ইতিহাস",
@@ -2110,8 +2110,8 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
+    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
+    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "ಬೆಳೆ ತಪಾಸಣೆ ಮತ್ತು ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಇತಿಹಾಸ",
@@ -2344,8 +2344,8 @@ const localizations = {
     "mitraPrompt4": "सरकारी योजना व बीमा?",
     "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ नया प्रकोप रिपोर्ट करें",
+    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
+    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
     "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "വിള പരിശോധന & കുറിപ്പ് ചരിത്രം",
@@ -2925,6 +2925,7 @@ function switchView(viewId, pushHistory = true) {
     const navCalendar = document.getElementById('navCalendar');
     if (navCalendar) navCalendar.classList.add('active');
     loadSprayWeatherAndCalendar();
+    if (window.KrishiSprayDiary) window.KrishiSprayDiary.render();
   } else if (viewId === 'viewSchemes') {
     const navSchemes = document.getElementById('navSchemes');
     if (navSchemes) navSchemes.classList.add('active');
@@ -4063,6 +4064,8 @@ async function startPhysiologicalAnalysis() {
   window.lastDiagnosisResult = result;
 
   renderDynamicRecommendation(result);
+  try { if (window.KrishiOutbreaks) window.KrishiOutbreaks.noteOnResult(result); } catch (e) {}
+  try { if (window.KrishiSprayDiary) window.KrishiSprayDiary.offerFromResult(result); } catch (e) {}
   persistDiagnosisResult(result, activeDiagnosisReport);
   switchView('viewRecommendation');
 
@@ -5612,27 +5615,8 @@ function speakSchemesSummary() {
 // MODULE 5: Voice "Kisan e-Mitra" AI & 15km Community Outbreak Radar
 // ----------------------------------------------------------------------------
 async function loadOutbreakRadar() {
-  const listEl = document.getElementById('outbreakRadarList');
-  if (!listEl) return;
-
-  const ctx = typeof window.getFarmerContext === 'function'
-    ? window.getFarmerContext()
-    : { state: 'Madhya Pradesh', region: { offlineOutbreak: null } };
-
-  try {
-    const res = await fetch(`${API_BASE}/community/outbreaks?state=${encodeURIComponent(ctx.state)}`);
-    if (!res.ok) throw new Error('Outbreaks API error');
-    const data = await res.json();
-    const items = data.outbreaks || data.alerts || [];
-    renderOutbreakRadar(items.length ? items : (ctx.region?.offlineOutbreak ? [Object.assign({}, ctx.region.offlineOutbreak, { _seasonal: true })] : []));
-    updateJsonConsole(data);
-  } catch (err) {
-    // No live community reports: show the region's seasonal risk as a watch-list,
-    // without invented distances or farm counts.
-    if (ctx.region?.offlineOutbreak) {
-      renderOutbreakRadar([Object.assign({}, ctx.region.offlineOutbreak, { _seasonal: true })]);
-    }
-  }
+  // Real farmer reports (outbreak-radar.js); the seasonal risk card is shown only as a labelled fallback
+  if (window.KrishiOutbreaks) return window.KrishiOutbreaks.renderRadar();
 }
 
 function renderOutbreakRadar(alerts) {
@@ -5677,37 +5661,10 @@ function renderOutbreakRadar(alerts) {
   }).join('');
 }
 
-async function reportNewVillageOutbreak() {
-  const ctx = typeof window.getFarmerContext === 'function'
-    ? window.getFarmerContext()
-    : { state: 'Madhya Pradesh', hubDistrictHi: 'उज्जैन', sampleVillageHi: 'ग्राम क्लस्टर', crop: 'SOYBEAN', cropLabelHi: 'फसल' };
-  const village = prompt('अपने गाँव / ब्लॉक का नाम दर्ज करें (Village Name):', ctx.sampleVillageHi || ctx.hubDistrictHi);
-  if (!village) return;
-  const diseaseNameHi = prompt('रोग या कीट का लक्षण लिखें:', `${ctx.cropLabelHi} में पत्ती पीलापन एवं कीट प्रकोप`);
-  if (!diseaseNameHi) return;
-
-  try {
-    const res = await fetch(`${API_BASE}/community/outbreaks`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        state: ctx.state,
-        district: ctx.hubDistrictHi,
-        village,
-        cropCode: ctx.crop,
-        diseaseNameHi
-      })
-    });
-    if (!res.ok) throw new Error('Outbreak report rejected');
-    const data = await res.json();
-    if (data && data.messageHi) {
-      speakHindiText(data.messageHi);
-      alert(data.messageHi);
-      loadOutbreakRadar();
-    }
-  } catch (err) {
-    alert('आपकी रिपोर्ट अभी नहीं भेजी जा सकी (सर्वर/नेटवर्क उपलब्ध नहीं)। कृपया नजदीकी KVK या किसान कॉल सेंटर 1800-180-1551 पर सूचित करें।');
-  }
+// Reports come only from photo checks (a typed report can't be verified): open the camera
+function reportNewVillageOutbreak() {
+  if (window.KrishiAnalytics) window.KrishiAnalytics.trackEvent('outbreak_report_via_photo', {});
+  if (typeof switchView === 'function') switchView('viewCamera');
 }
 
 async function askMitraQuestion(queryText) {

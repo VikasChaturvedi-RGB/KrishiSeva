@@ -315,7 +315,7 @@
     return {
       __pipeline: true, mode: mode, crop: opts.crop, local: final, features: features, frames: framesInfo,
       server: null, serverStatus: ai.ok ? 'AI_OK' : ai.reason, diagnosisId: null, serverPayload: null,
-      ai: ai.ok ? ai.data.result : null,
+      ai: ai.ok ? ai.data.result : null, outbreakCounted: !!(ai.ok && ai.data.outbreakCounted),
       source: ai.ok ? 'VISION_AI' : 'COLOUR_ESTIMATE',
       elapsedMs: Math.round(performance.now() - startedAt), createdAt: new Date().toISOString()
     };

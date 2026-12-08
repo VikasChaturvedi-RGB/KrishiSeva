@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-08T11:06:37.934Z",
- "count": 4951,
+ "generatedAt": "2026-12-08T12:54:03.187Z",
+ "count": 5023,
  "strings": [
   {
    "key": "1dut0xa",
@@ -532,14 +532,6 @@
    ]
   },
   {
-   "key": "1pn05lo",
-   "text": "{0} में पत्ती पीलापन एवं कीट प्रकोप",
-   "placeholders": 1,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1j4h8ic",
    "text": "{0} में मॉडल भाव {1} रुपये प्रति क्विंटल है।",
    "placeholders": 2,
@@ -567,14 +559,6 @@
    "key": "6kpu9s",
    "text": "{0}: {1} ₹{2}/क्विं",
    "placeholders": 3,
-   "files": [
-    "google-cloud-client.js"
-   ]
-  },
-  {
-   "key": "g8dhug",
-   "text": "{0}: {1} खेतों में अलर्ट",
-   "placeholders": 2,
    "files": [
     "google-cloud-client.js"
    ]
@@ -917,15 +901,6 @@
    ]
   },
   {
-   "key": "a8xce4",
-   "text": "+ नया प्रकोप रिपोर्ट करें",
-   "placeholders": 0,
-   "files": [
-    "app.js",
-    "index.html"
-   ]
-  },
-  {
    "key": "ug4o58",
    "text": "+ नवीन तपासणी",
    "placeholders": 0,
@@ -939,6 +914,15 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "t127ew",
+   "text": "+ फोटो से जाँचें व रिपोर्ट करें",
+   "placeholders": 0,
+   "files": [
+    "app.js",
+    "index.html"
    ]
   },
   {
@@ -2365,23 +2349,6 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "10p7h19",
-   "text": "15 किमी क्षेत्र में कीट/रोग प्रकोप चेतावनी",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "uyco0u",
-   "text": "15 किमी क्षेत्रीय रोग एवं कीट रडार",
-   "placeholders": 0,
-   "files": [
-    "app.js",
-    "index.html"
    ]
   },
   {
@@ -4729,6 +4696,22 @@
    ]
   },
   {
+   "key": "4oe6b4",
+   "text": "ml/एकड़",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "z8yvi4",
+   "text": "ml/लीटर",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "ajxedt",
    "text": "MOP (म्यूरेट ऑफ पोटाश) 25 kg/एकड़ अगली सिंचाई पर; छनी लकड़ी की राख 1 क्विंटल/एकड़; KMB जीवाणु।",
    "placeholders": 0,
@@ -5942,6 +5925,14 @@
    ]
   },
   {
+   "key": "6o1p3",
+   "text": "अन्य काम",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "1bngd2w",
    "text": "अन्य पौधे की जांच करें (Retake)",
    "placeholders": 0,
@@ -5996,6 +5987,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1w5bob8",
+   "text": "अपना राज्य और ज़िला चुनें, ताकि आपके क्षेत्र का रडार दिखे।",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
    ]
   },
   {
@@ -6077,14 +6076,6 @@
    "placeholders": 0,
    "files": [
     "privacy.html"
-   ]
-  },
-  {
-   "key": "efjhak",
-   "text": "अपने गाँव / ब्लॉक का नाम दर्ज करें (Village Name):",
-   "placeholders": 0,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -6947,7 +6938,9 @@
    "text": "आज",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "outbreak-radar.js",
+    "spray-diary.js"
    ]
   },
   {
@@ -7187,6 +7180,14 @@
    ]
   },
   {
+   "key": "1fkvw57",
+   "text": "आपका ज़िला",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
    "key": "35ln8l",
    "text": "आपका डेटा किसी खाद-दवा कंपनी को कभी नहीं बेचा जाता। आप कभी भी अपना डेटा डाउनलोड या डिलीट कर सकते हैं:",
    "placeholders": 0,
@@ -7341,14 +7342,6 @@
    ]
   },
   {
-   "key": "13som5r",
-   "text": "आपकी रिपोर्ट अभी नहीं भेजी जा सकी (सर्वर/नेटवर्क उपलब्ध नहीं)। कृपया नजदीकी KVK या किसान कॉल सेंटर 1800-180-1551 पर सूचित करें।",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1r7xc18",
    "text": "आपकी लोकेशन पता की जा रही है...",
    "placeholders": 0,
@@ -7419,6 +7412,30 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "1lyfpjk",
+   "text": "आपके ज़िले में",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
+   "key": "aux33i",
+   "text": "आपके ज़िले में कीट/रोग प्रकोप चेतावनी",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1ukd80u",
+   "text": "आपके ज़िले/फसल में किसानों की रिपोर्ट",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -7996,6 +8013,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "17wb2qu",
+   "text": "इलाज करें तो डायरी में लिखें",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -9015,7 +9040,8 @@
     "google-cloud-client.js",
     "guidance-modules.js",
     "index.html",
-    "locales22.js#hi"
+    "locales22.js#hi",
+    "spray-diary.js"
    ]
   },
   {
@@ -9435,6 +9461,38 @@
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "123irz7",
+   "text": "कटाई",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "zhazc6",
+   "text": "कटाई सुरक्षित",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "14padib",
+   "text": "कटाई से पहले इंतज़ार (दिन)",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "12saja0",
+   "text": "कटाई/तुड़ाई",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -9888,6 +9946,14 @@
    ]
   },
   {
+   "key": "14lrouc",
+   "text": "कम दिखाएं",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "1q9pid6",
    "text": "कम देखभाल; मधुमक्खी व मित्र कीट आकर्षित करता है।",
    "placeholders": 0,
@@ -10102,6 +10168,15 @@
    ]
   },
   {
+   "key": "uvtr6u",
+   "text": "कल",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js",
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "1uwly7p",
    "text": "कलबुर्गी (गुलबर्गा) तुअर क्लस्टर — देश की सबसे बड़ी अरहर पट्टी।",
    "placeholders": 0,
@@ -10245,6 +10320,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "cr10s",
+   "text": "काम",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -10442,6 +10525,30 @@
    ]
   },
   {
+   "key": "2z2kga",
+   "text": "किलो/एकड़",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "3rp0z9",
+   "text": "किसलिए",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "1j59mht",
+   "text": "किसान",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
    "key": "onb0ya",
    "text": "किसान (+91-{0})",
    "placeholders": 1,
@@ -10609,11 +10716,36 @@
    ]
   },
   {
+   "key": "gyycgl",
+   "text": "किसान रिपोर्ट अभी नहीं मिल सकीं — इंटरनेट जाँचें, थोड़ी देर में फिर देखें।",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
    "key": "vugtna",
    "text": "किसान सूर्योदय दिन-बिजली (गुजरात) एवं तारबंदी/डिग्गी अनुदान (राजस्थान)",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "451d4d",
+   "text": "किसान-रिपोर्ट रोग एवं कीट रडार",
+   "placeholders": 0,
+   "files": [
+    "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "19l5sw8",
+   "text": "किसानों ने फोटो जाँच में पाया",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
    ]
   },
   {
@@ -11085,6 +11217,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1mj2cpl",
+   "text": "के बाद",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "1xc7x8y",
+   "text": "के बाद ही करें",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -12197,6 +12345,22 @@
    ]
   },
   {
+   "key": "1tgp3h2",
+   "text": "क्षेत्र • इस मौसम का सामान्य जोखिम (किसान रिपोर्ट नहीं)",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
+   "key": "1yamg1o",
+   "text": "क्षेत्र की रिपोर्ट जाँची जा रही है...",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
    "key": "19z8yo0",
    "text": "क्षेत्र चुनें",
    "placeholders": 0,
@@ -12300,6 +12464,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "3p74ok",
+   "text": "खरपतवार नियंत्रण",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -12506,6 +12678,22 @@
    ]
   },
   {
+   "key": "1aq2krs",
+   "text": "खर्च",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "1qcb3ly",
+   "text": "खर्च (₹)",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "1y1lyhy",
    "text": "खर्रा (पाउडरी मिल्ड्यू)",
    "placeholders": 0,
@@ -12545,7 +12733,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "personalise.js"
+    "personalise.js",
+    "spray-diary.js"
    ]
   },
   {
@@ -13175,6 +13364,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1c48fzf",
+   "text": "गंभीर",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
    ]
   },
   {
@@ -14598,14 +14795,6 @@
    ]
   },
   {
-   "key": "14no7hv",
-   "text": "ग्राम क्लस्टर",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "19nhdkj",
    "text": "ग्राम धरमपुरी, धार (म.प्र.) [GPS: 22.7196° N, 75.8577° E]",
    "placeholders": 0,
@@ -14619,6 +14808,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "uivtvd",
+   "text": "ग्राम/एकड़",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "alne5l",
+   "text": "ग्राम/लीटर",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -16039,7 +16244,8 @@
    "text": "छिड़काव",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "spray-diary.js"
    ]
   },
   {
@@ -16072,6 +16278,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1tqrxd5",
+   "text": "छिड़काव व खाद डायरी",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -16478,6 +16692,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "etqfg0",
+   "text": "ज़रूरत न हो तो खाली",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -18089,6 +18311,14 @@
    ]
   },
   {
+   "key": "rix20r",
+   "text": "जैविक छिड़काव",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "5ohxx6",
    "text": "जैविक व बचाव उपाय",
    "placeholders": 0,
@@ -18102,6 +18332,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1iwx9j8",
+   "text": "जैसे: नीम तेल, यूरिया, डब्बे पर लिखा नाम",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "tvql0",
+   "text": "जैसे: रतुआ रोग, इल्ली, बढ़वार",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -18704,6 +18950,14 @@
    ]
   },
   {
+   "key": "j41dfl",
+   "text": "डब्बे/पर्चे पर लिखा “प्रतीक्षा अवधि”",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "1qe9n4u",
    "text": "डहेलिया",
    "placeholders": 0,
@@ -18775,6 +19029,38 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "19twnvw",
+   "text": "डायरी कॉपी हो गई — WhatsApp/SMS में चिपकाएं।",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "wn8e4o",
+   "text": "डायरी भेजें (KVK/दुकान)",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "14l0uu2",
+   "text": "डायरी में लिखें",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "p5l61i",
+   "text": "डायरी याद",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -19568,6 +19854,14 @@
    ]
   },
   {
+   "key": "g4etij",
+   "text": "तारीख",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "1jxq78z",
    "text": "तारीख एवं समय स्लॉट (Date & Time):",
    "placeholders": 0,
@@ -20310,11 +20604,51 @@
    ]
   },
   {
+   "key": "1l1slmg",
+   "text": "दवा / खाद का नाम",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "u4rth6",
+   "text": "दवा का असर खत्म होने का इंतज़ार",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "4kcc2a",
+   "text": "दवा के लेबल पर लिखी प्रतीक्षा अवधि (PHI) — इतने दिन से पहले फसल न काटें/तोड़ें।",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "nas3oa",
+   "text": "दवा केवल लेबल पर लिखी मात्रा में डालें; मास्क-दस्ताने पहनें, हवा के रुख के साथ छिड़कें।",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "16pd0e6",
    "text": "दवा खरीदने से पहले पूछें",
    "placeholders": 0,
    "files": [
     "ai-diagnosis-pipeline.js"
+   ]
+  },
+  {
+   "key": "1mh0hw1",
+   "text": "दवा छिड़काव",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -20419,7 +20753,16 @@
    "text": "दिन पहले",
    "placeholders": 0,
    "files": [
-    "agri-news.js"
+    "agri-news.js",
+    "outbreak-radar.js"
+   ]
+  },
+  {
+   "key": "1mchn15",
+   "text": "दिन बाकी",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -20428,6 +20771,14 @@
    "placeholders": 0,
    "files": [
     "mandi-daily.js"
+   ]
+  },
+  {
+   "key": "6bvfd2",
+   "text": "दिन से बाकी",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -20701,6 +21052,46 @@
    ]
   },
   {
+   "key": "1vng7zu",
+   "text": "दोबारा",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "1dn79f3",
+   "text": "दोबारा कितने दिन बाद?",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "tkbzdv",
+   "text": "दोबारा किया",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "eqf22d",
+   "text": "दोबारा छिड़काव",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "1jzxu4r",
+   "text": "दोबारा छिड़काव, कटाई की सुरक्षित तारीख",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "xj5uhh",
    "text": "दोबारा फोटो लें",
    "placeholders": 0,
@@ -20724,6 +21115,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "12orp1i",
+   "text": "दोबारा हो गया",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -21823,6 +22222,14 @@
    ]
   },
   {
+   "key": "18u3z6s",
+   "text": "नया लिखें",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "muu3ei",
    "text": "नया: अलर्ट — मौसम, योजना, नई किस्म",
    "placeholders": 0,
@@ -22198,6 +22605,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "sfd35n",
+   "text": "निगरानी",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
    ]
   },
   {
@@ -22696,6 +23111,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "kd8mtt",
+   "text": "नोट",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -23955,6 +24378,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "tpb20o",
+   "text": "पिछले 14 दिन में आपके राज्य में किसी रोग/कीट की एक से अधिक किसान रिपोर्ट नहीं।",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
+   "key": "drlvs4",
+   "text": "पिछले 6 महीने",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -25231,6 +25670,14 @@
    ]
   },
   {
+   "key": "1a040j3",
+   "text": "प्रकोप अलर्ट",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
    "key": "137ukai",
    "text": "प्रकोपित पौधे काटें; क्लोरएन्ट्रानिलिप्रोल 18.5 SC 150 ml/एकड़ जड़ के पास।",
    "placeholders": 0,
@@ -26428,7 +26875,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "guidance-modules.js"
+    "guidance-modules.js",
+    "spray-diary.js"
    ]
   },
   {
@@ -27284,7 +27732,8 @@
    "text": "बचाव सलाह:",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "outbreak-radar.js"
    ]
   },
   {
@@ -27464,13 +27913,22 @@
    ]
   },
   {
+   "key": "2q3g93",
+   "text": "बदलाव सहेजें",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "5l5f8e",
    "text": "बदलें",
    "placeholders": 0,
    "files": [
     "area-intelligence.js",
     "guest-mode.js",
-    "index.html"
+    "index.html",
+    "spray-diary.js"
    ]
   },
   {
@@ -29393,6 +29851,14 @@
    ]
   },
   {
+   "key": "1cpgbf0",
+   "text": "बोरी/एकड़",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "1vnb5ei",
    "text": "बोरेक्स / बोरिक एसिड",
    "placeholders": 0,
@@ -30809,7 +31275,8 @@
    "text": "मात्रा",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "spray-diary.js"
    ]
   },
   {
@@ -32111,6 +32578,14 @@
    ]
   },
   {
+   "key": "ifw9a7",
+   "text": "मेरा खेत चुनें",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
    "key": "9wmlue",
    "text": "मेरा खेत प्रोफाइल एवं निःशुल्क क्लाउड बैकअप",
    "placeholders": 0,
@@ -32149,6 +32624,14 @@
    "placeholders": 0,
    "files": [
     "guest-mode.js"
+   ]
+  },
+  {
+   "key": "pbb8ew",
+   "text": "मेरी छिड़काव व खाद डायरी",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -32919,8 +33402,8 @@
    ]
   },
   {
-   "key": "1g6b1l6",
-   "text": "मौसम: Open-Meteo पूर्वानुमान (अगले 5 दिन), IMD चेतावनी सीमा के अनुसार • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।",
+   "key": "1cd6rja",
+   "text": "मौसम: Open-Meteo पूर्वानुमान (अगले 5 दिन), IMD चेतावनी सीमा के अनुसार • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।",
    "placeholders": 0,
    "files": [
     "alerts.js"
@@ -32948,7 +33431,8 @@
    "text": "मौसमी निगरानी",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "outbreak-radar.js"
    ]
   },
   {
@@ -33066,6 +33550,14 @@
    ]
   },
   {
+   "key": "1vtyp5m",
+   "text": "यह जाँच आपके ज़िले के रोग-कीट रडार में गिनी गई (बिना नाम, फ़ोन या फोटो), ताकि पास के किसान समय पर सावधान हों।",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
    "key": "112dt7e",
    "text": "यह जानकारी केवल सामान्य शैक्षिक जागरूकता के लिए है। यह प्रमाणित कृषि-वैज्ञानिक (एग्रोनॉमिक) या कानूनी सलाह नहीं है।",
    "placeholders": 0,
@@ -33151,6 +33643,22 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "f6as6f",
+   "text": "यह रडार किसानों की फोटो जाँच से बनता है: जब आपके ज़िले के 2 या अधिक किसानों की फोटो में एक ही रोग/कीट मिलता है, तो वह यहाँ दिखता है (पिछले 14 दिन)। नाम, फ़ोन या फोटो साझा नहीं होते।",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
+   "key": "1v5hxbg",
+   "text": "यह लिखा हुआ काम डायरी से हटाएं?",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -33371,6 +33879,14 @@
    ]
   },
   {
+   "key": "14c63w4",
+   "text": "रकबा (एकड़)",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "184r7di",
    "text": "रकबा:",
    "placeholders": 0,
@@ -33421,6 +33937,14 @@
    ]
   },
   {
+   "key": "1ndpqwm",
+   "text": "रडार देखें",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
    "key": "jkl5s2",
    "text": "रतुआ",
    "placeholders": 0,
@@ -33451,6 +33975,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "3gc288",
+   "text": "रद्द करें",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -34226,6 +34758,14 @@
    ]
   },
   {
+   "key": "1nq0aa2",
+   "text": "रोग / कीट",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
    "key": "1asmtht",
    "text": "रोग एवं पोषण जांच के लिए पत्ती का फोटो खींचें",
    "placeholders": 0,
@@ -34267,11 +34807,11 @@
    ]
   },
   {
-   "key": "85nj9b",
-   "text": "रोग या कीट का लक्षण लिखें:",
+   "key": "4are0t",
+   "text": "रोग-कीट प्रकोप",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "alerts.js"
    ]
   },
   {
@@ -35294,6 +35834,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1l427w",
+   "text": "लीटर/एकड़",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -37097,6 +37645,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1lo1osw",
+   "text": "सभी देखें",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
@@ -39373,6 +39929,14 @@
    ]
   },
   {
+   "key": "12lluik",
+   "text": "हटाएं",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
    "key": "1l1h90j",
    "text": "हम अनुमानित भाव नहीं दिखाते। बेचने से पहले सरकारी भाव यहाँ देखें:",
    "placeholders": 0,
@@ -39394,6 +39958,22 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "1dedmqw",
+   "text": "हर 2-3 दिन खेत के अलग-अलग कोनों में पौधे देखें; कीट दिखें तो फोटो से जाँच करें। दवा से पहले KVK या 1800-180-1551 से पुष्टि करें।",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
+   ]
+  },
+  {
+   "key": "1pkv1p0",
+   "text": "हर 2-3 दिन पत्तियाँ जाँचें; लक्षण दिखें तो संक्रमित पत्तियाँ हटाएं और फोटो से जाँच करें। दवा से पहले KVK या 1800-180-1551 से पुष्टि करें।",
+   "placeholders": 0,
+   "files": [
+    "outbreak-radar.js"
    ]
   },
   {
@@ -39434,6 +40014,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1rlh5pt",
+   "text": "हर छिड़काव और खाद यहाँ लिखें: कब दोबारा करना है और कटाई कब सुरक्षित है, इसकी याद ऐप दिलाएगा। डायरी केवल आपके फ़ोन में रहती है।",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
    ]
   },
   {
