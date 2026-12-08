@@ -148,7 +148,7 @@ export default async function handler(req, res) {
   try {
     const db = firestore();
     if (!db) return res.status(503).json({ error: 'AI_NOT_CONFIGURED' });
-    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+    const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     if (!(await allow(db, secret, ip))) return res.status(429).json({ error: 'TOO_MANY' });
     const { model, data } = await askGemini([{ text: buildPrompt(b) }, ...images], key);
     return res.status(200).json({ ok: true, model, result: clean(data) });

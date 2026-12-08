@@ -149,6 +149,15 @@ export default async function handler(req, res) {
     res.setHeader('Cache-Control', 'public, s-maxage=86400');
     return res.status(400).json({ error: 'unknown state', states: STATES });
   }
+  // Exactly one URL per state, so the CDN cache answers repeat calls. Extra or misspelt
+  // parameters (often cache-busting bots) get a cached redirect to that URL instead of
+  // a fresh, slow call to data.gov.in.
+  const extra = Object.keys(req.query).filter((k) => k !== 'state');
+  if (extra.length || req.query.state !== state) {
+    res.setHeader('Cache-Control', 'public, s-maxage=86400');
+    res.setHeader('Location', `/api/mandi?state=${encodeURIComponent(state)}`);
+    return res.status(308).end();
+  }
   const apiKey = process.env.DATA_GOV_IN_API_KEY;
   if (!apiKey) return res.status(503).json({ error: 'DATA_GOV_IN_API_KEY is not configured' });
 

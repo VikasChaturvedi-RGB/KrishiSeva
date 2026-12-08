@@ -75,7 +75,10 @@ window.KrishiB2C = {
 
   completeQuickOnboarding() {
     const stateSel = document.getElementById('b2cOnboardState');
-    const chosenState = stateSel ? stateSel.value : 'Madhya Pradesh';
+    // Guest setup sheet (guest-mode.js) finds the exact state + district from GPS / PIN code
+    const loc = window.KrishiGuest && window.KrishiGuest.pendingLocation ? window.KrishiGuest.pendingLocation() : null;
+    const chosenState = (loc && loc.state) || (stateSel && stateSel.value) || 'Madhya Pradesh';
+    const locFields = loc ? { district: loc.district || '', pincode: loc.pincode || '', locationSource: loc.source || '' } : {};
     const primaryCrop = this.selectedCrops[0] || (window.resolveMridakRegion ? window.resolveMridakRegion(chosenState).defaultCrop : 'WHEAT');
     const nowIso = new Date().toISOString();
 
@@ -90,7 +93,7 @@ window.KrishiB2C = {
       crops: this.selectedCrops,
       language: window.currentLanguage || 'hi',
       updatedAt: nowIso
-    });
+    }, locFields);
 
     localStorage.setItem('krishi_farmer_profile_v2', JSON.stringify(updated));
     localStorage.setItem('krishi_b2c_onboarded_v1', 'true');
@@ -105,7 +108,8 @@ window.KrishiB2C = {
           crop: primaryCrop,
           crops: this.selectedCrops,
           updatedAt: nowIso
-        }
+        },
+        locFields
       );
       localStorage.setItem('mridak_customer_session_v1', JSON.stringify(window.KrishiGoogleCloud.customerSession));
       const mob = window.KrishiGoogleCloud.customerSession.user.mobileNumber;
@@ -144,6 +148,10 @@ window.KrishiB2C = {
 
     const modal = document.getElementById('b2cOnboardingModal');
     if (modal) modal.classList.add('hidden');
+    if (window.KrishiPersona) window.KrishiPersona.renderHome();
+    if (window.KrishiGuest) window.KrishiGuest.paintHome();
+    if (window.KrishiAlerts) window.KrishiAlerts.refresh();
+    if (window.KrishiWeather) window.KrishiWeather.refresh(true);
     if (typeof reRenderActiveScreen === 'function') reRenderActiveScreen();
     if (typeof loadDiagnosisHistory === 'function') loadDiagnosisHistory();
     this.showToast(`✅ क्षेत्र व फसल अपडेट: ${window.getFarmerContext ? window.getFarmerContext().stateLabelHi : chosenState}`);
@@ -161,7 +169,9 @@ window.KrishiB2C = {
     const isEn = (window.currentLanguage || 'hi') === 'en';
     const labels = this.selectedCrops.map(code => {
       const found = B2C_CROPS.find(c => c.code === code);
-      return found ? `${found.icon} ${isEn ? found.en : found.hi}` : code;
+      if (found) return `${found.icon} ${isEn ? found.en : found.hi}`;
+      const m = (window.MRIDAK_CROP_META || {})[code]; // any of the 163 catalog crops
+      return m ? `${m.icon} ${isEn ? m.en : m.hi}` : code;
     });
     el.innerHTML = labels.join(' • ');
   },

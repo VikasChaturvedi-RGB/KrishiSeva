@@ -95,7 +95,7 @@
     state.loading = true;
     if (!state.data) state.data = readCache();
     renderList();
-    return fetch(API + (force ? '?refresh=1' : ''), { cache: 'no-store' })
+    return fetch(API, { cache: 'no-store' }) // the server refreshes feeds itself every 30 min
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) { if (!d || !Array.isArray(d.items)) throw new Error('bad'); state.data = d; writeCache(d); })
       .catch(function () { var c = readCache(); if (c) { c.offline = true; state.data = c; } })

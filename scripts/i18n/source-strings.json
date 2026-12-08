@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-08T06:48:08.235Z",
- "count": 4937,
+ "generatedAt": "2026-12-08T11:06:37.934Z",
+ "count": 4951,
  "strings": [
   {
    "key": "1dut0xa",
@@ -16,6 +16,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "5t740j",
+   "text": "-- राज्य चुनें --",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
    ]
   },
   {
@@ -3502,6 +3510,14 @@
    ]
   },
   {
+   "key": "m137k8",
+   "text": "6 अंकों का सही पिन कोड लिखें।",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
+   ]
+  },
+  {
    "key": "14h47l1",
    "text": "6 घंटे में बारिश संभव (",
    "placeholders": 0,
@@ -5520,6 +5536,14 @@
    ]
   },
   {
+   "key": "9d66gg",
+   "text": "अतिथि • खाता बनाएं",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
+   ]
+  },
+  {
    "key": "hep66f",
    "text": "अंतिम जुताई/बुवाई पर",
    "placeholders": 0,
@@ -5983,6 +6007,14 @@
    ]
   },
   {
+   "key": "2uj3jf",
+   "text": "अपनी जानकारी सुरक्षित रखें (वैकल्पिक)",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
+   ]
+  },
+  {
    "key": "b3hcj1",
    "text": "अपनी भाषा चुनें / Select Language",
    "placeholders": 0,
@@ -6153,6 +6185,7 @@
    "text": "अभी नहीं",
    "placeholders": 0,
    "files": [
+    "guest-mode.js",
     "index.html"
    ]
   },
@@ -12494,6 +12527,7 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js",
+    "guest-mode.js",
     "index.html"
    ]
   },
@@ -23997,6 +24031,14 @@
    ]
   },
   {
+   "key": "kql6r8",
+   "text": "पिन कोड से क्षेत्र खोजा जा रहा है...",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
+   ]
+  },
+  {
    "key": "1dhzgmu",
    "text": "पिन से क्षेत्र भरें",
    "placeholders": 0,
@@ -27427,6 +27469,7 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js",
+    "guest-mode.js",
     "index.html"
    ]
   },
@@ -28083,6 +28126,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1ojvol6",
+   "text": "बिना लॉगिन ऐप इस्तेमाल करें",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
    ]
   },
   {
@@ -29816,6 +29867,14 @@
    ]
   },
   {
+   "key": "jqr2ql",
+   "text": "भरें",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
+   ]
+  },
+  {
    "key": "1sskjcn",
    "text": "भरे पानी में छिटकें; अजोला बढ़ने पर निराई के समय मिट्टी में दबा दें।",
    "placeholders": 0,
@@ -29933,6 +29992,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "g0o2n5",
+   "text": "भाषा अपने आप चुनी गई:",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
    ]
   },
   {
@@ -31535,6 +31602,14 @@
    ]
   },
   {
+   "key": "9bjbkz",
+   "text": "मुफ़्त खाता बनाएं — जांच इतिहास व खेत की जानकारी का बैकअप, दूसरे फ़ोन पर भी। बिना खाते के भी पूरा ऐप चलता है।",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
+   ]
+  },
+  {
    "key": "1uhgt2q",
    "text": "मुरमी-काली, मध्यम भारी",
    "placeholders": 0,
@@ -32066,6 +32141,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "11so79n",
+   "text": "मेरा स्थान पता करें (GPS)",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
    ]
   },
   {
@@ -33004,6 +33087,14 @@
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "15ppchn",
+   "text": "यह पिन कोड नहीं मिला — दोबारा देखें या राज्य चुनें।",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
    ]
   },
   {
@@ -39058,6 +39149,30 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "ax6hg3",
+   "text": "स्थान की अनुमति नहीं मिली — नीचे पिन कोड लिखें या राज्य चुनें।",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
+   ]
+  },
+  {
+   "key": "1rk3f6g",
+   "text": "स्थान पता किया जा रहा है...",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
+   ]
+  },
+  {
+   "key": "10hcx18",
+   "text": "स्थान पता नहीं चल सका — पिन कोड लिखें या राज्य चुनें।",
+   "placeholders": 0,
+   "files": [
+    "guest-mode.js"
    ]
   },
   {

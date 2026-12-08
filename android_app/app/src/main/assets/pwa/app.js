@@ -2719,7 +2719,16 @@ document.addEventListener('DOMContentLoaded', () => {
   renderSampleJsonLog();
   startSlaTimer();
 
-  let savedLang = localStorage.getItem('agriscan_language') || 'hi';
+  // A language saved before guest mode existed was picked by the farmer: keep it as their choice
+  try {
+    if (!localStorage.getItem('mridak_lang_v2')) {
+      if (localStorage.getItem('agriscan_language')) localStorage.setItem('mridak_lang_chosen', '1');
+      localStorage.setItem('mridak_lang_v2', '1');
+    }
+  } catch (e) {}
+  // First open: the phone's own language if we support it (location refines it later, guest-mode.js)
+  let savedLang = localStorage.getItem('agriscan_language') ||
+    (window.KrishiGuest && window.KrishiGuest.languageFromPhone()) || 'hi';
   // A language that is no longer offered (e.g. Urdu, Santali) falls back to Hindi
   if (window.KRISHI_SUPPORTED_LANGUAGES && !window.KRISHI_SUPPORTED_LANGUAGES.some(x => x.code === savedLang)) {
     savedLang = 'hi';
@@ -2747,10 +2756,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   loadDiagnosisHistory();
 
-  // Support PWA deep-link shortcuts (#scan, #diy, #mitra, #mandi); gated by Mobile+DOB login
-  if (!isUserLoggedIn()) {
-    switchView('viewAuth', false);
-  } else {
+  // Login is optional: everyone starts on Home (guest-mode.js offers a free account, never forces it).
+  // PWA deep-link shortcuts: #scan, #diy, #mitra, #mandi
+  {
     const hash = (window.location.hash || '').toLowerCase();
     if (hash === '#scan') switchView('viewCamera');
     else if (hash === '#diy') switchView('viewClinic');
@@ -2770,7 +2778,10 @@ function isUserLoggedIn() {
   return authToken !== null && currentUser !== null;
 }
 
-const PROTECTED_VIEWS = [
+// Login is optional (guest mode): no screen needs an account any more. Kept as a list so a
+// future account-only feature can be added here.
+const LOGIN_REQUIRED_VIEWS = [];
+const PROTECTED_VIEWS_BEFORE_GUEST_MODE = [
   'viewHome',
   'viewCamera',
   'viewProcessing',
@@ -2820,7 +2831,7 @@ function hideAuthRequiredNotice() {
 
 function switchView(viewId, pushHistory = true) {
   // Auth Gating Check
-  if (PROTECTED_VIEWS.includes(viewId) && !isUserLoggedIn()) {
+  if (LOGIN_REQUIRED_VIEWS.includes(viewId) && !isUserLoggedIn()) {
     pendingProtectedView = viewId;
     showAuthRequiredNotice(viewId);
     logToConsole('AUTH_GATEKEEPER: Protected Route Access Blocked -> Redirecting to Login', {
@@ -3098,7 +3109,9 @@ function closePhoneLangModal(event) {
   if (modal) modal.classList.add('hidden');
 }
 
-function selectPhoneLanguage(langCode) {
+// byUser === false: chosen automatically (phone / location); anything else is the farmer's own choice
+function selectPhoneLanguage(langCode, byUser) {
+  if (byUser !== false) { try { localStorage.setItem('mridak_lang_chosen', '1'); } catch (e) {} }
   if (window.KRISHI_SUPPORTED_LANGUAGES && !window.KRISHI_SUPPORTED_LANGUAGES.some(x => x.code === langCode)) langCode = 'hi';
   currentLanguage = langCode;
   window.currentLanguage = langCode;

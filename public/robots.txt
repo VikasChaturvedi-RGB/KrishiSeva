@@ -1,6 +1,29 @@
+# Mridak.com — search engines and AI answer engines are welcome (they help farmers find us).
+# Aggressive SEO / data scrapers that only cost bandwidth are asked to stay out.
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: PetalBot
+User-agent: Bytespider
+User-agent: DataForSeoBot
+User-agent: SeekportBot
+User-agent: Barkrowler
+User-agent: serpstatbot
+User-agent: MegaIndex.ru
+User-agent: Amazonbot
+User-agent: ImagesiftBot
+User-agent: omgili
+User-agent: Diffbot
+Disallow: /
+
 User-agent: *
 Allow: /
+Disallow: /i18n/
+Disallow: /data/mandi/
 Allow: /privacy.html
 Allow: /.well-known/assetlinks.json
+Crawl-delay: 5
 
 Sitemap: https://mridak.com/sitemap.xml

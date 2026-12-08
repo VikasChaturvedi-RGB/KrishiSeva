@@ -136,11 +136,22 @@ async function refresh(store) {
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
+  // One cached URL: any other query (cache-busting bots) is redirected to /api/news, so it is
+  // answered from the CDN instead of reading ~240 Firestore documents each time.
+  const keyOk = process.env.AUTH_SECRET && req.headers['x-refresh-key'] === process.env.AUTH_SECRET;
+  if (Object.keys(req.query).length && !keyOk) {
+    res.setHeader('Cache-Control', 'public, s-maxage=86400');
+    res.setHeader('Location', '/api/news');
+    return res.status(308).end();
+  }
   const store = firestore();
   if (!store) return res.status(503).json({ error: 'NOT_CONFIGURED' });
   try {
     const meta = (await store.collection('newsMeta').doc('state').get()).data() || {};
-    if (!meta.fetchedAt || Date.now() - meta.fetchedAt > REFRESH_MS || req.query.refresh === '1') {
+    // Re-fetch only when stale. "?refresh=1" is ignored unless it carries the server's own secret,
+    // so bots cannot make us re-download every publisher feed.
+    const forced = req.query.refresh === '1' && process.env.AUTH_SECRET && req.headers['x-refresh-key'] === process.env.AUTH_SECRET;
+    if (!meta.fetchedAt || Date.now() - meta.fetchedAt > REFRESH_MS || forced) {
       await refresh(store);
     }
     const cutoff = Date.now() - KEEP_DAYS * 86400000;

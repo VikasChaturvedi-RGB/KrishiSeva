@@ -79,7 +79,7 @@ export default async function handler(req, res) {
 
   try {
     // Rate limit per IP (stored as a keyed hash, never the IP itself)
-    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+    const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     const ipKey = crypto.createHmac('sha256', secret).update('fb-ip:' + ip).digest('hex').slice(0, 32);
     const hour = Math.floor(Date.now() / 3600000);
     const rateRef = a.db.collection('feedbackRate').doc(`${ipKey}_${hour}`);

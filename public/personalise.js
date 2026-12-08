@@ -266,7 +266,7 @@
       '<div class="fy-block"><h6><i class="fa-solid fa-landmark"></i> <span data-no-i18n>' + esc(T(p.land.hi)) + ' (' + esc(T(p.land.note)) + esc(T(') के लिए योजनाएं').replace(/^\)\s*/, ') ')) + '</span></h6><ul class="fy-schemes">' + schemes + '</ul>' +
       '<button type="button" class="fy-more" onclick="openEcosystemView(\'viewSchemes\')">सभी योजनाएं &rarr;</button></div>' +
       newsHtml +
-      '<p class="fy-edit">फसल, ज़मीन या स्थान बदलना है? <button type="button" onclick="switchView(\'viewAuth\')">मेरा खेत बदलें</button></p>' +
+      '<p class="fy-edit">फसल, ज़मीन या स्थान बदलना है? <button type="button" onclick="KrishiGuest.editFarm()">मेरा खेत बदलें</button></p>' +
       '</div>';
   }
 

@@ -53,6 +53,25 @@ const secret = () => process.env.AUTH_SECRET || '';
 const emailConfigured = () => !!((process.env.BREVO_API_KEY || process.env.RESEND_API_KEY) && process.env.EMAIL_FROM);
 const hmac = (s) => crypto.createHmac('sha256', secret()).update(String(s)).digest('hex');
 
+// Per-IP limits stop bots hammering login / sign-up. The IP is stored only as a keyed hash.
+const IP_LIMITS = { all: 60, 'mpin-signup': 5, 'email-send': 5 }; // per hour
+const clientIp = (req) => String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+async function ipLimit(a, req, action) {
+  const hour = Math.floor(Date.now() / 3600000);
+  const ipKey = hmac('auth-ip:' + clientIp(req)).slice(0, 32);
+  const buckets = [['all', IP_LIMITS.all]];
+  if (IP_LIMITS[action]) buckets.push([action, IP_LIMITS[action]]);
+  for (const [name, max] of buckets) {
+    const ref = a.db.collection('authRate').doc(`${ipKey}_${name}_${hour}`);
+    const n = await a.db.runTransaction(async (t) => {
+      const cur = ((await t.get(ref)).data() || {}).n || 0;
+      if (cur < max) t.set(ref, { n: cur + 1, expiresAt: (hour + 2) * 3600000 });
+      return cur;
+    });
+    if (n >= max) fail(429, 'TOO_MANY_REQUESTS');
+  }
+}
+
 class HttpError extends Error { constructor(status, code, extra) { super(code); this.status = status; this.code = code; this.extra = extra; } }
 const fail = (status, code, extra) => { throw new HttpError(status, code, extra); };
 
@@ -353,6 +372,7 @@ export default async function handler(req, res) {
     const a = admin();
     if (name !== 'status' && (!a || secret().length < 32)) fail(503, 'AUTH_NOT_CONFIGURED');
     req.body = req.body && typeof req.body === 'object' ? req.body : {};
+    if (name !== 'status') await ipLimit(a, req, name);
     return res.status(200).json(await fn(req, a));
   } catch (e) {
     if (e instanceof HttpError) return res.status(e.status).json({ error: e.code, ...(e.extra || {}) });

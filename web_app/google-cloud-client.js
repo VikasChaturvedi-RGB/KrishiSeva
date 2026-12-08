@@ -917,8 +917,10 @@ window.KrishiGoogleCloud = {
 
     if (loginBox) loginBox.classList.toggle('hidden', loggedIn);
     if (profileBox) profileBox.classList.toggle('hidden', !loggedIn);
-    if (bottomNav) bottomNav.style.display = loggedIn ? 'flex' : 'none';
-    if (voiceFab) voiceFab.style.display = loggedIn ? 'inline-flex' : 'none';
+    // Guest mode: navigation and voice work without an account
+    if (bottomNav) bottomNav.style.display = 'flex';
+    if (voiceFab) voiceFab.style.display = 'inline-flex';
+    if (window.KrishiGuest) window.KrishiGuest.paintHome();
 
     if (loggedIn && this.customerSession?.user) {
       const u = this.customerSession.user;
