@@ -310,7 +310,8 @@ body.farmer-portal-body {
   margin-bottom: 14px;
 }
 
-.modal-header-row h4 {
+.modal-header-row h4,
+.modal-header-row h2 {
   font-size: var(--t-m);
   font-weight: 700;
   color: var(--text-dark);
