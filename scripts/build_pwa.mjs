@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'web_simulator');
@@ -62,6 +63,9 @@ if (fs.existsSync(mandiSrc)) {
   console.log(`✓ data/mandi/ (${n} daily price files)`);
 }
 
+// 1b. Public crop pages + sitemap (SEO) — generated from the almanac
+execFileSync(process.execPath, [path.join(root, 'scripts', 'seo', 'build_crop_pages.mjs')], { stdio: 'inherit' });
+
 // 2. Service-worker cache stamp (hash of every precached asset except sw.js itself)
 const swPath = path.join(src, 'sw.js');
 let sw = fs.readFileSync(swPath, 'utf8');
@@ -84,6 +88,9 @@ for (const t of targets) {
   const dest = path.join(root, t);
   fs.mkdirSync(dest, { recursive: true });
   fs.rmSync(path.join(dest, 'data', 'mandi'), { recursive: true, force: true }); // never keep a stale day's prices
-  fs.cpSync(src, dest, { recursive: true });
+  // The Android app opens the PWA itself; the public crop pages (SEO) stay web-only
+  const webOnly = t.startsWith('android_app') ? ['crops'] : [];
+  for (const d of webOnly) fs.rmSync(path.join(dest, d), { recursive: true, force: true });
+  fs.cpSync(src, dest, { recursive: true, filter: (p) => !webOnly.some((d) => p === path.join(src, d) || p.startsWith(path.join(src, d) + path.sep)) });
 }
 console.log(`✓ Mirrored web_simulator → ${targets.join(', ')}`);

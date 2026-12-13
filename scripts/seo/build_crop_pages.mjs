@@ -1,0 +1,234 @@
+#!/usr/bin/env node
+// ============================================================================
+// Public crop pages for search engines (SEO / AEO)
+//   web_simulator/crops/index.html      — all 163 crops, grouped
+//   web_simulator/crops/<slug>.html     — one page per crop (served as /crops/<slug>)
+//   web_simulator/sitemap.xml           — rewritten with every page
+// Source of truth: backend/src/data/crop-variety-almanac.json (refreshed monthly)
+// + web_simulator/crop-catalog-data.js (names, icons, groups).
+// Pages are plain HTML + inline CSS, no app JavaScript, so they open fast on
+// 4G and are fully crawlable. Output is deterministic (dates come from the
+// almanac), so CI's "build outputs up to date" check stays stable.
+// Called by scripts/build_pwa.mjs; can also run alone: node scripts/seo/build_crop_pages.mjs
+// ============================================================================
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const web = path.join(root, 'web_simulator');
+const SITE = 'https://mridak.com';
+const GTM = 'GTM-MBCCK936';
+
+const almanac = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/data/crop-variety-almanac.json'), 'utf8'));
+const catSrc = fs.readFileSync(path.join(web, 'crop-catalog-data.js'), 'utf8');
+const GROUPS = JSON.parse(catSrc.match(/window\.MRIDAK_CROP_GROUPS = (\{.*?\});/s)[1]);
+const CATALOG = JSON.parse(catSrc.match(/window\.MRIDAK_CROP_CATALOG = (\[.*?\]);/s)[1]);
+const reviewed = (almanac.meta && almanac.meta.lastReviewedAt) || '2026-12-01';
+
+// ---------------------------------------------------------------- helpers
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slugOf = (c) => String(c.en || c.code).split('/')[0].toLowerCase().replace(/\(.*?\)/g, '').normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const hiMonth = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'][m - 1]} ${y}`; };
+
+const SOIL = { ALLUVIAL: 'जलोढ़ (दोमट)', BLACK_COTTON: 'काली (कपास वाली)', CLAY_LOAM: 'चिकनी दोमट', COASTAL_SALINE: 'तटीय लवणीय', COASTAL_SANDY: 'तटीय रेतीली', HILL_ACIDIC: 'पहाड़ी अम्लीय', MEDIUM_BLACK: 'मध्यम काली', RED_LATERITIC: 'लाल / लैटेराइट', SALINE_SODIC: 'लवणीय-क्षारीय', SANDY_ARID: 'रेतीली (शुष्क)', SANDY_LOAM: 'बलुई दोमट', TERAI_ALLUVIAL: 'तराई जलोढ़' };
+const WATER = { IRRIGATED: 'सिंचित खेती', LIMITED_IRRIGATION: 'कम सिंचाई में भी', RAINFED_OK: 'वर्षा-आधारित (असिंचित) भी' };
+const DROUGHT = { LOW: 'कम', MEDIUM: 'मध्यम', HIGH: 'अच्छी', VERY_HIGH: 'बहुत अच्छी' };
+const SEASON = Object.fromEntries(Object.entries(almanac.seasonWindows || {}).map(([k, v]) => [k, v.nameHi]));
+const WORD = { RUST: 'रतुआ', BLAST: 'ब्लास्ट', BLB: 'झुलसा (BLB)', BACTERIAL_BLIGHT: 'जीवाणु झुलसा', WILT: 'उकठा', MOSAIC: 'मोज़ेक', YELLOW_MOSAIC: 'पीला मोज़ेक', YVMV: 'पीली शिरा मोज़ेक', DOWNY_MILDEW: 'मृदुरोमिल फफूंद', POWDERY_MILDEW: 'चूर्णिल फफूंद', WHITE_RUST: 'सफ़ेद रतुआ', LEAF_SPOT: 'पत्ती धब्बा', RED_ROT: 'लाल सड़न', SIGATOKA: 'सिगाटोका', PANAMA_WILT: 'पनामा उकठा', CHARCOAL_ROT: 'चारकोल सड़न', LATE_BLIGHT: 'पछेती झुलसा', SUCKING_PEST: 'रस-चूसक कीट', PEST: 'कीट', DROUGHT: 'सूखा', HEAT: 'गर्मी', SALINITY: 'लवणता', WATERLOGGING: 'जलभराव', LODGING: 'गिरना (लॉजिंग)' };
+const TRAIT = {
+  HIGH_YIELD: 'अधिक उपज', EARLY: 'अगेती', EARLY_MATURING: 'जल्दी पकने वाली', EXTRA_EARLY: 'बहुत अगेती', SHORT_DURATION: 'कम अवधि', LONG_DURATION: 'लंबी अवधि',
+  TIMELY_SOWN: 'समय से बुवाई', LATE_SOWN_OK: 'देर से बुवाई योग्य', IRRIGATED: 'सिंचित', RAINFED: 'असिंचित', RAINFED_UPLAND: 'असिंचित ऊँची भूमि', LIMITED_IRRIGATION: 'कम सिंचाई',
+  BIOFORTIFIED: 'पोषण-समृद्ध', BIOFORTIFIED_IRON: 'आयरन-समृद्ध', BIOFORTIFIED_IRON_ZINC: 'आयरन-जिंक समृद्ध', HIGH_ZINC: 'अधिक जिंक', HIGH_PROTEIN: 'अधिक प्रोटीन', HIGH_OIL: 'अधिक तेल',
+  HYBRID: 'संकर (हाइब्रिड)', OPV: 'खुली परागित (बीज रख सकते हैं)', OPV_SEED_SAVEABLE: 'बीज रख सकते हैं', SEED_SAVEABLE: 'बीज रख सकते हैं', BASMATI: 'बासमती', FINE_GRAIN: 'पतला दाना',
+  EXPORT: 'निर्यात योग्य', EXPORT_GRADE: 'निर्यात योग्य', GI_TAG: 'GI टैग', DWARF: 'बौनी', MACHINE_HARVEST: 'मशीन कटाई योग्य', MECHANICAL_HARVEST: 'मशीन कटाई योग्य', WIDE_ADAPTABILITY: 'हर क्षेत्र में अनुकूल',
+  LONG_STORAGE: 'लंबा भंडारण', GOOD_STORAGE: 'अच्छा भंडारण', LONG_SHELF_LIFE: 'देर तक ताज़ा', PROCESSING_CHIPS: 'चिप्स हेतु', DESI: 'देसी', KABULI: 'काबुली', DURUM: 'कठिया (ड्यूरम)',
+  CHAPATI_QUALITY: 'उत्तम चपाती गुण', SUMMER: 'गर्मी की फसल', SUMMER_FIT: 'गर्मी हेतु', WATER_SAVING: 'पानी की बचत', FODDER: 'चारा भी', HEAT_TOLERANT: 'गर्मी सहनशील', DROUGHT_TOLERANT: 'सूखा सहनशील'
+};
+function traitHi(t) {
+  if (TRAIT[t]) return TRAIT[t];
+  const m = t.match(/^(.*?)_(RESISTANT|TOLERANT)$/);
+  if (m && WORD[m[1]]) return WORD[m[1]] + (m[2] === 'RESISTANT' ? ' प्रतिरोधी' : ' सहनशील');
+  return null;
+}
+const range = (vals) => {
+  const nums = vals.flatMap((v) => String(v || '').match(/\d+(?:\.\d+)?/g) || []).map(Number).filter((n) => n > 0);
+  return nums.length ? [Math.min(...nums), Math.max(...nums)] : null;
+};
+
+// ---------------------------------------------------------------- shared chrome
+const CSS = `
+:root{--g:#14532d;--g2:#166534;--gw:#f0fdf4;--ink:#0f172a;--body:#334155;--mute:#64748b;--line:#e2e8f0;--amber:#b45309;--aw:#fffbeb}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans Devanagari','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--body);background:#f8fafc;line-height:1.6;font-size:16px}
+a{color:var(--g2)}header.top{background:var(--g);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header.top a{color:#fff;text-decoration:none;font-weight:700}header.top .app{background:#fff;color:var(--g);padding:6px 12px;border-radius:99px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:16px}nav.crumbs{font-size:13px;color:var(--mute);margin-bottom:8px}nav.crumbs a{color:var(--mute)}
+h1{font-size:26px;line-height:1.3;color:var(--ink);margin:4px 0 8px}h2{font-size:20px;color:var(--ink);margin:28px 0 10px;line-height:1.35}h3{font-size:17px;color:var(--ink);margin:16px 0 6px}
+.lead{font-size:17px;margin:0 0 14px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.fact b{display:block;font-size:12px;color:var(--mute);font-weight:600}.fact span{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.cta a{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:700;padding:12px 14px;border-radius:12px;background:var(--g);color:#fff}.cta a.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.v{border-top:1px solid var(--line);padding:12px 0}.v:first-of-type{border-top:0;padding-top:0}.v h3{margin:0 0 4px}.v p{margin:2px 0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags span{background:var(--gw);color:var(--g2);font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px}
+.warn{background:var(--aw);border:1px solid #fcd34d;color:#78350f;border-radius:12px;padding:10px 12px;font-size:14px}
+ul.d{padding-left:18px;margin:6px 0}ul.d li{margin:6px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;color:var(--ink);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.grid a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.grid a small{display:block;color:var(--mute);font-weight:400}
+footer{max-width:760px;margin:24px auto 0;padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:420px){h1{font-size:22px}.facts{grid-template-columns:1fr}}`;
+
+const gtmHead = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM}"></script>`;
+
+function page({ urlPath, title, description, body, jsonld, ogType = 'article' }) {
+  const url = SITE + urlPath;
+  return `<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="${ogType}">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE}/icons/icon-512.png">
+<meta property="og:site_name" content="मृदक (Mridak)">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+${gtmHead}
+<style>${CSS.trim()}</style>
+<script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+</head>
+<body>
+<header class="top"><a href="/">🌱 मृदक (Mridak)</a><a class="app" href="/">ऐप खोलें</a></header>
+<main>
+${body}
+</main>
+<footer>
+<p>जानकारी ICAR संस्थानों, राज्य कृषि विश्वविद्यालयों व केंद्रीय/राज्य किस्म विमोचन समितियों की सिफ़ारिशों पर आधारित है; किसी निजी ब्रांड का प्रचार नहीं। अंतिम समीक्षा: ${hiMonth(reviewed)}। अपने क्षेत्र के लिए नज़दीकी KVK या किसान कॉल सेंटर <b>1800-180-1551</b> से पुष्टि करें।</p>
+<p><a href="/">मृदक ऐप</a> • <a href="/crops">सभी फसलें</a> • <a href="/download">Android ऐप</a> • <a href="/privacy">गोपनीयता नीति</a></p>
+</footer>
+</body>
+</html>
+`;
+}
+
+// ---------------------------------------------------------------- crop page
+const catByCode = Object.fromEntries(CATALOG.map((c) => [c.code, c]));
+const crops = CATALOG.filter((c) => almanac.crops[c.code]).map((c) => ({ ...c, slug: slugOf(c), a: almanac.crops[c.code] }));
+const seen = new Set();
+for (const c of crops) { if (seen.has(c.slug)) c.slug = c.slug + '-' + c.code.toLowerCase().replace(/_/g, '-'); seen.add(c.slug); }
+
+function cropPage(c) {
+  const a = c.a, ag = a.agronomy || {}, vars = a.varieties || [];
+  const hi = a.cropNameHi || c.hi, en = a.cropNameEn || c.en;
+  const name = `${hi} (${en})`;
+  const seasons = (a.seasons || []).map((s) => SEASON[s] || s).join(', ');
+  const dur = range(vars.map((v) => v.durationDays));
+  const yld = range(vars.map((v) => v.yieldQtlPerAcre));
+  const soils = (a.soilFit || []).map((s) => SOIL[s]).filter(Boolean);
+  const states = [...new Set(vars.flatMap((v) => v.states || []))];
+  const topVars = vars.slice(0, 3).map((v) => v.name);
+  const group = GROUPS[c.group] || { hi: '' };
+
+  const title = `${hi} की खेती (${en}) — उन्नत किस्में, बुवाई का समय, खाद व रोग | मृदक`;
+  const description = `${hi} की खेती की पूरी जानकारी: ${a.sowingWindowHi ? 'बुवाई ' + a.sowingWindowHi.split('•')[0].trim() + ', ' : ''}${vars.length} सरकारी उन्नत किस्में${topVars.length ? ' (' + topVars.slice(0, 2).join(', ') + ')' : ''}, खाद की मात्रा, सिंचाई और प्रमुख रोग — निःशुल्क, हिन्दी में।`.slice(0, 300);
+
+  const fact = (label, val) => (val ? `<div class="fact"><b>${esc(label)}</b><span>${esc(val)}</span></div>` : '');
+  const facts = [
+    fact('मौसम', seasons),
+    fact('बुवाई / रोपाई का समय', a.sowingWindowHi),
+    fact('अवधि', dur ? (dur[0] === dur[1] ? dur[0] : dur[0] + '–' + dur[1]) + ' दिन' : ''),
+    fact('उपज (उन्नत किस्में)', yld ? (yld[0] === yld[1] ? yld[0] : yld[0] + '–' + yld[1]) + ' क्विंटल/एकड़' : ''),
+    fact('बीज दर', a.seedRatePerAcre ? a.seedRatePerAcre + ' प्रति एकड़' : ''),
+    fact('उपयुक्त मिट्टी', soils.join(', ')),
+    fact('मिट्टी का pH', a.phRange),
+    fact('पानी', [WATER[a.waterNeed], a.droughtBand ? 'सूखा सहनशीलता: ' + DROUGHT[a.droughtBand] : ''].filter(Boolean).join(' • '))
+  ].join('');
+
+  const varHtml = vars.map((v) => {
+    const tags = [...new Set((v.traits || []).map(traitHi).filter(Boolean))].slice(0, 6);
+    const meta = [v.releasedBy, v.releaseYear ? 'वर्ष ' + v.releaseYear : v.releaseYearText, v.durationDays ? v.durationDays + ' दिन' : '', v.yieldQtlPerAcre ? v.yieldQtlPerAcre + ' क्विं/एकड़' : ''].filter(Boolean).join(' • ');
+    return `<div class="v"><h3>${esc(v.name)}</h3><p>${esc(meta)}</p>${v.noteHi ? `<p>${esc(v.noteHi)}</p>` : ''}${(v.states || []).length ? `<p><b>राज्य:</b> ${esc(v.states.join(', '))}</p>` : ''}${tags.length ? `<div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
+  }).join('');
+
+  const dis = ag.keyDiseases || [];
+  const disHtml = dis.length ? `<h2>${esc(hi)} के प्रमुख रोग व कीट</h2>
+<ul class="d">${dis.map((d) => `<li><b>${esc(d.nameHi)}</b> (${d.type === 'pest' ? 'कीट' : 'रोग'}) — ${esc(d.remedyHi)}</li>`).join('')}</ul>
+<p class="warn">⚠️ दवा केवल लेबल पर लिखी मात्रा में, मास्क-दस्ताने पहनकर डालें। पहले खेत में रोग की पहचान पक्की करें — मृदक ऐप में पत्ती की फोटो से मुफ़्त जाँच करें, और दवा से पहले KVK से पुष्टि करें।</p>` : '';
+
+  // FAQ: answers come straight from the data shown on the page
+  const faq = [];
+  if (a.sowingWindowHi) faq.push([`${hi} की बुवाई का सही समय क्या है?`, a.sowingWindowHi]);
+  if (topVars.length) faq.push([`${hi} की अच्छी उन्नत किस्में कौन-सी हैं?`, `सरकारी संस्थानों द्वारा जारी प्रमुख किस्में: ${vars.slice(0, 5).map((v) => v.name + (v.releasedBy ? ' (' + v.releasedBy + ')' : '')).join(', ')}। अपने राज्य के लिए सुझाई गई किस्म चुनें।`]);
+  if (ag.npkKgPerAcre || ag.fertiliserPlanHi) faq.push([`${hi} में कितनी खाद डालें?`, [ag.npkKgPerAcre ? `N:P:K लगभग ${ag.npkKgPerAcre} kg प्रति एकड़।` : '', ag.fertiliserPlanHi || ''].join(' ').trim() + ' मिट्टी जाँच (सॉइल हेल्थ कार्ड) के अनुसार मात्रा घटाएँ-बढ़ाएँ।']);
+  if (dur) faq.push([`${hi} की फसल कितने दिन में तैयार होती है?`, `उन्नत किस्मों में लगभग ${dur[0] === dur[1] ? dur[0] : dur[0] + ' से ' + dur[1]} दिन।`]);
+  if (ag.waterHi) faq.push([`${hi} में सिंचाई कब करें?`, ag.waterHi]);
+
+  const related = crops.filter((o) => o.group === c.group && o.code !== c.code).slice(0, 8);
+
+  const body = `<nav class="crumbs"><a href="/">मृदक</a> › <a href="/crops">फसलें</a> › ${esc(group.hi)} › ${esc(hi)}</nav>
+<h1>${c.icon || '🌱'} ${esc(hi)} की खेती — उन्नत किस्में, बुवाई, खाद व रोग</h1>
+<p class="lead">${esc(name)}${a.botanicalName ? ` <i>(${esc(a.botanicalName)})</i>` : ''}: ${esc(seasons)} की फसल। नीचे सरकारी संस्थानों (ICAR व कृषि विश्वविद्यालय) की ${vars.length} उन्नत किस्में, बुवाई का समय, खाद-पानी और प्रमुख रोगों की जानकारी है${states.length ? ` — ${esc(states.slice(0, 6).join(', '))}${states.length > 6 ? ' आदि' : ''} के लिए` : ''}।</p>
+<div class="facts">${facts}</div>
+<div class="cta"><a href="/#scan">📷 ${esc(hi)} की पत्ती की फोटो से रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव देखें</a></div>
+${vars.length ? `<h2>${esc(hi)} की उन्नत किस्में</h2><div class="card">${varHtml}</div>` : ''}
+${ag.npkKgPerAcre || ag.fertiliserPlanHi ? `<h2>${esc(hi)} में खाद व पोषण</h2><div class="card">${ag.npkKgPerAcre ? `<p><b>N : P : K (kg/एकड़):</b> ${esc(ag.npkKgPerAcre)}</p>` : ''}${ag.fertiliserPlanHi ? `<p>${esc(ag.fertiliserPlanHi)}</p>` : ''}${ag.mineralsHi ? `<p><b>सूक्ष्म पोषक:</b> ${esc(ag.mineralsHi)}</p>` : ''}</div>` : ''}
+${ag.waterHi ? `<h2>${esc(hi)} में सिंचाई</h2><div class="card"><p>${esc(ag.waterHi)}</p></div>` : ''}
+${disHtml}
+${a.rotationAdviceHi ? `<h2>फसल चक्र सलाह</h2><div class="card"><p>${esc(a.rotationAdviceHi)}</p></div>` : ''}
+${faq.length ? `<h2>अक्सर पूछे जाने वाले सवाल</h2>${faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}` : ''}
+<div class="cta"><a href="/">🌱 मृदक ऐप — मौसम, रोग-कीट अलर्ट और छिड़काव डायरी (मुफ़्त, बिना लॉगिन)</a></div>
+${related.length ? `<h2>${esc(group.hi)} की अन्य फसलें</h2><div class="grid">${related.map((o) => `<a href="/crops/${o.slug}">${o.icon || '🌱'} ${esc(o.hi)}<small>${esc(o.en)}</small></a>`).join('')}</div>` : ''}`;
+
+  const jsonld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', headline: `${hi} की खेती — उन्नत किस्में, बुवाई, खाद व रोग`, inLanguage: 'hi-IN', about: { '@type': 'Thing', name: en, alternateName: hi }, dateModified: reviewed, author: { '@type': 'Organization', name: 'Mridak (मृदक)', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Mridak (मृदक)', logo: { '@type': 'ImageObject', url: SITE + '/icons/icon-512.png' } }, mainEntityOfPage: SITE + '/crops/' + c.slug, image: SITE + '/icons/icon-512.png' },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'मृदक', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'फसलें', item: SITE + '/crops' }, { '@type': 'ListItem', position: 3, name: hi, item: SITE + '/crops/' + c.slug }] },
+    ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) }] : [])
+  ] };
+  return page({ urlPath: '/crops/' + c.slug, title, description, body, jsonld });
+}
+
+function indexPage() {
+  const byGroup = Object.keys(GROUPS).map((g) => [g, crops.filter((c) => c.group === g)]).filter(([, l]) => l.length);
+  const body = `<nav class="crumbs"><a href="/">मृदक</a> › फसलें</nav>
+<h1>🌾 ${crops.length} फसलों की खेती की जानकारी — उन्नत किस्में, बुवाई, खाद व रोग</h1>
+<p class="lead">अनाज, दलहन, तिलहन, सब्ज़ी, फल, फूल और मसाले — हर फसल के लिए सरकारी संस्थानों की उन्नत किस्में, बुवाई का सही समय, खाद की मात्रा, सिंचाई और प्रमुख रोग, हिन्दी में और निःशुल्क।</p>
+<div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
+${byGroup.map(([g, list]) => `<h2>${esc(GROUPS[g].hi)} <small style="color:var(--mute);font-weight:400">(${esc(GROUPS[g].en)})</small></h2><div class="grid">${list.map((c) => `<a href="/crops/${c.slug}">${c.icon || '🌱'} ${esc(c.hi)}<small>${esc(c.en)}</small></a>`).join('')}</div>`).join('\n')}`;
+  const jsonld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'CollectionPage', name: 'फसलों की खेती की जानकारी', inLanguage: 'hi-IN', url: SITE + '/crops', dateModified: reviewed },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'मृदक', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'फसलें', item: SITE + '/crops' }] },
+    { '@type': 'ItemList', itemListElement: crops.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/crops/' + c.slug, name: c.hi })) }
+  ] };
+  return page({ urlPath: '/crops', title: `${crops.length} फसलों की खेती — उन्नत किस्में, बुवाई का समय, खाद व रोग (हिन्दी) | मृदक`, description: `गेहूँ, धान, सरसों, चना, सोयाबीन, कपास, टमाटर, आम, गेंदा समेत ${crops.length} फसलों की सरकारी उन्नत किस्में, बुवाई का समय, खाद, सिंचाई और रोग — निःशुल्क, हिन्दी में।`, body, jsonld, ogType: 'website' });
+}
+
+// ---------------------------------------------------------------- write
+const outDir = path.join(web, 'crops');
+fs.rmSync(outDir, { recursive: true, force: true });
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'index.html'), indexPage());
+for (const c of crops) fs.writeFileSync(path.join(outDir, c.slug + '.html'), cropPage(c));
+
+const urls = [
+  ['/', 'weekly', '1.0'], ['/crops', 'monthly', '0.9'],
+  ...crops.map((c) => ['/crops/' + c.slug, 'monthly', '0.8']),
+  ['/download', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3']
+];
+fs.writeFileSync(path.join(web, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${reviewed}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}
+</urlset>
+`);
+const missing = CATALOG.filter((c) => !almanac.crops[c.code]).map((c) => c.code);
+console.log(`✓ crops/ (${crops.length} crop pages + index), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);

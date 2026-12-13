@@ -2830,6 +2830,7 @@ function hideAuthRequiredNotice() {
 }
 
 function switchView(viewId, pushHistory = true) {
+  if (viewId === 'viewAuth' && window.KrishiAuth && window.KrishiAuth.warmUp) window.KrishiAuth.warmUp();
   // Auth Gating Check
   if (LOGIN_REQUIRED_VIEWS.includes(viewId) && !isUserLoggedIn()) {
     pendingProtectedView = viewId;

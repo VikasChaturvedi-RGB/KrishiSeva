@@ -16,6 +16,7 @@ Hindi, English, Marathi, Punjabi, Gujarati, Bengali, Telugu, Tamil, Kannada, Mal
 
 ## Links
 - [App (web)](https://mridak.com/)
+- [Crop guides: 163 crops — varieties, sowing time, fertilizer, irrigation, diseases (Hindi)](https://mridak.com/crops)
 - [Android app download](https://mridak.com/download)
 - [Privacy policy](https://mridak.com/privacy)
 - [Instagram](https://www.instagram.com/mridak.seva/)

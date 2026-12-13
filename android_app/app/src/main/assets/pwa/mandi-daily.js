@@ -66,9 +66,14 @@
       .then(function (d) { return d && d.crops && Object.keys(d.crops).length ? d : null; })
       .catch(function () { return null; });
     var remote = fetchJson(REMOTE_BASE + key + '.json', 7000).catch(function () { return null; });
-    var local = (location.protocol === 'file:' ? loadViaScript(key) : fetchJson('data/mandi/' + key + '.json', 5000)
-      .catch(function () { return loadViaScript(key); })).catch(function () { return null; });
-    return Promise.all([live, remote, local]).then(function (r) {
+    // The bundled copy is only a last resort (usually not deployed): no wasted requests when online
+    var local = function () {
+      return (location.protocol === 'file:' ? loadViaScript(key) : fetchJson('data/mandi/' + key + '.json', 5000)
+        .catch(function () { return loadViaScript(key); })).catch(function () { return null; });
+    };
+    return Promise.all([live, remote]).then(function (r) {
+      return r[0] || r[1] ? r : local().then(function (l) { return [null, null, l]; });
+    }).then(function (r) {
       var d = newer(newer(r[0], r[1]), r[2]);
       if (d) cache[key] = d; else MISS[key] = Date.now();
       return d;

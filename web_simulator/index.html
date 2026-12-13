@@ -28,6 +28,22 @@
     });
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBCCK936"></script>
+  <script>
+    // The old Cloud Run backend (/v1/*) is not deployed on the hosted site: answer those calls
+    // at once from here instead of a 404 round-trip (every caller already has an offline fallback).
+    // Set window.MRIDAK_V1_BACKEND = true before this line once a /v1 backend exists again.
+    (function () {
+      if (window.MRIDAK_V1_BACKEND || !/^https:/.test(location.protocol + '')) return;
+      var f = window.fetch;
+      if (!f) return;
+      var re = new RegExp('^(?:' + location.origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')?/v1/');
+      window.fetch = function (input, init) {
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        if (re.test(url)) return Promise.reject(new TypeError('MRIDAK_V1_OFFLINE'));
+        return f.apply(this, arguments);
+      };
+    })();
+  </script>
 
   <!-- Progressive Web App (PWA) & OpenGraph / WhatsApp Rich Preview Meta -->
   <link rel="manifest" href="manifest.json">
@@ -340,7 +356,7 @@
           <!-- ================================================================ -->
           <!-- Screen 1: Mandatory Mobile + DOB Customer Login & Farm Profile   -->
           <!-- ================================================================ -->
-          <section id="viewAuth" class="screen-view active">
+          <section id="viewAuth" class="screen-view">
             <!-- STATE A: Mandatory Mobile Number + Date of Birth (DOB) Login / Self-Signup -->
             <div id="authLoginGateBox" class="auth-card mobile-dob-login-card">
               <div class="auth-icon-circle" style="margin-bottom:10px;">
@@ -770,7 +786,7 @@
           <!-- ================================================================ -->
           <!-- Screen 2: Farmer Home Dashboard (Unlocked After Mobile+DOB Auth) -->
           <!-- ================================================================ -->
-          <section id="viewHome" class="screen-view">
+          <section id="viewHome" class="screen-view active">
             <div class="home-screen-card">
 
               <!-- 1. Compact farmer line (name, place, crop) -->
@@ -787,6 +803,10 @@
                   <button type="button" class="icon-chip" onclick="window.KrishiB2C.shareGuidanceCard('app')" title="साझा करें" aria-label="साझा करें"><i class="fa-brands fa-whatsapp"></i></button>
                 </div>
               </div>
+              <div id="guestSaveCard" class="guest-save-card"><i class="fa-solid fa-cloud-arrow-up"></i><div><strong>अपनी जानकारी सुरक्षित रखें (वैकल्पिक)</strong><p>मुफ़्त खाता बनाएं — जांच इतिहास व खेत की जानकारी का बैकअप, दूसरे फ़ोन पर भी। बिना खाते के भी पूरा ऐप चलता है।</p><div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="switchView('viewAuth')">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div></div>
+              <script>/* hide at once for signed-in farmers or after "अभी नहीं" (guest-mode.js wires the buttons) */
+                try { var _s = JSON.parse(localStorage.getItem('mridak_customer_session_v1') || 'null'); if ((_s && _s.authenticated && _s.user) || localStorage.getItem('mridak_guest_save_card_dismissed')) document.getElementById('guestSaveCard').remove(); } catch (e) {}
+              </script>
 
               <!-- 2. The main job: photograph a leaf -->
               <div class="hero-scan-cta-card">
@@ -2065,7 +2085,7 @@
           <!-- App-wide footer: disclaimer (filled by fertilizer-guide.js) -->
           <footer id="appLegalFooter" class="app-legal-footer">
             <p class="app-feedback-cta"><button type="button" onclick="KrishiFeedback.open('feedback')"><i class="fa-solid fa-comment-dots"></i> सुझाव दें</button><button type="button" onclick="KrishiFeedback.open('question')"><i class="fa-solid fa-circle-question"></i> प्रश्न पूछें</button><button type="button" onclick="KrishiFeedback.open('feature')"><i class="fa-solid fa-lightbulb"></i> नई सुविधा माँगें</button></p>
-            <p class="app-legal-links"><a href="privacy.html">गोपनीयता नीति (DPDP Act 2023)</a> • मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी</p>
+            <p class="app-legal-links"><a href="/crops">163 फसलों की खेती की जानकारी</a> • <a href="privacy.html">गोपनीयता नीति (DPDP Act 2023)</a> • मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी</p>
           </footer>
 
         </main>

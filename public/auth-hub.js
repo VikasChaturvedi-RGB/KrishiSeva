@@ -764,8 +764,20 @@
     applyCapabilities();
     var hasSession = false;
     try { hasSession = !!JSON.parse(localStorage.getItem(LEGACY_SESSION_KEY) || 'null'); } catch (e) {}
-    setTimeout(function () { loadStatus(); if (!hasSession && isWebOrigin && !isWebView) sdk().catch(function () {}); }, hasSession ? 4000 : 800);
     handleMagicLinkReturn();
+    // Sign-in code (~170 KB from Google) loads only when the login screen is opened,
+    // or a few seconds after start for farmers who already have a session.
+    if (hasSession || /[?&](oobCode|apiKey|mode)=/.test(location.search)) setTimeout(warmUp, 4000);
+  }
+
+  var warmed = false;
+  function warmUp() {
+    if (warmed) return;
+    warmed = true;
+    loadStatus();
+    var hasSession = false;
+    try { hasSession = !!JSON.parse(localStorage.getItem(LEGACY_SESSION_KEY) || 'null'); } catch (e) {}
+    if (!hasSession && isWebOrigin && !isWebView) sdk().catch(function () {});
     if (isWebOrigin && !isWebView && navigator.onLine) probeProviders();
   }
 
@@ -778,6 +790,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.KrishiAuth = {
+    warmUp: warmUp,
     show: show, mpinLogin: mpinLogin, forgetDevice: forgetDevice, forgotMpin: forgotMpin,
     google: function () { oauth('google'); }, apple: function () { oauth('apple'); },
     startEmail: startEmail, sendEmailCode: sendEmailCode, verifyEmailCode: verifyEmailCode,

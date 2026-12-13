@@ -138,7 +138,7 @@
     var card = $('guestSaveCard');
     var dismissed = false; try { dismissed = !!localStorage.getItem(SAVE_CARD_KEY); } catch (e) {}
     if (!guest || dismissed) { if (card) card.remove(); return; }
-    if (card) return;
+    if (card) { wireSaveLater(card); return; }
     var anchor = document.querySelector('#viewHome .home-compact-profile');
     if (!anchor) return;
     card = document.createElement('div');
@@ -147,7 +147,13 @@
       '<p>मुफ़्त खाता बनाएं — जांच इतिहास व खेत की जानकारी का बैकअप, दूसरे फ़ोन पर भी। बिना खाते के भी पूरा ऐप चलता है।</p>' +
       '<div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="switchView(\'viewAuth\')">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div>';
     anchor.insertAdjacentElement('afterend', card);
-    card.querySelector('#guestSaveLater').addEventListener('click', function () { try { localStorage.setItem(SAVE_CARD_KEY, '1'); } catch (e) {} card.remove(); track('guest_save_later', {}); });
+    wireSaveLater(card);
+  }
+  function wireSaveLater(card) {
+    var later = card.querySelector('#guestSaveLater');
+    if (!later || later.dataset.wired) return;
+    later.dataset.wired = '1';
+    later.addEventListener('click', function () { try { localStorage.setItem(SAVE_CARD_KEY, '1'); } catch (e) {} card.remove(); track('guest_save_later', {}); });
   }
 
   // "Continue without login" on the login screen
