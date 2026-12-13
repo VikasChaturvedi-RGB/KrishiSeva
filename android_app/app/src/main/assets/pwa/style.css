@@ -159,6 +159,7 @@ body.farmer-portal-body {
 }
 
 .phone-title {
+  margin: 0;
   font-size: var(--t-m);
   font-weight: 700;
   letter-spacing: -0.2px;

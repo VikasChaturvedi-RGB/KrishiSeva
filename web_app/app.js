@@ -3210,6 +3210,7 @@ function applyLanguageStrings(langCode) {
   }
   const langMeta = (window.KRISHI_SUPPORTED_LANGUAGES || []).find(x => x.code === langCode);
   document.documentElement.lang = langCode;
+  if (window.mridakLoadScriptFont) window.mridakLoadScriptFont(langCode);
   document.documentElement.dir = (langMeta && langMeta.rtl) ? 'rtl' : 'ltr';
 
   // Header & App Brand

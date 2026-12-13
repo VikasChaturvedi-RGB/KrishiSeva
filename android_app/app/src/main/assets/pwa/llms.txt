@@ -1,0 +1,21 @@
+# Mridak (मृदक) — mridak.com
+
+> Mridak is a 100% free, unbiased farming guide for Indian farmers in 20 Indian languages. No login is needed (an account is optional, for backup). It sells no seeds, fertilizers or pesticides and shows no ads.
+
+## What it does
+- AI crop doctor: photograph a sick leaf to identify disease, pest or nutrient deficiency; organic/cultural steps first, and "confirm with KVK or Kisan Call Centre 1800-180-1551" before any chemical.
+- Outbreak alerts built from farmers' own photo checks, clustered by district (anonymous; shown only when 2+ farmers report the same problem in 14 days).
+- Daily mandi (market) prices from Agmarknet, weather forecasts and spray-weather advice, extreme-weather alerts for crops.
+- Government-recommended varieties, sowing windows and crop calendars for 163 crops (field crops, vegetables, fruits, flowers, spices, exotic fruits).
+- Balanced fertilizer (NPK + zinc) calculator, spray & fertilizer diary with repeat and safe-harvest reminders.
+- Government schemes: PM-KISAN, Kisan Credit Card (KCC), PMFBY crop insurance.
+- Works offline after the first visit; Android app available.
+
+## Languages
+Hindi, English, Marathi, Punjabi, Gujarati, Bengali, Telugu, Tamil, Kannada, Malayalam, Odia, Assamese, Bhojpuri, Maithili, Chhattisgarhi, Rajasthani, Haryanvi, Konkani, Nepali, Dogri.
+
+## Links
+- [App (web)](https://mridak.com/)
+- [Android app download](https://mridak.com/download)
+- [Privacy policy](https://mridak.com/privacy)
+- [Instagram](https://www.instagram.com/mridak.seva/)
