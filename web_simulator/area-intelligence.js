@@ -297,7 +297,7 @@
 
   // One variety = one expandable card with the 6 sections farmers asked for:
   // 1 name/year/developer • 2 commercial names • 3 fertiliser, minerals, water, resistance
-  // 4 key diseases & remedy • 5 duration • 6 yield
+  // 4 diseases • 5 insect pests • 6 weed control & herbicides • 7 duration • 8 yield
   // Unit only after a plain number range ("26–32"); tree crops give their own unit ("nuts/palm/year")
   function yieldText(y, unit) { y = String(y == null ? '' : y); return /^[0-9–\-\s.,]+$/.test(y) ? y + unit : y; }
 
@@ -309,9 +309,16 @@
       return '<div class="vc-sec"><div class="vc-sec-h"><span class="vc-num">' + n + '</span><i class="fa-solid ' + icon + '"></i> ' + title + '</div><div class="vc-sec-b">' + body + '</div></div>';
     };
     var row = function (k, val) { return val ? '<div class="vc-row"><span>' + k + '</span><p>' + esc(val) + '</p></div>' : ''; };
-    var diseases = (ag.keyDiseases || []).map(function (d) {
-      return '<li><strong>' + (d.type === 'pest' ? '<i class="fa-solid fa-bug"></i> ' : '<i class="fa-solid fa-virus"></i> ') + esc(d.nameHi) + '</strong><p>' + esc(d.remedyHi) + '</p></li>';
-    }).join('');
+    var item = function (d) { return '<li><strong>' + (d.type === 'pest' ? '<i class="fa-solid fa-bug"></i> ' : '<i class="fa-solid fa-virus"></i> ') + esc(d.nameHi) + '</strong><p>' + esc(d.remedyHi) + '</p></li>'; };
+    var diseases = (ag.keyDiseases || []).filter(function (d) { return d.type !== 'pest'; }).map(item).join('');
+    var pests = (ag.keyDiseases || []).filter(function (d) { return d.type === 'pest'; }).map(item).join('');
+    var wc = ag.weedControl;
+    var weeds = wc ? (row('सबसे ज़रूरी समय', wc.criticalHi) + row('बिना दवा के उपाय', wc.cultureHi) +
+      ((wc.herbicides || []).length ? '<ul class="vc-dis">' + wc.herbicides.map(function (h) {
+        return '<li><strong><i class="fa-solid fa-spray-can"></i> ' + esc(h.product) + ' — ' + esc(h.dose) + '</strong><p>कब: ' + esc(h.timeHi) + ' • किस पर: ' + esc(h.targetHi) + '</p></li>';
+      }).join('') + '</ul>' : '') + (wc.noteHi ? '<p class="vc-muted">' + esc(wc.noteHi) + '</p>' : '')) : '';
+    var safety = '<p class="vc-muted"><i class="fa-solid fa-triangle-exclamation"></i> दवा केवल लेबल पर लिखी मात्रा में; मास्क-दस्ताने पहनें; दवा से पहले KVK/1800-180-1551 से पुष्टि करें।</p>';
+    var none = '<p class="vc-muted">जानकारी जल्द जुड़ेगी — KVK से संपर्क करें।</p>';
     var resist = (v.resistanceHi || []).length
       ? '<div class="vc-tags">' + v.resistanceHi.map(function (t) { return '<span class="vc-res"><i class="fa-solid fa-shield-halved"></i> ' + esc(t) + '</span>'; }).join('') + '</div>'
       : '<p class="vc-muted">विशेष रोग प्रतिरोध दर्ज नहीं — नीचे बताए रोगों पर नज़र रखें।</p>';
@@ -335,10 +342,12 @@
         row('NPK (kg/एकड़)', ag.npkKgPerAcre) + row('खाद कैसे दें', ag.fertiliserPlanHi) + row('सूक्ष्म पोषक / खनिज', ag.mineralsHi) +
         row('🌾 बीज दर', c.seedRatePerAcre) + row('💧 पानी', ag.waterHi) +
         '<div class="vc-row"><span>रोग प्रतिरोध</span>' + resist + '</div>') +
-      sec(4, 'fa-shield-virus', 'मुख्य रोग / कीट व उपचार', diseases ? '<ul class="vc-dis">' + diseases + '</ul>' : '<p class="vc-muted">जानकारी जल्द जुड़ेगी — KVK से संपर्क करें।</p>') +
-      sec(5, 'fa-hourglass-half', 'अवधि (बुवाई से कटाई)',
+      sec(4, 'fa-shield-virus', 'मुख्य रोग व उपचार (फफूंदनाशक)', diseases ? '<ul class="vc-dis">' + diseases + '</ul>' + safety : none) +
+      sec(5, 'fa-bug', 'मुख्य कीट व कीटनाशक', pests ? '<ul class="vc-dis">' + pests + '</ul>' + safety : none) +
+      sec(6, 'fa-seedling', 'खरपतवार नियंत्रण व खरपतवारनाशी', weeds || none) +
+      sec(7, 'fa-hourglass-half', 'अवधि (बुवाई से कटाई)',
         row('अवधि', v.durationDays + (/^[0-9–\-\s.]+$/.test(String(v.durationDays)) ? ' दिन' : '')) + row('📅 बुवाई का समय', c.sowingWindowHi)) +
-      sec(6, 'fa-scale-balanced', 'उपज', row('औसत उपज', yieldText(v.yieldQtlPerAcre, ' क्विंटल/एकड़')) +
+      sec(8, 'fa-scale-balanced', 'उपज', row('औसत उपज', yieldText(v.yieldQtlPerAcre, ' क्विंटल/एकड़')) +
         '<p class="vc-muted">अच्छे प्रबंधन में; मिट्टी, पानी व मौसम से कम-ज़्यादा हो सकती है।</p>') +
       '</div></details>';
   }

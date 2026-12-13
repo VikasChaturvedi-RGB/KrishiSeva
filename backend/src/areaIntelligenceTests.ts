@@ -55,6 +55,13 @@ console.log('\n--- 1. Almanac & atlas integrity ---');
     const n = minVarieties(code);
     assert(Array.isArray(crop.varieties) && crop.varieties.length >= n, `Almanac: ${code} lists ≥${n} variet${n > 1 ? 'ies' : 'y'}`);
     assert((crop.varieties || []).every((x: any) => x.name && x.releasedBy), `Almanac: ${code} varieties name who developed them`);
+    // Crop protection: diseases, insect pests and weed control are shown as separate sections
+    const ag = crop.agronomy || {};
+    assert((ag.keyDiseases || []).some((d: any) => d.type === 'pest'), `Almanac: ${code} lists at least one insect pest`);
+    const wc = ag.weedControl;
+    assert(wc && wc.cultureHi && Array.isArray(wc.herbicides), `Almanac: ${code} has weed control (cultural steps + herbicide list)`);
+    assert((wc?.herbicides || []).every((h: any) => h.product && h.dose && h.timeHi && h.targetHi), `Almanac: ${code} herbicides give product, dose, timing and target`);
+    assert(!(wc?.herbicides || []).some((h: any) => /ग्लाइफोसेट|glyphosate|पैराक्वाट|paraquat/i.test(h.product)), `Almanac: ${code} lists no restricted herbicide (glyphosate/paraquat)`);
   }
   assert(badCropRefs.length === 0, `Almanac: every state suitability entry points to a known crop ${badCropRefs.join(',')}`);
   assert(badSoilRefs.length === 0, `Almanac: every crop soilFit uses an atlas soil type ${badSoilRefs.join(',')}`);

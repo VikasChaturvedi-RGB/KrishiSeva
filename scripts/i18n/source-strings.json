@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-08T12:54:03.187Z",
- "count": 5023,
+ "generatedAt": "2026-12-13T14:36:51.734Z",
+ "count": 5287,
  "strings": [
   {
    "key": "1dut0xa",
@@ -777,6 +777,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "cc6ncx",
+   "text": "• किस पर:",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
    ]
   },
   {
@@ -1862,6 +1870,14 @@
    ]
   },
   {
+   "key": "pc2liq",
+   "text": "1 kg/एकड़ (200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "w9j5sl",
    "text": "1 अक्टूबर – 15 नवम्बर",
    "placeholders": 0,
@@ -2192,6 +2208,30 @@
    ]
   },
   {
+   "key": "1hfpxys",
+   "text": "1.3 लीटर/एकड़",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ikfy4s",
+   "text": "1.3 लीटर/एकड़ (200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "77hpmc",
+   "text": "1.3–1.6 लीटर/एकड़",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1n0y09f",
    "text": "1.5 लीटर नीमास्त्र / 15L पंप (पानी न मिलाएं या 1:10 छानकर)",
    "placeholders": 0,
@@ -2328,6 +2368,22 @@
    ]
   },
   {
+   "key": "1qv756u",
+   "text": "115 ml/एकड़ + सर्फेक्टेंट (200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "bx81r7",
+   "text": "13.5 g/एकड़",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "12il8s4",
    "text": "15 अक्टूबर – 15 नवम्बर (अगेती हरी मटर: अक्टूबर प्रथम सप्ताह)",
    "placeholders": 0,
@@ -2368,8 +2424,40 @@
    ]
   },
   {
+   "key": "tk6yz5",
+   "text": "15 व 30 दिन पर कस्सी/हैरो से गुड़ाई; घने पौधे छाँटें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1rh1rzi",
+   "text": "15 व 30 दिन पर निराई व पौधे छाँटें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "16dlvnd",
    "text": "15 सितम्बर – 15 अक्टूबर (शेष नमी पर)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1nrklci",
+   "text": "15–20 दिन पर CRIJAF नेल-वीडर से कतारों में निराई; 30 दिन पर दूसरी निराई व पौधे छाँटें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1mc92j6",
+   "text": "15–20 दिन पर निराई व पौधे छाँटना।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -2413,6 +2501,38 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "zl6932",
+   "text": "160 g/एकड़ (150–200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1yoyuev",
+   "text": "163 फसलों की खेती की जानकारी",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1yroh9u",
+   "text": "163 फसलों की सरकारी किस्में व फसल कैलेंडर",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1yg2v0p",
+   "text": "170–200 ml/एकड़ (200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -2541,6 +2661,14 @@
    "placeholders": 0,
    "files": [
     "personalise.js"
+   ]
+  },
+  {
+   "key": "tle4c5",
+   "text": "2,4-D सोडियम लवण 80 WP",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -2777,6 +2905,22 @@
    ]
   },
   {
+   "key": "1al6pf",
+   "text": "20 दिन पर निराई-गुड़ाई (खुरपी/व्हील हो)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1i89sh8",
+   "text": "20 दिन पर निराई; प्लास्टिक मल्च।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1vbsb2l",
    "text": "20 नीले चिपचिपे ट्रैप + ब्यूवेरिया बेसियाना बायो-स्टैक + ड्रिप फर्टिगेशन",
    "placeholders": 0,
@@ -2793,8 +2937,192 @@
    ]
   },
   {
+   "key": "1t5v1t6",
+   "text": "20 भाषाओं में: हिन्दी, English, मराठी, ਪੰਜਾਬੀ, ગુજરાતી, বাংলা, తెలుగు, தமிழ், ಕನ್ನಡ, മലയാളം, ଓଡ଼ିଆ, অসমীয়া, भोजपुरी, मैथिली, छत्तीसगढ़ी, राजस्थानी, हरियाणवी, कोंकणी, नेपाली और डोगरी।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "jvjbmx",
+   "text": "20 व 35 दिन पर निराई व मिट्टी चढ़ाना।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1hu5q3m",
+   "text": "20 व 35 दिन पर निराई-गुड़ाई (खुरपी/व्हील हो)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "sw69qq",
+   "text": "20 व 35 दिन पर निराई; 35 दिन पर मिट्टी चढ़ाएँ।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1r5e8no",
+   "text": "20 व 35 दिन पर निराई; कतारों के बीच गुड़ाई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "17rdhng",
+   "text": "20 व 35 दिन पर निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1j1j2jx",
+   "text": "20 व 40 दिन पर डोरा/कुल्पा चलाएँ।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1iyrwua",
+   "text": "20 व 40 दिन पर निराई-गुड़ाई (खुरपी/व्हील हो); कतार बुवाई से गुड़ाई आसान।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "146pai1",
+   "text": "20 व 40 दिन पर निराई-गुड़ाई (खुरपी/व्हील हो); छिटकवाँ की जगह कतार बुवाई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "18a4gj1",
+   "text": "20 व 40 दिन पर निराई-गुड़ाई; ड्रिप के साथ सिल्वर-काली प्लास्टिक मल्च (खरपतवार व वायरस दोनों घटाती है)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "mb5sn7",
+   "text": "20 व 40 दिन पर निराई-गुड़ाई; प्लास्टिक/पुआल मल्च।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "lpqlld",
+   "text": "20–25 दिन पर एक निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "rjsd4f",
+   "text": "20–25 दिन पर निराई और मिट्टी चढ़ाना; कतारों में लोबिया/मूँग अंतरवर्ती फसल।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "sdw35x",
+   "text": "20–25 दिन पर निराई व पौधे छाँटना।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ic8tar",
+   "text": "20–25 दिन पर निराई व पौधे छाँटें; ओरोबैंकी (मरगोजा) फूल आने से पहले हाथ से उखाड़कर नष्ट करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1dcze7g",
+   "text": "20–25 दिन पर निराई व मिट्टी चढ़ाना।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "591vil",
+   "text": "20–25 दिन पर निराई-गुड़ाई (खुरपी/व्हील हो)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "b1rknv",
+   "text": "20–25 दिन पर निराई-गुड़ाई (खुरपी/व्हील हो); अमरबेल (कस्कुटा) वाले खेत का बीज न लें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "wp6v4y",
+   "text": "20–25 दिन पर निराई; खूँटी (पेगिंग) शुरू होने के बाद गुड़ाई न करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1tfz9fw",
+   "text": "20–25 दिन पर निराई; बहुत हल्की सिंचाई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ew4vlt",
+   "text": "20–25 दिन पर निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "10s5lgz",
    "text": "20–35 दिन पर ट्राइकोग्रामा कार्ड; पौधे की पोंगली में नीम दाने/नीम तेल।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "h4ch60",
+   "text": "20, 40 व 60 दिन पर कतारों में ट्रैक्टर/बैल से गुड़ाई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "14berd9",
+   "text": "20, 40 व 60 दिन पर निराई; प्लास्टिक मल्च।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -2806,6 +3134,22 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "vc42xg",
+   "text": "200 g/एकड़ (200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "590biq",
+   "text": "200–300 g/एकड़",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -2865,11 +3209,75 @@
    ]
   },
   {
+   "key": "8ncefh",
+   "text": "25 दिन पर निराई व मिट्टी चढ़ाना।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1h8paeu",
+   "text": "25 व 45 दिन पर गुड़ाई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "nm6wil",
+   "text": "25 व 45 दिन पर निराई; पुआल मल्च।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "178bcp6",
+   "text": "25 व 45 दिन पर निराई; मेड़-नाली बुवाई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "46wu44",
    "text": "25-30 किग्रा प्रति एकड़ (बीजोपचार उपरांत)",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1wxu6to",
+   "text": "25–30 दिन पर निराई (जीरे में खरपतवार से 40–60% तक नुकसान)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1vs7gk2",
+   "text": "25–30 दिन पर निराई व पौधे छाँटना।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "r3fu1g",
+   "text": "25–30 दिन पर निराई-गुड़ाई (खुरपी/व्हील हो)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "157acvy",
+   "text": "25–30 दिन पर निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -2895,6 +3303,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "cgsjqn",
+   "text": "250 ml/एकड़ (200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -3091,6 +3507,78 @@
    ]
   },
   {
+   "key": "19wa75e",
+   "text": "30 दिन पर निराई व मिट्टी चढ़ाना; बेल फैलने के बाद खरपतवार दब जाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1rs1bte",
+   "text": "30 दिन पर निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "19rmbnu",
+   "text": "30 व 45 दिन पर हल्की निराई (जड़ें उथली हैं, गहरी गुड़ाई न करें)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "117nh38",
+   "text": "30 व 45 दिन पर हल्की निराई; पुआल मल्च।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "osu1q6",
+   "text": "30 व 50 दिन पर निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1o96dvl",
+   "text": "30 व 60 दिन पर निराई व मिट्टी चढ़ाना; पत्ती मल्च।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "18frpud",
+   "text": "30 व 60 दिन पर निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ws9eih",
+   "text": "30–35 दिन पर एक निराई-गुड़ाई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1pig7tf",
+   "text": "30–35 दिन पर निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "87dlak",
    "text": "30–60 cm पानी लगातार।",
    "placeholders": 0,
@@ -3107,6 +3595,22 @@
    ]
   },
   {
+   "key": "14522lm",
+   "text": "30, 60 व 90 दिन पर निराई; पहले 3 माह में लोबिया/मूँगफली अंतरवर्ती।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "lv7nvp",
+   "text": "300 ml/एकड़ (200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1r4zzrl",
    "text": "300 ग्राम यूरिया प्रति 15 लीटर पंप में घोलकर सुबह 8–10 बजे या शाम को छिड़कें। 7–10 दिन बाद दोहराएं।",
    "placeholders": 0,
@@ -3115,8 +3619,24 @@
    ]
   },
   {
+   "key": "w74564",
+   "text": "300–400 g/एकड़",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1a1b89r",
    "text": "32 : 16 : 16 (+ सल्फर 16)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1aqg3qw",
+   "text": "36 g/एकड़ + सर्फेक्टेंट",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -3293,6 +3813,14 @@
    ]
   },
   {
+   "key": "2i61zg",
+   "text": "400 ml/एकड़ (200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1uay0j7",
    "text": "400 मिली ब्रह्मास्त्र / 15L पंप + 15 चिपचिपे कार्ड/एकड़",
    "placeholders": 0,
@@ -3306,6 +3834,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1vgrisi",
+   "text": "400–500 g/एकड़ (हल्की मिट्टी में कम)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -3581,6 +4117,14 @@
    ]
   },
   {
+   "key": "14su337",
+   "text": "600 ml/एकड़ (60 kg रेत में मिलाकर या 200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "11dcohd",
    "text": "65 दिन में तैयार — देर से मानसून या सूखे वर्ष हेतु सबसे सुरक्षित।",
    "placeholders": 0,
@@ -3773,6 +4317,14 @@
    ]
   },
   {
+   "key": "1wkncnq",
+   "text": "8 g/एकड़",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "ezays3",
    "text": "8 फेरोमोन ट्रैप/एकड़ एवं ट्राइकोग्रामा कार्ड लगाएं।",
    "placeholders": 0,
@@ -3829,6 +4381,14 @@
    ]
   },
   {
+   "key": "1jjy6bm",
+   "text": "80–100 ml/एकड़ (150 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "13djau0",
    "text": "80% अनुदानित एंटी-हेल नेट + केरल IISR ट्राइकोडर्मा बायो-कैप्सूल",
    "placeholders": 0,
@@ -3842,6 +4402,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1j7y6hm",
+   "text": "800 g/एकड़ (रोपाई के 0–3 दिन में)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -4802,6 +5370,14 @@
   {
    "key": "1aiat2b",
    "text": "MPIN से लॉगिन करें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1n07hvg",
+   "text": "Mridak (मृदक)",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -6010,7 +6586,8 @@
    "text": "अपनी जानकारी सुरक्षित रखें (वैकल्पिक)",
    "placeholders": 0,
    "files": [
-    "guest-mode.js"
+    "guest-mode.js",
+    "index.html"
    ]
   },
   {
@@ -8016,11 +8593,27 @@
    ]
   },
   {
+   "key": "g8jcqe",
+   "text": "इमेज़ेथापायर 10 SL",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "17wb2qu",
    "text": "इलाज करें तो डायरी में लिखें",
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "14z61ku",
+   "text": "इल्लियाँ हाथ से चुनकर नष्ट करें; बेसिलस थुरिंजिएंसिस (Bt) 1 g/लीटर।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -8061,6 +8654,14 @@
    "placeholders": 0,
    "files": [
     "personalise.js"
+   ]
+  },
+  {
+   "key": "aeynzp",
+   "text": "इस फसल के लिए कोई खरपतवारनाशी आम तौर पर सुझाया/पंजीकृत नहीं है — रसायन न डालें; निराई और मल्च ही सुरक्षित उपाय हैं।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -9125,6 +9726,22 @@
    ]
   },
   {
+   "key": "12pwpcf",
+   "text": "एट्राज़िन 50 WP",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "yj6wwa",
+   "text": "एट्राज़िन वाले खेत में अगली फसल दलहन/सब्ज़ी 2–3 माह बाद ही लें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "lyd4ru",
    "text": "एन्थूरियम",
    "placeholders": 0,
@@ -9237,6 +9854,14 @@
    "placeholders": 0,
    "files": [
     "privacy.html"
+   ]
+  },
+  {
+   "key": "d70d9x",
+   "text": "ऑक्सीफ्लोरफेन 23.5 EC",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -9496,6 +10121,14 @@
    ]
   },
   {
+   "key": "p7zbbw",
+   "text": "कटुआ इल्ली",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "2j8bog",
    "text": "कटे फूल हेतु लंबी किस्में।",
    "placeholders": 0,
@@ -9605,6 +10238,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "1duev16",
+   "text": "कतारों के बीच प्यूरेरिया/मुकुना आवरण फसल; थाले में मल्च।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -9894,6 +10535,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "5yb4bu",
+   "text": "कब:",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
    ]
   },
   {
@@ -10420,6 +11069,14 @@
    ]
   },
   {
+   "key": "1fu3fnx",
+   "text": "काली पॉलीथीन मल्च पर रोपाई; कतारों के बीच हाथ से निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "g4q51t",
    "text": "काली मिट्टी की गहरी नमी पर; ज्वार/सोयाबीन के बाद।",
    "placeholders": 0,
@@ -10477,6 +11134,14 @@
    ]
   },
   {
+   "key": "r01rh",
+   "text": "काली/सिल्वर पॉलीथीन मल्च पर रोपाई (फल भी साफ़ रहते हैं); मल्च के छेदों में हाथ से निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "t59hup",
    "text": "कालेश्वरम सिंचाई विस्तार के बाद प्रमुख; बारीक दाना किस्में भाव अधिक।",
    "placeholders": 0,
@@ -10495,6 +11160,14 @@
   {
    "key": "1l0gqc3",
    "text": "कासनी खरपतवार",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ebjyjr",
+   "text": "कासनी-मुक्त प्रमाणित बीज; बीज को 10% नमक के घोल में डुबोकर तैरते खरपतवार बीज निकालें; जल्दी पहली कटाई से खरपतवार दबते हैं।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -10737,6 +11410,14 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "tex339",
+   "text": "किसानों की रिपोर्ट से रोग-कीट प्रकोप अलर्ट",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -11555,6 +12236,14 @@
    ]
   },
   {
+   "key": "ri8pd9",
+   "text": "केवल घास वाले खरपतवार",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "fnv3u3",
    "text": "केवल ठंडे पहाड़ (कश्मीर, हिमाचल, उत्तराखंड, सिक्किम); बल्ब हर साल ठंड चाहता है।",
    "placeholders": 0,
@@ -12144,11 +12833,43 @@
    ]
   },
   {
+   "key": "11sjr4i",
+   "text": "क्या मृदक (Mridak) मुफ़्त है?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "161qmjl",
+   "text": "क्या मृदक इस्तेमाल करने के लिए खाता बनाना ज़रूरी है?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1c70j0p",
+   "text": "क्या मृदक बिना इंटरनेट चलता है?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1mjft5t",
    "text": "क्या यह सलाह उपयोगी रही?",
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "jq9mid",
+   "text": "क्यारी में काली/सिल्वर पॉलीथीन मल्च या पुआल मल्च; रोपाई के 20–25 व 45 दिन पर हाथ से निराई; खेत की तैयारी में गर्मी की गहरी जुताई और सड़ी गोबर खाद ही डालें (कच्ची खाद से खरपतवार बीज आते हैं)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -12197,6 +12918,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "k2b3o0",
+   "text": "क्लोडिनाफॉप-प्रोपार्जिल 15 WP",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -12275,6 +13004,14 @@
   {
    "key": "1aovgg1",
    "text": "क्विक विल्ट (फाइटोफ्थोरा जड़ सड़न)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "8vkaaj",
+   "text": "क्विज़ालोफ़ॉप-एथिल 5 EC",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -12472,6 +13209,14 @@
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "1ceauxy",
+   "text": "खरपतवार नियंत्रण व खरपतवारनाशी",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
    ]
   },
   {
@@ -12735,6 +13480,14 @@
     "app.js",
     "personalise.js",
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "14c27zq",
+   "text": "खाद (NPK) गणक व छिड़काव डायरी",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -13011,6 +13764,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "ua9ulh",
+   "text": "खेत की गहरी जुताई; शाम को कटे पौधों के पास मिट्टी में इल्लियाँ ढूँढकर नष्ट करें; मेड़ों पर घास साफ़ रखें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -13623,6 +14384,14 @@
    ]
   },
   {
+   "key": "omor9j",
+   "text": "गर्मी में तने पर पानी की बौछार; प्रभावित पत्तियाँ हटाएँ; ज़्यादा प्रकोप पर CPCRI/KVK सलाह।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "ye6j5s",
    "text": "गर्मी में भाव ऊँचा — हस्त बहार (सितम्बर-अक्टूबर फूल) से गर्मी में फल।",
    "placeholders": 0,
@@ -14089,6 +14858,22 @@
   {
    "key": "1sc0ehv",
    "text": "गुलाबी।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1v78wth",
+   "text": "गुल्ली डंडा (फलेरिस), जंगली जई",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "2gobux",
+   "text": "गुल्ली डंडा, जंगली जई",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -15006,6 +15791,38 @@
    ]
   },
   {
+   "key": "1tm9rd1",
+   "text": "घास व कुछ चौड़ी पत्ती",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "gzot12",
+   "text": "घास व चौड़ी पत्ती",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1briibj",
+   "text": "घास व चौड़ी पत्ती वाले खरपतवार",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "jqa3gy",
+   "text": "घास, मोथा व चौड़ी पत्ती",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1ohg3m6",
    "text": "घुलनशील 0-52-34 (1 kg/एकड़) + नीमास्त्र सुरक्षा स्प्रे करें।",
    "placeholders": 0,
@@ -15828,6 +16645,14 @@
    ]
   },
   {
+   "key": "lmfqcm",
+   "text": "चाय में कोई भी खरपतवारनाशी केवल चाय बोर्ड/TRA की सिफ़ारिश व लेबल के अनुसार; ग्लाइफोसेट केवल लाइसेंसधारी PCO।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1dv98c7",
    "text": "चाय/सब्जी पट्टी में मोनोक्रोटोफॉस, फोरेट एवं एंडोसल्फान पूर्णतः प्रतिबंधित",
    "placeholders": 0,
@@ -16179,6 +17004,38 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "11ziyn7",
+   "text": "चौड़ी पत्ती",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "l57hqp",
+   "text": "चौड़ी पत्ती व कुछ घास",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ex4bp6",
+   "text": "चौड़ी पत्ती व घास",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "120w4f7",
+   "text": "चौड़ी पत्ती; पास में कपास/सब्ज़ी हो तो न डालें",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -18401,6 +19258,14 @@
    ]
   },
   {
+   "key": "1q918tb",
+   "text": "झाड़ियों के बीच हाथ से सफ़ाई व स्लैशिंग; खाली जगह में घास-आवरण/गुआटेमाला घास; छँटाई की पत्तियाँ मल्च के रूप में।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1t1rrbz",
    "text": "झाड़ीदार; फलियाँ सीधी।",
    "placeholders": 0,
@@ -18456,6 +19321,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "hu3qy6",
+   "text": "झुरमुट के आसपास हाथ से सफ़ाई; पत्ती मल्च; कम छाया वाले भाग में स्लैशिंग।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -18773,6 +19646,14 @@
   {
    "key": "1xgb6wz",
    "text": "टेबुकोनाजोल 25.9 EC 250 ml/एकड़ 200 लीटर पानी में।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "156se34",
+   "text": "टेम्बोट्रायोन 34.4 SC",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -19601,6 +20482,14 @@
    ]
   },
   {
+   "key": "10a1ss3",
+   "text": "तना छेदक व बालियों की इल्ली",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1uxdosr",
    "text": "तना मक्खी",
    "placeholders": 0,
@@ -19611,6 +20500,14 @@
   {
    "key": "1qyydj",
    "text": "तना मक्खी (शूट फ्लाई)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "q2g0uz",
+   "text": "तना मक्खी व माहू",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -19888,6 +20785,14 @@
   {
    "key": "f8ma35",
    "text": "तालाब/जलभराव वाले खेत में — फूल, कमल ककड़ी (भसीड़ा) व मखाना-जैसी आय।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "11bcyvd",
+   "text": "तालाब/टंकी से काई, जलकुंभी व अन्य जलीय खरपतवार हाथ से निकालें; पानी में कोई रसायन न डालें (मछली व पौधों को नुकसान)।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -20235,6 +21140,86 @@
    ]
   },
   {
+   "key": "crqxej",
+   "text": "थाले (2 m) साफ़ रखें; कतारों में प्यूरेरिया आवरण फसल; कटे पत्तों की मल्च।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "bjw4jf",
+   "text": "थाले में धान का पुआल/सूखी पत्तियाँ (8–10 cm) या काली पॉलीथीन मल्च; कतारों के बीच हरी खाद/आवरण फसल (लोबिया, सनई) उगाकर पलटें; बरसात में 2–3 बार कटाई-छँटाई (स्लैशिंग)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "10qug9d",
+   "text": "थाले में नारियल के छिलके/पत्ती मल्च; बीच में हरी खाद (सनई/ढैंचा) उगाकर पलटें; अंतरवर्ती फसलें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "djxye3",
+   "text": "थाले में पत्ती मल्च; बरसात में 2–3 बार स्लैशिंग; हरी खाद आवरण।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "lsklnv",
+   "text": "थाले में पत्ती/पुआल मल्च; बरसात में 2 बार निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "mcycb1",
+   "text": "थाले में पुआल/काली पॉलीथीन मल्च; थाले के बाहर उथली गुड़ाई (जड़ें उथली हैं)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1nushvc",
+   "text": "थाले साफ़ रखें; पुआल मल्च; कतारों में सब्ज़ी अंतरवर्ती।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1wehggm",
+   "text": "थालों में 20 व 40 दिन पर निराई; बेल फैलकर खरपतवार दबा देती है।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "e71a6q",
+   "text": "थालों में 20 व 40 दिन पर निराई; मचान पर चढ़ाएँ।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ywkfnb",
+   "text": "थालों/नालियों में 20 व 40 दिन पर निराई; बेल फैलने के बाद पुआल मल्च।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "xwry2l",
    "text": "थेट बाजार भाव (e-NAM)",
    "placeholders": 0,
@@ -20277,6 +21262,14 @@
   {
    "key": "c8um0s",
    "text": "थ्रिप्स व माइट (पत्ती मुड़ना)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1cxyoqi",
+   "text": "थ्रिप्स व माइट (मुर्दा/कुकड़ा रोग)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -20636,6 +21629,14 @@
    ]
   },
   {
+   "key": "1eyu3np",
+   "text": "दवा केवल लेबल पर लिखी मात्रा में; मास्क-दस्ताने पहनें; दवा से पहले KVK/1800-180-1551 से पुष्टि करें।",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
+   ]
+  },
+  {
    "key": "16pd0e6",
    "text": "दवा खरीदने से पहले पूछें",
    "placeholders": 0,
@@ -20812,6 +21813,14 @@
   {
    "key": "11xbo7i",
    "text": "दीमक",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1mz34gc",
+   "text": "दीमक व स्केल कीट (नर्सरी)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -21909,6 +22918,14 @@
    ]
   },
   {
+   "key": "huvimt",
+   "text": "नई पत्तियों पर निगरानी; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1ffr345",
    "text": "नई पत्तियों में शिराओं के बीच पीलापन (interveinal chlorosis), पत्तियाँ छोटी व गुच्छेदार; धान में 'खैरा' — भूरे जंग जैसे धब्बे।",
    "placeholders": 0,
@@ -21955,6 +22972,14 @@
    "placeholders": 0,
    "files": [
     "alerts.js"
+   ]
+  },
+  {
+   "key": "5koimi",
+   "text": "नए पौधों के पहले 1–2 साल",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -22302,6 +23327,14 @@
    ]
   },
   {
+   "key": "mhzav3",
+   "text": "नर्सरी में नीम खली 250 kg/एकड़; स्केल वाली शाखें काटें; ज़्यादा प्रकोप पर रबर बोर्ड सलाह।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "3nbnp5",
    "text": "नर्सरी व बगीचे।",
    "placeholders": 0,
@@ -22399,6 +23432,14 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "lrrqgm",
+   "text": "नहीं। बिना लॉगिन पूरा ऐप चलता है। खाता वैकल्पिक है — इससे जांच इतिहास और खेत की जानकारी का बैकअप दूसरे फ़ोन पर भी मिलता है।",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -22850,6 +23891,46 @@
    ]
   },
   {
+   "key": "lk1k9d",
+   "text": "नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; कटाई से 7 दिन पहले तक कोई रासायनिक दवा न डालें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "u0n7bs",
+   "text": "नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; तने पर चिपचिपी पट्टी लगाकर चींटियाँ रोकें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "a8gzf3",
+   "text": "नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; फेरोमोन ट्रैप; पक्षियों के बैठने के लिए T-आकार की खूँटियाँ।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "icva7b",
+   "text": "नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; बुवाई नवंबर में समय पर; बादल वाले मौसम में निगरानी बढ़ाएँ। ज़्यादा प्रकोप पर KVK से लेबल-अनुमोदित दवा।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "19g7cvx",
+   "text": "नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; माइट पर पानी की बौछार व घुलनशील गंधक 2 g/लीटर।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1t0grud",
    "text": "नीम तेल 5 ml/लीटर; अधिक पर इमिडाक्लोप्रिड 17.8 SL 0.3 ml/लीटर।",
    "placeholders": 0,
@@ -23023,6 +24104,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "7uvv6r",
+   "text": "नीले चिपचिपे ट्रैप 10–15/एकड़; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; माइट पर घुलनशील गंधक 80 WP 3 g/लीटर। ज़्यादा प्रकोप पर लेबल-अनुमोदित दवा KVK से पूछकर, दवाएँ बदल-बदल कर।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -23462,6 +24551,14 @@
    ]
   },
   {
+   "key": "1r7hxdh",
+   "text": "पत्ती की फोटो से AI फसल रोग जांच",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "xjr054",
    "text": "पत्ती की शिराओं के समानांतर लम्बी भूरी-काली धारियाँ/धब्बे, पीले घेरे सहित।",
    "placeholders": 0,
@@ -23499,6 +24596,22 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "11xcgg2",
+   "text": "पत्ती खाने वाली इल्ली",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1i70eab",
+   "text": "पत्ती खाने वाली इल्ली व थ्रिप्स",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -24051,6 +25164,22 @@
    ]
   },
   {
+   "key": "lutfil",
+   "text": "पहली 2 कटाई तक",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "9f550w",
+   "text": "पहली अच्छी बारिश पर प्रकाश-प्रपंच व पेड़ों से भृंग इकट्ठा कर नष्ट करें; गर्मी की गहरी जुताई; सड़ी गोबर खाद ही डालें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "nf1qqb",
    "text": "पहली बारिश पर प्रकाश प्रपंच; बीज उपचार क्लोरपायरीफॉस 20 EC 12 ml/kg।",
    "placeholders": 0,
@@ -24075,8 +25204,32 @@
    ]
   },
   {
+   "key": "1sn4g8q",
+   "text": "पहले 3 साल",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "15w5vix",
+   "text": "पहले 3–4 साल",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1ng5rn7",
    "text": "पहले 4–5 साल बीच में दलहन/सब्जी अंतरफसल; पुराने बाग़ों का जीर्णोद्धार (कटाई-छँटाई) करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "o4s926",
+   "text": "पहले 6 माह",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -24265,6 +25418,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "bfjtr7",
+   "text": "पायरिथायोबैक-सोडियम 10 EC",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -24483,6 +25644,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "1x1koht",
+   "text": "पिनोक्साडेन 5.1 EC",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -24743,8 +25912,24 @@
    ]
   },
   {
+   "key": "zgwjan",
+   "text": "पीले चिपचिपे ट्रैप 10/एकड़; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; मोज़ेक वाले पौधे शुरू में ही उखाड़ें; प्रतिरोधी किस्म लें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1y6ld4b",
    "text": "पीले चिपचिपे ट्रैप; अधिक होने पर नीम तेल 1500 ppm 5 ml/लीटर।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1nwr687",
+   "text": "पीले चिपचिपे ट्रैप; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -24785,6 +25970,14 @@
   {
    "key": "yzoajb",
    "text": "पीले फूल।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "n97jw0",
+   "text": "पीले व नीले चिपचिपे ट्रैप 10–15/एकड़; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; माइट पर घुलनशील गंधक 80 WP 2 g/लीटर (ठंडे समय में)। ज़्यादा प्रकोप पर लेबल-अनुमोदित दवा KVK से पूछकर।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -25079,6 +26272,22 @@
    ]
   },
   {
+   "key": "2b0sut",
+   "text": "पूरे वर्ष",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "43jpp9",
+   "text": "पूरे समय (पॉलीहाउस)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1rmromn",
    "text": "पूरे साल फूल।",
    "placeholders": 0,
@@ -25224,6 +26433,14 @@
    ]
   },
   {
+   "key": "1ogp1aj",
+   "text": "पेंडीमेथालिन 30 EC",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "rhc070",
    "text": "पेड़ों के बीच केला, अनानास, काली मिर्च, कोको अंतरफसल।",
    "placeholders": 0,
@@ -25302,6 +26519,14 @@
    "placeholders": 0,
    "files": [
     "crop-catalog-data.js",
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "9v7fhq",
+   "text": "पॉलीहाउस में उठी क्यारी, मीडिया को भाप/सोलराइज़ करके डालें; मल्च व हाथ से सफ़ाई।",
+   "placeholders": 0,
+   "files": [
     "crop-variety-almanac.json"
    ]
   },
@@ -25658,6 +26883,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1defybl",
+   "text": "प्रकाश-प्रपंच; सूखे तने (डेड हार्ट) निकालकर नष्ट करें; ज़्यादा प्रकोप पर KVK से लेबल-अनुमोदित दवा।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -26206,6 +27439,14 @@
    ]
   },
   {
+   "key": "18ppsh9",
+   "text": "प्रभावित टहनियाँ काटें; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "10qr3ln",
    "text": "प्रमाणित TC पौधे ही लें।",
    "placeholders": 0,
@@ -26450,6 +27691,14 @@
    ]
   },
   {
+   "key": "1b4esl9",
+   "text": "प्रेटिलाक्लोर 50 EC",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1r163l6",
    "text": "प्रेसमड/गोबर खाद 4–5 टन/एकड़।",
    "placeholders": 0,
@@ -26498,8 +27747,24 @@
    ]
   },
   {
+   "key": "da8jn8",
+   "text": "प्लास्टिक मल्च पर रोपाई; मल्च के छेदों में हाथ से निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "10pdpzq",
    "text": "प्लास्टिक मल्च; सड़े फल हटाएं; अनुमत कवकनाशी।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "3hnxpy",
+   "text": "प्लास्टिक/पुआल मल्च; 20 दिन पर निराई।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -26838,6 +28103,14 @@
    ]
   },
   {
+   "key": "1baumk3",
+   "text": "फली छेदक व माहू",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "zxcp9q",
    "text": "फलों की रानी — उच्च भाव।",
    "placeholders": 0,
@@ -26925,6 +28198,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "12v363v",
+   "text": "फसल का रोग फोटो से कैसे पहचानें?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -27286,8 +28567,32 @@
    ]
   },
   {
+   "key": "14va65p",
+   "text": "फेरोमोन ट्रैप 5/एकड़; NPV 100 LE/एकड़ या नीम बीज अर्क 5%।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "176oeq",
    "text": "फेरोमोन ट्रैप 5/एकड़; ग्रसित फूल (रोज़ेट) तोड़ें; दिसंबर तक फसल समाप्त करें, छोड़ा हुआ कपास न रखें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "255rp",
+   "text": "फेरोमोन ट्रैप 5/एकड़; छेद वाले फल तोड़कर नष्ट करें; NPV 100 LE/एकड़।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1rgypa4",
+   "text": "फेरोमोन ट्रैप 5/एकड़; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; ज़्यादा प्रकोप पर KVK से लेबल-अनुमोदित दवा।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -27905,6 +29210,22 @@
    ]
   },
   {
+   "key": "afr3j4",
+   "text": "बथुआ, कृष्णनील, सेंजी आदि चौड़ी पत्ती",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "vn8ukf",
+   "text": "बथुआ, गुल्ली डंडा आदि",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1csl8c4",
    "text": "बंद करें / Dismiss",
    "placeholders": 0,
@@ -27956,8 +29277,24 @@
    ]
   },
   {
+   "key": "q869q9",
+   "text": "बरसात",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "yn6zgh",
    "text": "बरसात का पारंपरिक फूल; पूजा व बगीचे।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "tamcsd",
+   "text": "बरसात व नए पौधों के पहले 2 साल",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -28193,6 +29530,14 @@
   {
    "key": "m7okrw",
    "text": "बहुत सीमित; ब्लास्ट जोखिम के कारण सावधानी।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ciw8px",
+   "text": "बाग में खरपतवारनाशी की आवश्यकता नहीं; ग्लाइफोसेट 2022 से केवल लाइसेंसधारी कीट-नियंत्रण संचालक (PCO) ही डाल सकते हैं।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -28579,6 +29924,14 @@
    ]
   },
   {
+   "key": "7jmn0f",
+   "text": "बिना दवा के उपाय",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
+   ]
+  },
+  {
    "key": "1h0v69h",
    "text": "बिना पासवर्ड केवल 10 अंकों का मोबाइल नंबर डालें",
    "placeholders": 0,
@@ -28592,6 +29945,14 @@
    "placeholders": 0,
    "files": [
     "guest-mode.js"
+   ]
+  },
+  {
+   "key": "1w1bw9a",
+   "text": "बिसपायरीबैक-सोडियम 10 SC",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -28650,6 +30011,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1thug9j",
+   "text": "बीज उपचार और समय पर बुवाई; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -28949,6 +30318,14 @@
    ]
   },
   {
+   "key": "1xz3ckp",
+   "text": "बीज फसल में पीले ट्रैप; माहू दिखने पर इमिडाक्लोप्रिड 17.8 SL 0.3 ml/लीटर; माहू बढ़ते ही (जनवरी में) डंठल काट दें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "10r4wni",
    "text": "बीज बचा सकते हैं।",
    "placeholders": 0,
@@ -29082,6 +30459,182 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1kyg7en",
+   "text": "बुवाई के 0–2 दिन में, अंकुरण से पहले",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "pzxeq3",
+   "text": "बुवाई के 0–2 दिन में, अंकुरण से पहले, नम मिट्टी पर",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "5lifis",
+   "text": "बुवाई के 0–3 दिन में, अंकुरण से पहले",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ksraq8",
+   "text": "बुवाई के 0–3 दिन में, अंकुरण से पहले, नम मिट्टी पर",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1bc7lir",
+   "text": "बुवाई के 10–25 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "14n9drj",
+   "text": "बुवाई के 15–20 दिन बाद (खरपतवार 2–4 पत्ती पर)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1jd2sdt",
+   "text": "बुवाई के 15–20 दिन बाद (खरपतवार 2–4 पत्ती)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "fvvoam",
+   "text": "बुवाई के 15–25 दिन बाद",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1n3xtzk",
+   "text": "बुवाई के 15–30 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ku7xpb",
+   "text": "बुवाई के 15–35 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "gql69f",
+   "text": "बुवाई के 15–40 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1m6vrzw",
+   "text": "बुवाई के 15–45 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1b9x4gx",
+   "text": "बुवाई के 15–60 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "yn3bn4",
+   "text": "बुवाई के 20–30 दिन बाद",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "cgpy9n",
+   "text": "बुवाई के 20–40 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "13oads4",
+   "text": "बुवाई के 20–45 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1nphyj2",
+   "text": "बुवाई के 20–50 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1nvsey1",
+   "text": "बुवाई के 20–60 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1n0hlvw",
+   "text": "बुवाई के 30–35 दिन बाद",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ottuii",
+   "text": "बुवाई के 30–35 दिन बाद, पहली सिंचाई के बाद",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "14waxr",
+   "text": "बुवाई के 30–45 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "yt4p0y",
+   "text": "बुवाई के 30–60 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -29542,6 +31095,14 @@
    ]
   },
   {
+   "key": "perlqr",
+   "text": "बुवाई/रोपाई के 15–40 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1cqx6yz",
    "text": "बुवाई/रोपाई के समय; हर 2–3 सीजन में एक बार",
    "placeholders": 0,
@@ -29667,6 +31228,14 @@
   {
    "key": "1dr9d0n",
    "text": "बेलगावी-बागलकोट मिल पट्टी; Co 86032 मानक किस्म।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "z7hrfi",
+   "text": "बेलों के थाले साफ़; बरसात में 2 बार स्लैशिंग; पत्ती मल्च।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -29824,6 +31393,30 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "4s8bsh",
+   "text": "बोने के 20–40 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "jx6yg1",
+   "text": "बोने के 25–30 दिन पर मिट्टी चढ़ाना (अर्थिंग अप) — यही मुख्य खरपतवार नियंत्रण है।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1t7jdv1",
+   "text": "बोने के बाद, आलू निकलने से पहले (5–7 दिन में)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -30772,6 +32365,14 @@
    ]
   },
   {
+   "key": "15564vp",
+   "text": "मंडी भाव (Agmarknet)",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "r2gy6v",
    "text": "मंडी भाव (e-NAM)",
    "placeholders": 0,
@@ -31271,6 +32872,14 @@
    ]
   },
   {
+   "key": "1dcvmab",
+   "text": "माइट व माहू",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "17qtlzs",
    "text": "मात्रा",
    "placeholders": 0,
@@ -31309,6 +32918,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "rjgrts",
+   "text": "मानसून आते ही जल्दी बुवाई; बीज दर थोड़ी ज़्यादा रखें और सूखे डेड-हार्ट पौधे निकालें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -31485,6 +33102,14 @@
    ]
   },
   {
+   "key": "1o0nk9d",
+   "text": "माहू (एफिड) — वायरस फैलाता है",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "10qe7ub",
    "text": "माहू (काला चेपा)",
    "placeholders": 0,
@@ -31509,8 +33134,24 @@
    ]
   },
   {
+   "key": "1a09f1c",
+   "text": "माहू व पत्ती खाने वाली इल्ली",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1qs90mo",
    "text": "माहू व पत्ती खाने वाली सुंडी",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "40xcz3",
+   "text": "माहू व मिलीबग",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -31525,8 +33166,24 @@
    ]
   },
   {
+   "key": "11ydy39",
+   "text": "माहू व सफ़ेद मक्खी",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "psv8fu",
    "text": "माहू व स्केल",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "fjw2qp",
+   "text": "माहू, थ्रिप्स व माइट (रस चूसने वाले)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -31766,6 +33423,14 @@
    ]
   },
   {
+   "key": "s4hdn6",
+   "text": "मिथाइल यूजीनॉल ट्रैप 4–6/एकड़; गिरे फल इकट्ठा कर गाड़ें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "svsf0c",
    "text": "मिथाइल यूजीनॉल ट्रैप 4–6/एकड़; गिरे फल गड्ढे में दबाएं।",
    "placeholders": 0,
@@ -31901,6 +33566,22 @@
    ]
   },
   {
+   "key": "aao8s3",
+   "text": "मिलीबग व पत्ती खाने वाली इल्ली",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "yps4l6",
+   "text": "मिलीबग व स्केल (भंडारण में)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1moepdx",
    "text": "मिश्रित फसल",
    "placeholders": 0,
@@ -31946,6 +33627,14 @@
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "jnm9d2",
+   "text": "मुख्य कीट व कीटनाशक",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
    ]
   },
   {
@@ -32005,8 +33694,8 @@
    ]
   },
   {
-   "key": "1ini3ml",
-   "text": "मुख्य रोग / कीट व उपचार",
+   "key": "ued4oc",
+   "text": "मुख्य रोग व उपचार (फफूंदनाशक)",
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
@@ -32073,7 +33762,8 @@
    "text": "मुफ़्त खाता बनाएं — जांच इतिहास व खेत की जानकारी का बैकअप, दूसरे फ़ोन पर भी। बिना खाते के भी पूरा ऐप चलता है।",
    "placeholders": 0,
    "files": [
-    "guest-mode.js"
+    "guest-mode.js",
+    "index.html"
    ]
   },
   {
@@ -32290,6 +33980,14 @@
    ]
   },
   {
+   "key": "w56xq7",
+   "text": "मृदक",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1ddoqb1",
    "text": "मृदक (Mridak.com)",
    "placeholders": 0,
@@ -32306,6 +34004,14 @@
     "app.js",
     "index.html",
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "13y9c5q",
+   "text": "मृदक (Mridak) — किसान मार्गदर्शक",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -32330,6 +34036,22 @@
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "22weic",
+   "text": "मृदक किन भाषाओं में उपलब्ध है?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "kqotoj",
+   "text": "मृदक में 'जांच' खोलें, फसल चुनें और बीमार पत्ती की साफ़ फोटो लें। AI रोग, कीट या पोषक तत्व की कमी बताता है और पहले जैविक उपाय सुझाता है। दवा डालने से पहले KVK या किसान कॉल सेंटर 1800-180-1551 से पुष्टि करें।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -32464,6 +34186,14 @@
    ]
   },
   {
+   "key": "f6x0j5",
+   "text": "मेटसल्फ्यूरॉन-मिथाइल 20 WP",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1fzj6w3",
    "text": "मेटाराइजियम 2kg/एकड़ गोबर खाद के साथ जड़ों में दें और 12 पीले ट्रैप लगाएं।",
    "placeholders": 0,
@@ -32482,6 +34212,14 @@
   {
    "key": "v4ljde",
    "text": "मेटालैक्सिल + मैंकोज़ेब 72 WP 600 g/एकड़ 200 लीटर पानी में; बीज उपचार मेटालैक्सिल 6 g/kg।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1150msg",
+   "text": "मेट्रिब्यूज़िन 70 WP",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -33159,6 +34897,14 @@
    ]
   },
   {
+   "key": "hrhtom",
+   "text": "मोज़ेक-मुक्त स्वस्थ कलम; पीले ट्रैप; माइट पर पानी की बौछार व घुलनशील गंधक 2 g/लीटर।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "j67lns",
    "text": "मोटा अनाज (श्री अन्न)",
    "placeholders": 0,
@@ -33236,6 +34982,22 @@
    "placeholders": 0,
    "files": [
     "crop-catalog-data.js",
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "tedgfw",
+   "text": "मोथा (साइप्रस)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "5gk2r1",
+   "text": "मोथा 3–5 पत्ती पर (20–30 दिन)",
+   "placeholders": 0,
+   "files": [
     "crop-variety-almanac.json"
    ]
   },
@@ -33396,6 +35158,14 @@
   {
    "key": "1pzi7wj",
    "text": "मौसम लोड हो रहा है...",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "6gqans",
+   "text": "मौसम व छिड़काव सलाह",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -34959,6 +36729,110 @@
    ]
   },
   {
+   "key": "16cignf",
+   "text": "रोपाई के 0–3 दिन में, खड़े पानी में",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1186mzb",
+   "text": "रोपाई के 1–4 माह",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "19ipbkw",
+   "text": "रोपाई के 1–5 माह",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1w8nfjx",
+   "text": "रोपाई के 1–6 माह",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "oyienu",
+   "text": "रोपाई के 15–40 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "15zfh5",
+   "text": "रोपाई के 15–45 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ra62ew",
+   "text": "रोपाई के 15–60 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1sgovn4",
+   "text": "रोपाई के 20–60 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "12t54yj",
+   "text": "रोपाई के 20–90 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "k1oos4",
+   "text": "रोपाई के 30–120 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "q7ew38",
+   "text": "रोपाई के 30–90 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1y0h6mj",
+   "text": "रोपाई के 30, 60, 90 दिन पर गुड़ाई; सूखी पत्तियों की मल्च (3 टन/एकड़) पेड़ी में; कतारों में मूँग/उड़द अंतरवर्ती।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1x714xn",
+   "text": "रोपाई के 45–60 दिन बाद",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "8jn99p",
    "text": "रोपाई के 7–10 दिन बाद, जब खेत में पानी भरा हो।",
    "placeholders": 0,
@@ -34967,8 +36841,40 @@
    ]
   },
   {
+   "key": "1hdfpa6",
+   "text": "रोपाई के तुरंत बाद हरी पत्ती मल्च (5 टन/एकड़), 45–50 दिन पर दोबारा; 60, 90, 120 दिन पर निराई व मिट्टी चढ़ाना।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "hi9k1c",
    "text": "रोपाई के बाद 2 सप्ताह 2–5 cm पानी भरा रखें, फिर सूखा-गीला (AWD) — पानी सूखने के 2 दिन बाद सिंचाई। कटाई से 10–15 दिन पहले पानी बंद।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1fdrt40",
+   "text": "रोपाई के बाद पुआल/सूखी पत्ती मल्च; पहले 4–5 माह में लोबिया/मूँग अंतरवर्ती; 2–3 बार गुड़ाई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1raqge5",
+   "text": "रोपाई के बाद हरी पत्ती मल्च (5 टन/एकड़), 40 व 90 दिन पर दोबारा; निराई व मिट्टी चढ़ाना।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "d3c25y",
+   "text": "रोपाई के बाद हरी पत्ती/पुआल मल्च; 45 व 75 दिन पर निराई।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -35129,6 +37035,46 @@
   {
    "key": "z99o2c",
    "text": "रोपाई पर गोबर खाद 8 टन + DAP 70 kg + MOP 53 kg; यूरिया 100 kg तीन भाग में प्रति एकड़।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1thmen9",
+   "text": "रोपाई से 1–2 दिन पहले या रोपाई के तुरंत बाद, नम मिट्टी पर",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1pctcxh",
+   "text": "रोपाई से पहले अच्छा कद्दू (पडलिंग); खेत में 3–5 cm पानी बनाए रखें; 20 व 40 दिन पर निराई या कोनो-वीडर।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1gnkkq5",
+   "text": "रोपाई से फल तक",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1bn0idj",
+   "text": "रोपाई/बुवाई के 15–25 दिन बाद; छिड़काव से पहले पानी निकालें, 2–3 दिन बाद फिर भरें",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "9udgz5",
+   "text": "रोपाई/बुवाई के 2–3 दिन में (अंकुरण से पहले)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -35644,6 +37590,14 @@
   {
    "key": "1lwbqcj",
    "text": "लाल मकड़ी (रेड स्पाइडर माइट)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1v3tk1g",
+   "text": "लाल माइट व स्पिंडल बग",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -36197,6 +38151,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "hr65p6",
+   "text": "वर्ष में 2–3 बार स्लैशिंग; छँटाई/पत्ती मल्च; छाया पेड़ खरपतवार कम रखते हैं।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -37380,6 +39342,22 @@
    ]
   },
   {
+   "key": "v6v01b",
+   "text": "सफ़ेद मक्खी (पीला मोज़ेक फैलाती है)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "k0ptp5",
+   "text": "सफ़ेद मक्खी (मोज़ेक वाहक) व लाल माइट",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "12vaas5",
    "text": "सफेद मक्खी (रुगोस स्पाइरलिंग)",
    "placeholders": 0,
@@ -37422,6 +39400,14 @@
   {
    "key": "dxlows",
    "text": "सफेद लट (व्हाइट ग्रब)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "eb2w3k",
+   "text": "सफ़ेद लट (व्हाइट ग्रब)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -37481,6 +39467,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "zmfmr5",
+   "text": "सबसे ज़रूरी समय",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
    ]
   },
   {
@@ -37901,6 +39895,14 @@
    ]
   },
   {
+   "key": "10zrhhy",
+   "text": "सरकारी योजनाएं — PM-KISAN, KCC, PMFBY",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "o0g12m",
    "text": "सरकारी/ICAR किस्में",
    "placeholders": 0,
@@ -38066,6 +40068,14 @@
   {
    "key": "1o3td37",
    "text": "सर्दी में क्यारी, गमले व कटे फूल।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "18517ly",
+   "text": "सर्दी में छँटाई के समय प्रभावित शाखें हटाएँ; सुप्त अवस्था में बागवानी तेल (हॉर्टीकल्चर ऑयल) 2% छिड़काव।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -38257,6 +40267,22 @@
    ]
   },
   {
+   "key": "1jaoucb",
+   "text": "सल्फोसल्फ्यूरॉन 75 WG",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "184hs96",
+   "text": "सल्फोसल्फ्यूरॉन वाले खेत में अगली फसल ज्वार/मक्का न लें। फ्लैट-फैन नोज़ल से एक-समान छिड़काव करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "xja5xs",
    "text": "सल्ला ऐका (Voice)",
    "placeholders": 0,
@@ -38367,6 +40393,22 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1c7onj7",
+   "text": "साफ़ बीज; 2 पानी के बाद पहली निराई; गुल्ली डंडा वाले खेत में बार-बार एक ही दवा न डालें (प्रतिरोध)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1i00b38",
+   "text": "साफ़ बीज; 30 दिन पर निराई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -38488,6 +40530,14 @@
    "placeholders": 0,
    "files": [
     "crop-catalog-data.js",
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1hob4jz",
+   "text": "सांवा, मोथा व चौड़ी पत्ती",
+   "placeholders": 0,
+   "files": [
     "crop-variety-almanac.json"
    ]
   },
@@ -38800,6 +40850,14 @@
    "placeholders": 0,
    "files": [
     "personalise.js"
+   ]
+  },
+  {
+   "key": "1tp51i2",
+   "text": "सीधी बुवाई (DSR) में बुवाई के 0–3 दिन में पेंडीमेथालिन 30 EC 1.3 लीटर/एकड़, फिर 20–25 दिन पर बिसपायरीबैक।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -39667,6 +41725,14 @@
    ]
   },
   {
+   "key": "109bu78",
+   "text": "स्केल कीट व पत्ती खाने वाली इल्ली",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "ikcm15",
    "text": "स्केल व मिलीबग",
    "placeholders": 0,
@@ -39879,6 +41945,22 @@
    ]
   },
   {
+   "key": "1wma3s3",
+   "text": "स्वस्थ कंद लें; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1vee4z9",
+   "text": "स्वस्थ कंद; भंडारण से पहले कंद 2–3 दिन छाया में सुखाएँ; प्रभावित कंद अलग करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1rj8hyh",
    "text": "स्वस्थ बीज प्रकंद; बोने से पहले मैंकोज़ेब 2.5 g/लीटर + ट्राइकोडर्मा से उपचार; जल निकास।",
    "placeholders": 0,
@@ -40011,6 +42093,14 @@
   {
    "key": "1c7dou5",
    "text": "हर कटाई के बाद सिंचाई; सर्दी में 12–15 दिन पर।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1cu3uuw",
+   "text": "हर कटाई के बाद हल्की निराई।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -40356,11 +42446,27 @@
    ]
   },
   {
+   "key": "1i3b7aa",
+   "text": "हाँ, एक बार खुलने के बाद ऐप खेत में बिना इंटरनेट भी चलता है; फोटो की रंग-आधारित जांच फ़ोन पर ही होती है। मंडी भाव और AI जांच के लिए इंटरनेट चाहिए।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "15tffj9",
    "text": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
    "placeholders": 0,
    "files": [
     "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "1q6lmsn",
+   "text": "हाँ, मृदक पूरी तरह निःशुल्क है। यह बीज, खाद या दवा नहीं बेचता और इसमें विज्ञापन नहीं हैं।",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -40638,6 +42744,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1otmu4i",
+   "text": "हैलोसल्फ्यूरॉन-मिथाइल 75 WG",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {

@@ -140,8 +140,8 @@ function cropPage(c) {
   const topVars = vars.slice(0, 3).map((v) => v.name);
   const group = GROUPS[c.group] || { hi: '' };
 
-  const title = `${hi} की खेती (${en}) — उन्नत किस्में, बुवाई का समय, खाद व रोग | मृदक`;
-  const description = `${hi} की खेती की पूरी जानकारी: ${a.sowingWindowHi ? 'बुवाई ' + a.sowingWindowHi.split('•')[0].trim() + ', ' : ''}${vars.length} सरकारी उन्नत किस्में${topVars.length ? ' (' + topVars.slice(0, 2).join(', ') + ')' : ''}, खाद की मात्रा, सिंचाई और प्रमुख रोग — निःशुल्क, हिन्दी में।`.slice(0, 300);
+  const title = `${hi} की खेती (${en}) — किस्में, बुवाई, खाद, रोग, कीट व खरपतवार | मृदक`;
+  const description = `${hi} की खेती की पूरी जानकारी: ${a.sowingWindowHi ? 'बुवाई ' + a.sowingWindowHi.split('•')[0].trim() + ', ' : ''}${vars.length} सरकारी उन्नत किस्में${topVars.length ? ' (' + topVars.slice(0, 2).join(', ') + ')' : ''}, खाद, सिंचाई, रोग, कीटनाशक और खरपतवार नियंत्रण — निःशुल्क, हिन्दी में।`.slice(0, 300);
 
   const fact = (label, val) => (val ? `<div class="fact"><b>${esc(label)}</b><span>${esc(val)}</span></div>` : '');
   const facts = [
@@ -161,10 +161,21 @@ function cropPage(c) {
     return `<div class="v"><h3>${esc(v.name)}</h3><p>${esc(meta)}</p>${v.noteHi ? `<p>${esc(v.noteHi)}</p>` : ''}${(v.states || []).length ? `<p><b>राज्य:</b> ${esc(v.states.join(', '))}</p>` : ''}${tags.length ? `<div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
   }).join('');
 
-  const dis = ag.keyDiseases || [];
-  const disHtml = dis.length ? `<h2>${esc(hi)} के प्रमुख रोग व कीट</h2>
-<ul class="d">${dis.map((d) => `<li><b>${esc(d.nameHi)}</b> (${d.type === 'pest' ? 'कीट' : 'रोग'}) — ${esc(d.remedyHi)}</li>`).join('')}</ul>
-<p class="warn">⚠️ दवा केवल लेबल पर लिखी मात्रा में, मास्क-दस्ताने पहनकर डालें। पहले खेत में रोग की पहचान पक्की करें — मृदक ऐप में पत्ती की फोटो से मुफ़्त जाँच करें, और दवा से पहले KVK से पुष्टि करें।</p>` : '';
+  const dis = (ag.keyDiseases || []).filter((d) => d.type !== 'pest');
+  const pests = (ag.keyDiseases || []).filter((d) => d.type === 'pest');
+  const wc = ag.weedControl;
+  const li = (d) => `<li><b>${esc(d.nameHi)}</b> — ${esc(d.remedyHi)}</li>`;
+  const SAFETY = '<p class="warn">⚠️ दवा केवल डिब्बे के लेबल पर लिखी मात्रा व फसल के लिए ही डालें; मास्क-दस्ताने पहनें, हवा के रुख के साथ छिड़कें और कटाई से पहले की प्रतीक्षा अवधि मानें। पहले पहचान पक्की करें — मृदक ऐप में पत्ती की फोटो से मुफ़्त जाँच करें — और दवा से पहले KVK या 1800-180-1551 से पुष्टि करें।</p>';
+  const disHtml = (dis.length ? `<h2>${esc(hi)} के प्रमुख रोग व उपचार (फफूंदनाशक)</h2><div class="card"><ul class="d">${dis.map(li).join('')}</ul></div>` : '') +
+    (pests.length ? `<h2>${esc(hi)} के प्रमुख कीट व कीटनाशक</h2><div class="card"><ul class="d">${pests.map(li).join('')}</ul></div>` : '') +
+    (wc ? `<h2>${esc(hi)} में खरपतवार नियंत्रण व खरपतवारनाशी</h2><div class="card">` +
+      (wc.criticalHi ? `<p><b>सबसे ज़रूरी समय:</b> ${esc(wc.criticalHi)} — इस दौरान खेत साफ़ रखें।</p>` : '') +
+      (wc.cultureHi ? `<p><b>बिना दवा के उपाय:</b> ${esc(wc.cultureHi)}</p>` : '') +
+      (wc.herbicides && wc.herbicides.length
+        ? `<h3>खरपतवारनाशी (प्रति एकड़)</h3><ul class="d">${wc.herbicides.map((h) => `<li><b>${esc(h.product)}</b> — ${esc(h.dose)}<br><small>कब: ${esc(h.timeHi)} • किस पर: ${esc(h.targetHi)}</small></li>`).join('')}</ul>`
+        : '') +
+      (wc.noteHi ? `<p><i>${esc(wc.noteHi)}</i></p>` : '') + '</div>' : '') +
+    (dis.length || pests.length || (wc && wc.herbicides && wc.herbicides.length) ? SAFETY : '');
 
   // FAQ: answers come straight from the data shown on the page
   const faq = [];
@@ -173,11 +184,13 @@ function cropPage(c) {
   if (ag.npkKgPerAcre || ag.fertiliserPlanHi) faq.push([`${hi} में कितनी खाद डालें?`, [ag.npkKgPerAcre ? `N:P:K लगभग ${ag.npkKgPerAcre} kg प्रति एकड़।` : '', ag.fertiliserPlanHi || ''].join(' ').trim() + ' मिट्टी जाँच (सॉइल हेल्थ कार्ड) के अनुसार मात्रा घटाएँ-बढ़ाएँ।']);
   if (dur) faq.push([`${hi} की फसल कितने दिन में तैयार होती है?`, `उन्नत किस्मों में लगभग ${dur[0] === dur[1] ? dur[0] : dur[0] + ' से ' + dur[1]} दिन।`]);
   if (ag.waterHi) faq.push([`${hi} में सिंचाई कब करें?`, ag.waterHi]);
+  if (wc) faq.push([`${hi} में खरपतवार कैसे रोकें?`, [wc.cultureHi, wc.herbicides && wc.herbicides.length ? 'खरपतवारनाशी: ' + wc.herbicides.map((h) => `${h.product} ${h.dose} (${h.timeHi})`).join('; ') + '।' : wc.noteHi || ''].filter(Boolean).join(' ')]);
+  if (pests.length) faq.push([`${hi} में कौन-से कीट लगते हैं और क्या करें?`, pests.map((d) => `${d.nameHi}: ${d.remedyHi}`).join(' ')]);
 
   const related = crops.filter((o) => o.group === c.group && o.code !== c.code).slice(0, 8);
 
   const body = `<nav class="crumbs"><a href="/">मृदक</a> › <a href="/crops">फसलें</a> › ${esc(group.hi)} › ${esc(hi)}</nav>
-<h1>${c.icon || '🌱'} ${esc(hi)} की खेती — उन्नत किस्में, बुवाई, खाद व रोग</h1>
+<h1>${c.icon || '🌱'} ${esc(hi)} की खेती — उन्नत किस्में, बुवाई, खाद, रोग, कीट व खरपतवार</h1>
 <p class="lead">${esc(name)}${a.botanicalName ? ` <i>(${esc(a.botanicalName)})</i>` : ''}: ${esc(seasons)} की फसल। नीचे सरकारी संस्थानों (ICAR व कृषि विश्वविद्यालय) की ${vars.length} उन्नत किस्में, बुवाई का समय, खाद-पानी और प्रमुख रोगों की जानकारी है${states.length ? ` — ${esc(states.slice(0, 6).join(', '))}${states.length > 6 ? ' आदि' : ''} के लिए` : ''}।</p>
 <div class="facts">${facts}</div>
 <div class="cta"><a href="/#scan">📷 ${esc(hi)} की पत्ती की फोटो से रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव देखें</a></div>
