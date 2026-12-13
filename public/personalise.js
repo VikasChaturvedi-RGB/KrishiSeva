@@ -126,7 +126,10 @@
       var own = ownSowMonths(crop);
       if (!own.length || own.indexOf(month) >= 0) return { id: 'SOW', season: s, crop: crop };
       if (own.indexOf(month === 1 ? 12 : month - 1) >= 0 || own.indexOf(month <= 2 ? month + 10 : month - 2) >= 0) return { id: 'GROW', season: s, crop: crop };
-      return { id: 'PLAN', season: s, crop: crop };
+      // the crop's own window is in another season altogether (Kharif paddy in December)
+      var ahead = Math.min.apply(null, own.map(function (m) { return (m - month + 12) % 12; }));
+      if (ahead <= 2) return { id: 'PLAN', season: s, crop: crop };
+      return { id: 'OFF', season: seasons[0], crop: crop };
     }
     if ((s = pick('growingMonths'))) return { id: 'GROW', season: s, crop: crop };
     // Long crops (cotton, arhar, cane, banana…) stay in the field past the season's months:
@@ -264,49 +267,43 @@
   // ---------------------------------------------------------------- home
   function cachedNews() { try { return JSON.parse(localStorage.getItem('mridak_news_v1') || 'null'); } catch (e) { return null; } }
 
-  function renderHome() {
+  // Home → "खेती का काम": one crop at a time, picked with chips (every chosen crop gets one)
+  var activeCrop = null;
+  function setCrop(code) { activeCrop = code; renderCrop(); }
+  function renderCrop() {
     var box = $('homeForYou');
     if (!box) return;
+    if (!almanac()) { box.innerHTML = '<div class="fy-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> आपके लिए सलाह तैयार हो रही है...</div>'; loadAlmanac().then(function (x) { if (x) renderCrop(); else box.innerHTML = ''; }); return; }
     var p = profile();
-    reorderTiles(p);
-    var a = almanac();
-    if (!a) { box.innerHTML = '<div class="fy-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> आपके लिए सलाह तैयार हो रही है...</div>'; loadAlmanac().then(function (x) { if (x) renderHome(); else box.innerHTML = ''; }); return; }
-
-    var cropsHtml = p.crops.slice(0, 3).map(function (code) {
-      var st = cropStage(code, p.month);
-      return '<article class="fy-crop ' + (st ? STAGE[st.id][0] : '') + '">' +
-        '<header class="fy-crop-head" data-no-i18n><span class="fy-crop-ic">' + cropIcon(code) + '</span><div><h6 class="fy-crop-name">' + esc(T(cropName(code))) + '</h6>' + (st ? stageBadge(st) : '') + '</div></header>' +
-        (st ? '<div class="fy-facts" data-no-i18n>' + stageHtml(code, st) + '</div>' : '<p>इस फसल की विस्तृत सलाह जल्द जुड़ेगी — KVK 1800-180-1551 से पूछें।</p>') +
-        '<div class="fy-actions">' +
-        '<button type="button" onclick="KrishiVarieties.details(\'' + code + '\')"><i class="fa-solid fa-wheat-awn"></i><span>किस्में</span></button>' +
-        '<button type="button" onclick="KrishiPersona.openFertFor(\'' + code + '\')"><i class="fa-solid fa-flask"></i><span>खाद</span></button>' +
-        '<button type="button" onclick="openCameraView(\'photo\')"><i class="fa-solid fa-camera"></i><span>रोग जांच</span></button>' +
-        '</div></article>';
-    }).join('');
-
-    var schemes = schemesFor(p).map(function (s) { return '<li><strong>' + esc(s.t) + '</strong><span>' + esc(s.d) + '</span></li>'; }).join('');
-
-    var news = cachedNews(), newsHtml = '';
-    if (news && Array.isArray(news.items)) {
-      var m = newsMatch(p), mine = news.items.filter(m).slice(0, 2);
-      if (mine.length) newsHtml = '<div class="fy-block"><h6><i class="fa-solid fa-newspaper"></i> आपकी फसल/राज्य की खबरें</h6>' + mine.map(function (it) {
-        return '<a class="fy-news" href="' + esc(/^https?:\/\//.test(it.url) ? it.url : '#') + '" target="_blank" rel="noopener noreferrer"' + (it.lang === 'hi' ? '' : ' data-no-i18n') + '>' + esc(it.title) + ' <small>— ' + esc(it.source) + '</small></a>';
-      }).join('') + '<button type="button" class="fy-more" onclick="KrishiPersona.openNewsMine()">मेरे लिए सभी खबरें &rarr;</button></div>';
-    }
-
-    var place = function (x) { return p.language === 'hi' || T(x) !== x ? T(x) : ''; };
-    var where = [p.language === 'hi' ? p.district : T(p.district), p.stateHi ? (place(p.stateHi) || p.stateEn || p.stateHi) : ''].filter(Boolean).join(', ');
-    box.innerHTML =
-      '<div class="fy-card">' +
-      '<div class="fy-head" data-no-i18n><h5><i class="fa-solid fa-user-check"></i><span>' + esc(T('आपके लिए —')) + ' ' + esc(T(MONTH_HI[p.month - 1])) + '</span></h5>' +
-      '<div class="fy-tags">' + (where ? '<span>📍 ' + esc(where) + '</span>' : '') +
-      '<span>🧑‍🌾 ' + esc(T(p.land.hi)) + '</span><span>🗓 ' + esc(T(SEASON_HI[p.season])) + '</span></div></div>' +
-      '<div class="fy-crops">' + cropsHtml + '</div>' +
-      '<div class="fy-block"><h6><i class="fa-solid fa-landmark"></i> <span data-no-i18n>' + esc(T(p.land.hi)) + ' (' + esc(T(p.land.note)) + esc(T(') के लिए योजनाएं').replace(/^\)\s*/, ') ')) + '</span></h6><ul class="fy-schemes">' + schemes + '</ul>' +
-      '<button type="button" class="fy-more" onclick="openEcosystemView(\'viewSchemes\')">सभी योजनाएं &rarr;</button></div>' +
-      newsHtml +
-      '<p class="fy-edit">फसल, ज़मीन या स्थान बदलना है? <button type="button" onclick="KrishiGuest.editFarm()">मेरा खेत बदलें</button></p>' +
-      '</div>';
+    if (p.crops.indexOf(activeCrop) < 0) activeCrop = p.crops[0];
+    var chips = p.crops.length < 2 ? '' : '<div class="hm-crops" role="group" aria-label="फसल चुनें">' + p.crops.map(function (c) {
+      return '<button type="button" class="hm-crop" aria-pressed="' + (c === activeCrop) + '" onclick="KrishiPersona.setCrop(\'' + c + '\')"><span>' + cropIcon(c) + '</span><b>' + esc(cropName(c)) + '</b></button>';
+    }).join('') + '</div>';
+    box.innerHTML = chips + cropCard(activeCrop, p);
+  }
+  function cropCard(code, p) {
+    var st = cropStage(code, p.month);
+    return '<article class="fy-crop ' + (st ? STAGE[st.id][0] : '') + '">' +
+      '<header class="fy-crop-head" data-no-i18n><span class="fy-crop-ic">' + cropIcon(code) + '</span><div><h4 class="fy-crop-name">' + esc(T(cropName(code))) + '</h4>' + (st ? stageBadge(st) : '') + '</div></header>' +
+      '<div class="fy-actions">' +
+      '<button type="button" onclick="KrishiVarieties.details(\'' + code + '\')"><i class="fa-solid fa-wheat-awn"></i><span>किस्में</span></button>' +
+      '<button type="button" onclick="KrishiPersona.openFertFor(\'' + code + '\')"><i class="fa-solid fa-flask"></i><span>खाद</span></button>' +
+      '<button type="button" onclick="openCameraView(\'photo\')"><i class="fa-solid fa-camera"></i><span>रोग जांच</span></button></div>' +
+      (st ? '<div class="fy-facts" data-no-i18n>' + stageHtml(code, st) + '</div>' : '<p>इस फसल की विस्तृत सलाह जल्द जुड़ेगी — KVK 1800-180-1551 से पूछें।</p>') + '</article>';
+  }
+  // Home → "पैसा व योजना"
+  function renderNews() {
+    var box = $('homeNews'), p = profile(), news = cachedNews();
+    if (!box) return;
+    var mine = news && Array.isArray(news.items) ? news.items.filter(newsMatch(p)).slice(0, 3) : [];
+    box.innerHTML = mine.length ? '<div class="fy-block"><h4 class="hm-h" style="margin:0 0 6px">आपकी फसल व राज्य की खबरें</h4>' + mine.map(function (it) {
+      return '<a class="fy-news" href="' + esc(/^https?:\/\//.test(it.url) ? it.url : '#') + '" target="_blank" rel="noopener noreferrer"' + (it.lang === 'hi' ? '' : ' data-no-i18n') + '>' + esc(it.title) + ' <small>— ' + esc(it.source) + '</small></a>';
+    }).join('') + '<button type="button" class="fy-more" onclick="KrishiPersona.openNewsMine()">सभी खबरें देखें</button></div>' : '';
+  }
+  function renderHome() {
+    if (!$('homeForYou')) return;
+    reorderTiles(profile());
+    if (window.KrishiModes) window.KrishiModes.refresh(); else renderCrop();
   }
 
   // Season-first order for the tool tiles (the rest keep their order)
@@ -380,6 +377,8 @@
 
   window.KrishiPersona = {
     profile: profile, landClass: landClass, newsMatch: newsMatch, cropName: cropName,
+    almanac: almanac, loadAlmanac: loadAlmanac, schemes: function () { return schemesFor(profile()); },
+    setCrop: setCrop, renderCrop: renderCrop, renderNews: renderNews,
     renderHome: renderHome, mountFert: mountFert, openFertFor: openFertFor, openNewsMine: openNewsMine
   };
 

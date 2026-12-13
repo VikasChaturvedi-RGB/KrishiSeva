@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-13T15:29:04.260Z",
- "count": 5384,
+ "generatedAt": "2026-12-13T19:44:59.655Z",
+ "count": 5470,
  "strings": [
   {
    "key": "ftarqz",
@@ -227,14 +227,6 @@
    ]
   },
   {
-   "key": "bjoewl",
-   "text": ") के लिए योजनाएं",
-   "placeholders": 0,
-   "files": [
-    "personalise.js"
-   ]
-  },
-  {
    "key": "xtjisd",
    "text": "). इंटरनेट चालू कर दोबारा खोलें या KVK 1800-180-1551 पर कॉल करें।",
    "placeholders": 0,
@@ -245,6 +237,14 @@
   {
    "key": "984agx",
    "text": "{0} — बेहतर परिणाम हेतु सादे कागज/आसमान के सामने, दिन की रोशनी में दोबारा फोटो लें।",
+   "placeholders": 1,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "hn8bmp",
+   "text": "{0} — राज्य कृषि विभाग की योजनाएं",
    "placeholders": 1,
    "files": [
     "app.js"
@@ -371,6 +371,14 @@
    ]
   },
   {
+   "key": "avxs1b",
+   "text": "{0} एकड़ {1} हेतु (N:P:K {2} kg/एकड़): डीएपी {3} बोरी (50 kg), यूरिया {4} बोरी (45 kg), पोटाश {5} बोरी (50 kg)। {6} मिट्टी जांच के अनुसार मात्रा घटाएँ-बढ़ाएँ।",
+   "placeholders": 7,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "9annl",
    "text": "{0} एकड़ {1} हेतु ₹{2} बीमा सुरक्षा कवर।",
    "placeholders": 3,
@@ -427,9 +435,9 @@
    ]
   },
   {
-   "key": "1qqve79",
-   "text": "{0} की मिट्टी (pH {1}) व {2} एकड़ {3} हेतु संतुलित खाद: डीएपी {4} बोरी, नीम यूरिया {5} बोरी, पोटाश {6} बोरी तथा जिंक सल्फेट + ZSB {7} किग्रा।",
-   "placeholders": 8,
+   "key": "i6mi03",
+   "text": "{0} की खाद मात्रा के लिए \"खाद व मौसम\" स्क्रीन का गणक देखें या किसान कॉल सेंटर 1800-180-1551 से पूछें।",
+   "placeholders": 1,
    "files": [
     "app.js"
    ]
@@ -460,14 +468,6 @@
    ]
   },
   {
-   "key": "psnp1o",
-   "text": "{0} खाद गणना के अनुसार {1} एकड़ के लिए {2} बोरी डीएपी, {3} बोरी यूरिया और {4} किलोग्राम जिंक सल्फेट + ZSB पर्याप्त है।",
-   "placeholders": 5,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "3f5kg4",
    "text": "{0} चिपचिपे ट्रैप",
    "placeholders": 1,
@@ -495,6 +495,14 @@
    "key": "pzisfu",
    "text": "{0} बोरी",
    "placeholders": 1,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1su7w4l",
+   "text": "{0} बोरी {1}",
+   "placeholders": 2,
    "files": [
     "app.js"
    ]
@@ -532,8 +540,8 @@
    ]
   },
   {
-   "key": "jj101o",
-   "text": "{0} में आपकी {1} एकड़ भूमि पर किसान क्रेडिट कार्ड के तहत {2} रुपये का ऋण और फसल बीमा योजना में {3} रुपये का सुरक्षा कवर उपलब्ध है।",
+   "key": "1t83l5t",
+   "text": "{0} में आपकी {1} एकड़ भूमि पर किसान क्रेडिट कार्ड के तहत {2} रुपये तक का ऋण मिल सकता है और फसल बीमा कवर लगभग {3} रुपये हो सकता है। यह केवल अनुमान है; सही राशि बैंक और बीमा कंपनी तय करती है।",
    "placeholders": 4,
    "files": [
     "app.js"
@@ -575,6 +583,14 @@
    "key": "3wbz8u",
    "text": "{0} लीटर",
    "placeholders": 1,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "mqtto1",
+   "text": "{0} हेतु खाद: {1}। {2} सही मात्रा मिट्टी जांच व KVK (1800-180-1551) से तय करें।",
+   "placeholders": 3,
    "files": [
     "app.js"
    ]
@@ -705,6 +721,14 @@
    "placeholders": 1,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1rhj7t7",
+   "text": "/ क्विंटल",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
    ]
   },
   {
@@ -1142,14 +1166,6 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
-   ]
-  },
-  {
-   "key": "57qmyv",
-   "text": "🌾 गेहूँ",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -1708,6 +1724,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1fficw7",
+   "text": "₹ प्रति क्विंटल",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -4246,6 +4270,23 @@
    ]
   },
   {
+   "key": "urmgma",
+   "text": "72 घंटे में दावा कैसे करें",
+   "placeholders": 0,
+   "files": [
+    "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "1g7j8r2",
+   "text": "७२ तासांत दावा कसा करावा",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "ntxsl6",
    "text": "72% (अनिश्चित)",
    "placeholders": 0,
@@ -4256,14 +4297,6 @@
   {
    "key": "1er8zll",
    "text": "72h फसल बीमा",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
-   "key": "b5sis9",
-   "text": "72h बीमा दावा करें",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -4483,14 +4516,6 @@
    "placeholders": 0,
    "files": [
     "ai-diagnosis-pipeline.js"
-   ]
-  },
-  {
-   "key": "vede6l",
-   "text": "AI क्रॉप डॉक्टर",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -4735,6 +4760,14 @@
    ]
   },
   {
+   "key": "qecix5",
+   "text": "DAP, यूरिया, पोटाश — आपके रकबे के लिए",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1fazsbw",
    "text": "DAP/फॉस्फेट खाद में मिलाकर न डालें — दोनों का असर घटता है। हर फसल में मिट्टी में डालना ज़रूरी नहीं।",
    "placeholders": 0,
@@ -4772,6 +4805,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1xsrobm",
+   "text": "DSR प्रोत्साहन",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -5026,14 +5067,6 @@
   {
    "key": "1svppx0",
    "text": "KCC ४% कर्ज पात्रता",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
-   "key": "1vy8tud",
-   "text": "KCC आवेदन दर्ज करें",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -5562,23 +5595,6 @@
    ]
   },
   {
-   "key": "aoduye",
-   "text": "PMFBY ७२ तास थेट विमा दावा",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
-   "key": "1l8frja",
-   "text": "PMFBY 72-घंटे फसल नुकसान सीधा दावा",
-   "placeholders": 0,
-   "files": [
-    "app.js",
-    "index.html"
-   ]
-  },
-  {
    "key": "1dnz98m",
    "text": "PMFBY पीक विमा संरक्षण",
    "placeholders": 0,
@@ -5593,6 +5609,23 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "8zebpi",
+   "text": "PMFBY: 72 घंटे में नुकसान की सूचना",
+   "placeholders": 0,
+   "files": [
+    "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "b1bwe0",
+   "text": "PMFBY: ७२ तासांत नुकसानीची सूचना",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -5833,8 +5866,8 @@
    ]
   },
   {
-   "key": "175ak4v",
-   "text": "अक्षर बड़ा करें / Font Zoom",
+   "key": "n0jlwf",
+   "text": "अक्षर का आकार:",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -6160,8 +6193,8 @@
    ]
   },
   {
-   "key": "9o8ucn",
-   "text": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
+   "key": "s9p7hd",
+   "text": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
    "placeholders": 0,
    "files": [
     "app.js",
@@ -6510,6 +6543,14 @@
    ]
   },
   {
+   "key": "ktx4eb",
+   "text": "अन्नदाता सुखीभव (आंध्र प्रदेश)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "6o1p3",
    "text": "अन्य काम",
    "placeholders": 0,
@@ -6583,6 +6624,14 @@
    ]
   },
   {
+   "key": "1aj2vp7",
+   "text": "अपना खेत चुनें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1w5bob8",
    "text": "अपना राज्य और ज़िला चुनें, ताकि आपके क्षेत्र का रडार दिखे।",
    "placeholders": 0,
@@ -6603,8 +6652,7 @@
    "text": "अपनी जानकारी सुरक्षित रखें (वैकल्पिक)",
    "placeholders": 0,
    "files": [
-    "guest-mode.js",
-    "index.html"
+    "guest-mode.js"
    ]
   },
   {
@@ -7610,6 +7658,22 @@
    ]
   },
   {
+   "key": "v22unz",
+   "text": "आज क्या काम है?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1e97ta3",
+   "text": "आज छिड़काव करें या नहीं?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "pd5f4o",
    "text": "आज फवारणी करावी का?",
    "placeholders": 0,
@@ -7618,11 +7682,11 @@
    ]
   },
   {
-   "key": "o8ajsl",
-   "text": "आज सुबह 6:30 से 9:30 बजे के बीच छिड़काव के लिए मौसम अनुकूल है।",
+   "key": "loxwq1",
+   "text": "आज भाव नहीं आया",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "home-modes.js"
    ]
   },
   {
@@ -7651,6 +7715,14 @@
    ]
   },
   {
+   "key": "1az06rz",
+   "text": "आदान सहायता",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "ye9m9c",
    "text": "आदिवासी क्षेत्र की तेल फसल; कमज़ोर ज़मीन पर भी उपज।",
    "placeholders": 0,
@@ -7664,6 +7736,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "7jeu5v",
+   "text": "आधार कार्ड",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -7839,6 +7919,22 @@
    ]
   },
   {
+   "key": "1e47dbi",
+   "text": "आपकी पिछली जाँचें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1cf2ovl",
+   "text": "आपकी फसल का आज का भाव नहीं आया",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "7fi7nl",
    "text": "आपकी फसल की नई सरकारी किस्में",
    "placeholders": 0,
@@ -7863,6 +7959,14 @@
    ]
   },
   {
+   "key": "xtj4mk",
+   "text": "आपकी फसल व राज्य की खबरें",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "1s5g1e2",
    "text": "आपकी फसल हेतु अहम",
    "placeholders": 0,
@@ -7871,11 +7975,11 @@
    ]
   },
   {
-   "key": "1q7t3b8",
-   "text": "आपकी फसल/राज्य की खबरें",
+   "key": "43uz7d",
+   "text": "आपकी फसलों के रोग व कीट",
    "placeholders": 0,
    "files": [
-    "personalise.js"
+    "index.html"
    ]
   },
   {
@@ -7887,11 +7991,27 @@
    ]
   },
   {
+   "key": "l2l7n1",
+   "text": "आपकी फसलों में इन पर नज़र रखें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1boqpe1",
    "text": "आपकी फोटो/वीडियो खोली जा रही है।",
    "placeholders": 0,
    "files": [
     "app.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "loi6cp",
+   "text": "आपकी बाकी फसलों के भाव",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -7950,6 +8070,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "dh7rhh",
+   "text": "आपके आवेदन",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1hosa5m",
+   "text": "आपके आवेदन (आपकी सहेजी पावती)",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -8025,27 +8161,19 @@
    ]
   },
   {
+   "key": "13il0h0",
+   "text": "आपके ज़िले में सबसे ऊँचा भाव",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "1ukd80u",
    "text": "आपके ज़िले/फसल में किसानों की रिपोर्ट",
    "placeholders": 0,
    "files": [
     "alerts.js"
-   ]
-  },
-  {
-   "key": "13jabb1",
-   "text": "आपके दर्ज आवेदन एवं पावती",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
-   "key": "1l7mhwy",
-   "text": "आपके दर्ज आवेदन एवं पावती (आपकी सहेजी पावती)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -8113,11 +8241,11 @@
    ]
   },
   {
-   "key": "olt87x",
-   "text": "आपके लिए —",
+   "key": "1h7b7kk",
+   "text": "आपके लिए योजनाएं",
    "placeholders": 0,
    "files": [
-    "personalise.js"
+    "index.html"
    ]
   },
   {
@@ -8502,6 +8630,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "12mtws2",
+   "text": "आवेदन कहाँ करें",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1e9q2d8",
+   "text": "आसपास कोई रोग-कीट प्रकोप नहीं",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
    ]
   },
   {
@@ -9815,6 +9959,14 @@
    ]
   },
   {
+   "key": "1m1dwwk",
+   "text": "एगमार्कनेट पर आवक दर्ज होते ही यहाँ दिखेगा। तब तक दूसरी फसलों व मंडियों के भाव देखें।",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "2trxpw",
    "text": "एगमार्कनेट मंडी भाव (data.gov.in),",
    "placeholders": 0,
@@ -9844,6 +9996,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "kzp98z",
+   "text": "एंटी-हेल नेट अनुदान (हिमाचल प्रदेश)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -10103,6 +10263,14 @@
    ]
   },
   {
+   "key": "17oe3yw",
+   "text": "ओला सुरक्षा",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "ncre5k",
    "text": "ओलावृष्टि के साथ आंधी",
    "placeholders": 0,
@@ -10116,6 +10284,14 @@
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1k0ztrn",
+   "text": "ओलावृष्टि से बचाव की जाली पर अनुदान।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -10853,6 +11029,14 @@
    ]
   },
   {
+   "key": "o7fmvm",
+   "text": "कम से कम",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "1piqr6i",
    "text": "कम–मध्यम",
    "placeholders": 0,
@@ -11506,6 +11690,14 @@
    ]
   },
   {
+   "key": "1bd7hk",
+   "text": "किसान परिवारों को वार्षिक निवेश सहायता।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "jvn0ip",
    "text": "किसान मित्र",
    "placeholders": 0,
@@ -11575,6 +11767,14 @@
    ]
   },
   {
+   "key": "fdkyds",
+   "text": "किसान सूर्योदय योजना (गुजरात)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "451d4d",
    "text": "किसान-रिपोर्ट रोग एवं कीट रडार",
    "placeholders": 0,
@@ -11584,11 +11784,43 @@
    ]
   },
   {
+   "key": "mtgjfq",
+   "text": "किसानों की फोटो जाँच में मिला",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
+   "key": "unugtl",
+   "text": "किसानों की फोटो जाँच, पिछले 14 दिन",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "tex339",
    "text": "किसानों की रिपोर्ट से रोग-कीट प्रकोप अलर्ट",
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1ywh32i",
+   "text": "किसानों के निजी नलकूप के बिजली बिल में राहत।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "3kk56e",
+   "text": "किसानों को वार्षिक वित्तीय सहायता व मृत्यु पर परिवार को सहायता।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -11677,6 +11909,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "vmg271",
+   "text": "कीट",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
    ]
   },
   {
@@ -11983,6 +12223,22 @@
    ]
   },
   {
+   "key": "ut1o4q",
+   "text": "कृषक उन्नति योजना (छत्तीसगढ़)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1sgoe7j",
+   "text": "कृषक बंधु (पश्चिम बंगाल)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1ygd0o6",
    "text": "कृषक बंधु (बंगाल) एवं कालिया / समृद्ध कृषक योजना (ओडिशा)",
    "placeholders": 0,
@@ -11993,6 +12249,14 @@
   {
    "key": "1bgt8dg",
    "text": "कृषक बंधु ₹10,000/वर्ष (बंगाल) + ओडिशा धान ₹3,100/क्विंटल समृद्ध कृषक खरीद",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "3eo1oh",
+   "text": "कृषि इनपुट अनुदान योजना (बिहार)",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -12028,6 +12292,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "15jgu4q",
+   "text": "कृषि भाग्य योजना (कर्नाटक)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -13522,6 +13794,14 @@
    ]
   },
   {
+   "key": "d6thzh",
+   "text": "खरीफ प्रीमियम",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "185hudn",
    "text": "खरीफ में वर्षा आधारित, जलभराव न हो। जायद में 3–4 सिंचाई (फूल व फली पर ज़रूरी)।",
    "placeholders": 0,
@@ -13674,6 +13954,14 @@
    ]
   },
   {
+   "key": "14h3tff",
+   "text": "खसरा / खतौनी (ज़मीन के कागज़)",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "13i44vf",
    "text": "खाता बन रहा है...",
    "placeholders": 0,
@@ -13726,6 +14014,14 @@
    ]
   },
   {
+   "key": "nujrl9",
+   "text": "खाद की बोरियाँ गिनें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1cw3493",
    "text": "खाद की मात्रा",
    "placeholders": 0,
@@ -13761,6 +14057,14 @@
    "key": "hdnjrl",
    "text": "खाद गणक व मौसम",
    "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1ku8zgb",
+   "text": "खाद गणना: {0} एकड़ के लिए {1}।",
+   "placeholders": 2,
    "files": [
     "app.js"
    ]
@@ -13802,6 +14106,7 @@
    "text": "खाद व मौसम",
    "placeholders": 0,
    "files": [
+    "app.js",
     "index.html",
     "locales22.js#hi"
    ]
@@ -13812,6 +14117,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1tiy7t5",
+   "text": "खाद-दवा डालने से पहले KVK से पूछें",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js"
    ]
   },
   {
@@ -14018,6 +14331,14 @@
    ]
   },
   {
+   "key": "16czif5",
+   "text": "खेत की तारबंदी पर अनुदान।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "100a6hd",
    "text": "खेत की मेड़ पर वायुरोधक पेड़; गोबर खाद/कम्पोस्ट 3–4 टन/एकड़; बूंद-बूंद/फव्वारा सिंचाई।",
    "placeholders": 0,
@@ -14048,6 +14369,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "1lmrpcz",
+   "text": "खेत बदलें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -14113,6 +14442,30 @@
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "k1vrcb",
+   "text": "खेत-तालाब अनुदान",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "2ee81i",
+   "text": "खेती का काम",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1gowgdx",
+   "text": "खेती का कोई भी सवाल बोलकर पूछें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -14801,6 +15154,14 @@
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ehmbi6",
+   "text": "गाँव के किसानों को भेजें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -16928,6 +17289,14 @@
    ]
   },
   {
+   "key": "1pfw9qb",
+   "text": "चालू मोबाइल नंबर",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "15sunw2",
    "text": "चावल",
    "placeholders": 0,
@@ -17405,6 +17774,14 @@
    ]
   },
   {
+   "key": "h8js01",
+   "text": "छिड़काव डायरी में लिखें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "kpj00x",
    "text": "छिड़काव में दस्ताने व मास्क पहनें, हवा की दिशा में खड़े हों। खाद-दवा बच्चों, पशुओं व खाने-पीने के सामान से दूर रखें। बाद में हाथ-मुँह धोएं।",
    "placeholders": 0,
@@ -17762,16 +18139,8 @@
    ]
   },
   {
-   "key": "1yx0v76",
-   "text": "जमीन माप इकाई (एकड़/बीघा/हेक्टेयर)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "wtci14",
-   "text": "जमीन माप इकाई बदलें",
+   "key": "rvtjq",
+   "text": "ज़मीन की इकाई:",
    "placeholders": 0,
    "files": [
     "index.html"
@@ -19516,6 +19885,14 @@
    ]
   },
   {
+   "key": "1kizp8g",
+   "text": "ज़्यादा से ज़्यादा",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "jvcnhv",
    "text": "ज्वार",
    "placeholders": 0,
@@ -20693,6 +21070,14 @@
    ]
   },
   {
+   "key": "1yqfsau",
+   "text": "तक अनुदान",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "lbw7b3",
    "text": "तक की आवक",
    "placeholders": 0,
@@ -21098,6 +21483,22 @@
    ]
   },
   {
+   "key": "1ab3cj7",
+   "text": "तारबंदी अनुदान",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1qpohss",
+   "text": "तारबंदी अनुदान योजना (राजस्थान)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "g4etij",
    "text": "तारीख",
    "placeholders": 0,
@@ -21268,15 +21669,6 @@
    ]
   },
   {
-   "key": "1mqya5e",
-   "text": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-   "placeholders": 0,
-   "files": [
-    "app.js",
-    "index.html"
-   ]
-  },
-  {
    "key": "3l4919",
    "text": "तुरंत असर; बढ़वार के अहम चरणों में कमी पूरी करना। ड्रिप वाली फसलों में फर्टिगेशन।",
    "placeholders": 0,
@@ -21444,14 +21836,6 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "1cradu6",
-   "text": "त्वरित ७२ तास विमा दावा नोंदवा",
-   "placeholders": 0,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -22096,6 +22480,14 @@
    ]
   },
   {
+   "key": "1mdcbey",
+   "text": "दावा कैसे करें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "immwdg",
    "text": "दिखा सकता है।",
    "placeholders": 0,
@@ -22136,6 +22528,14 @@
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "9zjyx0",
+   "text": "दिन में बिजली",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -22247,15 +22647,6 @@
    ]
   },
   {
-   "key": "590klm",
-   "text": "दूरी एवं फोकस सही है (Optimal Frame)",
-   "placeholders": 0,
-   "files": [
-    "app.js",
-    "index.html"
-   ]
-  },
-  {
    "key": "1gdy4no",
    "text": "दूसरी फसल जांचें (Retake)",
    "placeholders": 0,
@@ -22325,6 +22716,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "3sdk8l",
+   "text": "देर हुई तो बीमा का पैसा अटक सकता है।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -22486,6 +22885,14 @@
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "jhicp1",
+   "text": "दोबारा छिड़काव और कटाई की याद",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -22794,11 +23201,27 @@
    ]
   },
   {
+   "key": "1gzso3l",
+   "text": "धान की जगह कम पानी वाली फसल लेने पर प्रति एकड़ प्रोत्साहन।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1eg7o3v",
    "text": "धान की नीची भूमि",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "4bepbl",
+   "text": "धान की सीधी बुवाई (DSR) प्रोत्साहन (पंजाब)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -22895,6 +23318,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "hr4ngn",
+   "text": "धान बेचने वाले किसानों को आदान सहायता।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -24101,6 +24532,14 @@
    ]
   },
   {
+   "key": "1v05ss8",
+   "text": "निजी नलकूप निःशुल्क बिजली योजना (उत्तर प्रदेश)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1q8n2px",
    "text": "निमाड़ (खरगोन, बड़वानी) की गहरी काली मिट्टी में सिंचाई सहित उपयुक्त।",
    "placeholders": 0,
@@ -24146,6 +24585,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "z7rnq8",
+   "text": "निवेश सहायता",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -25003,11 +25450,28 @@
    ]
   },
   {
+   "key": "1xv15c8",
+   "text": "पत्ती की जाँच",
+   "placeholders": 0,
+   "files": [
+    "app.js",
+    "index.html"
+   ]
+  },
+  {
    "key": "qo5ixc",
    "text": "पत्ती की नोक सफेद-मुड़ी",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1gwie8g",
+   "text": "पत्ती की फोटो लें, रोग और इलाज जानें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -25056,6 +25520,15 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1wwqw9c",
+   "text": "पत्ती को इस चौखट में रखें",
+   "placeholders": 0,
+   "files": [
+    "app.js",
+    "index.html"
    ]
   },
   {
@@ -25345,6 +25818,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1tmliub",
+   "text": "पंप अनुदान",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
    ]
   },
   {
@@ -25696,6 +26177,14 @@
    ]
   },
   {
+   "key": "11sekuq",
+   "text": "पहले घरेलू और जैविक उपाय, फिर दवा।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1c9reh0",
    "text": "पहले पत्ती की फोटो या वीडियो लें, या \"गैलरी\" से चुनें — बिना फोटो के जांच नहीं हो सकती।",
    "placeholders": 0,
@@ -25825,11 +26314,11 @@
    ]
   },
   {
-   "key": "312qwb",
-   "text": "पात्रता / पावती दर्ज करें",
+   "key": "12l0r9j",
+   "text": "पात्रता और आवेदन की जगह देखें",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "index.html"
    ]
   },
   {
@@ -25870,6 +26359,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "dh7xa5",
+   "text": "पानी बचाने वाली सीधी बुवाई पर प्रति एकड़ प्रोत्साहन।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -26604,6 +27101,14 @@
    ]
   },
   {
+   "key": "1plapu0",
+   "text": "पूरा इलाज देखें",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "umkpf9",
    "text": "पूरा पठार",
    "placeholders": 0,
@@ -26991,6 +27496,14 @@
    ]
   },
   {
+   "key": "1g98wdz",
+   "text": "पैसा, योजना",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "9v7fhq",
    "text": "पॉलीहाउस में उठी क्यारी, मीडिया को भाप/सोलराइज़ करके डालें; मल्च व हाथ से सफ़ाई।",
    "placeholders": 0,
@@ -27264,8 +27777,7 @@
    "text": "पौधे की पत्ती का लाइव फोटो लें या 360° वीडियो बनाएं — सटीक 3-चरणीय पोषण उपचार पाएं।",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -27432,6 +27944,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1vohelg",
+   "text": "प्रति एकड़ वार्षिक कृषि निवेश सहायता।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -28726,6 +29246,14 @@
    ]
   },
   {
+   "key": "kxyxls",
+   "text": "फसल खराब हुई? 72 घंटे में बताएं",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1sgkesy",
    "text": "फसल चक्र; गेंदा की अंतरफसल; नीम खली 100 kg/एकड़।",
    "placeholders": 0,
@@ -28759,12 +29287,11 @@
    ]
   },
   {
-   "key": "rodh7s",
-   "text": "फसल पत्ती की जांच",
+   "key": "isw8ve",
+   "text": "फसल नुकसान सहायता",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -28781,6 +29308,14 @@
    "placeholders": 0,
    "files": [
     "b2c-consumer.js"
+   ]
+  },
+  {
+   "key": "1640mfw",
+   "text": "फसल बेचें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -28805,8 +29340,7 @@
    "text": "फसल रोग एवं पोषण जांच",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -28823,6 +29357,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "y7j8if",
+   "text": "फसल विविधीकरण",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -28855,14 +29397,6 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
-   ]
-  },
-  {
-   "key": "10h68gf",
-   "text": "फसल, ज़मीन या स्थान बदलना है?",
-   "placeholders": 0,
-   "files": [
-    "personalise.js"
    ]
   },
   {
@@ -29308,8 +29842,7 @@
    "text": "फोटो खींचें",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -29431,6 +29964,14 @@
    "placeholders": 0,
    "files": [
     "alerts.js"
+   ]
+  },
+  {
+   "key": "1afvu3d",
+   "text": "फ़ोन बदले तो भी जानकारी न खोए",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -30246,6 +30787,14 @@
    ]
   },
   {
+   "key": "1sa1g9a",
+   "text": "बाढ़, सूखा या ओलावृष्टि से फसल नुकसान पर इनपुट अनुदान।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "51jdeo",
    "text": "बाद में / Skip",
    "placeholders": 0,
@@ -30418,6 +30967,14 @@
   {
    "key": "aufuqk",
    "text": "बासमती/सब्जी प्रतिबंधित अणु (पंजाब गजट द्वारा अवरुद्ध)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1e5mlux",
+   "text": "बिजली राहत",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -30803,8 +31360,8 @@
    ]
   },
   {
-   "key": "1sbu51w",
-   "text": "बीज उपचार: ट्राइकोडर्मा 5 g/kg + राइज़ोबियम/PSB (दलहन में)।",
+   "key": "xf7vti",
+   "text": "बीज उपचार: ट्राइकोडर्मा 5 g/kg; दलहन में राइज़ोबियम + PSB भी।",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -30968,6 +31525,30 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "w77vrx",
+   "text": "बीमा हेल्पलाइन 14447",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1igafay",
+   "text": "बीमार पत्ती की फोटो लें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "p9l3y8",
+   "text": "बीमार फसल",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -31823,6 +32404,14 @@
    ]
   },
   {
+   "key": "1lz1hey",
+   "text": "बैंक पासबुक, आधार से जुड़ी",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "11i4t0e",
    "text": "बैंगन",
    "placeholders": 0,
@@ -32369,6 +32958,14 @@
    ]
   },
   {
+   "key": "10ch5f9",
+   "text": "ब्याज पर ऋण",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
+   ]
+  },
+  {
    "key": "1w55omg",
    "text": "ब्याडगी — रंग (colour value) के लिए सर्वोच्च भाव।",
    "placeholders": 0,
@@ -32624,6 +33221,15 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1engen7",
+   "text": "भाव लाए जा रहे हैं…",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js",
+    "index.html"
    ]
   },
   {
@@ -32968,6 +33574,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "3iokt4",
+   "text": "मंडी भाव देखें",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
    ]
   },
   {
@@ -34348,11 +34962,26 @@
    ]
   },
   {
+   "key": "zu79em",
+   "text": "मुफ़्त • बिना लॉगिन",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "9bjbkz",
    "text": "मुफ़्त खाता बनाएं — जांच इतिहास व खेत की जानकारी का बैकअप, दूसरे फ़ोन पर भी। बिना खाते के भी पूरा ऐप चलता है।",
    "placeholders": 0,
    "files": [
-    "guest-mode.js",
+    "guest-mode.js"
+   ]
+  },
+  {
+   "key": "j7bunq",
+   "text": "मुफ़्त खाते में जाँच इतिहास और खेत की जानकारी सुरक्षित रहती है। खाता ज़रूरी नहीं है।",
+   "placeholders": 0,
+   "files": [
     "index.html"
    ]
   },
@@ -34637,6 +35266,14 @@
    ]
   },
   {
+   "key": "5iw0e6",
+   "text": "मृदक मुफ़्त है, सबके काम आएगा",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "kqotoj",
    "text": "मृदक में 'जांच' खोलें, फसल चुनें और बीमार पत्ती की साफ़ फोटो लें। AI रोग, कीट या पोषक तत्व की कमी बताता है और पहले जैविक उपाय सुझाता है। दवा डालने से पहले KVK या किसान कॉल सेंटर 1800-180-1551 से पुष्टि करें।",
    "placeholders": 0,
@@ -34914,15 +35551,6 @@
    ]
   },
   {
-   "key": "zkxtio",
-   "text": "मेरा खेत बदलें",
-   "placeholders": 0,
-   "files": [
-    "index.html",
-    "personalise.js"
-   ]
-  },
-  {
    "key": "17cx23m",
    "text": "मेरा डेटा, मेरा अधिकार (DPDP गोपनीयता सुरक्षा)",
    "placeholders": 0,
@@ -34936,6 +35564,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "7g9t43",
+   "text": "मेरा पानी – मेरी विरासत (हरियाणा)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -35003,27 +35639,11 @@
    ]
   },
   {
-   "key": "6stlig",
-   "text": "मेरे क्षेत्र की फसल व किस्म",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "14eovb3",
    "text": "मेरे लिए",
    "placeholders": 0,
    "files": [
     "agri-news.js"
-   ]
-  },
-  {
-   "key": "bnksr",
-   "text": "मेरे लिए सभी खबरें →",
-   "placeholders": 0,
-   "files": [
-    "personalise.js"
    ]
   },
   {
@@ -35713,14 +36333,6 @@
    ]
   },
   {
-   "key": "1qiqiwa",
-   "text": "मौसम छिड़काव के लिए अनुकूल है।",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1frhmbt",
    "text": "मौसम ठीक — सुबह 6:30–9:30 या शाम 4:30–6:30 स्प्रे करें",
    "placeholders": 0,
@@ -36170,6 +36782,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "zrnjxb",
+   "text": "ये कागज़ तैयार रखें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -36681,6 +37301,14 @@
    ]
   },
   {
+   "key": "1oktbja",
+   "text": "राज्य की चालू योजना, अनुदान व आवेदन की सही जानकारी ज़िला कृषि कार्यालय, नज़दीकी CSC या किसान कॉल सेंटर 1800-180-1551 से लें।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "wbimlg",
    "text": "राज्य की सबसे बड़ी नकदी फसल; गुलाबी सुंडी हेतु समय पर खेत सफाई अनिवार्य।",
    "placeholders": 0,
@@ -36745,11 +37373,20 @@
    ]
   },
   {
-   "key": "c87u16",
-   "text": "राज्य योजना पावती",
+   "key": "16xi1ei",
+   "text": "राज्य में सबसे ऊँचा भाव",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "home-modes.js"
+   ]
+  },
+  {
+   "key": "x1zwo1",
+   "text": "राज्य योजना",
+   "placeholders": 0,
+   "files": [
+    "app.js",
+    "home-modes.js"
    ]
   },
   {
@@ -36865,6 +37502,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "38odbj",
+   "text": "रायथु भरोसा (तेलंगाना)",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -37130,6 +37775,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1lyqmu9",
+   "text": "रोग",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
    ]
   },
   {
@@ -38055,6 +38708,14 @@
    ]
   },
   {
+   "key": "1rhuqjw",
+   "text": "लाइव मौसम अभी उपलब्ध नहीं है। छिड़काव तभी करें जब अगले 6 घंटे बारिश न हो और हवा शांत हो।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1bc672z",
    "text": "लाइव मौसम अभी उपलब्ध नहीं। स्प्रे से पहले मेघदूत / IMD देखें।",
    "placeholders": 0,
@@ -38767,6 +39428,14 @@
    ]
   },
   {
+   "key": "liqpd5",
+   "text": "वर्तमान राशि व पात्रता ज़िला कृषि कार्यालय या CSC से पुष्टि करें।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1khlu7s",
    "text": "वर्मी कम्पोस्ट",
    "placeholders": 0,
@@ -39103,6 +39772,14 @@
    ]
   },
   {
+   "key": "1f7y2je",
+   "text": "वर्षा-आधारित खेती के लिए खेत-तालाब व सिंचाई अनुदान।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1ykubzo",
    "text": "वर्षा: जून – जुलाई • सर्दी: सितम्बर – अक्टूबर • गर्मी: जनवरी – फरवरी (पौध 25–30 दिन)",
    "placeholders": 0,
@@ -39156,6 +39833,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "1k1df9g",
+   "text": "वार्षिक सहायता",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -40303,6 +40988,14 @@
    ]
   },
   {
+   "key": "1jn7x0f",
+   "text": "सभी खबरें देखें",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "1xw86qm",
    "text": "सभी जैव उर्वरक जीवित जीवाणु/फफूंद हैं — गलत रख-रखाव से मर जाते हैं।",
    "placeholders": 0,
@@ -40315,6 +41008,7 @@
    "text": "सभी देखें",
    "placeholders": 0,
    "files": [
+    "index.html",
     "spray-diary.js"
    ]
   },
@@ -40323,8 +41017,7 @@
    "text": "सभी देखें (View All)",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -40336,12 +41029,19 @@
    ]
   },
   {
+   "key": "1rik864",
+   "text": "सभी फसलें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1k5rqwi",
    "text": "सभी फसलें (All)",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {
@@ -40361,11 +41061,11 @@
    ]
   },
   {
-   "key": "1vy1bcp",
-   "text": "सभी योजनाएं →",
+   "key": "3m0s9u",
+   "text": "सभी मंडियों से तुलना करें",
    "placeholders": 0,
    "files": [
-    "personalise.js"
+    "home-modes.js"
    ]
   },
   {
@@ -40555,20 +41255,20 @@
    ]
   },
   {
-   "key": "7awlxv",
-   "text": "सरकारी योजना, KCC व फसल बीमा",
-   "placeholders": 0,
-   "files": [
-    "app.js",
-    "index.html"
-   ]
-  },
-  {
    "key": "qdwmhr",
    "text": "सरकारी योजना, अनुदान, किस्त",
    "placeholders": 0,
    "files": [
     "alerts.js"
+   ]
+  },
+  {
+   "key": "1e54twr",
+   "text": "सरकारी योजनाएं",
+   "placeholders": 0,
+   "files": [
+    "app.js",
+    "index.html"
    ]
   },
   {
@@ -41033,14 +41733,6 @@
    ]
   },
   {
-   "key": "1yoha5c",
-   "text": "साझा करें",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "3ctq19",
    "text": "साठवा / विक्री थांबवा (HOLD)",
    "placeholders": 0,
@@ -41305,6 +41997,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1qrw75f",
+   "text": "सिंचाई के लिए दिन में बिजली।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -42313,14 +43013,6 @@
    ]
   },
   {
-   "key": "1kp1ecl",
-   "text": "सोलर अनुदान पावती",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "th9yu5",
    "text": "सोलर ड्रिप + मेटाराइजियम सफेद लट बायो-कवच + पाला गंधक सुरक्षा",
    "placeholders": 0,
@@ -42541,23 +43233,6 @@
    ]
   },
   {
-   "key": "s8v6v3",
-   "text": "स्प्रे मौसम, खाद गणक व कैलेंडर",
-   "placeholders": 0,
-   "files": [
-    "app.js",
-    "index.html"
-   ]
-  },
-  {
-   "key": "14iosc",
-   "text": "स्प्रे समय-सारणी व मौसम देखें",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "1jvo3iz",
    "text": "स्प्रे से पहले मेघदूत / IMD पर मौसम देखें।",
    "placeholders": 0,
@@ -42674,7 +43349,6 @@
    "text": "स्वावलंबी कृषि एवं असली खाद-बीज पहचान केंद्र",
    "placeholders": 0,
    "files": [
-    "index.html",
     "locales22.js#hi"
    ]
   },
@@ -42797,6 +43471,14 @@
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "cd64v8",
+   "text": "हर साल",
+   "placeholders": 0,
+   "files": [
+    "home-modes.js"
    ]
   },
   {
@@ -43232,8 +43914,7 @@
    "text": "हालिया फसल जांच इतिहास",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "index.html"
+    "app.js"
    ]
   },
   {

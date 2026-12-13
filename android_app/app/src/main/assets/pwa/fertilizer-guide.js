@@ -23,12 +23,12 @@
   var TECH_VIEWS = ['viewFertGuide', 'viewRecommendation', 'viewClinic', 'viewCalendar', 'viewSoilAtlas', 'viewCropFit', 'viewStateMatrix', 'viewMitra'];
 
   function disclaimerHtml(compact) {
-    return '<div class="agri-disclaimer' + (compact ? ' is-compact' : '') + '" role="note" aria-label="अस्वीकरण (Disclaimer)">' +
-      '<div class="agri-disclaimer-head"><i class="fa-solid fa-triangle-exclamation"></i> <strong>अस्वीकरण (Disclaimer)</strong></div>' +
-      '<p class="agri-disclaimer-hi">' + DISCLAIMER_HI + '</p>' +
+    var body = '<p class="agri-disclaimer-hi">' + DISCLAIMER_HI + '</p>' +
       '<p class="agri-disclaimer-en" lang="en">' + DISCLAIMER_EN + '</p>' +
-      '<p class="agri-disclaimer-help"><i class="fa-solid fa-phone"></i> किसान कॉल सेंटर (निःशुल्क): <a href="tel:18001801551">1800-180-1551</a></p>' +
-      '</div>';
+      '<p class="agri-disclaimer-help"><i class="fa-solid fa-phone"></i> किसान कॉल सेंटर (निःशुल्क): <a href="tel:18001801551">1800-180-1551</a></p>';
+    // On working screens: one line, opens to the full text — it used to push the answer off the first screen
+    if (compact) return '<details class="agri-disclaimer is-compact" role="note"><summary><i class="fa-solid fa-triangle-exclamation"></i> <span>खाद-दवा डालने से पहले KVK से पूछें</span></summary>' + body + '</details>';
+    return '<div class="agri-disclaimer" role="note" aria-label="अस्वीकरण (Disclaimer)"><div class="agri-disclaimer-head"><i class="fa-solid fa-triangle-exclamation"></i> <strong>अस्वीकरण (Disclaimer)</strong></div>' + body + '</div>';
   }
 
   function mountDisclaimers() {

@@ -222,7 +222,7 @@ window.KrishiB2C = {
     const isEn = (window.currentLanguage || 'hi') === 'en';
     if (btnEl && btnEl.parentElement) {
       btnEl.parentElement.innerHTML = isHelpful
-        ? `<span style="color:#15803d; font-weight:700; font-size:var(--t-xs);">🙏 ${isEn ? 'Thank you! Glad this helped your farm.' : 'धन्यवाद! आपकी प्रतिक्रिया से मार्गदर्शन और बेहतर होगा।'}</span>`
+        ? `<span style="color:var(--ds-brand); font-weight:700; font-size:var(--t-xs);">🙏 ${isEn ? 'Thank you! Glad this helped your farm.' : 'धन्यवाद! आपकी प्रतिक्रिया से मार्गदर्शन और बेहतर होगा।'}</span>`
         : `<span style="color:#b45309; font-weight:700; font-size:var(--t-xs);">📞 ${isEn ? 'Need closer help? Call free scientist at 1800-180-1551.' : 'अधिक मदद हेतु निःशुल्क वैज्ञानिक से बात करें: 1800-180-1551'}</span>`;
     }
   },

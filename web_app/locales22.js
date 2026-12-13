@@ -1299,6 +1299,8 @@ window.cycleLandUnit = function() {
   localStorage.setItem('krishi_land_unit', next);
   const badge = document.getElementById('landUnitBtnLabel');
   if (badge) badge.innerText = gp(window.KRISHI_UNIT_FACTORS[next].key, next);
+  // Home, soil card and calculator texts show the area too
+  if (typeof window.syncAllModulesToFarmerContext === 'function') { try { window.syncAllModulesToFarmerContext(); } catch (e) {} }
   if (typeof updateAcreage === 'function') {
     const sl = document.getElementById('acreageSlider');
     if (sl) updateAcreage(sl.value);

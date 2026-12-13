@@ -83,14 +83,14 @@ const localizations = {
     "recentTitle": "हालिया फसल जांच इतिहास",
     "viewAll": "सभी देखें (View All)",
     "newScan": "+ नई जांच",
-    "camTitle": "फसल पत्ती की जांच",
+    "camTitle": "पत्ती की जाँच",
     "tabPhoto": "फोटो",
     "tabVideo": "वीडियो",
     "tabUpload": "गैलरी",
     "tabSamples": "नमूने",
     "retakeBtn": "दोबारा फोटो/वीडियो लें (Retake)",
     "proceedBtn": "फसल की शारीरिक जांच शुरू करें",
-    "reticleOptimal": "दूरी एवं फोकस सही है (Optimal Frame)",
+    "reticleOptimal": "पत्ती को इस चौखट में रखें",
     "lightLabel": "प्रकाश:",
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
@@ -213,22 +213,22 @@ const localizations = {
     "mandiDistance": "दूर",
     "mandiPerQtl": "क्विं",
     "mandiToday": "आज",
-    "calScreenTitle": "स्प्रे मौसम, खाद गणक व कैलेंडर",
+    "calScreenTitle": "खाद व मौसम",
     "sprayStatusOptimal": "छिड़काव के लिए उत्तम समय",
     "simWeatherBtnText": "बारिश टेस्ट",
     "npkSectionTitle": "संतुलित खाद (NPK + जिंक) बोरी गणक",
     "soilLinkedBadge": "मृदा कार्ड लिंक",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "बुवाई से कटाई वैज्ञानिक फसल कैलेंडर",
-    "schemesScreenTitle": "सरकारी योजना, KCC व फसल बीमा",
+    "schemesScreenTitle": "सरकारी योजनाएं",
     "kccStatLbl": "KCC 4% ऋण पात्रता",
     "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
     "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
-    "pmfbyBadge72h": "PMFBY 72-घंटे फसल नुकसान सीधा दावा",
+    "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
-    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
-    "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
+    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
+    "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
+    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "किसान ई-मित्र AI एवं रोग रडार",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -447,22 +447,22 @@ const localizations = {
     "mandiDistance": "Away",
     "mandiPerQtl": "Qtl",
     "mandiToday": "Today",
-    "calScreenTitle": "Spray Weather, Fertilizer Calc & Calendar",
+    "calScreenTitle": "Fertilizer & weather",
     "sprayStatusOptimal": "Optimal Spray Window",
     "simWeatherBtnText": "Rain Test",
     "npkSectionTitle": "Balanced Fertilizer (NPK + Zinc) Calculator",
     "soilLinkedBadge": "Soil Card Linked",
     "npkAcreLabel": "Acreage:",
     "cropCalTitle": "Sowing to Harvest Scientific Crop Calendar",
-    "schemesScreenTitle": "Govt Schemes, KCC & PMFBY Insurance",
+    "schemesScreenTitle": "Government schemes",
     "kccStatLbl": "KCC 4% Credit Eligibility",
     "pmfbyStatLbl": "PMFBY Crop Insurance Cover",
     "pmKisanStatLbl": "PM-KISAN + Subsidies",
-    "pmfbyBadge72h": "PMFBY 72-Hour Direct Claim",
+    "pmfbyBadge72h": "PMFBY: report loss within 72 hours",
     "pmfbyBadgeAi": "AI Report Attached",
-    "pmfbyClaimDesc": "Submit crop loss insurance claim within 72 hours of excess rain, hailstorm or disease outbreak with AI diagnosis.",
-    "btnSubmitClaimText": "Submit Instant 72-Hour Claim",
-    "submittedAppsTitle": "Your Filed Claims & Receipts",
+    "pmfbyClaimDesc": "If heavy rain, hail or disease destroys your crop, report it within 72 hours: helpline 14447, the PMFBY app or your bank. Keep photos of the damage.",
+    "btnSubmitClaimText": "How to claim within 72 hours",
+    "submittedAppsTitle": "Your applications",
     "mitraScreenTitle": "Kisan e-Mitra AI & Outbreak Radar",
     "mitraBotHeading": "Kisan e-Mitra (Bhashini Voice AI)",
     "mitraBotSub": "Ask any farming question in your own voice in Hindi or English",
@@ -692,11 +692,11 @@ const localizations = {
     "kccStatLbl": "KCC 4% ਕਰਜ਼ਾ ਯੋਗਤਾ",
     "pmfbyStatLbl": "PMFBY ਫ਼ਸਲ ਬੀਮਾ ਕਵਰ",
     "pmKisanStatLbl": "PM-KISAN + ਸਬਸਿਡੀ",
-    "pmfbyBadge72h": "PMFBY 72-ਘੰਟੇ ਸਿੱਧਾ ਦਾਅਵਾ",
+    "pmfbyBadge72h": "PMFBY: 72 ਘੰਟਿਆਂ ਵਿੱਚ ਸੂਚਨਾ",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
-    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
-    "btnSubmitClaimText": "ਤੁਰੰਤ 72-ਘੰਟੇ ਬੀਮਾ ਦਾਅਵਾ ਦਰਜ ਕਰੋ",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
+    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
+    "btnSubmitClaimText": "72 ਘੰਟਿਆਂ ਵਿੱਚ ਦਾਅਵਾ ਕਿਵੇਂ ਕਰੀਏ",
+    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "ਕਿਸਾਨ ਈ-ਮਿੱਤਰ AI ਅਤੇ ਰੋਗ ਰਡਾਰ",
     "mitraBotHeading": "ਕਿਸਾਨ ਈ-ਮਿੱਤਰ (Bhashini Voice AI)",
     "mitraBotSub": "ਆਪਣੀ ਆਵਾਜ਼ ਵਿੱਚ ਖੇਤੀ ਦਾ ਕੋਈ ਵੀ ਸਵਾਲ ਪੁੱਛੋ",
@@ -926,11 +926,11 @@ const localizations = {
     "kccStatLbl": "KCC ४% कर्ज पात्रता",
     "pmfbyStatLbl": "PMFBY पीक विमा संरक्षण",
     "pmKisanStatLbl": "PM-KISAN + सबसिडी",
-    "pmfbyBadge72h": "PMFBY ७२ तास थेट विमा दावा",
+    "pmfbyBadge72h": "PMFBY: ७२ तासांत नुकसानीची सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
-    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
-    "btnSubmitClaimText": "त्वरित ७२ तास विमा दावा नोंदवा",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
+    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
+    "btnSubmitClaimText": "७२ तासांत दावा कसा करावा",
+    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "किसान ई-मित्र AI व रोग रडार",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "आपल्या आवाजात शेतीचा कोणताही प्रश्न विचारा",
@@ -1026,7 +1026,7 @@ const localizations = {
     "tabSamples": "నమూనాలు",
     "retakeBtn": "మళ్లీ తీయండి (Retake)",
     "proceedBtn": "లక్షణాల విశ్లేషణ ప్రారంభించండి",
-    "reticleOptimal": "दूरी एवं फोकस सही है (Optimal Frame)",
+    "reticleOptimal": "पत्ती को इस चौखट में रखें",
     "lightLabel": "प्रकाश:",
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
@@ -1160,11 +1160,11 @@ const localizations = {
     "kccStatLbl": "KCC 4% ऋण पात्रता",
     "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
     "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
-    "pmfbyBadge72h": "PMFBY 72-घंटे फसल नुकसान सीधा दावा",
+    "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
-    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
-    "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
+    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
+    "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
+    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "కిసాన్ ఈ-మిత్ర AI & రడార్",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1260,7 +1260,7 @@ const localizations = {
     "tabSamples": "नमूने",
     "retakeBtn": "மீண்டும் படம் எடுக்கவும் (Retake)",
     "proceedBtn": "உடலியல் அம்சங்களை ஆய்வு செய்",
-    "reticleOptimal": "दूरी एवं फोकस सही है (Optimal Frame)",
+    "reticleOptimal": "पत्ती को इस चौखट में रखें",
     "lightLabel": "प्रकाश:",
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
@@ -1394,11 +1394,11 @@ const localizations = {
     "kccStatLbl": "KCC 4% ऋण पात्रता",
     "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
     "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
-    "pmfbyBadge72h": "PMFBY 72-घंटे फसल नुकसान सीधा दावा",
+    "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
-    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
-    "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
+    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
+    "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
+    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "கிசான் இ-மித்ரா AI & ரேடார்",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1494,7 +1494,7 @@ const localizations = {
     "tabSamples": "नमूने",
     "retakeBtn": "ફરીથી ફોટો/વિડિઓ લો (Retake)",
     "proceedBtn": "શારીરિક લક્ષણોની તપાસ શરૂ કરો",
-    "reticleOptimal": "दूरी एवं फोकस सही है (Optimal Frame)",
+    "reticleOptimal": "पत्ती को इस चौखट में रखें",
     "lightLabel": "प्रकाश:",
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
@@ -1628,11 +1628,11 @@ const localizations = {
     "kccStatLbl": "KCC 4% ऋण पात्रता",
     "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
     "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
-    "pmfbyBadge72h": "PMFBY 72-घंटे फसल नुकसान सीधा दावा",
+    "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
-    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
-    "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
+    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
+    "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
+    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "કિસાન ઈ-મિત્ર AI અને રડાર",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1728,7 +1728,7 @@ const localizations = {
     "tabSamples": "नमूने",
     "retakeBtn": "আবার ছবি/ভিডিও তুলুন (Retake)",
     "proceedBtn": "শারীরবৃত্তীয় বৈশিষ্ট্য বিশ্লেষণ শুরু করুন",
-    "reticleOptimal": "दूरी एवं फोकस सही है (Optimal Frame)",
+    "reticleOptimal": "पत्ती को इस चौखट में रखें",
     "lightLabel": "प्रकाश:",
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
@@ -1862,11 +1862,11 @@ const localizations = {
     "kccStatLbl": "KCC 4% ऋण पात्रता",
     "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
     "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
-    "pmfbyBadge72h": "PMFBY 72-घंटे फसल नुकसान सीधा दावा",
+    "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
-    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
-    "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
+    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
+    "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
+    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "কিষাণ ই-মিত্র AI ও রাডার",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1962,7 +1962,7 @@ const localizations = {
     "tabSamples": "नमूने",
     "retakeBtn": "ಮತ್ತೆ ಫೋಟೋ/ವೀಡಿಯೊ ತೆಗೆಯಿರಿ (Retake)",
     "proceedBtn": "ಶಾರೀರಿಕ ಲಕ್ಷಣಗಳ ವಿಶ್ಲೇಷಣೆ ಪ್ರಾರಂಭಿಸಿ",
-    "reticleOptimal": "दूरी एवं फोकस सही है (Optimal Frame)",
+    "reticleOptimal": "पत्ती को इस चौखट में रखें",
     "lightLabel": "प्रकाश:",
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
@@ -2096,11 +2096,11 @@ const localizations = {
     "kccStatLbl": "KCC 4% ऋण पात्रता",
     "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
     "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
-    "pmfbyBadge72h": "PMFBY 72-घंटे फसल नुकसान सीधा दावा",
+    "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
-    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
-    "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
+    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
+    "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
+    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "ಕಿಸಾನ್ ಇ-ಮಿತ್ರ AI & ರೇಡಾರ್",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -2196,7 +2196,7 @@ const localizations = {
     "tabSamples": "नमूने",
     "retakeBtn": "വീണ്ടും ഫോട്ടോ/വീഡിയോ എടുക്കുക (Retake)",
     "proceedBtn": "ശാരീരിക സവിശേഷതകളുടെ വിശകലനം ആരംഭിക്കുക",
-    "reticleOptimal": "दूरी एवं फोकस सही है (Optimal Frame)",
+    "reticleOptimal": "पत्ती को इस चौखट में रखें",
     "lightLabel": "प्रकाश:",
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
@@ -2330,11 +2330,11 @@ const localizations = {
     "kccStatLbl": "KCC 4% ऋण पात्रता",
     "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
     "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
-    "pmfbyBadge72h": "PMFBY 72-घंटे फसल नुकसान सीधा दावा",
+    "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
-    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।",
-    "btnSubmitClaimText": "तुरंत 72-घंटे बीमा दावा दर्ज करें",
-    "submittedAppsTitle": "आपके दर्ज आवेदन एवं पावती",
+    "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
+    "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
+    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "കിസാൻ ഇ-മിത്ര AI & റഡാർ",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -2760,6 +2760,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // PWA deep-link shortcuts: #scan, #diy, #mitra, #mandi
   {
     const hash = (window.location.hash || '').toLowerCase();
+    // First history entry = Home with a clean URL, so Back from a deep link lands on Home and a reload doesn't jump
+    try { window.history.replaceState({ mridakView: 'viewHome' }, '', window.location.pathname + window.location.search); } catch (e) {}
     if (hash === '#scan') switchView('viewCamera');
     else if (hash === '#diy') switchView('viewClinic');
     else if (hash === '#mitra') openEcosystemView('viewMitra', document.getElementById('navMitra'));
@@ -2851,7 +2853,16 @@ function switchView(viewId, pushHistory = true) {
   }
 
   if (pushHistory && (viewHistory.length === 0 || viewHistory[viewHistory.length - 1] !== viewId)) {
+    const leaving = viewHistory[viewHistory.length - 1];
     viewHistory.push(viewId);
+    // Real browser history, so the phone's Back button moves between screens instead of leaving the app.
+    // The "processing" screen is transient: replace it so Back never returns to a finished spinner.
+    try {
+      const url = window.location.pathname + window.location.search;
+      const st = { mridakView: viewId };
+      if (leaving === 'viewProcessing') window.history.replaceState(st, '', url);
+      else window.history.pushState(st, '', url);
+    } catch (e) {}
   }
   updateInstallStripVisibility(viewId);
 
@@ -2878,6 +2889,7 @@ function switchView(viewId, pushHistory = true) {
   }
 
   syncHeaderForView(viewId);
+  if (window.KrishiModes) window.KrishiModes.onView(viewId); // this screen's colour mode
   document.body.setAttribute('data-view', viewId); // lets CSS hide screen-specific chrome
   if (viewId === 'viewRecommendation') markSampleScanResult();
 
@@ -2962,7 +2974,20 @@ function navigateToHome() {
   switchView('viewHome');
 }
 
+window.addEventListener('popstate', (ev) => {
+  if (document.getElementById('dealerCard') && window.KrishiVarieties) window.KrishiVarieties.close();
+  if (window.location.hash && !ev.state) return; // in-page anchors
+  const target = (ev.state && ev.state.mridakView) || 'viewHome';
+  const at = viewHistory.lastIndexOf(target);
+  viewHistory = at >= 0 ? viewHistory.slice(0, at + 1) : ['viewHome'].concat(target === 'viewHome' ? [] : [target]);
+  switchView(target, false);
+});
+
 function goBackOrHome() {
+  if (viewHistory.length > 1 && window.history.state && window.history.state.mridakView) {
+    window.history.back(); // popstate (above) shows the previous screen
+    return;
+  }
   if (viewHistory.length > 1) {
     viewHistory.pop(); // Pop current view
     const prevView = viewHistory[viewHistory.length - 1];
@@ -3255,12 +3280,6 @@ function applyLanguageStrings(langCode) {
   setText('homeMitraSub', l.homeMitraSub);
   setText('homeStateMatrixTitle', l.homeStateMatrixTitle);
   setText('homeStateMatrixSub', l.homeStateMatrixSub);
-  setText('homeScanTitle', l.heroCardTitle);
-  setText('homeScanSub', l.heroCardDesc);
-  setText('homeBtnPhoto', l.btnHeroScan);
-  setText('homeBtnVideo', l.btnHeroVideo);
-  setText('homeBtnGallery', l.btnHeroGallery);
-  setText('homeRecentTitle', l.recentTitle);
   setText('homeViewAllHistoryBtn', l.viewAll);
   setText('homeNewScanBtn', l.newScan);
 
@@ -5337,7 +5356,7 @@ async function refreshCropCalendarAndNpk() {
 
   const stages = [];
   if (crop) {
-    stages.push({ dasRange: 'बुवाई/रोपाई', titleHi: '1. बुवाई, बीज उपचार व बेसल खाद', tasksHi: [crop.sowingWindowHi ? `समय: ${crop.sowingWindowHi}` : '', crop.seedRatePerAcre ? `बीज दर: ${crop.seedRatePerAcre} प्रति एकड़` : '', 'बीज उपचार: ट्राइकोडर्मा 5 g/kg + राइज़ोबियम/PSB (दलहन में)।', basalLine || (ag.npkKgPerAcre ? `पोषण: ${ag.npkKgPerAcre}` : '')].filter(Boolean) });
+    stages.push({ dasRange: 'बुवाई/रोपाई', titleHi: '1. बुवाई, बीज उपचार व बेसल खाद', tasksHi: [crop.sowingWindowHi ? `समय: ${crop.sowingWindowHi}` : '', crop.seedRatePerAcre ? `बीज दर: ${crop.seedRatePerAcre} प्रति एकड़` : '', npk ? 'बीज उपचार: ट्राइकोडर्मा 5 g/kg; दलहन में राइज़ोबियम + PSB भी।' : '', basalLine || (ag.npkKgPerAcre ? `पोषण: ${ag.npkKgPerAcre}` : '')].filter(Boolean) });
     if (ag.fertiliserPlanHi || ag.mineralsHi) stages.push({ dasRange: 'खाद की किस्तें', titleHi: '2. खाद व सूक्ष्म पोषक', tasksHi: [ag.fertiliserPlanHi, ag.mineralsHi].filter(Boolean) });
     if (ag.waterHi) stages.push({ dasRange: 'सिंचाई', titleHi: '3. सिंचाई की ज़रूरी अवस्थाएँ', tasksHi: [ag.waterHi] });
     const wc = ag.weedControl, firstDis = (ag.keyDiseases || [])[0];
@@ -5346,7 +5365,7 @@ async function refreshCropCalendarAndNpk() {
     stages.push({ dasRange: '—', titleHi: 'इस फसल की जानकारी लोड नहीं हो सकी', tasksHi: ['इंटरनेट जाँचें या नज़दीकी KVK (1800-180-1551) से खाद की मात्रा पूछें।'] });
   }
   if (!npk && ag.npkKgPerAcre) bags.push({ code: 'TEXT', nameHi: 'खाद की मात्रा', totalKg: null, textHi: ag.npkKgPerAcre, timingHi: 'बागवानी/बहुवर्षीय फसल — प्रति पौधा/वर्ष, नीचे की योजना देखें' });
-  lastCalendarPayload = { crop: cropKey, acreage: acres };
+  lastCalendarPayload = { crop: cropKey, acreage: acres, fertilizerCalculator: { commercialBagsRequired: bags } };
   renderNpkAndCalendar({ acreage: acres, fertilizerCalculator: { commercialBagsRequired: bags }, cropCalendarStages: stages });
 }
 
@@ -5395,37 +5414,63 @@ function renderNpkAndCalendar(data) {
 }
 
 function speakCalendarSummary() {
-  if (lastSprayPayload && lastCalendarPayload) {
-    const reasonHi = lastSprayPayload.sprayAdvisory?.reasonHi || 'मौसम छिड़काव के लिए अनुकूल है।';
-    const bags = lastCalendarPayload.fertilizerCalculator?.commercialBagsRequired || [];
-    if (bags.length >= 3) {
-      speakHindiText(`${reasonHi} खाद गणना के अनुसार ${lastCalendarPayload.acreage} एकड़ के लिए ${bags[0].bags} बोरी डीएपी, ${bags[1].bags} बोरी यूरिया और ${bags[3]?.totalKg || 10} किलोग्राम जिंक सल्फेट + ZSB पर्याप्त है।`);
-      return;
-    }
-  }
-  speakHindiText('आज सुबह 6:30 से 9:30 बजे के बीच छिड़काव के लिए मौसम अनुकूल है।');
+  // Only what is really known: the live spray advice, else the general rule (no claim about today's weather)
+  const reasonHi = lastSprayPayload?.sprayAdvisory?.reasonHi || 'लाइव मौसम अभी उपलब्ध नहीं है। छिड़काव तभी करें जब अगले 6 घंटे बारिश न हो और हवा शांत हो।';
+  const bags = (lastCalendarPayload?.fertilizerCalculator?.commercialBagsRequired || []).filter((b) => b.bags > 0);
+  const bagsHi = bags.length ? ` खाद गणना: ${lastCalendarPayload.acreage} एकड़ के लिए ${bags.map((b) => `${b.bags} बोरी ${b.code.indexOf('DAP') === 0 ? 'डीएपी' : b.code.indexOf('UREA') === 0 ? 'यूरिया' : 'पोटाश'}`).join(', ')}।` : '';
+  speakHindiText(reasonHi + bagsHi);
 }
 
 // ----------------------------------------------------------------------------
 // MODULE 4: Sarkari Yojana, KCC 4% Credit & PMFBY 72-Hour Claim Hub
 // ----------------------------------------------------------------------------
 const STATE_FLAGSHIP_SCHEMES_FALLBACK = {
-  UP_BR: { code: 'UP_BR_TUBEWELL_SUB', badge: '100% मुफ्त नलकूप बिजली + इनपुट अनुदान', titleHi: 'उ.प्र. निःशुल्क निजी नलकूप बिजली एवं बिहार कृषि इनपुट अनुदान', descHi: 'उत्तर प्रदेश में निजी कृषि नलकूपों को 100% मुफ्त बिजली तथा बिहार में कृषि इनपुट अनुदान (₹6,800–₹13,500/हेक्टेयर) व ई-गन्ना पर्ची भुगतान।', annualBenefitInr: 12000, actionLabelHi: 'राज्य योजना पावती' },
-  MP: { code: 'MP_KISAN_KALYAN', badge: 'अतिरिक्त ₹6,000/वर्ष', titleHi: 'मुख्यमंत्री किसान कल्याण योजना (मध्य प्रदेश)', descHi: 'मध्य प्रदेश सरकार द्वारा PM-KISAN के अतिरिक्त ₹6,000/वर्ष (कुल ₹12,000/वर्ष DBT) एवं ई-कृषि यंत्र 50% अनुदान।', annualBenefitInr: 6000, actionLabelHi: 'राज्य योजना पावती' },
-  PB_HR: { code: 'PB_HR_DSR_SUB', badge: '₹1,500–₹7,000/एकड़ प्रोत्साहन', titleHi: 'धान सीधी बुवाई (DSR) एवं मेरा पानी-मेरी विरासत प्रोत्साहन', descHi: 'पंजाब में DSR पर ₹1,500/एकड़, हरियाणा में फसल विविधीकरण पर ₹7,000/एकड़ व सुपर सीडर पर 50–80% अनुदान।', annualBenefitInr: 7000, actionLabelHi: 'राज्य योजना पावती' },
-  MH: { code: 'MH_NAMO_SHETKARI', badge: 'अतिरिक्त ₹6,000/वर्ष + महाडीबीटी', titleHi: 'नमो शेतकरी महासन्मान निधि एवं मागेल त्याला शेततळे (महाराष्ट्र)', descHi: 'महाराष्ट्र में PM-KISAN के अतिरिक्त ₹6,000/वर्ष DBT एवं ड्रिप/शेततळे पर 80% तक महाडीबीटी अनुदान।', annualBenefitInr: 6000, actionLabelHi: 'राज्य योजना पावती' },
-  SOUTH: { code: 'SOUTH_RYTHU_BHAROSA', badge: '₹13,500–₹15,000/वर्ष सहायता', titleHi: 'रायथु भरोसा / अन्नदाता सुखीभव एवं कृषि भाग्य योजना', descHi: 'आंध्र प्रदेश व तेलंगाना में ₹13,500–₹15,000 वार्षिक कृषि निवेश सहायता एवं कर्नाटक कृषि भाग्य सिंचाई अनुदान।', annualBenefitInr: 13500, actionLabelHi: 'राज्य योजना पावती' },
-  GJ_RJ: { code: 'GJ_RJ_SURYA_SUB', badge: '70% ड्रिप व तारबंदी अनुदान', titleHi: 'किसान सूर्योदय दिन-बिजली (गुजरात) एवं तारबंदी/डिग्गी अनुदान (राजस्थान)', descHi: 'गुजरात में दिन में सिंचाई बिजली व GGRC ड्रिप तथा राजस्थान में खेत तारबंदी पर ₹48,000 तक अनुदान।', annualBenefitInr: 15000, actionLabelHi: 'राज्य योजना पावती' },
-  EAST: { code: 'EAST_KRISHAK_KALIA', badge: '₹10,000/वर्ष कृषक बंधु / कालिया', titleHi: 'कृषक बंधु (बंगाल) एवं कालिया / समृद्ध कृषक योजना (ओडिशा)', descHi: 'बंगाल में ₹10,000/एकड़ वार्षिक सहायता + निःशुल्क बीमा तथा ओडिशा में धान ₹3,100/क्विंटल बोनस खरीद।', annualBenefitInr: 10000, actionLabelHi: 'राज्य योजना पावती' },
-  HILLS: { code: 'HILLS_ANTIHAIL_SUB', badge: '80% एंटी-हेल नेट व बेस प्राइस', titleHi: 'हिमाचल 80% एंटी-हेल नेट अनुदान एवं केरल सुभिक्षा मिशन', descHi: 'हिमाचल में ओलावृष्टि रोधी एंटी-हेल नेट पर 80% सब्सिडी तथा केरल में सब्जियों पर आधार मूल्य सुरक्षा।', annualBenefitInr: 18000, actionLabelHi: 'राज्य योजना पावती' }
+  UP_BR: { code: 'UP_BR_TUBEWELL_SUB', badge: '100% मुफ्त नलकूप बिजली + इनपुट अनुदान', titleHi: 'उ.प्र. निःशुल्क निजी नलकूप बिजली एवं बिहार कृषि इनपुट अनुदान', descHi: 'उत्तर प्रदेश में निजी कृषि नलकूपों को 100% मुफ्त बिजली तथा बिहार में कृषि इनपुट अनुदान (₹6,800–₹13,500/हेक्टेयर) व ई-गन्ना पर्ची भुगतान।', annualBenefitInr: 12000, actionLabelHi: 'आवेदन कहाँ करें' },
+  MP: { code: 'MP_KISAN_KALYAN', badge: 'अतिरिक्त ₹6,000/वर्ष', titleHi: 'मुख्यमंत्री किसान कल्याण योजना (मध्य प्रदेश)', descHi: 'मध्य प्रदेश सरकार द्वारा PM-KISAN के अतिरिक्त ₹6,000/वर्ष (कुल ₹12,000/वर्ष DBT) एवं ई-कृषि यंत्र 50% अनुदान।', annualBenefitInr: 6000, actionLabelHi: 'आवेदन कहाँ करें' },
+  PB_HR: { code: 'PB_HR_DSR_SUB', badge: '₹1,500–₹7,000/एकड़ प्रोत्साहन', titleHi: 'धान सीधी बुवाई (DSR) एवं मेरा पानी-मेरी विरासत प्रोत्साहन', descHi: 'पंजाब में DSR पर ₹1,500/एकड़, हरियाणा में फसल विविधीकरण पर ₹7,000/एकड़ व सुपर सीडर पर 50–80% अनुदान।', annualBenefitInr: 7000, actionLabelHi: 'आवेदन कहाँ करें' },
+  MH: { code: 'MH_NAMO_SHETKARI', badge: 'अतिरिक्त ₹6,000/वर्ष + महाडीबीटी', titleHi: 'नमो शेतकरी महासन्मान निधि एवं मागेल त्याला शेततळे (महाराष्ट्र)', descHi: 'महाराष्ट्र में PM-KISAN के अतिरिक्त ₹6,000/वर्ष DBT एवं ड्रिप/शेततळे पर 80% तक महाडीबीटी अनुदान।', annualBenefitInr: 6000, actionLabelHi: 'आवेदन कहाँ करें' },
+  SOUTH: { code: 'SOUTH_RYTHU_BHAROSA', badge: '₹13,500–₹15,000/वर्ष सहायता', titleHi: 'रायथु भरोसा / अन्नदाता सुखीभव एवं कृषि भाग्य योजना', descHi: 'आंध्र प्रदेश व तेलंगाना में ₹13,500–₹15,000 वार्षिक कृषि निवेश सहायता एवं कर्नाटक कृषि भाग्य सिंचाई अनुदान।', annualBenefitInr: 13500, actionLabelHi: 'आवेदन कहाँ करें' },
+  GJ_RJ: { code: 'GJ_RJ_SURYA_SUB', badge: '70% ड्रिप व तारबंदी अनुदान', titleHi: 'किसान सूर्योदय दिन-बिजली (गुजरात) एवं तारबंदी/डिग्गी अनुदान (राजस्थान)', descHi: 'गुजरात में दिन में सिंचाई बिजली व GGRC ड्रिप तथा राजस्थान में खेत तारबंदी पर ₹48,000 तक अनुदान।', annualBenefitInr: 15000, actionLabelHi: 'आवेदन कहाँ करें' },
+  EAST: { code: 'EAST_KRISHAK_KALIA', badge: '₹10,000/वर्ष कृषक बंधु / कालिया', titleHi: 'कृषक बंधु (बंगाल) एवं कालिया / समृद्ध कृषक योजना (ओडिशा)', descHi: 'बंगाल में ₹10,000/एकड़ वार्षिक सहायता + निःशुल्क बीमा तथा ओडिशा में धान ₹3,100/क्विंटल बोनस खरीद।', annualBenefitInr: 10000, actionLabelHi: 'आवेदन कहाँ करें' },
+  HILLS: { code: 'HILLS_ANTIHAIL_SUB', badge: '80% एंटी-हेल नेट व बेस प्राइस', titleHi: 'हिमाचल 80% एंटी-हेल नेट अनुदान एवं केरल सुभिक्षा मिशन', descHi: 'हिमाचल में ओलावृष्टि रोधी एंटी-हेल नेट पर 80% सब्सिडी तथा केरल में सब्जियों पर आधार मूल्य सुरक्षा।', annualBenefitInr: 18000, actionLabelHi: 'आवेदन कहाँ करें' }
 };
+
+// The farmer's own state only: grouped regions showed e.g. Telangana schemes in Tamil Nadu.
+// States without a verified entry get a generic pointer, with no amount claimed.
+function stScheme(titleHi, descHi, badge) {
+  // No amounts: they change every budget — the farmer confirms the current figure and eligibility
+  return { code: 'STATE_SCHEME', badge, titleHi, descHi: descHi + ' वर्तमान राशि व पात्रता ज़िला कृषि कार्यालय या CSC से पुष्टि करें।', annualBenefitInr: 0, actionLabelHi: 'आवेदन कहाँ करें' };
+}
+const STATE_SCHEME_BY_NAME = {
+  'Madhya Pradesh': STATE_FLAGSHIP_SCHEMES_FALLBACK.MP,
+  'Maharashtra': STATE_FLAGSHIP_SCHEMES_FALLBACK.MH,
+  'Uttar Pradesh': stScheme('निजी नलकूप निःशुल्क बिजली योजना (उत्तर प्रदेश)', 'किसानों के निजी नलकूप के बिजली बिल में राहत।', 'बिजली राहत'),
+  'Bihar': stScheme('कृषि इनपुट अनुदान योजना (बिहार)', 'बाढ़, सूखा या ओलावृष्टि से फसल नुकसान पर इनपुट अनुदान।', 'फसल नुकसान सहायता'),
+  'Punjab': stScheme('धान की सीधी बुवाई (DSR) प्रोत्साहन (पंजाब)', 'पानी बचाने वाली सीधी बुवाई पर प्रति एकड़ प्रोत्साहन।', 'DSR प्रोत्साहन'),
+  'Haryana': stScheme('मेरा पानी – मेरी विरासत (हरियाणा)', 'धान की जगह कम पानी वाली फसल लेने पर प्रति एकड़ प्रोत्साहन।', 'फसल विविधीकरण'),
+  'Telangana': stScheme('रायथु भरोसा (तेलंगाना)', 'प्रति एकड़ वार्षिक कृषि निवेश सहायता।', 'निवेश सहायता'),
+  'Andhra Pradesh': stScheme('अन्नदाता सुखीभव (आंध्र प्रदेश)', 'किसान परिवारों को वार्षिक निवेश सहायता।', 'निवेश सहायता'),
+  'Karnataka': stScheme('कृषि भाग्य योजना (कर्नाटक)', 'वर्षा-आधारित खेती के लिए खेत-तालाब व सिंचाई अनुदान।', 'खेत-तालाब अनुदान'),
+  'Gujarat': stScheme('किसान सूर्योदय योजना (गुजरात)', 'सिंचाई के लिए दिन में बिजली।', 'दिन में बिजली'),
+  'Rajasthan': stScheme('तारबंदी अनुदान योजना (राजस्थान)', 'खेत की तारबंदी पर अनुदान।', 'तारबंदी अनुदान'),
+  'West Bengal': stScheme('कृषक बंधु (पश्चिम बंगाल)', 'किसानों को वार्षिक वित्तीय सहायता व मृत्यु पर परिवार को सहायता।', 'वार्षिक सहायता'),
+  'Himachal Pradesh': stScheme('एंटी-हेल नेट अनुदान (हिमाचल प्रदेश)', 'ओलावृष्टि से बचाव की जाली पर अनुदान।', 'ओला सुरक्षा'),
+  'Chhattisgarh': stScheme('कृषक उन्नति योजना (छत्तीसगढ़)', 'धान बेचने वाले किसानों को आदान सहायता।', 'आदान सहायता')
+};
+function flagshipFor(ctx) {
+  const st = ctx.exactState || '';
+  if (STATE_SCHEME_BY_NAME[st]) return STATE_SCHEME_BY_NAME[st];
+  return { code: 'STATE_DEPT', badge: 'राज्य योजना', titleHi: `${ctx.stateLabelHi || 'आपके राज्य'} — राज्य कृषि विभाग की योजनाएं`, descHi: 'राज्य की चालू योजना, अनुदान व आवेदन की सही जानकारी ज़िला कृषि कार्यालय, नज़दीकी CSC या किसान कॉल सेंटर 1800-180-1551 से लें।', annualBenefitInr: 0, actionLabelHi: 'आवेदन कहाँ करें' };
+}
 
 async function loadGovernmentSchemes() {
   const ctx = typeof window.getFarmerContext === 'function'
     ? window.getFarmerContext()
     : { uid: 'anon', state: 'Madhya Pradesh', stateCode: 'MP', stateLabelHi: 'मध्य प्रदेश', hubDistrictEn: 'Ujjain', crop: 'SOYBEAN', cropLabelHi: 'सोयाबीन', areaAcres: 3.5, mobileNumber: '' };
   const localAppsKey = `mridak_scheme_apps_${ctx.uid || 'anon'}`;
-  const localApps = JSON.parse(localStorage.getItem(localAppsKey) || '[]');
+  // Earlier versions saved made-up receipt numbers on the phone: nothing was ever filed, so remove them
+  try { localStorage.removeItem(localAppsKey); } catch (e) {}
+  const localApps = [];
   try {
     const qs = `state=${encodeURIComponent(ctx.state)}&district=${encodeURIComponent(ctx.hubDistrictEn)}&acreage=${ctx.areaAcres}&crop=${encodeURIComponent(ctx.crop)}&mobileNumber=${encodeURIComponent(ctx.mobileNumber || '')}`;
     const res = await fetch(`${API_BASE}/schemes/eligibility?${qs}`);
@@ -5442,7 +5487,7 @@ async function loadGovernmentSchemes() {
   } catch (err) {
     const kccLim = Math.round(ctx.areaAcres * 28000 * 1.1);
     const pmfbyCov = Math.round(ctx.areaAcres * 28000);
-    const stScheme = STATE_FLAGSHIP_SCHEMES_FALLBACK[ctx.stateCode] || STATE_FLAGSHIP_SCHEMES_FALLBACK.UP_BR;
+    const stScheme = flagshipFor(ctx);
     const fallbackData = {
       summaryMetrics: {
         kccEligibleCreditLimitInr: kccLim,
@@ -5452,10 +5497,10 @@ async function loadGovernmentSchemes() {
       submittedApplications: localApps,
       schemes: [
         stScheme,
-        { code: 'PM_KISAN', badge: 'DBT ₹6,000/वर्ष', titleHi: 'प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)', descHi: `${ctx.stateLabelHi} के भूमिधारक किसानों को ₹2,000 की 3 किस्तों में ₹6,000/वर्ष DBT सहायता।`, annualBenefitInr: 6000, actionLabelHi: 'पात्रता / पावती दर्ज करें' },
-        { code: 'KCC_4PCT_CREDIT', badge: '4% ब्याज ऋण', titleHi: 'किसान क्रेडिट कार्ड (KCC - 4% ब्याज अनुदान)', descHi: `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु अनुमानित KCC ऋण सीमा लगभग ₹${kccLim.toLocaleString('en-IN')} (अंतिम सीमा बैंक तय करता है)।`, annualBenefitInr: kccLim, actionLabelHi: 'KCC आवेदन दर्ज करें' },
-        { code: 'PMFBY_CROP_INSURANCE', badge: '72h फसल बीमा', titleHi: 'प्रधानमंत्री फसल बीमा योजना (PMFBY)', descHi: `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु ₹${pmfbyCov.toLocaleString('en-IN')} बीमा सुरक्षा कवर।`, annualBenefitInr: pmfbyCov, actionLabelHi: '72h बीमा दावा करें' },
-        { code: 'PM_KUSUM_SOLAR', badge: '60% सोलर पंप सब्सिडी', titleHi: 'पीएम-कुसुम सोलर पंप अनुदान (PM-KUSUM)', descHi: '3 HP से 5 HP सोलर पंप पर 60% सरकारी अनुदान (लगभग ₹1,45,000 छूट)।', annualBenefitInr: 145000, actionLabelHi: 'सोलर अनुदान पावती' }
+        { code: 'PM_KISAN', badge: 'DBT ₹6,000/वर्ष', titleHi: 'प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)', descHi: `${ctx.stateLabelHi} के भूमिधारक किसानों को ₹2,000 की 3 किस्तों में ₹6,000/वर्ष DBT सहायता।`, annualBenefitInr: 6000, actionLabelHi: 'आवेदन कहाँ करें' },
+        { code: 'KCC_4PCT_CREDIT', badge: '4% ब्याज ऋण', titleHi: 'किसान क्रेडिट कार्ड (KCC - 4% ब्याज अनुदान)', descHi: `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु अनुमानित KCC ऋण सीमा लगभग ₹${kccLim.toLocaleString('en-IN')} (अंतिम सीमा बैंक तय करता है)।`, annualBenefitInr: kccLim, actionLabelHi: 'आवेदन कहाँ करें' },
+        { code: 'PMFBY_CROP_INSURANCE', badge: '72h फसल बीमा', titleHi: 'प्रधानमंत्री फसल बीमा योजना (PMFBY)', descHi: `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु ₹${pmfbyCov.toLocaleString('en-IN')} बीमा सुरक्षा कवर।`, annualBenefitInr: pmfbyCov, actionLabelHi: '72 घंटे में दावा कैसे करें' },
+        { code: 'PM_KUSUM_SOLAR', badge: '60% सोलर पंप सब्सिडी', titleHi: 'पीएम-कुसुम सोलर पंप अनुदान (PM-KUSUM)', descHi: '3 HP से 5 HP सोलर पंप पर 60% सरकारी अनुदान (लगभग ₹1,45,000 छूट)।', annualBenefitInr: 145000, actionLabelHi: 'आवेदन कहाँ करें' }
       ]
     };
     lastSchemesPayload = fallbackData;
@@ -5491,6 +5536,8 @@ function renderGovernmentSchemes(data) {
     subEl.innerText = `₹${Number(metrics.totalDirectAnnualSupportInr).toLocaleString('en-IN')}/वर्ष`;
   }
 
+  const claimsCard = document.getElementById('submittedClaimsBox');
+  if (claimsCard) claimsCard.style.display = (data.submittedApplications || []).length ? '' : 'none';
   if (submittedBox && Array.isArray(data.submittedApplications)) {
     submittedBox.innerHTML = data.submittedApplications.map(app => {
       const sName = app.scheme_name || app.scheme_name_hi;
@@ -5595,6 +5642,7 @@ async function submitInstantPmfbyClaim() {
 }
 
 async function applyForScheme(schemeCode, schemeName, estimatedBenefitInr) {
+  if (/PMFBY/.test(String(schemeCode))) return submitInstantPmfbyClaim(); // same 72-hour / 14447 guidance everywhere
   const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { uid: 'anon', name: 'किसान मित्र', mobileNumber: '', state: 'Madhya Pradesh', stateLabelHi: 'आपके राज्य', hubDistrictHi: 'उज्जैन', crop: 'SOYBEAN', areaAcres: 3.5 };
   try {
     const res = await fetch(`${API_BASE}/schemes/claim`, {
@@ -5635,7 +5683,7 @@ function speakSchemesSummary() {
   const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { stateLabelHi: 'आपके राज्य', areaAcres: 3.5 };
   const kcc = lastSchemesPayload?.summaryMetrics?.kccEligibleCreditLimitInr || Math.round(ctx.areaAcres * 30800);
   const pmfby = lastSchemesPayload?.summaryMetrics?.pmfbyCoverageInr || Math.round(ctx.areaAcres * 28000);
-  speakHindiText(`${ctx.stateLabelHi} में आपकी ${ctx.areaAcres} एकड़ भूमि पर किसान क्रेडिट कार्ड के तहत ${kcc.toLocaleString('en-IN')} रुपये का ऋण और फसल बीमा योजना में ${pmfby.toLocaleString('en-IN')} रुपये का सुरक्षा कवर उपलब्ध है।`);
+  speakHindiText(`${ctx.stateLabelHi} में आपकी ${ctx.areaAcres} एकड़ भूमि पर किसान क्रेडिट कार्ड के तहत ${kcc.toLocaleString('en-IN')} रुपये तक का ऋण मिल सकता है और फसल बीमा कवर लगभग ${pmfby.toLocaleString('en-IN')} रुपये हो सकता है। यह केवल अनुमान है; सही राशि बैंक और बीमा कंपनी तय करती है।`);
 }
 
 // ----------------------------------------------------------------------------
@@ -5732,16 +5780,22 @@ function buildOfflineMitraReply(query, ctx) {
       : `${OFFLINE_TAG_HI}${ctx.stateLabelHi} का लाइव मौसम अभी उपलब्ध नहीं है। सामान्य नियम: अगले 6 घंटे बारिश की संभावना न हो और हवा शांत हो तभी स्प्रे करें — सुबह 6:30–9:30 या शाम 4:30–6:30 सबसे उपयुक्त। ताज़ा पूर्वानुमान हेतु मेघदूत ऐप देखें या 1800-180-1551 पर कॉल करें।`;
   }
   if (q.includes('खाद') || q.includes('यूरिया') || q.includes('डीएपी') || q.includes('पोटाश') || q.includes('जिंक') || q.includes('npk') || q.includes('urea') || q.includes('dap')) {
-    const dap = Number((ctx.areaAcres * 0.9).toFixed(1));
-    const urea = Number((ctx.areaAcres * 1.6).toFixed(1));
-    const mop = Number((ctx.areaAcres * 0.5).toFixed(1));
-    const zn = Math.round(ctx.areaAcres * 9);
+    const alm = window.KRISHI_DATA_CROP_ALMANAC || (window.KrishiAreaIntel && window.KrishiAreaIntel._almanac) || null;
+    const ag = alm && alm.crops && alm.crops[ctx.crop] ? alm.crops[ctx.crop].agronomy || {} : {};
+    const npk = npkNumbers(ag.npkKgPerAcre);
+    if (!npk) {
+      return ag.npkKgPerAcre
+        ? `${ctx.cropLabelHi} हेतु खाद: ${ag.npkKgPerAcre}। ${ag.fertiliserPlanHi || ''} सही मात्रा मिट्टी जांच व KVK (1800-180-1551) से तय करें।`
+        : `${ctx.cropLabelHi} की खाद मात्रा के लिए "खाद व मौसम" स्क्रीन का गणक देखें या किसान कॉल सेंटर 1800-180-1551 से पूछें।`;
+    }
+    const dapKg = npk.p / 0.46, ac = ctx.areaAcres, b1 = (x) => Math.round(x * 10) / 10;
+    const dap = b1(dapKg * ac / 50), urea = b1(Math.max(0, npk.n - dapKg * 0.18) / 0.46 * ac / 45), mop = b1(npk.k / 0.6 * ac / 50);
     return isEn
-      ? `For ${ctx.areaAcres} acres of ${ctx.cropLabelEn} in ${ctx.stateLabelEn} (pH ${ctx.soil.ph}): ${dap} bags DAP, ${urea} bags Neem Urea, ${mop} bags MOP, and ${zn} kg Zinc Sulphate + ZSB.`
-      : `${ctx.stateLabelHi} की मिट्टी (pH ${ctx.soil.ph}) व ${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु संतुलित खाद: डीएपी ${dap} बोरी, नीम यूरिया ${urea} बोरी, पोटाश ${mop} बोरी तथा जिंक सल्फेट + ZSB ${zn} किग्रा।`;
+      ? `For ${ac} acres of ${ctx.cropLabelEn} (N:P:K ${ag.npkKgPerAcre} kg/acre): ${dap} bags DAP (50 kg), ${urea} bags urea (45 kg), ${mop} bags MOP (50 kg). Adjust to your soil test.`
+      : `${ac} एकड़ ${ctx.cropLabelHi} हेतु (N:P:K ${ag.npkKgPerAcre} kg/एकड़): डीएपी ${dap} बोरी (50 kg), यूरिया ${urea} बोरी (45 kg), पोटाश ${mop} बोरी (50 kg)। ${ag.fertiliserPlanHi || ''} मिट्टी जांच के अनुसार मात्रा घटाएँ-बढ़ाएँ।`;
   }
   if (q.includes('योजना') || q.includes('बीमा') || q.includes('सब्सिडी') || q.includes('पीएम') || q.includes('लोन') || q.includes('kcc') || q.includes('scheme')) {
-    const stSch = STATE_FLAGSHIP_SCHEMES_FALLBACK[ctx.stateCode] || STATE_FLAGSHIP_SCHEMES_FALLBACK.UP_BR;
+    const stSch = flagshipFor(ctx);
     const kcc = Math.round(ctx.areaAcres * 28000 * 1.1);
     return isEn
       ? `For your ${ctx.areaAcres} acre farm in ${ctx.stateLabelEn}: PM-KISAN ₹6,000/yr + State Flagship Scheme, 4% KCC limit ₹${kcc.toLocaleString('en-IN')}, and 72h PMFBY crop insurance.`

@@ -226,11 +226,15 @@
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
-    </noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </noscript>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cards.css">
   <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="modes.css">
+  <script>/* the farmer's last choice, before first paint (home-modes.js) */
+    try { var _m = localStorage.getItem('mridak_home_mode_v1'); if (/^(doctor|grow|sell|money)$/.test(_m)) { document.documentElement.setAttribute('data-mode', _m); document.documentElement.setAttribute('data-home', _m); } } catch (e) {}
+  </script>
 </head>
 <body class="farmer-portal-body">
 
@@ -265,12 +269,8 @@
             <button type="button" class="hdr-icon-btn" onclick="headerListen()" title="पूरा पन्ना सुनें / Listen" aria-label="पूरा पन्ना सुनें / Listen">
               <i class="fa-solid fa-volume-high"></i><span id="headerListenBtnText" class="sr-only">सुनें</span>
             </button>
-            <button type="button" class="hdr-icon-btn" onclick="window.cycleFontScale()" title="अक्षर बड़ा करें / Font Zoom" aria-label="अक्षर बड़ा करें / Font Zoom">
-              <strong id="fontScaleBtnLabel">अ+</strong>
-            </button>
-            <button type="button" class="hdr-icon-btn hdr-unit-btn" onclick="window.cycleLandUnit()" title="जमीन माप इकाई (एकड़/बीघा/हेक्टेयर)" aria-label="जमीन माप इकाई बदलें">
-              <span id="landUnitBtnLabel">एकड़</span>
-            </button>
+            
+            
             <button class="phone-lang-chip" id="phoneLangBtn" onclick="togglePhoneLangModal()" title="भाषा बदलें / Change Language" aria-label="भाषा बदलें / Change Language">
               <i class="fa-solid fa-globe"></i>
               <span id="phoneCurrentLangText">हिन्दी</span>
@@ -319,7 +319,7 @@
                 <i class="fa-solid fa-language text-green"></i> <span data-translatable="true">भाषा बदलें (20 भारतीय भाषाएं)</span> • <strong id="onboardCurrentLangHint">हिन्दी</strong>
               </button>
 
-              <label style="font-size:var(--t-xs); font-weight:700; color:#14532d; display:block; margin-bottom:4px;" data-translatable="true">1. आपका राज्य / क्षेत्र:</label>
+              <label style="font-size:var(--t-xs); font-weight:700; color:var(--ds-brand-dark); display:block; margin-bottom:4px;" data-translatable="true">1. आपका राज्य / क्षेत्र:</label>
               <select id="b2cOnboardState" class="form-select" style="margin-bottom:10px;">
                 <option value="Madhya Pradesh">मध्य प्रदेश (Madhya Pradesh)</option>
                 <option value="Punjab & Haryana">पंजाब एवं हरियाणा (Punjab & Haryana)</option>
@@ -331,7 +331,7 @@
                 <option value="Kerala & Himachal">केरल एवं हिमाचल प्रदेश</option>
               </select>
 
-              <label style="font-size:var(--t-xs); font-weight:700; color:#14532d; display:block; margin-bottom:6px;" data-translatable="true">2. आपकी मुख्य फसलें चुनें (1 या अधिक):</label>
+              <label style="font-size:var(--t-xs); font-weight:700; color:var(--ds-brand-dark); display:block; margin-bottom:6px;" data-translatable="true">2. आपकी मुख्य फसलें चुनें (1 या अधिक):</label>
               <div id="b2cCropMultiGrid" class="b2c-crop-grid"></div>
 
               <button type="button" class="btn btn-primary btn-block" style="margin-top:12px;" onclick="window.KrishiB2C.completeQuickOnboarding()">
@@ -344,15 +344,6 @@
         <!-- Phone Viewport Container -->
         <main class="phone-viewport" id="phoneViewport">
           
-          <!-- In-App PWA Install Banner -->
-          <div id="inAppPwaPrompt" class="pwa-install-card">
-            <img src="icons/icon-192.png" alt="" class="pwa-card-icon">
-            <span id="pwaCardSub" class="pwa-card-sub">ऐप इंस्टॉल करें — बिना इंटरनेट भी चलेगा</span>
-            <a href="/download" class="btn-install-chip" title="Android APK डाउनलोड करें"><i class="fa-brands fa-android"></i> APK</a>
-            <button class="btn-install-chip" onclick="triggerPwaInstallPrompt()"><i class="fa-solid fa-download"></i> <span id="pwaCardBtn">इंस्टॉल</span></button>
-            <button class="pwa-card-close" onclick="dismissInstallStrip()" title="बंद करें / Dismiss" aria-label="बंद करें / Dismiss"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-
           <!-- ================================================================ -->
           <!-- Screen 1: Mandatory Mobile + DOB Customer Login & Farm Profile   -->
           <!-- ================================================================ -->
@@ -398,7 +389,7 @@
                       <button type="button" id="authGoogleBtn" class="btn auth-method-btn" onclick="KrishiAuth.google()"><i class="fa-brands fa-google" style="color:#4285f4"></i> <span>Google</span><small class="auth-soon">जल्द</small></button>
                       <button type="button" id="authAppleBtn" class="btn auth-method-btn" onclick="KrishiAuth.apple()"><i class="fa-brands fa-apple"></i> <span>Apple</span><small class="auth-soon">जल्द</small></button>
                       <button type="button" id="authEmailBtn" class="btn auth-method-btn" onclick="KrishiAuth.startEmail()"><i class="fa-solid fa-envelope" style="color:#b45309"></i> <span>ईमेल</span><small class="auth-soon">जल्द</small></button>
-                      <button type="button" id="authPasskeyBtn" class="btn auth-method-btn" onclick="KrishiAuth.passkeyLogin()"><i class="fa-solid fa-fingerprint" style="color:#15803d"></i> <span>पासकी</span><small class="auth-soon">उपलब्ध नहीं</small></button>
+                      <button type="button" id="authPasskeyBtn" class="btn auth-method-btn" onclick="KrishiAuth.passkeyLogin()"><i class="fa-solid fa-fingerprint" style="color:var(--ds-brand)"></i> <span>पासकी</span><small class="auth-soon">उपलब्ध नहीं</small></button>
                     </div>
                   </div>
                   <button type="button" class="auth-switch-link auth-legacy-link" onclick="KrishiAuth.useLegacyLogin()">पुराना खाता? मोबाइल नंबर + जन्मतिथि से लॉगिन</button>
@@ -650,9 +641,9 @@
               <div class="login-trust-footer">
                 <div><i class="fa-solid fa-lock text-green"></i> आपका MPIN कभी सादे रूप में सहेजा नहीं जाता • एक बार लॉगिन के बाद फोन में स्वतः खुला रहेगा।</div>
                 <div style="margin-top:6px;">
-                  <a href="privacy.html" style="color:#15803d; font-weight:700; text-decoration:underline;">गोपनीयता नीति (DPDP Act 2023)</a>
+                  <a href="privacy.html" style="color:var(--ds-brand); font-weight:700; text-decoration:underline;">गोपनीयता नीति (DPDP Act 2023)</a>
                   •
-                  <a href="/download" style="color:#15803d; font-weight:700; text-decoration:underline;">Android APK डाउनलोड</a>
+                  <a href="/download" style="color:var(--ds-brand); font-weight:700; text-decoration:underline;">Android APK डाउनलोड</a>
                 </div>
               </div>
             </div>
@@ -670,7 +661,7 @@
               <div class="logged-in-account-strip">
                 <div>
                   <small style="display:block; font-size:var(--t-2xs); color:#475569; font-weight:600;">पंजीकृत मोबाइल</small>
-                  <strong id="loggedInMobileDisplay" style="font-size:var(--t-s); color:#14532d;">+91-XXXXXX0000</strong>
+                  <strong id="loggedInMobileDisplay" style="font-size:var(--t-s); color:var(--ds-brand-dark);">+91-XXXXXX0000</strong>
                 </div>
                 <button type="button" id="customerLogoutBtn" class="btn-account-logout" onclick="window.KrishiGoogleCloud.logoutCustomer()">
                   <i class="fa-solid fa-right-from-bracket"></i> <span>लॉगआउट</span>
@@ -775,7 +766,7 @@
                   </button>
                 </div>
                 <div style="margin-top:10px; text-align:center;">
-                  <a href="privacy.html" style="font-size:var(--t-xs); font-weight:700; color:#15803d; text-decoration:underline;">
+                  <a href="privacy.html" style="font-size:var(--t-xs); font-weight:700; color:var(--ds-brand); text-decoration:underline;">
                     <i class="fa-solid fa-file-shield"></i> <span data-translatable="true">गोपनीयता नीति एवं डेटा सुरक्षा (Privacy Policy)</span>
                   </a>
                 </div>
@@ -789,65 +780,113 @@
           <section id="viewHome" class="screen-view active">
             <div class="home-screen-card">
 
-              <!-- 1. Compact farmer line (name, place, crop) -->
+              <!-- Who this is for: crops, place, one labelled button -->
               <div class="home-hero-header home-compact-profile">
                 <div class="farmer-avatar-badge"><i class="fa-solid fa-user"></i></div>
                 <div class="farmer-greeting-info">
                   <span class="greeting-sub" id="homeGreetingSub">शुभ दिन,</span>
                   <h3 class="farmer-name" id="homeFarmerName">किसान मित्र</h3>
                   <p class="farmer-farm-meta"><i class="fa-solid fa-location-dot"></i> <span id="homeLocationMeta">अपना क्षेत्र</span></p>
-                  <div class="farmer-crop-line"><span id="b2cDailyCropTag">🌾 गेहूँ</span><span class="farmer-phone-pill" id="googleCloudStatusPill"></span></div>
+                  <div class="farmer-crop-line"><span id="b2cDailyCropTag">अपना खेत चुनें</span><span class="farmer-phone-pill" id="googleCloudStatusPill"></span></div>
                 </div>
-                <div class="profile-actions">
-                  <button type="button" class="icon-chip" onclick="KrishiGuest.editFarm()" title="मेरा खेत बदलें" aria-label="मेरा खेत बदलें"><i class="fa-solid fa-pen"></i></button>
-                  <button type="button" class="icon-chip" onclick="window.KrishiB2C.shareGuidanceCard('app')" title="साझा करें" aria-label="साझा करें"><i class="fa-brands fa-whatsapp"></i></button>
-                </div>
+                <button type="button" class="hm-edit" onclick="KrishiGuest.editFarm()">खेत बदलें</button>
               </div>
-              <div id="guestSaveCard" class="guest-save-card"><i class="fa-solid fa-cloud-arrow-up"></i><div><strong>अपनी जानकारी सुरक्षित रखें (वैकल्पिक)</strong><p>मुफ़्त खाता बनाएं — जांच इतिहास व खेत की जानकारी का बैकअप, दूसरे फ़ोन पर भी। बिना खाते के भी पूरा ऐप चलता है।</p><div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="switchView('viewAuth')">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div></div>
-              <script>/* hide at once for signed-in farmers or after "अभी नहीं" (guest-mode.js wires the buttons) */
-                try { var _s = JSON.parse(localStorage.getItem('mridak_customer_session_v1') || 'null'); if ((_s && _s.authenticated && _s.user) || localStorage.getItem('mridak_guest_save_card_dismissed')) document.getElementById('guestSaveCard').remove(); } catch (e) {}
-              </script>
 
-              <!-- 2. The main job: photograph a leaf -->
-              <div class="hero-scan-cta-card">
-                <div class="scan-cta-content">
-                  <div class="scan-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> AI क्रॉप डॉक्टर</div>
-                  <h4 id="homeScanTitle">फसल रोग एवं पोषण जांच</h4>
-                  <p id="homeScanSub">पौधे की पत्ती का लाइव फोटो लें या 360° वीडियो बनाएं — सटीक 3-चरणीय पोषण उपचार पाएं।</p>
-                  
-                  <div class="scan-cta-buttons">
-                    <button class="btn btn-scan-now" onclick="openCameraView('photo')">
-                      <i class="fa-solid fa-camera"></i> <span id="homeBtnPhoto">फोटो खींचें</span>
-                    </button>
-                    <button class="btn btn-video-now" onclick="openCameraView('video')">
-                      <i class="fa-solid fa-video"></i> <span id="homeBtnVideo">वीडियो बनाएं</span>
-                    </button>
-                    <button class="btn btn-gallery-now" onclick="openCameraView('upload')">
-                      <i class="fa-solid fa-images"></i> <span id="homeBtnGallery">गैलरी</span>
-                    </button>
+              <!-- The one question. Tabs never move; everything below adapts (home-modes.js, modes.css) -->
+              <h2 class="hm-ask" id="homeAsk">आज क्या काम है?</h2>
+              <div class="hm-tabs" role="tablist" aria-labelledby="homeAsk">
+                <button type="button" class="hm-tab" role="tab" id="hmTabDoctor" data-m="doctor" aria-selected="true" aria-controls="hmPanelDoctor"><i class="fa-solid fa-leaf"></i><span>बीमार फसल</span></button>
+                <button type="button" class="hm-tab" role="tab" id="hmTabGrow" data-m="grow" aria-selected="false" aria-controls="hmPanelGrow"><i class="fa-solid fa-seedling"></i><span>खेती का काम</span></button>
+                <button type="button" class="hm-tab" role="tab" id="hmTabSell" data-m="sell" aria-selected="false" aria-controls="hmPanelSell"><i class="fa-solid fa-scale-balanced"></i><span>फसल बेचें</span></button>
+                <button type="button" class="hm-tab" role="tab" id="hmTabMoney" data-m="money" aria-selected="false" aria-controls="hmPanelMoney"><i class="fa-solid fa-landmark"></i><span>पैसा, योजना</span></button>
+              </div>
+
+              <!-- doctor: photograph the leaf -->
+              <div class="hm-panel" data-panel="doctor" id="hmPanelDoctor" role="tabpanel" aria-labelledby="hmTabDoctor">
+                <div class="hm-hero">
+                  <div class="hm-hero-row">
+                    <div>
+                      <h3 id="homeScanTitle">पत्ती की फोटो लें, रोग और इलाज जानें</h3>
+                      <p id="homeScanSub">पहले घरेलू और जैविक उपाय, फिर दवा।</p>
+                      <p class="hm-note">मुफ़्त • बिना लॉगिन</p>
+                    </div>
+                    <svg class="hm-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 98C14 52 46 18 100 18c2 52-26 86-70 78" fill="#4fa56c"/><path d="M22 98C34 70 58 44 100 18 72 52 48 78 30 96z" fill="#3c8d59"/><path d="M14 108C34 72 60 42 98 20" fill="none" stroke="#d6efdd" stroke-width="3" stroke-linecap="round"/><path d="M40 76 36 52M56 58l-2-24M50 64l26 4M66 48l22 2" fill="none" stroke="#d6efdd" stroke-width="2" stroke-linecap="round"/><g fill="#b4612a" stroke="#f0c36a" stroke-width="3"><ellipse cx="72" cy="38" rx="6" ry="5"/><ellipse cx="46" cy="54" rx="4.5" ry="4"/><ellipse cx="66" cy="76" rx="7" ry="5.5"/><circle cx="86" cy="58" r="3.5"/></g><path d="M6 26V10a4 4 0 0 1 4-4h16M94 6h16a4 4 0 0 1 4 4v16M114 94v16a4 4 0 0 1-4 4H94M26 114H10a4 4 0 0 1-4-4V94" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+                  </div>
+                  <button type="button" class="hm-cta" onclick="openCameraView('photo')"><i class="fa-solid fa-camera"></i> <span id="homeBtnPhoto">बीमार पत्ती की फोटो लें</span></button>
+                  <div class="hm-sub-ctas">
+                    <button type="button" onclick="openCameraView('upload')"><i class="fa-solid fa-images"></i> <span id="homeBtnGallery">गैलरी से चुनें</span></button>
+                    <button type="button" onclick="openCameraView('video')"><i class="fa-solid fa-video"></i> <span id="homeBtnVideo">वीडियो बनाएं</span></button>
+                  </div>
+                </div>
+                <h3 class="hm-h">आपकी फसलों में इन पर नज़र रखें</h3>
+                <div class="hm-watch" id="homeWatch" tabindex="0" aria-label="आपकी फसलों के रोग व कीट"></div>
+                <button type="button" class="hm-line" id="homeOutbreak" onclick="openEcosystemView('viewMitra')" hidden></button>
+                <div class="recent-diagnoses-box">
+                <div class="section-title-row">
+                  <h5 id="homeRecentTitle">आपकी पिछली जाँचें</h5>
+                  <div style="display:flex; gap:10px; align-items:center;">
+                    <button class="btn-link text-green" id="homeViewAllHistoryBtn" onclick="switchNav('viewSearchHistory', null)" style="font-weight:700;">सभी देखें</button>
+                    <button class="btn-link" id="homeNewScanBtn" onclick="openCameraView('photo')">+ नई जांच</button>
+                  </div>
+                </div>
+                <div id="recentDiagnosesList" class="recent-diagnoses-list">
+                  <!-- Populated dynamically via loadDiagnosisHistory() -->
+                  <div class="loading-state-box">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i> हालिया जांच इतिहास लोड हो रहा है...
                   </div>
                 </div>
               </div>
+              </div>
 
-              <!-- Personalised for this farmer (personalise.js) -->
-              <div id="homeForYou" class="home-for-you"></div>
-
-              <!-- 3. Today: real weather + spray advice -->
-              <div class="weather-alert-card" onclick="openEcosystemView('viewCalendar')" style="cursor: pointer;" title="स्प्रे समय-सारणी व मौसम देखें">
-                <div class="weather-left">
-                  <div class="weather-icon-temp">
-                    <i class="fa-solid fa-cloud-sun text-harvest"></i>
-                    <span id="homeTempText">—</span>
+              <!-- grow: today's decision, then one crop at a time (personalise.js) -->
+              <div class="hm-panel" data-panel="grow" id="hmPanelGrow" role="tabpanel" aria-labelledby="hmTabGrow">
+                <div class="weather-alert-card" role="button" tabindex="0" onclick="openEcosystemView('viewCalendar')" style="cursor: pointer;">
+                  <h2>आज छिड़काव करें या नहीं?</h2>
+                  <div class="weather-risk-badge"><span class="badge-risk-warning" id="homeSprayBadge"><i class="fa-solid fa-spray-can-sparkles"></i> मौसम देखकर ही स्प्रे करें &rarr;</span></div>
+                  <div class="weather-left">
+                    <div class="weather-icon-temp"><i class="fa-solid fa-cloud-sun text-harvest"></i> <span id="homeTempText">—</span></div>
+                    <p class="weather-desc" id="homeWeatherSub">मौसम लोड हो रहा है...</p>
                   </div>
-                  <p class="weather-desc" id="homeWeatherSub">मौसम लोड हो रहा है...</p>
                 </div>
-                <div class="weather-risk-badge">
-                  <span class="badge-risk-warning" id="homeSprayBadge"><i class="fa-solid fa-spray-can-sparkles"></i> मौसम देखकर ही स्प्रे करें &rarr;</span>
+                <div id="homeForYou" class="home-for-you"></div>
+                <button type="button" class="hm-line" onclick="openEcosystemView('viewCalendar')"><i class="fa-solid fa-calculator"></i><span>खाद की बोरियाँ गिनें<small>DAP, यूरिया, पोटाश — आपके रकबे के लिए</small></span><i class="fa-solid fa-chevron-right"></i></button>
+                <button type="button" class="hm-line" onclick="KrishiSprayDiary.open()"><i class="fa-solid fa-book-open"></i><span>छिड़काव डायरी में लिखें<small>दोबारा छिड़काव और कटाई की याद</small></span><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+
+              <!-- sell: the number first (mandi-daily.js data) -->
+              <div class="hm-panel" data-panel="sell" id="hmPanelSell" role="tabpanel" aria-labelledby="hmTabSell">
+                <div class="hm-hero" id="homeSellHero"><h2>भाव लाए जा रहे हैं…</h2></div>
+                <div>
+                  <h3 class="hm-h" id="homeSellHead" style="margin-bottom:10px">आपकी बाकी फसलों के भाव <small style="font-weight:400;font-size:var(--t-s);color:var(--ds-muted)">₹ प्रति क्विंटल</small></h3>
+                  <div class="hm-rows" id="homeSellRows"></div>
                 </div>
               </div>
 
-              <!-- 4. All tools in one grid (no duplicates) -->
-              <h5 class="home-section-title">सभी सुविधाएं</h5>
+              <!-- money: passbook rows -->
+              <div class="hm-panel" data-panel="money" id="hmPanelMoney" role="tabpanel" aria-labelledby="hmTabMoney">
+                <div class="hm-hero">
+                  <div class="hm-hero-row">
+                    <div><h3>फसल खराब हुई? 72 घंटे में बताएं</h3><p>देर हुई तो बीमा का पैसा अटक सकता है।</p></div>
+                    <svg class="hm-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 104V64M42 104V48M64 104V56M86 104V40M106 104V62" stroke="#86a9dd" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#86a9dd" stroke-width="3" stroke-linecap="round"><path d="M20 78l-9-9M20 78l9-9M42 64l-9-9M42 64l9-9M64 72l-9-9M64 72l9-9M86 56l-9-9M86 56l9-9M106 78l-8-8M106 78l8-8"/></g><path d="M14 50c0-20 20-36 46-36s46 16 46 36c-8-7-17-7-23 0-6-7-17-7-23 0-6-7-17-7-23 0-6-7-15-7-23 0z" fill="#fff"/><path d="M60 14c-9 8-14 20-14 33M60 14c9 8 14 20 14 33M60 6v8" fill="none" stroke="#24509a" stroke-width="2.5" stroke-linecap="round"/><path d="M60 46v60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M6 106h108" stroke="#c5d8f2" stroke-width="4" stroke-linecap="round"/></svg>
+                  </div>
+                  <a class="hm-cta" href="tel:14447"><i class="fa-solid fa-phone"></i> <span>बीमा हेल्पलाइन 14447</span></a>
+                  <div class="hm-sub-ctas" style="grid-template-columns:1fr"><button type="button" onclick="openEcosystemView('viewSchemes')">दावा कैसे करें</button></div>
+                </div>
+                <div>
+                  <h3 class="hm-h" style="margin-bottom:10px">आपके लिए योजनाएं</h3>
+                  <div class="hm-book" id="homeBook"></div>
+                  <button type="button" class="hm-wide" style="margin-top:10px" onclick="openEcosystemView('viewSchemes')">पात्रता और आवेदन की जगह देखें</button>
+                </div>
+                <div>
+                  <h3 class="hm-h" style="margin-bottom:10px">ये कागज़ तैयार रखें</h3>
+                  <ul class="hm-docs"><li><i class="fa-solid fa-id-card"></i><span>आधार कार्ड</span></li><li><i class="fa-solid fa-map"></i><span>खसरा / खतौनी (ज़मीन के कागज़)</span></li><li><i class="fa-solid fa-building-columns"></i><span>बैंक पासबुक, आधार से जुड़ी</span></li><li><i class="fa-solid fa-mobile-screen"></i><span>चालू मोबाइल नंबर</span></li></ul>
+                </div>
+                <div id="homeNews"></div>
+              </div>
+
+              <button type="button" class="hm-voice" onclick="openEcosystemView('viewMitra')"><span>खेती का कोई भी सवाल बोलकर पूछें</span><i class="fa-solid fa-microphone"></i></button>
+
+              <h3 class="home-section-title">सभी सुविधाएं</h3>
               <div class="home-quick-grid home-tools-grid">
                 <button type="button" class="quick-tile" onclick="openEcosystemView('viewMandi')">
                   <span class="tile-icon mandi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></span>
@@ -911,23 +950,21 @@
                 </button>
               </div>
 
-              <!-- Recent Diagnostics History -->
-              <div class="recent-diagnoses-box">
-                <div class="section-title-row">
-                  <h5 id="homeRecentTitle">हालिया फसल जांच इतिहास</h5>
-                  <div style="display:flex; gap:10px; align-items:center;">
-                    <button class="btn-link text-green" id="homeViewAllHistoryBtn" onclick="switchNav('viewSearchHistory', null)" style="font-weight:700;">सभी देखें (View All)</button>
-                    <button class="btn-link" id="homeNewScanBtn" onclick="openCameraView('photo')">+ नई जांच</button>
-                  </div>
-                </div>
-                <div id="recentDiagnosesList" class="recent-diagnoses-list">
-                  <!-- Populated dynamically via loadDiagnosisHistory() -->
-                  <div class="loading-state-box">
-                    <i class="fa-solid fa-circle-notch fa-spin"></i> हालिया जांच इतिहास लोड हो रहा है...
-                  </div>
-                </div>
+              <div id="guestSaveCard" class="guest-save-card"><i class="fa-solid fa-cloud-arrow-up"></i><div><strong>फ़ोन बदले तो भी जानकारी न खोए</strong><p>मुफ़्त खाते में जाँच इतिहास और खेत की जानकारी सुरक्षित रहती है। खाता ज़रूरी नहीं है।</p><div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="switchView('viewAuth')">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div></div>
+              <script>/* hide at once for signed-in farmers or after "अभी नहीं" (guest-mode.js wires the buttons) */
+                try { var _s = JSON.parse(localStorage.getItem('mridak_customer_session_v1') || 'null'); if ((_s && _s.authenticated && _s.user) || localStorage.getItem('mridak_guest_save_card_dismissed')) document.getElementById('guestSaveCard').remove(); } catch (e) {}
+              </script>
+              <div class="pwa-install-slot">
+              <!-- In-App PWA Install Banner -->
+          <div id="inAppPwaPrompt" class="pwa-install-card">
+            <img src="icons/icon-192.png" alt="" class="pwa-card-icon">
+            <span id="pwaCardSub" class="pwa-card-sub">ऐप इंस्टॉल करें — बिना इंटरनेट भी चलेगा</span>
+            <a href="/download" class="btn-install-chip" title="Android APK डाउनलोड करें"><i class="fa-brands fa-android"></i> APK</a>
+            <button class="btn-install-chip" onclick="triggerPwaInstallPrompt()"><i class="fa-solid fa-download"></i> <span id="pwaCardBtn">इंस्टॉल</span></button>
+            <button class="pwa-card-close" onclick="dismissInstallStrip()" title="बंद करें / Dismiss" aria-label="बंद करें / Dismiss"><i class="fa-solid fa-xmark"></i></button>
+          </div>
               </div>
-
+              <button type="button" class="hm-line" onclick="window.KrishiB2C.shareGuidanceCard('app')"><i class="fa-brands fa-whatsapp"></i><span>गाँव के किसानों को भेजें<small>मृदक मुफ़्त है, सबके काम आएगा</small></span><i class="fa-solid fa-chevron-right"></i></button>
             </div>
           </section>
 
@@ -942,7 +979,7 @@
                 <button class="btn-back-pill" onclick="navigateToHome()">
                   <i class="fa-solid fa-house"></i> <span id="camHomeBtnText">होम</span>
                 </button>
-                <span class="sub-header-title" id="camTitleText">फसल पत्ती की जांच</span>
+                <span class="sub-header-title" id="camTitleText">पत्ती की जाँच</span>
                 <button class="btn-help-pill" onclick="window.KrishiB2C.showToast('📸 पत्ती को फ्रेम के बीच में साफ धूप/रोशनी में रखें ताकि पीलापन व शिराएं स्पष्ट दिखें।')" title="फोटो लेने के सुझाव">
                   <i class="fa-solid fa-circle-question"></i>
                 </button>
@@ -965,16 +1002,16 @@
 
               <!-- Sample Crop Selector Bar -->
               <div class="crop-bar" id="cropSelectionBar">
-                <button class="crop-chip active" onclick="selectCrop('WHEAT', this)">गेहूँ (Wheat)</button>
-                <button class="crop-chip" onclick="selectCrop('PADDY', this)">धान (Paddy)</button>
-                <button class="crop-chip" onclick="selectCrop('SOYBEAN', this)">सोयाबीन (Soybean)</button>
-                <button class="crop-chip" onclick="selectCrop('POTATO', this)">आलू (Potato)</button>
-                <button class="crop-chip" onclick="selectCrop('SUGARCANE', this)">गन्ना (Sugarcane)</button>
-                <button class="crop-chip" onclick="selectCrop('MAIZE', this)">मक्का (Maize)</button>
-                <button class="crop-chip" onclick="selectCrop('COTTON', this)">कपास (Cotton)</button>
-                <button class="crop-chip" onclick="selectCrop('BANANA', this)">केला (Banana)</button>
-                <button class="crop-chip" onclick="selectCrop('TOMATO', this)">टमाटर (Tomato)</button>
-                <button class="crop-chip" onclick="selectCrop('CHILLI', this)">मिर्च (Chilli)</button>
+                <button class="crop-chip active" onclick="selectCrop('WHEAT', this)">गेहूँ</button>
+                <button class="crop-chip" onclick="selectCrop('PADDY', this)">धान</button>
+                <button class="crop-chip" onclick="selectCrop('SOYBEAN', this)">सोयाबीन</button>
+                <button class="crop-chip" onclick="selectCrop('POTATO', this)">आलू</button>
+                <button class="crop-chip" onclick="selectCrop('SUGARCANE', this)">गन्ना</button>
+                <button class="crop-chip" onclick="selectCrop('MAIZE', this)">मक्का</button>
+                <button class="crop-chip" onclick="selectCrop('COTTON', this)">कपास</button>
+                <button class="crop-chip" onclick="selectCrop('BANANA', this)">केला</button>
+                <button class="crop-chip" onclick="selectCrop('TOMATO', this)">टमाटर</button>
+                <button class="crop-chip" onclick="selectCrop('CHILLI', this)">मिर्च</button>
               </div>
 
               <!-- Viewfinder Wrapper: Hardware Camera Feed & Captured Preview -->
@@ -1013,7 +1050,7 @@
                   <div class="reticle-corners"></div>
                   <div class="reticle-status">
                     <i class="fa-solid fa-circle-check text-green"></i>
-                    <span id="reticleText">दूरी एवं फोकस सही है (Optimal Frame)</span>
+                    <span id="reticleText">पत्ती को इस चौखट में रखें</span>
                   </div>
                 </div>
 
@@ -1025,7 +1062,7 @@
 
                 <!-- Live Lighting & Edge Metrics Overlay -->
                 <div class="quality-overlay">
-                  <div class="quality-row">
+                  <div hidden class="quality-row">
                     <span><i class="fa-solid fa-sun"></i> <span id="lightLabel">प्रकाश:</span> <strong id="lightMetric">92%</strong></span>
                     <span><i class="fa-solid fa-camera"></i> <span id="blurLabel">फोकस:</span> <strong id="blurMetric">88%</strong></span>
                   </div>
@@ -1276,7 +1313,7 @@
                   </button>
                 </div>
                 <div class="tts-bar" style="margin-top:8px;">
-                  <button type="button" class="btn btn-tts" onclick="window.KrishiB2C.shareGuidanceCard('rx')" style="background:#dcfce7; color:#14532d; border:1px solid #86efac;">
+                  <button type="button" class="btn btn-tts" onclick="window.KrishiB2C.shareGuidanceCard('rx')" style="background:var(--ds-brand-soft); color:var(--ds-brand-dark); border:1px solid var(--ds-brand-line);">
                     <i class="fa-brands fa-whatsapp"></i> <span data-translatable="true">साथी किसान को भेजें</span>
                   </button>
                 </div>
@@ -1354,7 +1391,7 @@
                             <!-- 100% Non-Commercial DIY Natural Remedy & Input Purity Guidance Card -->
               <div class="graduate-kit-cta-box pure-guidance-cta" id="graduateKitCtaBox">
                 <div class="cta-top-row">
-                  <div class="graduate-badge-gold" style="background:#dcfce7; color:#14532d;">
+                  <div class="graduate-badge-gold" style="background:var(--ds-brand-soft); color:var(--ds-brand-dark);">
                     <i class="fa-solid fa-seedling"></i> <span id="gradKitBadgeText">निष्पक्ष वैज्ञानिक व प्राकृतिक सलाह (कोई ब्रांड प्रचार नहीं)</span>
                   </div>
                   <span class="acabc-tag"><i class="fa-solid fa-shield-heart"></i> ₹0 निःशुल्क मार्गदर्शन</span>
@@ -1444,19 +1481,19 @@
                 <button class="btn-back-pill" onclick="navigateToHome()">
                   <i class="fa-solid fa-house"></i> <span id="clinicHomeBtnText">होम</span>
                 </button>
-                <span class="sub-header-title" id="clinicScreenTitle">स्वावलंबी कृषि एवं असली खाद-बीज पहचान केंद्र</span>
+                <span class="sub-header-title" id="clinicScreenTitle">घरेलू नुस्खे</span>
                 <button class="btn-help-pill" onclick="window.readCurrentScreenAloud()" title="सलाह सुनें">
                   <i class="fa-solid fa-volume-high"></i>
                 </button>
               </div>
 
               <!-- Zero-Selling Public Good Banner -->
-              <div class="eco-section-card" style="background:linear-gradient(135deg,#14532d,#166534); color:#fff; border:none;">
+              <div class="eco-section-card" style="background:var(--ds-brand-dark); color:#fff; border:none;">
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <i class="fa-solid fa-hand-holding-seedling" style="font-size:var(--t-2xl); color:#86efac;"></i>
+                  <i class="fa-solid fa-hand-holding-seedling" style="font-size:var(--t-2xl); color:var(--ds-brand-line);"></i>
                   <div>
                     <strong style="font-size:var(--t-s);" data-translatable="true">हम कोई खाद, बीज या दवाई नहीं बेचते!</strong>
-                    <p style="font-size:var(--t-xs); color:#dcfce7; margin-top:2px;" data-translatable="true">यह केंद्र किसानों को अनावश्यक रसायन खर्च, नकली खाद-बीज और मुनाफाखोरी से बचाने के लिए 100% निःशुल्क वैज्ञानिक व देसी तरीके सिखाता है।</p>
+                    <p style="font-size:var(--t-xs); color:var(--ds-brand-soft); margin-top:2px;" data-translatable="true">यह केंद्र किसानों को अनावश्यक रसायन खर्च, नकली खाद-बीज और मुनाफाखोरी से बचाने के लिए 100% निःशुल्क वैज्ञानिक व देसी तरीके सिखाता है।</p>
                   </div>
                 </div>
               </div>
@@ -1606,22 +1643,22 @@
               </div>
 
               <!-- Active Farmer State e-NAM Indicator -->
-              <div id="mandiActiveStateBanner" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:7px 10px; margin-bottom:8px; font-size:var(--t-xs); color:#14532d;">
+              <div id="mandiActiveStateBanner" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--ds-brand-soft); border:1px solid var(--ds-brand-line); border-radius:10px; padding:7px 10px; margin-bottom:8px; font-size:var(--t-xs); color:var(--ds-brand-dark);">
                 <span><i class="fa-solid fa-location-dot text-green"></i> क्षेत्र: <strong id="mandiStateNameText">आपका चुना हुआ राज्य</strong> (e-NAM मंडियां)</span>
                 <button type="button" class="btn-link text-green" style="font-size:var(--t-xs); font-weight:700;" onclick="window.KrishiGuest ? KrishiGuest.editFarm() : switchView('viewAuth')">राज्य बदलें</button>
               </div>
 
               <!-- Crop Filter Bar for Mandi -->
               <div class="crop-bar" id="mandiCropBar">
-                <button class="crop-chip active" id="mandiCropAllBtn" onclick="filterMandiByCrop('ALL', this)">सभी फसलें (All)</button>
-                <button class="crop-chip" onclick="filterMandiByCrop('WHEAT', this)">गेहूँ (Wheat)</button>
-                <button class="crop-chip" onclick="filterMandiByCrop('PADDY', this)">धान (Paddy)</button>
-                <button class="crop-chip" onclick="filterMandiByCrop('POTATO', this)">आलू (Potato)</button>
-                <button class="crop-chip" onclick="filterMandiByCrop('SUGARCANE', this)">गन्ना (Sugarcane)</button>
+                <button class="crop-chip active" id="mandiCropAllBtn" onclick="filterMandiByCrop('ALL', this)">सभी फसलें</button>
+                <button class="crop-chip" onclick="filterMandiByCrop('WHEAT', this)">गेहूँ</button>
+                <button class="crop-chip" onclick="filterMandiByCrop('PADDY', this)">धान</button>
+                <button class="crop-chip" onclick="filterMandiByCrop('POTATO', this)">आलू</button>
+                <button class="crop-chip" onclick="filterMandiByCrop('SUGARCANE', this)">गन्ना</button>
                 <button class="crop-chip" onclick="filterMandiByCrop('MAIZE', this)">मक्का</button>
                 <button class="crop-chip" onclick="filterMandiByCrop('SOYBEAN', this)">सोयाबीन</button>
-                <button class="crop-chip" onclick="filterMandiByCrop('COTTON', this)">कपास (Cotton)</button>
-                <button class="crop-chip" onclick="filterMandiByCrop('BANANA', this)">केला (Banana)</button>
+                <button class="crop-chip" onclick="filterMandiByCrop('COTTON', this)">कपास</button>
+                <button class="crop-chip" onclick="filterMandiByCrop('BANANA', this)">केला</button>
                 <button class="crop-chip" onclick="filterMandiByCrop('TOMATO', this)">टमाटर</button>
                 <button class="crop-chip" onclick="filterMandiByCrop('CHILLI', this)">लाल मिर्च</button>
               </div>
@@ -1654,7 +1691,7 @@
                 <button class="btn-back-pill" onclick="navigateToHome()">
                   <i class="fa-solid fa-house"></i> <span id="calHomeBtnText">होम</span>
                 </button>
-                <span class="sub-header-title" id="calScreenTitle">स्प्रे मौसम, खाद गणक व कैलेंडर</span>
+                <span class="sub-header-title" id="calScreenTitle">खाद व मौसम</span>
                 <button class="btn-help-pill" onclick="speakCalendarSummary()" title="खाद व स्प्रे सलाह सुनें">
                   <i class="fa-solid fa-volume-high"></i>
                 </button>
@@ -1731,7 +1768,7 @@
                 <button class="btn-back-pill" onclick="navigateToHome()">
                   <i class="fa-solid fa-house"></i> <span id="schemesHomeBtnText">होम</span>
                 </button>
-                <span class="sub-header-title" id="schemesScreenTitle">सरकारी योजना, KCC व फसल बीमा</span>
+                <span class="sub-header-title" id="schemesScreenTitle">सरकारी योजनाएं</span>
                 <button class="btn-help-pill" onclick="speakSchemesSummary()" title="योजना पात्रता सुनें">
                   <i class="fa-solid fa-volume-high"></i>
                 </button>
@@ -1756,11 +1793,11 @@
               <!-- Fast 72-Hour PMFBY Crop Loss Intimation Card — hidden for now (owner request); remove style to bring back -->
               <div class="pmfby-claim-card" hidden style="display:none">
                 <div class="pmfby-header">
-                  <span class="badge-72h" id="pmfbyBadge72h"><i class="fa-solid fa-bolt"></i> <span id="pmfbyBadge72hText">PMFBY 72-घंटे फसल नुकसान सीधा दावा</span></span>
+                  <span class="badge-72h" id="pmfbyBadge72h"><i class="fa-solid fa-bolt"></i> <span id="pmfbyBadge72hText">PMFBY: 72 घंटे में नुकसान की सूचना</span></span>
                   <span class="badge-ai-linked" id="pmfbyBadgeAi"><i class="fa-solid fa-link"></i> <span id="pmfbyBadgeAiText">AI रिपोर्ट संलग्न</span></span>
                 </div>
                 <p class="pmfby-desc" id="pmfbyClaimDesc">
-                  अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर अपनी AI जांच रिपोर्ट व GPS लोकेशन के साथ बीमा दावा दर्ज करें।
+                  अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।
                 </p>
                 <div class="pmfby-form-row">
                   <select id="claimReasonSelect" class="eco-select">
@@ -1769,7 +1806,7 @@
                     <option value="ओलावृष्टि, पाला एवं तेज आंधी से फसल क्षति (Hailstorm, Frost & Lodging)">ओलावृष्टि, पाला व आंधी (Hailstorm/Frost)</option>
                   </select>
                   <button class="btn btn-primary btn-block mt-1" onclick="submitInstantPmfbyClaim()">
-                    <i class="fa-solid fa-file-shield"></i> <span id="btnSubmitClaimText">तुरंत 72-घंटे बीमा दावा दर्ज करें</span>
+                    <i class="fa-solid fa-file-shield"></i> <span id="btnSubmitClaimText">72 घंटे में दावा कैसे करें</span>
                   </button>
                 </div>
               </div>
@@ -1777,7 +1814,7 @@
               <!-- Submitted Claims & Scheme Applications Tracker -->
               <div class="eco-section-card" id="submittedClaimsBox">
                 <div class="eco-card-header">
-                  <h5 id="submittedAppsTitle"><i class="fa-solid fa-clipboard-check text-green"></i> <span id="submittedAppsTitleText">आपके दर्ज आवेदन एवं पावती (आपकी सहेजी पावती)</span></h5>
+                  <h5 id="submittedAppsTitle"><i class="fa-solid fa-clipboard-check text-green"></i> <span id="submittedAppsTitleText">आपके आवेदन (आपकी सहेजी पावती)</span></h5>
                 </div>
                 <div id="submittedApplicationsList">
                   <!-- Populated dynamically -->
@@ -1986,7 +2023,7 @@
                 <button class="btn-back-pill" onclick="navigateToHome()">
                   <i class="fa-solid fa-house"></i> <span>होम</span>
                 </button>
-                <span class="sub-header-title">मेरे क्षेत्र की फसल व किस्म</span>
+                <span class="sub-header-title">फसल व किस्म</span>
                 <button class="btn-help-pill" onclick="switchView('viewSoilAtlas')" title="मेरी मिट्टी">
                   <i class="fa-solid fa-mountain-sun"></i>
                 </button>
@@ -2085,6 +2122,7 @@
 
           <!-- App-wide footer: disclaimer (filled by fertilizer-guide.js) -->
           <footer id="appLegalFooter" class="app-legal-footer">
+            <div class="app-settings"><button type="button" onclick="window.cycleFontScale()">अक्षर का आकार: <b id="fontScaleBtnLabel">अ+</b></button><button type="button" onclick="window.cycleLandUnit()">ज़मीन की इकाई: <b id="landUnitBtnLabel">एकड़</b></button></div>
             <p class="app-feedback-cta"><button type="button" onclick="KrishiFeedback.open('feedback')"><i class="fa-solid fa-comment-dots"></i> सुझाव दें</button><button type="button" onclick="KrishiFeedback.open('question')"><i class="fa-solid fa-circle-question"></i> प्रश्न पूछें</button><button type="button" onclick="KrishiFeedback.open('feature')"><i class="fa-solid fa-lightbulb"></i> नई सुविधा माँगें</button></p>
             <p class="app-legal-links"><a href="/crops">163 फसलों की खेती की जानकारी</a> • <a href="privacy.html">गोपनीयता नीति (DPDP Act 2023)</a> • मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी</p>
           </footer>
@@ -2151,6 +2189,7 @@
   <script src="spray-diary.js"></script>
   <script src="variety-finder.js"></script>
   <script src="alerts.js"></script>
+  <script src="home-modes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

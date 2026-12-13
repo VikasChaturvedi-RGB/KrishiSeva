@@ -110,13 +110,14 @@
       function matchWord(w) {
         if (it.keys.some(function (k) { return k === w; })) { score += 10; return true; }
         if (it.keys.some(function (k) { return k.indexOf(w) === 0; })) { score += 6; return true; }
-        if (it.keys.some(function (k) { return k.indexOf(w) > 0; })) { score += 3; return true; }
         if (/^\d+$/.test(w) && it.digits.some(function (d) { return d === w; })) { score += 8; return true; }
+        if (it.keys.some(function (k) { return k.indexOf(w) > 0; })) { score += 3; return true; }
         if (it.cropWords.some(function (k) { return k.indexOf(w) === 0; })) { score += 1; return true; }
         return false;
       }
       if (!ok) return null;
       var cropOnly = score <= words.length; // only the crop name matched → list that crop's varieties, ranked last
+      if (it.keys.indexOf(norm(q)) >= 0) { score += 30; cropOnly = false; } // the whole name typed exactly
       var forState = !st || !(it.v.states || []).length || it.v.states.indexOf(st) >= 0;
       return { it: it, score: (cropOnly ? 0 : score) + (forState ? 1 : 0), forState: forState };
     }).filter(Boolean).sort(function (a, b) { return b.score - a.score || (b.it.v.releaseYear || 0) - (a.it.v.releaseYear || 0); }).slice(0, 12);

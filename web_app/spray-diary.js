@@ -168,7 +168,7 @@
     var shown = state.showAll ? list : list.slice(0, 5);
     root.innerHTML =
       '<div class="eco-card-header"><h5><i class="fa-solid fa-book-open text-green"></i> <span>' + esc(T('छिड़काव व खाद डायरी')) + '</span></h5>' +
-      (formOpen ? '' : '<button type="button" class="btn-report-outbreak" onclick="KrishiSprayDiary.openForm()">+ ' + esc(T('नया लिखें')) + '</button>') + '</div>' +
+      (formOpen ? '' : '<button type="button" class="hm-edit" onclick="KrishiSprayDiary.openForm()">+ ' + esc(T('नया लिखें')) + '</button>') + '</div>' +
       (rem.length ? '<div class="sd-reminders">' + rem.slice(0, 4).map(function (r) {
         var t = reminderText(r);
         return '<div class="sd-rem ' + r.kind + (r.kind === 'repeat' && r.days <= 0 ? ' urgent' : '') + '"><i class="fa-solid ' + (r.kind === 'repeat' ? 'fa-bell' : 'fa-hourglass-half') + '"></i><div><b>' + esc(t.title) + '</b><small>' + esc(t.body) + '</small></div></div>';

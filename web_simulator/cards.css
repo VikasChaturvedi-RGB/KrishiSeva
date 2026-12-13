@@ -402,3 +402,8 @@ button:focus-visible, summary:focus-visible, .news-card a:focus-visible { outlin
 .dc-sec p { margin: 0; font-size: var(--t-s); color: var(--c-body); line-height: 1.5; }
 .dc-alts { list-style: none; padding: 0 !important; display: flex; flex-direction: column; gap: 6px; }
 .dc-alts li { margin: 0 !important; padding: 8px 10px; border-radius: var(--c-r-in); background: var(--c-sunk); display: flex; flex-direction: column; } .dc-alts b { color: var(--c-ink); font-size: var(--t-m); } .dc-alts small { font-size: var(--t-xs); color: var(--c-mute); }
+
+.rx-outbreak-note[hidden], .rx-diary-offer[hidden] { display: none; }
+
+/* Scroll targets clear the sticky header */
+.vcard, .ai-crop-card, #cfAnyCropOut { scroll-margin-top: 64px; }
