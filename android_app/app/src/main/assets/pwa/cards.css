@@ -358,3 +358,14 @@ button:focus-visible, summary:focus-visible, .news-card a:focus-visible { outlin
 .sd-more { align-self: center; } .sd-foot { display: flex; justify-content: center; border-top: 1px solid var(--c-line-soft); }
 @media (max-width: 360px) { .sd-grid { grid-template-columns: 1fr; } }
 .outbreak-item-card .badge-72h { flex: 0 0 auto; white-space: nowrap; align-self: flex-start; }
+
+/* ---------- Home crop card: crop protection rows (personalise.js) ---------- */
+.fy-prot { border: 1px solid var(--c-line); border-radius: var(--c-r-in); background: var(--c-card); }
+.fy-prot + .fy-prot { margin-top: 2px; }
+.fy-prot summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; padding: 8px 10px; font-size: var(--t-s); font-weight: 700; color: var(--c-ink); line-height: 1.4; }
+.fy-prot summary::-webkit-details-marker { display: none; }
+.fy-prot summary::after { content: '\25BE'; color: var(--c-mute); flex: 0 0 auto; transition: transform .15s; }
+.fy-prot[open] summary::after { transform: rotate(180deg); }
+.fy-prot p { margin: 0; padding: 0 10px 10px; font-size: var(--t-s); color: var(--c-body); line-height: 1.5; }
+.fy-prot-note { margin: 4px 0 0; padding: 8px 10px; border-radius: var(--c-r-in); background: var(--c-amber-wash); color: var(--c-ink); font-size: var(--t-xs); line-height: 1.45; }
+.fy-prot-note i { color: var(--c-amber); }

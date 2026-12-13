@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-13T14:36:51.734Z",
- "count": 5287,
+ "generatedAt": "2026-12-13T14:57:33.874Z",
+ "count": 5290,
  "strings": [
   {
    "key": "1dut0xa",
@@ -784,7 +784,8 @@
    "text": "• किस पर:",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "personalise.js"
    ]
   },
   {
@@ -1004,14 +1005,6 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
-   ]
-  },
-  {
-   "key": "1xgwmpz",
-   "text": "⚠️ नज़र रखें:",
-   "placeholders": 0,
-   "files": [
-    "personalise.js"
    ]
   },
   {
@@ -10542,7 +10535,8 @@
    "text": "कब:",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "personalise.js"
    ]
   },
   {
@@ -11483,6 +11477,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "1o67q0b",
+   "text": "कीट व कीटनाशक",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
    ]
   },
   {
@@ -13204,6 +13206,14 @@
    ]
   },
   {
+   "key": "p4hqgz",
+   "text": "खरपतवार कैसे रोकें",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "3p74ok",
    "text": "खरपतवार नियंत्रण",
    "placeholders": 0,
@@ -13216,7 +13226,8 @@
    "text": "खरपतवार नियंत्रण व खरपतवारनाशी",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "personalise.js"
    ]
   },
   {
@@ -21637,6 +21648,14 @@
    ]
   },
   {
+   "key": "1ddreav",
+   "text": "दवा केवल लेबल पर लिखी मात्रा में; मास्क-दस्ताने पहनें; पहले KVK/1800-180-1551 से पुष्टि करें।",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "16pd0e6",
    "text": "दवा खरीदने से पहले पूछें",
    "placeholders": 0,
@@ -29928,7 +29947,8 @@
    "text": "बिना दवा के उपाय",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "personalise.js"
    ]
   },
   {
@@ -36574,6 +36594,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "opacil",
+   "text": "रोग व उपचार (फफूंदनाशक)",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
    ]
   },
   {

@@ -174,13 +174,31 @@
   }
   function text(s) { return '<span class="fy-txt">' + esc(T(s)) + '</span>'; }
 
+  // Crop protection, three separate rows: diseases (fungicide) • insect pests (insecticide) • weeds (herbicide).
+  // Each item opens to show the remedy / dose.
+  function protectHtml(ag) {
+    var item = function (name, body) { return '<details class="fy-prot"><summary>' + esc(T(name)) + '</summary><p>' + esc(T(body)) + '</p></details>'; };
+    var list = ag.keyDiseases || [], out = [];
+    var dis = list.filter(function (d) { return d.type !== 'pest'; }).slice(0, 3);
+    var pests = list.filter(function (d) { return d.type === 'pest'; }).slice(0, 3);
+    var wc = ag.weedControl;
+    if (dis.length) out.push(factRow('fa-virus', 'red', T('रोग व उपचार (फफूंदनाशक)'), dis.map(function (d) { return item(d.nameHi, d.remedyHi); }).join('')));
+    if (pests.length) out.push(factRow('fa-bug', 'amber', T('कीट व कीटनाशक'), pests.map(function (d) { return item(d.nameHi, d.remedyHi); }).join('')));
+    if (wc) {
+      var herbs = (wc.herbicides || []).map(function (h) { return item(h.product + ' — ' + h.dose, 'कब: ' + h.timeHi + ' • किस पर: ' + h.targetHi); }).join('');
+      out.push(factRow('fa-seedling', 'green', T('खरपतवार नियंत्रण व खरपतवारनाशी'),
+        herbs + item(herbs ? 'बिना दवा के उपाय' : 'खरपतवार कैसे रोकें', wc.cultureHi + (wc.noteHi ? ' ' + wc.noteHi : ''))));
+    }
+    if (out.length) out.push('<p class="fy-prot-note"><i class="fa-solid fa-triangle-exclamation"></i> ' + esc(T('दवा केवल लेबल पर लिखी मात्रा में; मास्क-दस्ताने पहनें; पहले KVK/1800-180-1551 से पुष्टि करें।')) + '</p>');
+    return out.join('');
+  }
+
   function stageHtml(code, st) {
-    var c = st.crop, ag = c.agronomy || {}, dis = (ag.keyDiseases || [])[0], out = [];
+    var c = st.crop, ag = c.agronomy || {}, out = [];
     if (st.id === 'GROW') {
       // water text is translated as a whole, then shortened to its first sentence
       if (ag.waterHi) out.push(factRow('fa-droplet', 'blue', T('सिंचाई'), '<span class="fy-txt">' + esc(firstSentence(T(ag.waterHi))) + '</span>'));
-      if (dis) out.push(factRow('fa-triangle-exclamation', 'red', label('⚠️ नज़र रखें:'), '<span class="fy-val"><b>' + esc(T(dis.nameHi)) + '</b></span>'));
-      return out.join('');
+      return out.join('') + protectHtml(ag);
     }
     out.push(factRow('fa-calendar-days', 'amber', label('📅 बुवाई'), windowHtml(c.sowingWindowHi)));
     if (st.id === 'SOW') {
@@ -189,7 +207,7 @@
     } else if (st.id === 'PLAN') {
       out.push(factRow('fa-seedling', 'green', label('🌾 बीज दर:'), seedHtml(c.seedRatePerAcre)));
     }
-    return out.join('');
+    return out.join('') + protectHtml(ag);
   }
 
   // Schemes that fit the farmer's land size (central schemes; state schemes on the Schemes screen)
