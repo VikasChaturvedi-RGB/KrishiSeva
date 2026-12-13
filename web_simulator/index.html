@@ -1049,7 +1049,7 @@
                     </button>
 
                     <!-- Center Shutter Capture Button -->
-                    <button class="btn btn-capture" id="mainShutterBtn" onclick="onMainShutterClick()">
+                    <button class="btn btn-capture" id="mainShutterBtn" onclick="onMainShutterClick()" aria-label="फोटो लें / वीडियो रिकॉर्ड करें">
                       <div class="capture-inner-ring">
                         <i class="fa-solid fa-camera" id="shutterIcon"></i>
                       </div>
@@ -1608,7 +1608,7 @@
               <!-- Active Farmer State e-NAM Indicator -->
               <div id="mandiActiveStateBanner" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:7px 10px; margin-bottom:8px; font-size:var(--t-xs); color:#14532d;">
                 <span><i class="fa-solid fa-location-dot text-green"></i> क्षेत्र: <strong id="mandiStateNameText">आपका चुना हुआ राज्य</strong> (e-NAM मंडियां)</span>
-                <button type="button" class="btn-link text-green" style="font-size:var(--t-xs); font-weight:700;" onclick="switchView('viewAuth')">राज्य बदलें</button>
+                <button type="button" class="btn-link text-green" style="font-size:var(--t-xs); font-weight:700;" onclick="window.KrishiGuest ? KrishiGuest.editFarm() : switchView('viewAuth')">राज्य बदलें</button>
               </div>
 
               <!-- Crop Filter Bar for Mandi -->
@@ -1991,6 +1991,7 @@
                   <i class="fa-solid fa-mountain-sun"></i>
                 </button>
               </div>
+              <div id="varietyFinder"></div>
               <div id="cropFitRoot" class="area-intel-root"></div>
             </div>
           </section>
@@ -2148,6 +2149,7 @@
   <script src="alerts-rules.js"></script>
   <script src="outbreak-radar.js"></script>
   <script src="spray-diary.js"></script>
+  <script src="variety-finder.js"></script>
   <script src="alerts.js"></script>
   <script src="app.js"></script>
 </body>

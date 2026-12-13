@@ -98,6 +98,20 @@
   }
 
   // Where is this crop in its calendar this month?
+  // Months named in the crop's own sowing window ("Timely: 15 Oct – 15 Nov • Late: up to 10 December")
+  var MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  function ownSowMonths(crop) {
+    var t = String(crop.sowingWindowEn || ''), re = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/gi, m, hits = [], out = [];
+    while ((m = re.exec(t))) hits.push({ mon: MON[m[1].toLowerCase()], at: m.index, end: re.lastIndex });
+    hits.forEach(function (h, i) {
+      if (out.indexOf(h.mon) < 0) out.push(h.mon);
+      var nx = hits[i + 1];
+      if (nx && /^[^•]{0,12}(–|-|to)[^•]{0,12}$/.test(t.slice(h.end, nx.at))) {
+        for (var k = h.mon % 12 + 1, guard = 0; k !== nx.mon && guard < 12; k = k % 12 + 1, guard++) if (out.indexOf(k) < 0) out.push(k);
+      }
+    });
+    return out;
+  }
   function cropStage(code, month) {
     var a = almanac();
     var crop = a && a.crops[code];
@@ -106,7 +120,14 @@
     var seasons = crop.seasons || [];
     var pick = function (key) { return seasons.filter(function (s) { return win[s] && (win[s][key] || []).indexOf(month) >= 0; })[0]; };
     var s;
-    if ((s = pick('sowingMonths'))) return { id: 'SOW', season: s, crop: crop };
+    // The season's sowing months are broad (Rabi = Oct–Dec); a crop's own window can be shorter
+    // (chickpea ends mid-Nov). Past its own window the crop is in the field, not "sowing time".
+    if ((s = pick('sowingMonths'))) {
+      var own = ownSowMonths(crop);
+      if (!own.length || own.indexOf(month) >= 0) return { id: 'SOW', season: s, crop: crop };
+      if (own.indexOf(month === 1 ? 12 : month - 1) >= 0 || own.indexOf(month <= 2 ? month + 10 : month - 2) >= 0) return { id: 'GROW', season: s, crop: crop };
+      return { id: 'PLAN', season: s, crop: crop };
+    }
     if ((s = pick('growingMonths'))) return { id: 'GROW', season: s, crop: crop };
     // Long crops (cotton, arhar, cane, banana…) stay in the field past the season's months:
     // in field = from first sowing month until the longest variety's duration
@@ -257,7 +278,7 @@
         '<header class="fy-crop-head" data-no-i18n><span class="fy-crop-ic">' + cropIcon(code) + '</span><div><h6 class="fy-crop-name">' + esc(T(cropName(code))) + '</h6>' + (st ? stageBadge(st) : '') + '</div></header>' +
         (st ? '<div class="fy-facts" data-no-i18n>' + stageHtml(code, st) + '</div>' : '<p>इस फसल की विस्तृत सलाह जल्द जुड़ेगी — KVK 1800-180-1551 से पूछें।</p>') +
         '<div class="fy-actions">' +
-        '<button type="button" onclick="switchView(\'viewCropFit\')"><i class="fa-solid fa-wheat-awn"></i><span>किस्में</span></button>' +
+        '<button type="button" onclick="KrishiVarieties.details(\'' + code + '\')"><i class="fa-solid fa-wheat-awn"></i><span>किस्में</span></button>' +
         '<button type="button" onclick="KrishiPersona.openFertFor(\'' + code + '\')"><i class="fa-solid fa-flask"></i><span>खाद</span></button>' +
         '<button type="button" onclick="openCameraView(\'photo\')"><i class="fa-solid fa-camera"></i><span>रोग जांच</span></button>' +
         '</div></article>';

@@ -71,6 +71,7 @@ h1{font-size:26px;line-height:1.3;color:var(--ink);margin:4px 0 8px}h2{font-size
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
 .v{border-top:1px solid var(--line);padding:12px 0}.v:first-of-type{border-top:0;padding-top:0}.v h3{margin:0 0 4px}.v p{margin:2px 0;font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags span{background:var(--gw);color:var(--g2);font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px}
+.ask{background:var(--gw);border-radius:8px;padding:4px 10px;display:inline-block;margin:2px 0 4px!important}.ask small{color:var(--mute)}
 .warn{background:var(--aw);border:1px solid #fcd34d;color:#78350f;border-radius:12px;padding:10px 12px;font-size:14px}
 ul.d{padding-left:18px;margin:6px 0}ul.d li{margin:6px 0}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;color:var(--ink);cursor:pointer}
@@ -157,8 +158,11 @@ function cropPage(c) {
 
   const varHtml = vars.map((v) => {
     const tags = [...new Set((v.traits || []).map(traitHi).filter(Boolean))].slice(0, 6);
-    const meta = [v.releasedBy, v.releaseYear ? 'वर्ष ' + v.releaseYear : v.releaseYearText, v.durationDays ? v.durationDays + ' दिन' : '', v.yieldQtlPerAcre ? v.yieldQtlPerAcre + ' क्विं/एकड़' : ''].filter(Boolean).join(' • ');
-    return `<div class="v"><h3>${esc(v.name)}</h3><p>${esc(meta)}</p>${v.noteHi ? `<p>${esc(v.noteHi)}</p>` : ''}${(v.states || []).length ? `<p><b>राज्य:</b> ${esc(v.states.join(', '))}</p>` : ''}${tags.length ? `<div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
+    const unit = (x, u) => { x = String(x == null ? '' : x).trim(); return !x || x === '—' ? '' : /^[0-9–\-\s.]+$/.test(x) ? x + ' ' + u : x; };
+    const meta = [v.releasedBy, v.releaseYear ? 'वर्ष ' + v.releaseYear : v.releaseYearText, unit(v.durationDays, 'दिन'), unit(v.yieldQtlPerAcre, 'क्विं/एकड़')].filter(Boolean).join(' • ');
+    const ask = v.name.split('(')[0].trim();
+    const otherNames = [...new Set([(v.name.match(/\(([^)]+)\)/) || [])[1], ...(v.altNames || [])].filter((x) => x && x !== ask))];
+    return `<div class="v"><h3>${esc(v.name)}</h3><p class="ask">🏪 दुकान पर माँगें: <b>${esc(ask)}</b>${otherNames.length ? ` <small>(${esc(otherNames.join(', '))} नाम से भी)</small>` : ''}</p><p>${esc(meta)}</p>${v.noteHi ? `<p>${esc(v.noteHi)}</p>` : ''}${(v.states || []).length ? `<p><b>राज्य:</b> ${esc(v.states.join(', '))}</p>` : ''}${tags.length ? `<div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
   }).join('');
 
   const dis = (ag.keyDiseases || []).filter((d) => d.type !== 'pest');
@@ -200,6 +204,7 @@ ${ag.waterHi ? `<h2>${esc(hi)} में सिंचाई</h2><div class="card
 ${disHtml}
 ${a.rotationAdviceHi ? `<h2>फसल चक्र सलाह</h2><div class="card"><p>${esc(a.rotationAdviceHi)}</p></div>` : ''}
 ${faq.length ? `<h2>अक्सर पूछे जाने वाले सवाल</h2>${faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}` : ''}
+<p class="warn" style="background:var(--gw);border-color:#bbf7d0;color:var(--g2)">🏪 <b>बीज खरीदते समय:</b> ब्रांड कोई भी हो, बोरी के टैग पर किस्म का यही कोड छपा होना चाहिए। प्रमाणित बीज पर नीला टैग देखें, QR हो तो SATHI पोर्टल (seedtrace.gov.in) से जाँचें, और पक्का बिल लें। ऐप में “दुकानदार को दिखाएँ” कार्ड से नाम दिखाएँ या WhatsApp पर भेजें।</p>
 <div class="cta"><a href="/">🌱 मृदक ऐप — मौसम, रोग-कीट अलर्ट और छिड़काव डायरी (मुफ़्त, बिना लॉगिन)</a></div>
 ${related.length ? `<h2>${esc(group.hi)} की अन्य फसलें</h2><div class="grid">${related.map((o) => `<a href="/crops/${o.slug}">${o.icon || '🌱'} ${esc(o.hi)}<small>${esc(o.en)}</small></a>`).join('')}</div>` : ''}`;
 

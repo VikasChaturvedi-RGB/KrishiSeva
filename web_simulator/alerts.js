@@ -232,7 +232,7 @@
         return '<button type="button" class="al-chip' + (state.filter === t.id ? ' active' : '') + '" onclick="KrishiAlerts.filter(\'' + t.id + '\')">' + esc(t.label) + ' <b>' + n + '</b></button>';
       }).join('') + '</div>' +
       (list.length ? list.map(function (it) { return card(it, seen[it.id]); }).join('')
-        : '<div class="al-empty"><i class="fa-regular fa-bell"></i><p>' + (state.loading ? 'अलर्ट जाँचे जा रहे हैं...' : 'अभी कोई अलर्ट नहीं — मौसम सामान्य है। नया कुछ होने पर यहाँ दिखेगा।') + '</p></div>') +
+        : '<div class="al-empty"><i class="fa-regular fa-bell"></i><p>' + (state.loading ? 'अलर्ट जाँचे जा रहे हैं...' : state.filter === 'weather' || state.filter === 'all' ? 'अभी कोई अलर्ट नहीं — मौसम सामान्य है। नया कुछ होने पर यहाँ दिखेगा।' : 'इस प्रकार का कोई अलर्ट अभी नहीं। नया कुछ होने पर यहाँ दिखेगा।') + '</p></div>') +
       '<section class="al-settings"><h6><i class="fa-solid fa-sliders"></i> कौन-से अलर्ट चाहिए</h6>' + TYPES.map(function (t) {
         return '<label class="al-toggle"><span><i class="fa-solid ' + t.icon + '"></i><span><b>' + esc(t.label) + '</b><small>' + esc(t.sub) + '</small></span></span>' +
           '<input type="checkbox"' + (p[t.id] ? ' checked' : '') + ' onchange="KrishiAlerts.setPref(\'' + t.id + '\', this.checked)"></label>';

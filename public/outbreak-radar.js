@@ -97,14 +97,9 @@
     '</div>';
   }
 
-  function seasonalHtml(s) {
-    if (!s) return '';
-    return '<div class="outbreak-item-card medium"><div class="outbreak-top-row"><div>' +
-      '<div class="outbreak-title">' + esc(s.disease_name_hi) + '</div>' +
-      '<div class="outbreak-meta"><i class="fa-solid fa-location-dot"></i> ' + esc(s.district) + ' ' + esc(T('क्षेत्र • इस मौसम का सामान्य जोखिम (किसान रिपोर्ट नहीं)')) + '</div>' +
-      '</div><span class="badge-72h">' + esc(T('मौसमी निगरानी')) + '</span></div>' +
-      '<div class="outbreak-advisory"><strong><i class="fa-solid fa-shield-halved"></i> ' + esc(T('बचाव सलाह:')) + '</strong> ' + esc(s.preventive_step_hi || s.preventive_action_hi || '') + '</div></div>';
-  }
+  // The old region 'seasonal risk' samples are fixed per region and ignore the month (soybean rust in
+  // December), so they are no longer shown — only real farmer reports and the empty/error states.
+  function seasonalHtml() { return ''; }
 
   function renderRadar() {
     var el = $('outbreakRadarList');

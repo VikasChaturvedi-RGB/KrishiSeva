@@ -326,7 +326,7 @@
     return '<details class="ai-variety vcard"' + (idx === 0 ? ' open' : '') + '>' +
       '<summary class="vc-sum">' +
       '  <div class="ai-v-head"><strong>' + esc(v.name) + '</strong><small>' + esc(v.releasedBy) + (year ? ' • ' + esc(year) : '') + '</small></div>' +
-      '  <div class="ai-v-meta"><span><i class="fa-regular fa-clock"></i><span class="vc-stat-t">' + esc(v.durationDays) + (/^[0-9–\-\s.]+$/.test(String(v.durationDays)) ? ' दिन' : '') + '</span></span><span><i class="fa-solid fa-scale-balanced"></i><span class="vc-stat-t">' + esc(yieldText(v.yieldQtlPerAcre, ' क्विं/एकड़</span></span></div>')) +
+      '  <div class="ai-v-meta"><span><i class="fa-regular fa-clock"></i><span class="vc-stat-t">' + esc(v.durationDays) + (/^[0-9–\-\s.]+$/.test(String(v.durationDays)) ? ' दिन' : '') + '</span></span><span><i class="fa-solid fa-scale-balanced"></i><span class="vc-stat-t">' + esc(yieldText(v.yieldQtlPerAcre, ' क्विं/एकड़')) + '</span></span></div>' +
       (v.matchReasonsHi && v.matchReasonsHi.length ? '<div class="ai-v-tags">' + v.matchReasonsHi.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '</summary>' +
       '<div class="vc-body">' +
@@ -337,7 +337,8 @@
         row('विकसित', v.releasedBy)) +
       sec(2, 'fa-tag', 'व्यावसायिक / प्रचलित नाम',
         (alt.length ? '<div class="vc-tags">' + alt.map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '<p>बाज़ार में इसी नाम/कोड <strong>' + esc(v.name.split('(')[0].trim()) + '</strong> से मिलती है।</p>') +
-        '<p class="vc-muted">सरकारी किस्म — प्रमाणित बीज NSC, राज्य बीज निगम, KVK/कृषि विश्वविद्यालय व लाइसेंसधारी विक्रेताओं से इसी नाम से लें। पक्का बिल व टैग (नीला/सफेद) ज़रूर लें।</p>') +
+        '<p class="vc-muted">सरकारी किस्म — प्रमाणित बीज NSC, राज्य बीज निगम, KVK/कृषि विश्वविद्यालय व लाइसेंसधारी विक्रेताओं से इसी नाम से लें। पक्का बिल व टैग (नीला/सफेद) ज़रूर लें।</p>' +
+        '<button type="button" class="btn btn-primary vc-dealer-btn" onclick="KrishiVarieties.dealerByName(' + esc(JSON.stringify(v.name)) + ',' + esc(JSON.stringify(c.cropNameEn || '')) + ')"><i class="fa-solid fa-store"></i> दुकानदार को दिखाएँ / भेजें</button>') +
       sec(3, 'fa-flask-vial', 'खाद, पोषक तत्व, पानी व रोग प्रतिरोध',
         row('NPK (kg/एकड़)', ag.npkKgPerAcre) + row('खाद कैसे दें', ag.fertiliserPlanHi) + row('सूक्ष्म पोषक / खनिज', ag.mineralsHi) +
         row('🌾 बीज दर', c.seedRatePerAcre) + row('💧 पानी', ag.waterHi) +
@@ -368,7 +369,7 @@
 
     var cards = r.recommendations.map(function (c, idx) {
       var varieties = c.varieties.map(function (v, vi) { return varietyCard(v, c, vi); }).join('');
-      return '<details class="ai-crop-card band-' + c.fitBand.toLowerCase() + '"' + (idx < 2 ? ' open' : '') + '>' +
+      return '<details class="ai-crop-card band-' + c.fitBand.toLowerCase() + '" data-crop="' + esc(c.cropCode) + '"' + (idx < 2 ? ' open' : '') + '>' +
         '<summary>' +
         '  <div class="ai-crop-title"><span class="ai-crop-name">' + esc(c.cropNameHi) + '</span><small>' + esc(c.cropNameEn) + ' • ' + (SEASON_HI[c.season] || c.season) + '</small></div>' +
         '  <div class="ai-crop-score" style="--score:' + Number(c.fitScore) + '"><strong>' + c.fitScore + '</strong><small>' + BAND_HI[c.fitBand] + '</small></div>' +

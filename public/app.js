@@ -5282,46 +5282,72 @@ function onNpkAcreInput(val) {
   refreshCropCalendarAndNpk();
 }
 
+// Fertiliser bags + crop calendar for the chosen crop, from the crop almanac (ICAR/SAU per-acre NPK).
+// The old /v1 advisory backend is not deployed, so this is computed on the phone for every crop.
+function npkNumbers(raw) {
+  const m = /^\s*([\d.]+)(?:\s*[–-]\s*([\d.]+))?\s*:\s*([\d.]+)(?:\s*[–-]\s*([\d.]+))?\s*:\s*([\d.]+)(?:\s*[–-]\s*([\d.]+))?/.exec(String(raw || ''));
+  if (!m) return null;
+  const mid = (a, b) => (b ? (Number(a) + Number(b)) / 2 : Number(a));
+  return { n: mid(m[1], m[2]), p: mid(m[3], m[4]), k: mid(m[5], m[6]) };
+}
+function ensureNpkCropOptions(ctx) {
+  const sel = document.getElementById('npkCropSelect');
+  if (!sel || sel.dataset.full || !window.KrishiCrops) return;
+  const mine = (ctx.crops || [ctx.crop]).filter(Boolean);
+  const keep = sel.value;
+  sel.innerHTML = (mine.length ? '<optgroup label="मेरी फसलें">' + mine.map((c) => `<option value="${c}">${window.KrishiCrops.icon(c)} ${window.KrishiCrops.name(c)}</option>`).join('') + '</optgroup>' : '') +
+    window.KrishiCrops.optionsHtml('', mine.reduce((m, c) => { m[c] = 1; return m; }, {}));
+  sel.dataset.full = '1';
+  sel.value = mine.indexOf(keep) >= 0 && keep !== 'SOYBEAN' ? keep : (mine[0] || keep);
+}
+
 async function refreshCropCalendarAndNpk() {
   const ctx = typeof window.getFarmerContext === 'function'
     ? window.getFarmerContext()
     : { state: 'Madhya Pradesh', crop: 'SOYBEAN', areaAcres: 2.0, soil: { n: 195, p: 22, k: 340, zn: 0.45, ph: 7.6 } };
+  ensureNpkCropOptions(ctx);
   const cropSel = document.getElementById('npkCropSelect');
   const acreSlider = document.getElementById('npkAcreSlider');
   const cropKey = cropSel ? cropSel.value : ctx.crop;
   const acres = acreSlider ? parseFloat(acreSlider.value) : ctx.areaAcres;
 
+  let crop = null;
   try {
-    const qs = `state=${encodeURIComponent(ctx.state)}&crop=${encodeURIComponent(cropKey)}&acreage=${acres}&soilN=${ctx.soil.n}&soilP=${ctx.soil.p}&soilK=${ctx.soil.k}&soilZn=${ctx.soil.zn}&soilPh=${ctx.soil.ph}`;
-    const res = await fetch(`${API_BASE}/advisory/crop-calendar?${qs}`);
-    if (!res.ok) throw new Error('Calendar API error');
-    const data = await res.json();
-    lastCalendarPayload = data;
-    renderNpkAndCalendar(data);
-    updateJsonConsole(data);
-  } catch (err) {
-    // Offline fallback calculation using regional soil & crop targets
-    const dapBags = Number((acres * 0.9).toFixed(1));
-    const ureaBags = Number((acres * 1.6).toFixed(1));
-    const mopBags = Number((acres * 0.5).toFixed(1));
-    const znKg = Math.round(acres * 9);
-    renderNpkAndCalendar({
-      acreage: acres,
-      fertilizerCalculator: {
-        commercialBagsRequired: [
-          { code: 'DAP_50KG', nameHi: 'डी.ए.पी. (DAP 18-46-0) - 50 kg बोरी', bags: dapBags, timingHi: 'बुवाई के समय (Basal Dose)' },
-          { code: 'UREA_45KG', nameHi: 'नीम लेपित यूरिया (46% N) - 45 kg बोरी', bags: ureaBags, timingHi: '2 बराबर किस्तों में (25 व 45 दिन पर)' },
-          { code: 'MOP_50KG', nameHi: 'म्यूरेट ऑफ पोटाश (MOP) - 50 kg बोरी', bags: mopBags, timingHi: 'बुवाई + फूल अवस्था में 0-0-50 स्प्रे' },
-          { code: 'ZINC_21', nameHi: 'जिंक सल्फेट 21% + ZSB जैव उर्वरक', totalKg: znKg, timingHi: `मृदा कार्ड (pH ${ctx.soil.ph}, Zn ${ctx.soil.zn}) सुधार` }
-        ]
-      },
-      cropCalendarStages: [
-        { dasRange: 'Day 0 (बुवाई व बीज उपचार)', status: 'COMPLETED', titleHi: '1. बीज उपचार एवं बेसल खाद', tasksHi: ['बीजामृत / ट्राइकोडर्मा विरिडी (5g/kg) से बीज उपचार करें।', `बुवाई में ${dapBags} बोरी DAP + ${mopBags} बोरी MOP दें।`] },
-        { dasRange: 'Day 20 - 35 (सक्रिय अवस्था)', status: 'CURRENT_ACTIVE', titleHi: '2. वानस्पतिक वृद्धि एवं सूक्ष्म पोषक तत्व सुधार', tasksHi: [`${ctx.stateLabelHi} मृदा (Zn ${ctx.soil.zn} ppm) हेतु जिंक सल्फेट या चिलेटेड जिंक छिड़कें।`] },
-        { dasRange: 'Day 45 - 65 (फूल व दाना भराव)', status: 'UPCOMING', titleHi: '3. फूल एवं दाना वजन सुरक्षा', tasksHi: ['घुलनशील 0-52-34 (1 kg/एकड़) + नीमास्त्र सुरक्षा स्प्रे करें।'] }
-      ]
-    });
+    const d = window.KrishiAreaIntel ? await window.KrishiAreaIntel.loadDatasets() : null;
+    crop = d && d.almanac && d.almanac.crops[cropKey];
+  } catch (e) { crop = null; }
+  const ag = (crop && crop.agronomy) || {};
+  const npk = npkNumbers(ag.npkKgPerAcre);
+  const bags = [];
+  let basalLine = '';
+  if (npk) {
+    // P from DAP (18-46-0), the rest of N from urea (46-0-0), K from MOP (0-0-60); per acre × acres
+    const dapKg = npk.p / 0.46;
+    const ureaKg = Math.max(0, npk.n - dapKg * 0.18) / 0.46;
+    const mopKg = npk.k / 0.6;
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const dapBags = r1((dapKg * acres) / 50), ureaBags = r1((ureaKg * acres) / 45), mopBags = r1((mopKg * acres) / 50);
+    bags.push({ code: 'DAP_50KG', nameHi: 'डी.ए.पी. (DAP 18-46-0) - 50 kg बोरी', bags: dapBags, timingHi: `बुवाई/रोपाई के समय (${Math.round(dapKg * acres)} kg)` });
+    bags.push({ code: 'UREA_45KG', nameHi: 'नीम लेपित यूरिया (46% N) - 45 kg बोरी', bags: ureaBags, timingHi: `${Math.round(ureaKg * acres)} kg — किस्तें नीचे दी गई योजना अनुसार` });
+    bags.push({ code: 'MOP_50KG', nameHi: 'म्यूरेट ऑफ पोटाश (MOP 0-0-60) - 50 kg बोरी', bags: mopBags, timingHi: `बुवाई/रोपाई के समय (${Math.round(mopKg * acres)} kg)` });
+    basalLine = `कुल ${acres} एकड़: DAP ${dapBags} बोरी, यूरिया ${ureaBags} बोरी, MOP ${mopBags} बोरी (N:P:K ${ag.npkKgPerAcre} kg/एकड़ के अनुसार)।`;
   }
+  const zn = /जिंक सल्फेट\s*([\d.]+)\s*kg/.exec(ag.mineralsHi || '');
+  if (zn) bags.push({ code: 'ZINC_21', nameHi: 'जिंक सल्फेट 21%', totalKg: Math.round(Number(zn[1]) * acres), timingHi: `${zn[1]} kg/एकड़ — मृदा कार्ड (Zn ${ctx.soil.zn} ppm) अनुसार` });
+
+  const stages = [];
+  if (crop) {
+    stages.push({ dasRange: 'बुवाई/रोपाई', titleHi: '1. बुवाई, बीज उपचार व बेसल खाद', tasksHi: [crop.sowingWindowHi ? `समय: ${crop.sowingWindowHi}` : '', crop.seedRatePerAcre ? `बीज दर: ${crop.seedRatePerAcre} प्रति एकड़` : '', 'बीज उपचार: ट्राइकोडर्मा 5 g/kg + राइज़ोबियम/PSB (दलहन में)।', basalLine || (ag.npkKgPerAcre ? `पोषण: ${ag.npkKgPerAcre}` : '')].filter(Boolean) });
+    if (ag.fertiliserPlanHi || ag.mineralsHi) stages.push({ dasRange: 'खाद की किस्तें', titleHi: '2. खाद व सूक्ष्म पोषक', tasksHi: [ag.fertiliserPlanHi, ag.mineralsHi].filter(Boolean) });
+    if (ag.waterHi) stages.push({ dasRange: 'सिंचाई', titleHi: '3. सिंचाई की ज़रूरी अवस्थाएँ', tasksHi: [ag.waterHi] });
+    const wc = ag.weedControl, firstDis = (ag.keyDiseases || [])[0];
+    stages.push({ dasRange: 'फसल सुरक्षा', titleHi: '4. खरपतवार, रोग व कीट निगरानी', tasksHi: [wc ? `खरपतवार: ${wc.criticalHi} सबसे ज़रूरी — ${wc.cultureHi}` : '', firstDis ? `नज़र रखें: ${firstDis.nameHi}` : '', 'लक्षण दिखें तो मृदक में पत्ती की फोटो से जाँच करें।'].filter(Boolean) });
+  } else {
+    stages.push({ dasRange: '—', titleHi: 'इस फसल की जानकारी लोड नहीं हो सकी', tasksHi: ['इंटरनेट जाँचें या नज़दीकी KVK (1800-180-1551) से खाद की मात्रा पूछें।'] });
+  }
+  if (!npk && ag.npkKgPerAcre) bags.push({ code: 'TEXT', nameHi: 'खाद की मात्रा', totalKg: null, textHi: ag.npkKgPerAcre, timingHi: 'बागवानी/बहुवर्षीय फसल — प्रति पौधा/वर्ष, नीचे की योजना देखें' });
+  lastCalendarPayload = { crop: cropKey, acreage: acres };
+  renderNpkAndCalendar({ acreage: acres, fertilizerCalculator: { commercialBagsRequired: bags }, cropCalendarStages: stages });
 }
 
 function renderNpkAndCalendar(data) {
@@ -5333,7 +5359,8 @@ function renderNpkAndCalendar(data) {
   if (bagsGrid && calc) {
     if (Array.isArray(calc.commercialBagsRequired)) {
       bagsGrid.innerHTML = calc.commercialBagsRequired.map((item, idx) => {
-        const isZinc = item.code === 'ZINC_21' || idx === 3;
+        const isZinc = item.code === 'ZINC_21';
+        if (item.code === 'TEXT') return `<div class="npk-bag-box" style="grid-column:1/-1"><span class="bag-title">${item.nameHi}</span><strong class="bag-count" style="font-size:var(--t-m)">${item.textHi}</strong><span class="bag-sub">${item.timingHi}</span></div>`;
         return `
           <div class="npk-bag-box" ${isZinc ? 'style="border-color:#fca5a5; background:#fef2f2;"' : ''}>
             <span class="bag-title" ${isZinc ? 'style="color:#991b1b;"' : ''}>${item.nameHi}</span>
@@ -5426,7 +5453,7 @@ async function loadGovernmentSchemes() {
       schemes: [
         stScheme,
         { code: 'PM_KISAN', badge: 'DBT ₹6,000/वर्ष', titleHi: 'प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)', descHi: `${ctx.stateLabelHi} के भूमिधारक किसानों को ₹2,000 की 3 किस्तों में ₹6,000/वर्ष DBT सहायता।`, annualBenefitInr: 6000, actionLabelHi: 'पात्रता / पावती दर्ज करें' },
-        { code: 'KCC_4PCT_CREDIT', badge: '4% ब्याज ऋण', titleHi: 'किसान क्रेडिट कार्ड (KCC - 4% ब्याज अनुदान)', descHi: `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु ₹${kccLim.toLocaleString('en-IN')} की स्वीकृत KCC ऋण सीमा।`, annualBenefitInr: kccLim, actionLabelHi: 'KCC आवेदन दर्ज करें' },
+        { code: 'KCC_4PCT_CREDIT', badge: '4% ब्याज ऋण', titleHi: 'किसान क्रेडिट कार्ड (KCC - 4% ब्याज अनुदान)', descHi: `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु अनुमानित KCC ऋण सीमा लगभग ₹${kccLim.toLocaleString('en-IN')} (अंतिम सीमा बैंक तय करता है)।`, annualBenefitInr: kccLim, actionLabelHi: 'KCC आवेदन दर्ज करें' },
         { code: 'PMFBY_CROP_INSURANCE', badge: '72h फसल बीमा', titleHi: 'प्रधानमंत्री फसल बीमा योजना (PMFBY)', descHi: `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु ₹${pmfbyCov.toLocaleString('en-IN')} बीमा सुरक्षा कवर।`, annualBenefitInr: pmfbyCov, actionLabelHi: '72h बीमा दावा करें' },
         { code: 'PM_KUSUM_SOLAR', badge: '60% सोलर पंप सब्सिडी', titleHi: 'पीएम-कुसुम सोलर पंप अनुदान (PM-KUSUM)', descHi: '3 HP से 5 HP सोलर पंप पर 60% सरकारी अनुदान (लगभग ₹1,45,000 छूट)।', annualBenefitInr: 145000, actionLabelHi: 'सोलर अनुदान पावती' }
       ]
@@ -5560,11 +5587,10 @@ async function submitInstantPmfbyClaim() {
       updateJsonConsole(data);
     }
   } catch (err) {
-    const refNo = saveLocalSchemeDocket(ctx, 'प्रधानमंत्री फसल बीमा (72-घंटे फसल नुकसान दावा)', estBenefit);
-    const msg = `आपका PMFBY 72-घंटे फसल बीमा दावा (${ctx.stateLabelHi || ctx.state}) दर्ज हो गया है! पावती क्रमांक: ${refNo}`;
+    // No claim service is connected: never pretend a claim was filed — the farmer must report within 72 hours themselves
+    const msg = 'ध्यान दें: मृदक से फसल बीमा दावा सीधे दर्ज नहीं होता। फसल नुकसान के 72 घंटे के भीतर स्वयं सूचना दें — किसान रक्षक हेल्पलाइन 14447 पर कॉल करें, या "Crop Insurance" (PMFBY) ऐप / pmfby.gov.in पर, या अपने बैंक/बीमा कंपनी/कृषि विभाग में। नुकसान की फोटो और बोवनी का प्रमाण साथ रखें।';
     speakHindiText(msg);
     alert(msg);
-    loadGovernmentSchemes();
   }
 }
 
@@ -5598,11 +5624,10 @@ async function applyForScheme(schemeCode, schemeName, estimatedBenefitInr) {
       updateJsonConsole(data);
     }
   } catch (err) {
-    const refNo = saveLocalSchemeDocket(ctx, schemeName, estimatedBenefitInr);
-    const msg = `${schemeName} (${ctx.stateLabelHi || ctx.state}) में आपका आवेदन दर्ज हो गया है! पावती क्रमांक: ${refNo}`;
+    // No application service is connected: say so, and where to apply for real
+    const msg = `ध्यान दें: मृदक से "${schemeName}" का आवेदन सीधे जमा नहीं होता। आवेदन अपने बैंक, नज़दीकी CSC (जन सेवा केंद्र), कृषि विभाग कार्यालय या योजना के सरकारी पोर्टल पर करें। मदद के लिए किसान कॉल सेंटर 1800-180-1551।`;
     speakHindiText(msg);
     alert(msg);
-    loadGovernmentSchemes();
   }
 }
 

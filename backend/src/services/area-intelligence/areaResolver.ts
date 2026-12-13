@@ -76,7 +76,9 @@ export interface DataFreshness {
 export function computeFreshness(version: string, lastReviewedAt: string, now: Date = new Date()): DataFreshness {
   const reviewed = new Date(`${lastReviewedAt}T00:00:00+05:30`);
   const ageDays = Math.max(0, Math.floor((now.getTime() - reviewed.getTime()) / 86400000));
-  const nextDue = new Date(Date.UTC(reviewed.getUTCFullYear(), reviewed.getUTCMonth() + 1, 1));
+  // Calendar month of the review date itself, not of its UTC instant (1 Dec 00:00 IST is 30 Nov in UTC)
+  const [y, m] = lastReviewedAt.split('-').map(Number);
+  const nextDue = new Date(Date.UTC(y, m, 1)); // month index m = the following month
   const graceMs = 5 * 86400000;
   return {
     dataVersion: version,

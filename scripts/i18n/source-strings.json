@@ -1,7 +1,31 @@
 {
- "generatedAt": "2026-12-13T14:57:33.874Z",
- "count": 5290,
+ "generatedAt": "2026-12-13T15:29:04.260Z",
+ "count": 5384,
  "strings": [
+  {
+   "key": "ftarqz",
+   "text": "़",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "13vtzg",
+   "text": "ँ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1xun2d",
+   "text": "ं",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
   {
    "key": "1dut0xa",
    "text": "-- क्षेत्र के अनुसार --",
@@ -235,14 +259,6 @@
    ]
   },
   {
-   "key": "15nrnjk",
-   "text": "{0} ({1}) में आपका आवेदन दर्ज हो गया है! पावती क्रमांक: {2}",
-   "placeholders": 3,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "6gq7fg",
    "text": "{0} (खाता #{1})",
    "placeholders": 2,
@@ -291,6 +307,14 @@
    ]
   },
   {
+   "key": "1hex4od",
+   "text": "{0} kg — किस्तें नीचे दी गई योजना अनुसार",
+   "placeholders": 1,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "i1a7yl",
    "text": "{0} kg MgSO4 / {1}L पानी",
    "placeholders": 2,
@@ -323,6 +347,14 @@
    ]
   },
   {
+   "key": "1124aou",
+   "text": "{0} kg/एकड़ — मृदा कार्ड (Zn {1} ppm) अनुसार",
+   "placeholders": 2,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1eahy92",
    "text": "{0} एकड़",
    "placeholders": 1,
@@ -339,16 +371,16 @@
    ]
   },
   {
-   "key": "1krbhcf",
-   "text": "{0} एकड़ {1} हेतु ₹{2} की स्वीकृत KCC ऋण सीमा।",
+   "key": "9annl",
+   "text": "{0} एकड़ {1} हेतु ₹{2} बीमा सुरक्षा कवर।",
    "placeholders": 3,
    "files": [
     "app.js"
    ]
   },
   {
-   "key": "9annl",
-   "text": "{0} एकड़ {1} हेतु ₹{2} बीमा सुरक्षा कवर।",
+   "key": "1q2yuup",
+   "text": "{0} एकड़ {1} हेतु अनुमानित KCC ऋण सीमा लगभग ₹{2} (अंतिम सीमा बैंक तय करता है)।",
    "placeholders": 3,
    "files": [
     "app.js"
@@ -487,14 +519,6 @@
    "key": "1g6mkgr",
    "text": "{0} मिनट शेष (2-Hour SLA)",
    "placeholders": 1,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
-   "key": "g66vwn",
-   "text": "{0} मृदा (Zn {1} ppm) हेतु जिंक सल्फेट या चिलेटेड जिंक छिड़कें।",
-   "placeholders": 2,
    "files": [
     "app.js"
    ]
@@ -1839,6 +1863,14 @@
    ]
   },
   {
+   "key": "2tmpeq",
+   "text": "०१२३४५६७८९",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1m073h0",
    "text": "1 g प्रति kg बीज, राइजोबियम के साथ",
    "placeholders": 0,
@@ -2113,19 +2145,19 @@
    ]
   },
   {
-   "key": "raxisu",
-   "text": "1. बीज उपचार एवं बेसल खाद",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "16aq3en",
    "text": "1. बुवाई से 5 दिन पहले बोरी के अलग-अलग हिस्सों से गिनकर 100 बीज निकालें।",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "1t93nkp",
+   "text": "1. बुवाई, बीज उपचार व बेसल खाद",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -2577,14 +2609,6 @@
    ]
   },
   {
-   "key": "duicvh",
-   "text": "2 बराबर किस्तों में (25 व 45 दिन पर)",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1nyq319",
    "text": "2 सिंचाई: शाखा बनते समय (30–35 दिन) व फली भरते समय (60–65 दिन)। फूल पर सिंचाई से बचें।",
    "placeholders": 0,
@@ -2737,6 +2761,14 @@
    ]
   },
   {
+   "key": "exycw5",
+   "text": "2. खाद व सूक्ष्म पोषक",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "184el21",
    "text": "2. गीले अखबार या जूट की बोरी पर कतार में रखकर मोड़ें और छाया में नमी बनाए रखें।",
    "placeholders": 0,
@@ -2855,14 +2887,6 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
-   ]
-  },
-  {
-   "key": "dbnslp",
-   "text": "2. वानस्पतिक वृद्धि एवं सूक्ष्म पोषक तत्व सुधार",
-   "placeholders": 0,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -3452,14 +3476,6 @@
    ]
   },
   {
-   "key": "19naxny",
-   "text": "3. फूल एवं दाना वजन सुरक्षा",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "w7xwfy",
    "text": "3. भूजल बचत: धान की सीधी बुवाई (DSR) से 35% पानी बचत व सरकारी प्रोत्साहन।",
    "placeholders": 0,
@@ -3473,6 +3489,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "nfmo5w",
+   "text": "3. सिंचाई की ज़रूरी अवस्थाएँ",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -3711,6 +3735,14 @@
   {
    "key": "1wio0c6",
    "text": "4. DGCA अनुमोदित कृषि ड्रोन पायलट RPC: DGCA/RPC/ROTOR-AGRI/2024/0932n",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "18bxyst",
+   "text": "4. खरपतवार, रोग व कीट निगरानी",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -4708,30 +4740,6 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
-   ]
-  },
-  {
-   "key": "3no09g",
-   "text": "Day 0 (बुवाई व बीज उपचार)",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
-   "key": "xdfq8v",
-   "text": "Day 20 - 35 (सक्रिय अवस्था)",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
-   "key": "skelif",
-   "text": "Day 45 - 65 (फूल व दाना भराव)",
-   "placeholders": 0,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -5733,6 +5741,14 @@
    ]
   },
   {
+   "key": "1z11h6o",
+   "text": "अ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "svy6wh",
    "text": "अ+",
    "placeholders": 0,
@@ -6499,6 +6515,14 @@
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "1aeg8s4",
+   "text": "अन्य नाम",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -7472,6 +7496,14 @@
    ]
   },
   {
+   "key": "tw8ah",
+   "text": "आ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "5p18h5",
    "text": "आकर्षक सफेद कंद, मैदानी क्षेत्रों हेतु।",
    "placeholders": 0,
@@ -7715,14 +7747,6 @@
    "placeholders": 0,
    "files": [
     "index.html"
-   ]
-  },
-  {
-   "key": "15cp7fl",
-   "text": "आपका PMFBY 72-घंटे फसल बीमा दावा ({0}) दर्ज हो गया है! पावती क्रमांक: {1}",
-   "placeholders": 2,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -8057,11 +8081,27 @@
    ]
   },
   {
+   "key": "1awj1cw",
+   "text": "आपके राज्य की सूची में नहीं",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "d3z989",
    "text": "आपके राज्य के अनुसार सही मौसम, स्प्रे विंडो, नजदीकी मंडी भाव और राज्य में प्रतिबंधित रसायनों की चेतावनी दिखाने के लिए।",
    "placeholders": 0,
    "files": [
     "privacy.html"
+   ]
+  },
+  {
+   "key": "1bs61ju",
+   "text": "आपके राज्य हेतु",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -8465,6 +8505,14 @@
    ]
   },
   {
+   "key": "jwmli",
+   "text": "इ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "r4vgby",
    "text": "इक्का-दुक्का पौधे",
    "placeholders": 0,
@@ -8495,6 +8543,14 @@
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1lrm5a9",
+   "text": "इंटरनेट जाँचें या नज़दीकी KVK (1800-180-1551) से खाद की मात्रा पूछें।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -8570,6 +8626,14 @@
    ]
   },
   {
+   "key": "1band25",
+   "text": "इन नामों से भी:",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1jnelo3",
    "text": "इनका प्रयोग न करें — दुकानदार दे तो मना करें।",
    "placeholders": 0,
@@ -8634,8 +8698,40 @@
    ]
   },
   {
+   "key": "w466kx",
+   "text": "इस किस्म का बीज चाहिए",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "6l9j7h",
+   "text": "इस नाम की सरकारी किस्म नहीं मिली। यह किसी कंपनी का हाइब्रिड/ब्रांड हो सकता है — बोरी पर छपा किस्म का कोड या नाम लिखकर देखें, या KVK से पूछें।",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "rfzxo9",
    "text": "इस निदान में छिड़काव की आवश्यकता नहीं",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "im2cak",
+   "text": "इस प्रकार का कोई अलर्ट अभी नहीं। नया कुछ होने पर यहाँ दिखेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "1jdwvrj",
+   "text": "इस फसल की जानकारी लोड नहीं हो सकी",
    "placeholders": 0,
    "files": [
     "app.js"
@@ -8745,6 +8841,14 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "3ls987",
+   "text": "ई",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -8858,6 +8962,14 @@
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "3bsnj8",
+   "text": "उ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -9402,6 +9514,14 @@
    ]
   },
   {
+   "key": "45rgm5",
+   "text": "ऊ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1dc00ci",
    "text": "ऊँची भरी/मटासी भूमि में धान का विकल्प।",
    "placeholders": 0,
@@ -9559,6 +9679,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "3vrux6",
+   "text": "ऋ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "2rtg5a",
+   "text": "ए",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -9802,6 +9938,14 @@
    ]
   },
   {
+   "key": "5tp2rz",
+   "text": "ऐ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1dc4yip",
    "text": "ऐप इंस्टॉल करें — बिना इंटरनेट भी चलेगा",
    "placeholders": 0,
@@ -9941,6 +10085,14 @@
    ]
   },
   {
+   "key": "63oogy",
+   "text": "ओ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1x19e5y",
    "text": "ओडिशा",
    "placeholders": 0,
@@ -9983,6 +10135,14 @@
    ]
   },
   {
+   "key": "4pqo03",
+   "text": "औ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "tyef7r",
    "text": "और मदद",
    "placeholders": 0,
@@ -10005,6 +10165,14 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "4fr2b4",
+   "text": "क",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -10884,6 +11052,14 @@
    ]
   },
   {
+   "key": "1hc9bdr",
+   "text": "कहाँ मिलेगा",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "d9ayu8",
    "text": "का भाव",
    "placeholders": 0,
@@ -11448,6 +11624,22 @@
    ]
   },
   {
+   "key": "i2uu7z",
+   "text": "किस्म का नाम खोजें",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1vcey46",
+   "text": "किस्म का नाम या नंबर",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1pq779h",
    "text": "किस्म, जारी वर्ष व विकसित करने वाला",
    "placeholders": 0,
@@ -11461,6 +11653,14 @@
    "placeholders": 0,
    "files": [
     "personalise.js"
+   ]
+  },
+  {
+   "key": "7f8x7f",
+   "text": "की किस्म:",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -11552,6 +11752,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ej4717",
+   "text": "कुल {0} एकड़: DAP {1} बोरी, यूरिया {2} बोरी, MOP {3} बोरी (N:P:K {4} kg/एकड़ के अनुसार)।",
+   "placeholders": 5,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -13084,14 +13292,6 @@
    ]
   },
   {
-   "key": "1tgp3h2",
-   "text": "क्षेत्र • इस मौसम का सामान्य जोखिम (किसान रिपोर्ट नहीं)",
-   "placeholders": 0,
-   "files": [
-    "outbreak-radar.js"
-   ]
-  },
-  {
    "key": "1yamg1o",
    "text": "क्षेत्र की रिपोर्ट जाँची जा रही है...",
    "placeholders": 0,
@@ -13130,6 +13330,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "59pve1",
+   "text": "ख",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -13228,6 +13436,14 @@
    "files": [
     "area-intelligence.js",
     "personalise.js"
+   ]
+  },
+  {
+   "key": "izsp8o",
+   "text": "खरपतवार: {0} सबसे ज़रूरी — {1}",
+   "placeholders": 2,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -13499,6 +13715,22 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "q4yapm",
+   "text": "खाद की किस्तें",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "1cw3493",
+   "text": "खाद की मात्रा",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -13913,6 +14145,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "4zq9p2",
+   "text": "ग",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -15729,6 +15969,14 @@
    ]
   },
   {
+   "key": "81lwbr",
+   "text": "घ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "tbg385",
    "text": "घंटे पहले",
    "placeholders": 0,
@@ -15834,14 +16082,6 @@
    ]
   },
   {
-   "key": "1ohg3m6",
-   "text": "घुलनशील 0-52-34 (1 kg/एकड़) + नीमास्त्र सुरक्षा स्प्रे करें।",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "146hov",
    "text": "घुलनशील गंधक (Wettable Sulphur 80% WP) 30 ग्राम प्रति 15 लीटर पंप का छिड़काव पौधों की कोशिकाओं को जमने से बचाता है। (पराली या कचरा कभी न जलाएं, केवल नमी व मल्चिंग अपनाएं)।",
    "placeholders": 0,
@@ -15935,6 +16175,22 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "7rmams",
+   "text": "ङ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "8ll3pp",
+   "text": "च",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -17050,6 +17306,14 @@
    ]
   },
   {
+   "key": "8bli0q",
+   "text": "छ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1rw7f6n",
    "text": "छँटाई के बाद प्रति पौधा गोबर खाद 5 kg + नीम खली 100 g; प्रति एकड़ वर्ष में यूरिया 175 kg + SSP 500 kg + MOP 130 kg, 3–4 भाग में।",
    "placeholders": 0,
@@ -17251,6 +17515,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "6xnhjv",
+   "text": "ज",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -18410,14 +18682,6 @@
    ]
   },
   {
-   "key": "5uyv0e",
-   "text": "जिंक सल्फेट 21% + ZSB जैव उर्वरक",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "uzc0qn",
    "text": "जिंक सल्फेट 500 ग्राम + 250 ग्राम बुझा हुआ चूना (या 1 किग्रा यूरिया) प्रति 200 लीटर पानी प्रति एकड़ छिड़कें।",
    "placeholders": 0,
@@ -19269,6 +19533,14 @@
    ]
   },
   {
+   "key": "6nnvuw",
+   "text": "झ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1q918tb",
    "text": "झाड़ियों के बीच हाथ से सफ़ाई व स्लैशिंग; खाली जगह में घास-आवरण/गुआटेमाला घास; छँटाई की पत्तियाँ मल्च के रूप में।",
    "placeholders": 0,
@@ -19404,6 +19676,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "7hmoxt",
+   "text": "ञ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "77n38u",
+   "text": "ट",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -19680,6 +19968,14 @@
    ]
   },
   {
+   "key": "jd7ea2",
+   "text": "टैग पर QR कोड हो तो SATHI पोर्टल (seedtrace.gov.in) से स्कैन करके असली होने की जाँच करें।",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "6yzof8",
    "text": "टैपिओका (कसावा)",
    "placeholders": 0,
@@ -19778,6 +20074,14 @@
    ]
   },
   {
+   "key": "a9ipvj",
+   "text": "ठ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "15tgpaf",
    "text": "ठंड के मौसम में शुरुआती बैंगनी रंग अस्थायी भी हो सकता है — कीटनाशक न डालें।",
    "placeholders": 0,
@@ -19839,6 +20143,14 @@
    "placeholders": 0,
    "files": [
     "weather-live.js"
+   ]
+  },
+  {
+   "key": "9zj46k",
+   "text": "ड",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -20317,6 +20629,14 @@
    ]
   },
   {
+   "key": "athx9h",
+   "text": "ढ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1l92ka9",
    "text": "ढलान व कम उपजाऊ ज़मीन के लिए; कोदो के बाद अलसी/मसूर लें। श्री अन्न खरीद में माँग।",
    "placeholders": 0,
@@ -20354,6 +20674,22 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "ajibki",
+   "text": "ण",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "95kb3n",
+   "text": "त",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -21135,6 +21471,14 @@
    ]
   },
   {
+   "key": "8vkpeo",
+   "text": "थ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1p9i79v",
    "text": "थार के रेतीले खेतों की सबसे सूखा-सहनशील दलहन; बाजरा के साथ अंतरफसल।",
    "placeholders": 0,
@@ -21308,6 +21652,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "9pjihl",
+   "text": "द",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -21757,7 +22109,8 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js",
-    "index.html"
+    "index.html",
+    "variety-finder.js"
    ]
   },
   {
@@ -21843,6 +22196,30 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "wq63o",
+   "text": "दुकानदार को दिखाएँ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1rcypew",
+   "text": "दुकानदार को दिखाएँ / भेजें",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "rne62a",
+   "text": "दुकानदार या पड़ोसी से सुना कोई भी नाम/नंबर लिखें — जैसे 3086, करण वंदना, Pusa Basmati 1509",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -22191,6 +22568,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "9fjwsm",
+   "text": "ध",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -22841,6 +23226,30 @@
    ]
   },
   {
+   "key": "1wrddg6",
+   "text": "ध्यान दें: मृदक से \"{0}\" का आवेदन सीधे जमा नहीं होता। आवेदन अपने बैंक, नज़दीकी CSC (जन सेवा केंद्र), कृषि विभाग कार्यालय या योजना के सरकारी पोर्टल पर करें। मदद के लिए किसान कॉल सेंटर 1800-180-1551।",
+   "placeholders": 1,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "kshyhp",
+   "text": "ध्यान दें: मृदक से फसल बीमा दावा सीधे दर्ज नहीं होता। फसल नुकसान के 72 घंटे के भीतर स्वयं सूचना दें — किसान रक्षक हेल्पलाइन 14447 पर कॉल करें, या \"Crop Insurance\" (PMFBY) ऐप / pmfby.gov.in पर, या अपने बैंक/बीमा कंपनी/कृषि विभाग में। नुकसान की फोटो और बोवनी का प्रमाण साथ रखें।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "chfjfb",
+   "text": "न",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "18pjxt1",
    "text": "नई (ऊपर की) पत्तियाँ समान रूप से पीली, सरसों/प्याज़ में कम पैदावार।",
    "placeholders": 0,
@@ -23023,6 +23432,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "1ngjnj0",
+   "text": "नज़र रखें: {0}",
+   "placeholders": 1,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -23576,6 +23993,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "19uwjoj",
+   "text": "नाम सुनें",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -24238,6 +24663,14 @@
    ]
   },
   {
+   "key": "d1eqt9",
+   "text": "प",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "to1bty",
    "text": "पकते समय चमकीली पट्टी/रखवाली।",
    "placeholders": 0,
@@ -24259,6 +24692,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "qhnqi2",
+   "text": "पक्का बिल लें जिसमें किस्म, लॉट नंबर और मात्रा लिखी हो — शिकायत/बीमा में काम आता है।",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -26219,6 +26660,14 @@
    ]
   },
   {
+   "key": "1jctewo",
+   "text": "पूरी जानकारी",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1hyf4ka",
    "text": "पूरी मात्रा बुवाई पर (बेसल)।",
    "placeholders": 0,
@@ -26766,6 +27215,14 @@
    "key": "1h1i8k1",
    "text": "पोषण सल्ला",
    "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "ajacs0",
+   "text": "पोषण: {0}",
+   "placeholders": 1,
    "files": [
     "app.js"
    ]
@@ -27514,6 +27971,22 @@
    ]
   },
   {
+   "key": "fe2s9x",
+   "text": "प्रमाणित बीज (नीला टैग), पक्के बिल के साथ।",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "152f05s",
+   "text": "प्रमाणित बीज पर नीला टैग (आधार बीज पर सफ़ेद टैग); लॉट नंबर और जाँच की वैधता तिथि देखें।",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1j16rgx",
    "text": "प्रमाणित बीज व भंडार",
    "placeholders": 0,
@@ -27787,6 +28260,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "crf54a",
+   "text": "फ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -28345,6 +28826,14 @@
    ]
   },
   {
+   "key": "yhzr9u",
+   "text": "फसल सुरक्षा",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "fb3sql",
    "text": "फसल सुरक्षा लाइव मार्गदर्शन",
    "placeholders": 0,
@@ -28872,6 +29361,14 @@
    ]
   },
   {
+   "key": "1o9aydn",
+   "text": "फोटो लें / वीडियो रिकॉर्ड करें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "xgm8xc",
    "text": "फोटो लेने के सुझाव",
    "placeholders": 0,
@@ -28984,6 +29481,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "bdh4nf",
+   "text": "ब",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -29242,6 +29747,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1jl6jp1",
+   "text": "बंद करें",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -29576,6 +30089,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "gpfvd4",
+   "text": "बागवानी/बहुवर्षीय फसल — प्रति पौधा/वर्ष, नीचे की योजना देखें",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -30282,6 +30803,14 @@
    ]
   },
   {
+   "key": "1sbu51w",
+   "text": "बीज उपचार: ट्राइकोडर्मा 5 g/kg + राइज़ोबियम/PSB (दलहन में)।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "o6kz96",
    "text": "बीज एवं बुवाई (Seed & Sowing)",
    "placeholders": 0,
@@ -30330,6 +30859,22 @@
    ]
   },
   {
+   "key": "1gx44zq",
+   "text": "बीज चाहिए",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "di8lu4",
+   "text": "बीज दर: {0} प्रति एकड़",
+   "placeholders": 1,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "1k0b627",
    "text": "बीज पर बराबर लेप कर छाया में सुखाएं; रोपाई से पहले जड़ें 20–30 मिनट डुबोएं; पत्तियों पर छिड़काव।",
    "placeholders": 0,
@@ -30362,6 +30907,14 @@
    ]
   },
   {
+   "key": "1uwwxok",
+   "text": "बीज लेते समय जाँचें",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1xa3rmk",
    "text": "बीज व जड़ों को शुरुआती फॉस्फोरस-नाइट्रोजन; दानेदार DAP की कुछ मात्रा घटाने के लिए बताया जाता है।",
    "placeholders": 0,
@@ -30383,14 +30936,6 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "1036ej4",
-   "text": "बीजामृत / ट्राइकोडर्मा विरिडी (5g/kg) से बीज उपचार करें।",
-   "placeholders": 0,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -30471,14 +31016,6 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
-   ]
-  },
-  {
-   "key": "2tw57k",
-   "text": "बुवाई + फूल अवस्था में 0-0-50 स्प्रे",
-   "placeholders": 0,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -30671,14 +31208,6 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
-   ]
-  },
-  {
-   "key": "14gt50p",
-   "text": "बुवाई के समय (Basal Dose)",
-   "placeholders": 0,
-   "files": [
-    "app.js"
    ]
   },
   {
@@ -31034,14 +31563,6 @@
    ]
   },
   {
-   "key": "jmp3gi",
-   "text": "बुवाई में {0} बोरी DAP + {1} बोरी MOP दें।",
-   "placeholders": 2,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "d5v4xh",
    "text": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
    "placeholders": 0,
@@ -31115,11 +31636,27 @@
    ]
   },
   {
+   "key": "lnoeq7",
+   "text": "बुवाई/रोपाई",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "perlqr",
    "text": "बुवाई/रोपाई के 15–40 दिन",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "177lu5h",
+   "text": "बुवाई/रोपाई के समय ({0} kg)",
+   "placeholders": 1,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -31472,6 +32009,14 @@
    ]
   },
   {
+   "key": "14a7qnw",
+   "text": "बोरी/पैकेट के टैग पर यही किस्म का नाम/कोड छपा हो — ब्रांड कोई भी हो, किस्म का कोड वही होना चाहिए।",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1vnb5ei",
    "text": "बोरेक्स / बोरिक एसिड",
    "placeholders": 0,
@@ -31744,6 +32289,14 @@
    ]
   },
   {
+   "key": "2ughi2",
+   "text": "बोलकर पूछें • किसान रोग रडार",
+   "placeholders": 0,
+   "files": [
+    "google-cloud-client.js"
+   ]
+  },
+  {
    "key": "y2iyhu",
    "text": "बोलकर पूछें: किसान ई-मित्र AI",
    "placeholders": 0,
@@ -31911,6 +32464,14 @@
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "b3hiyg",
+   "text": "भ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -32184,7 +32745,16 @@
    "text": "भेजें",
    "placeholders": 0,
    "files": [
-    "feedback.js"
+    "feedback.js",
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "bxgc1d",
+   "text": "म",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -34091,14 +34661,6 @@
    ]
   },
   {
-   "key": "p9f9al",
-   "text": "मृदा कार्ड (pH {0}, Zn {1}) सुधार",
-   "placeholders": 2,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "cqz8j4",
    "text": "मृदा कार्ड अनुसार; सामान्य: 100–150 kg SSP/एकड़",
    "placeholders": 0,
@@ -35209,20 +35771,19 @@
    ]
   },
   {
-   "key": "pvxoz9",
-   "text": "मौसमी जोखिम: {0}…",
-   "placeholders": 1,
-   "files": [
-    "google-cloud-client.js"
-   ]
-  },
-  {
    "key": "lk6it3",
    "text": "मौसमी निगरानी",
    "placeholders": 0,
    "files": [
-    "app.js",
-    "outbreak-radar.js"
+    "app.js"
+   ]
+  },
+  {
+   "key": "vlzfmz",
+   "text": "म्यूरेट ऑफ पोटाश (MOP 0-0-60) - 50 kg बोरी",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -35235,19 +35796,19 @@
    ]
   },
   {
-   "key": "8yngbb",
-   "text": "म्यूरेट ऑफ पोटाश (MOP) - 50 kg बोरी",
-   "placeholders": 0,
-   "files": [
-    "app.js"
-   ]
-  },
-  {
    "key": "1q67ahy",
    "text": "म्यूरेट ऑफ पोटाश (MOP) 20–40 kg/एकड़ बुवाई पर; केला/गन्ना में अधिक।",
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "bngqce",
+   "text": "य",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -35353,6 +35914,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "uzfqp3",
+   "text": "यह न मिले तो इनमें से पूछें",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -35650,6 +36219,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "epccz3",
+   "text": "र",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -36360,6 +36937,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "18mm6v1",
+   "text": "राष्ट्रीय बीज निगम (NSC), राज्य बीज निगम के केंद्र, KVK व कृषि विश्वविद्यालय के बीज काउंटर, सहकारी समिति और लाइसेंसधारी बीज विक्रेता।",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -37149,6 +37734,14 @@
    ]
   },
   {
+   "key": "f9bkd1",
+   "text": "ल",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "auvk8z",
    "text": "लकड़ी की राख (छनी हुई) 1–2 क्विंटल/एकड़; KMB जीवाणु।",
    "placeholders": 0,
@@ -37178,6 +37771,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1pg27bp",
+   "text": "लक्षण दिखें तो मृदक में पत्ती की फोटो से जाँच करें।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -38118,6 +38719,22 @@
    ]
   },
   {
+   "key": "ezbyo2",
+   "text": "ळ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "dbeci8",
+   "text": "व",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "1l2mxyd",
    "text": "वनस्पतींच्या शारीरिक व स्पेक्ट्रल विश्लेषणाचे काम सुरू आहे...",
    "placeholders": 0,
@@ -38817,6 +39434,14 @@
    ]
   },
   {
+   "key": "e5d5l5",
+   "text": "श",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "vji4dj",
    "text": "शकरकंद",
    "placeholders": 0,
@@ -39074,6 +39699,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "dvdjw6",
+   "text": "ष",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "gx96iv",
+   "text": "स",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {
@@ -39814,6 +40455,14 @@
    "files": [
     "area-intelligence.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "dfg66w",
+   "text": "समय: {0}",
+   "placeholders": 1,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -42039,6 +42688,14 @@
    ]
   },
   {
+   "key": "gn9ktw",
+   "text": "ह",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
    "key": "12lluik",
    "text": "हटाएं",
    "placeholders": 0,
@@ -42815,6 +43472,102 @@
    "placeholders": 0,
    "files": [
     "data/alerts-feed.json"
+   ]
+  },
+  {
+   "key": "gd9z4x",
+   "text": "ा",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "g3adfy",
+   "text": "ि",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1inox9b",
+   "text": "ी",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1idpbkc",
+   "text": "ु",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1j7o4n9",
+   "text": "ू",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1ixoiya",
+   "text": "ृ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1htq46e",
+   "text": "े",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1kvlqt3",
+   "text": "ै",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1klm544",
+   "text": "ॉ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1l5lci2",
+   "text": "ो",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1jrnc17",
+   "text": "ौ",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1jhnqc8",
+   "text": "्",
+   "placeholders": 0,
+   "files": [
+    "variety-finder.js"
    ]
   },
   {

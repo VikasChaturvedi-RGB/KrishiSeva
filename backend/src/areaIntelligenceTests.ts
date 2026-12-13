@@ -88,6 +88,8 @@ console.log('\n--- 1. Almanac & atlas integrity ---');
 
 console.log('\n--- 2. Monthly freshness ---');
 {
+  const dec1 = computeFreshness('2026.12', '2026-12-01', new Date('2026-12-13T10:00:00+05:30'));
+  assert(dec1.nextRefreshDueOn === '2027-01-01' && !dec1.isStale, 'Freshness: a 1st-of-month review (IST) is due next month, not stale mid-month');
   const fresh = computeFreshness('2026.11', '2026-11-28', new Date('2026-12-03T10:00:00+05:30'));
   assert(fresh.nextRefreshDueOn === '2026-12-01', 'Freshness: next refresh due on the 1st of next month');
   assert(fresh.isStale === false, 'Freshness: within 5-day grace after due date is NOT stale');

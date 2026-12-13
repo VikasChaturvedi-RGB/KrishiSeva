@@ -70,7 +70,10 @@
     now = now || new Date();
     var reviewed = new Date(lastReviewedAt + 'T00:00:00+05:30');
     var ageDays = Math.max(0, Math.floor((now.getTime() - reviewed.getTime()) / 86400000));
-    var nextDue = new Date(Date.UTC(reviewed.getUTCFullYear(), reviewed.getUTCMonth() + 1, 1));
+    // Calendar month of the review date itself (the ISO string), not of its UTC instant —
+    // 1 Dec 00:00 IST is still 30 Nov in UTC, which made every refresh look a month old.
+    var ym = String(lastReviewedAt).split('-').map(Number);
+    var nextDue = new Date(Date.UTC(ym[0], ym[1], 1)); // month index ym[1] = the following month
     return {
       dataVersion: version,
       lastReviewedAt: lastReviewedAt,

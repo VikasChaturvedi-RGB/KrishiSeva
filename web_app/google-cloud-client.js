@@ -518,10 +518,9 @@ window.syncAllModulesToFarmerContext = function() {
 
   const offOut = ctx.region.offlineOutbreak;
   const tileMitraSub = document.getElementById('homeTileMitraSub');
-  if (tileMitraSub && offOut) {
-    tileMitraSub.innerText = isEn
-      ? `Seasonal risk: ${ctx.hubDistrictEn.split('/')[0].trim()}`
-      : `मौसमी जोखिम: ${offOut.disease_name_hi.split(/[ (]/)[0]}…`;
+  if (tileMitraSub) {
+    // Real farmer reports fill this in (outbreak-radar.js); no fixed regional sample
+    tileMitraSub.innerText = isEn ? 'Ask by voice • farmer outbreak radar' : 'बोलकर पूछें • किसान रोग रडार';
   }
 
   const tileSoilSub = document.getElementById('homeTileSoilSub');
