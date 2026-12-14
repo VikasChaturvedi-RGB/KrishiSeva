@@ -3237,9 +3237,6 @@ function reRenderActiveScreen() {
   }
   // Always re-render recent diagnoses list on home & translate dynamic cards
   renderRecentDiagnosesList();
-  if (typeof window.translateVisibleDynamicCards === 'function') {
-    setTimeout(() => window.translateVisibleDynamicCards(), 50);
-  }
 }
 
 function applyLanguageStrings(langCode) {

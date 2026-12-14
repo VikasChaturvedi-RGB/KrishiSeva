@@ -368,9 +368,6 @@ window.renderSelfReliantGuidanceHub = function() {
     }).join('');
   }
 
-  if (typeof window.translateVisibleDynamicCards === 'function') {
-    window.translateVisibleDynamicCards();
-  }
 };
 
 window.renderPrivateDiaryEntries = function() {

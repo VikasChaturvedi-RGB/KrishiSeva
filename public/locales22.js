@@ -2,9 +2,8 @@
 // KRISHI SAHAYAK — 22 INDIAN LANGUAGES & DIALECTS BARRIER-FREE ENGINE
 // Google-First Architecture:
 //   Tier 1: Curated 22-Language Native UI + Agronomic Terminology Pack (Offline)
-//   Tier 2: Google ML Kit On-Device Translation (Android Bridge) & Chrome W3C Translator API ($0)
-//   Tier 3: Cloud Run / Gemini Flash Free-Tier Multilingual Proxy + Persistent Local Cache
-//   Tier 4: "Bolo aur Suno" Universal Voice Companion, Per-Card TTS, RTL & Font/Land-Unit Scaling
+//   (The phone's own translator is not used: its output cannot be checked for doses and units)
+//   Tier 2: "Bolo aur Suno" Universal Voice Companion, Per-Card TTS, RTL & Font/Land-Unit Scaling
 // ============================================================================
 
 window.KRISHI_SUPPORTED_LANGUAGES = [
@@ -1109,20 +1108,8 @@ window.KRISHI_UNIT_FACTORS = {
   HECTARE: { factorFromAcre: 0.4047, key: 'unitHectare' }
 };
 
-// Persistent client-side translation cache (zero cloud cost for repeated strings)
-const TRANSLATION_CACHE_KEY = 'krishi_dynamic_i18n_cache_v2';
-let dynamicTranslationCache = {};
-try {
-  dynamicTranslationCache = JSON.parse(localStorage.getItem(TRANSLATION_CACHE_KEY) || '{}');
-} catch (e) {
-  dynamicTranslationCache = {};
-}
-
-function saveTranslationCache() {
-  try {
-    localStorage.setItem(TRANSLATION_CACHE_KEY, JSON.stringify(dynamicTranslationCache));
-  } catch (e) {}
-}
+// Older versions kept unchecked phone-made translations here; remove them
+try { localStorage.removeItem('krishi_dynamic_i18n_cache_v2'); } catch (e) {}
 
 function gp(key, fallback = '') {
   const lang = window.currentLanguage || localStorage.getItem('agriscan_language') || 'hi';
@@ -1152,91 +1139,13 @@ window.formatKnapsackDose = function(gramsOrMlPerAcre, waterLitresPerAcre = 195)
 };
 
 // ============================================================================
-// 4-TIER ZERO-COST GOOGLE TRANSLATION PIPELINE FOR DYNAMIC CONTENT
+// TRANSLATION: ONLY THE CHECKED LANGUAGE FILES (i18n/<lang>.json, i18n-runtime.js)
+// The phone's own translator (Android ML Kit, Chrome Translator) and online translation are
+// not used: nobody checks their output, and one wrong number or land unit is a wrong dose.
+// A text missing from the language file stays in Hindi until the GitHub job adds it.
 // ============================================================================
-window.translateTextBarrierFree = async function(text, targetLang) {
-  const lang = targetLang || window.currentLanguage || 'hi';
-  if (!text || typeof text !== 'string' || !text.trim()) return text;
-  if (lang === 'hi' && /[\u0900-\u097F]/.test(text)) return text;
-  if (lang === 'en' && /^[\x00-\x7F\s₹•%0-9.,:;()\-+/*&'"]+$/.test(text)) return text;
-
-  const cacheKey = `${lang}::${text.trim().slice(0, 180)}`;
-  if (dynamicTranslationCache[cacheKey]) {
-    return dynamicTranslationCache[cacheKey];
-  }
-
-  const meta = window.KRISHI_SUPPORTED_LANGUAGES.find(x => x.code === lang) || window.KRISHI_SUPPORTED_LANGUAGES[0];
-  const targetIso = meta.mlkit || lang;
-
-  // Tier 1: Android Native Google ML Kit On-Device Translation Bridge (100% Free & Offline)
-  if (window.AndroidBridge && typeof window.AndroidBridge.translateOnDevice === 'function') {
-    try {
-      const mlkitOut = window.AndroidBridge.translateOnDevice(text, 'auto', targetIso);
-      if (mlkitOut && mlkitOut !== text) {
-        dynamicTranslationCache[cacheKey] = mlkitOut;
-        saveTranslationCache();
-        return mlkitOut;
-      }
-    } catch (e) {}
-  }
-
-  // Tier 2: Chrome / WebView Built-in W3C On-Device AI Translator API (100% Free & Offline)
-  if ('Translator' in self && typeof self.Translator?.create === 'function') {
-    try {
-      const sourceIso = /[\u0900-\u097F]/.test(text) ? 'hi' : 'en';
-      if (sourceIso !== targetIso) {
-        const translator = await self.Translator.create({
-          sourceLanguage: sourceIso,
-          targetLanguage: targetIso
-        });
-        const translated = await translator.translate(text);
-        if (translated) {
-          dynamicTranslationCache[cacheKey] = translated;
-          saveTranslationCache();
-          return translated;
-        }
-      }
-    } catch (e) {}
-  }
-
-  // Tier 3: Cloud Run Backend (/v1/translate backed by Gemini Flash Free Tier / Cloud Translation Free Tier)
-  try {
-    const apiBase = typeof API_BASE !== 'undefined' ? API_BASE : '/v1';
-    const res = await fetch(`${apiBase}/translate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, targetLanguage: lang, targetLanguageName: meta.english })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.translatedText) {
-        dynamicTranslationCache[cacheKey] = data.translatedText;
-        saveTranslationCache();
-        return data.translatedText;
-      }
-    }
-  } catch (e) {}
-
-  return text;
-};
-
-// Automatically translate any elements tagged with [data-auto-translate] when language is non-Hindi/non-English
-window.translateVisibleDynamicCards = async function() {
-  const lang = window.currentLanguage || 'hi';
-  if (lang === 'hi') return; // Default rich agronomic copy is already Hindi; English handled natively or via auto-translate
-  const nodes = document.querySelectorAll('[data-translatable="true"]');
-  for (const node of nodes) {
-    const raw = node.getAttribute('data-orig-text') || node.innerText;
-    if (!node.getAttribute('data-orig-text')) {
-      node.setAttribute('data-orig-text', raw);
-    }
-    if (node.getAttribute('data-translated-lang') === lang) continue;
-    const out = await window.translateTextBarrierFree(raw, lang);
-    if (out && out !== raw) {
-      node.innerText = out;
-      node.setAttribute('data-translated-lang', lang);
-    }
-  }
+window.translateTextBarrierFree = async function(text) {
+  return text && window.KrishiI18n ? window.KrishiI18n.t(String(text)) : text;
 };
 
 // ============================================================================
