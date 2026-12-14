@@ -5737,6 +5737,7 @@ async function askMitraQuestion(queryText) {
   await submitMitraInput();
 }
 
+function diseaseCodeOf(entry) { const K = (window.KrishiLeafVision || {}).KNOWLEDGE || {}; return Object.keys(K).find((c) => K[c] === entry) || ''; }
 function cropAlmanac() { return window.KRISHI_DATA_CROP_ALMANAC || (window.KrishiAreaIntel && window.KrishiAreaIntel._almanac) || null; }
 function almanacCrop(code) { const a = cropAlmanac(); return (a && a.crops && a.crops[code]) || null; }
 // "धान में कितनी यूरिया?" → PADDY. Longest name first, whole words only ("चना" must not match inside "बनाना")
@@ -5774,7 +5775,8 @@ function buildOfflineMitraReply(query, ctx) {
   const diseaseHit = matchOfflineDiseaseQuery(q);
   if (diseaseHit) {
     const k = diseaseHit;
-    const steps = [k.step1, k.step2, k.step3].filter(s => s && s.actionHi && s.isRecommended !== false);
+    const spray = window.KrishiLeafVision.sprayStep ? window.KrishiLeafVision.sprayStep(k.code || diseaseCodeOf(k), ctx.crop, k.step3) : k.step3;
+    const steps = [k.step1, k.step2, spray].filter(s => s && s.actionHi && s.isRecommended !== false);
     if (isEn) {
       return `${OFFLINE_TAG_EN}${k.nameEn}: confirm the symptom first — ${k.seenHi} Then follow the 3 steps shown in Hindi below, or scan a leaf photo for a crop-specific plan. Free expert help: Kisan Call Centre 1800-180-1551.\n\n` +
         steps.map(s => `• ${s.titleHi} — ${s.actionHi}`).join('\n');

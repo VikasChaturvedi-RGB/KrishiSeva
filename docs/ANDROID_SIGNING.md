@@ -6,6 +6,18 @@ the permanent key below is set up; without it, it only checks that the app compi
 
 **The key cannot be replaced. If it or its password is lost, no installed app can ever be updated.**
 
+## The short way
+
+```bash
+bash scripts/android/create_signing_key.sh
+```
+
+It asks for a password you choose, makes the key in `~/Mridak-signing`, updates `assetlinks.json`, copies the key text
+and tells you the two values to paste on GitHub. It needs nothing installed. Then back up the folder and the
+password, and ask for the Android build to be run again.
+
+## The same by hand (needs Java)
+
 1. Make the key on your own computer, outside this project. It asks for a password: choose a new, long one.
 
    ```bash

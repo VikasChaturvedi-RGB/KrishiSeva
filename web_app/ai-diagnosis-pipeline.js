@@ -313,6 +313,8 @@
     });
     var final = local;
     if (ai.ok) final = localFromAi(ai.data.result, ai.data.model, engine, features);
+    // Spray advice must fit the crop, not only the disease
+    if (final && final.solution && engine.sprayStep) final = Object.assign({}, final, { solution: Object.assign({}, final.solution, { step3: engine.sprayStep(final.code, opts.crop, final.solution.step3) }) });
     else {
       // Colour measurement alone must never look like a confident diagnosis
       final = Object.assign({}, local, { confidence: Math.min(local.confidence, 0.4), confidenceBand: 'LOW' });

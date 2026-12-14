@@ -14,9 +14,8 @@
   'use strict';
 
   // ---------------------------------------------------------------- disclaimer
-  var DISCLAIMER_HI = 'यह जानकारी केवल सामान्य शैक्षिक जागरूकता के लिए है। यह प्रमाणित कृषि-वैज्ञानिक (एग्रोनॉमिक) या कानूनी सलाह नहीं है। ' +
-    'खाद व दवा की सही मात्रा फसल, किस्म, मिट्टी जांच और क्षेत्र के अनुसार बदलती है। कोई भी रासायनिक खाद, कीटनाशक या अन्य इनपुट डालने से पहले ' +
-    'अपने नज़दीकी कृषि विज्ञान केंद्र (KVK) या राज्य कृषि अधिकारी से सलाह अवश्य लें।';
+  // One string on purpose: pieces joined with + never match their translation
+  var DISCLAIMER_HI = 'यह जानकारी केवल सामान्य शैक्षिक जागरूकता के लिए है। यह प्रमाणित कृषि-वैज्ञानिक (एग्रोनॉमिक) या कानूनी सलाह नहीं है। खाद व दवा की सही मात्रा फसल, किस्म, मिट्टी जांच और क्षेत्र के अनुसार बदलती है। कोई भी रासायनिक खाद, कीटनाशक या अन्य इनपुट डालने से पहले अपने नज़दीकी कृषि विज्ञान केंद्र (KVK) या राज्य कृषि अधिकारी से सलाह अवश्य लें।';
   var DISCLAIMER_EN = 'Content is for general educational awareness only and does not constitute certified agronomic or legal advice. ' +
     'Consult your local Krishi Vigyan Kendra (KVK) or State Agriculture Officer before applying any chemical inputs.';
   // Screens that give technical / input advice

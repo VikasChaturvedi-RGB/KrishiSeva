@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-14T13:06:04.438Z",
- "count": 5627,
+ "generatedAt": "2026-12-14T13:34:59.716Z",
+ "count": 5661,
  "strings": [
   {
    "key": "ftarqz",
@@ -384,6 +384,14 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "o77q7t",
+   "text": "(रोग फैलने पर ही)",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -2263,6 +2271,14 @@
    ]
   },
   {
+   "key": "1d0rzip",
+   "text": "0.5 g/लीटर",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
    "key": "x7uph",
    "text": "0.5% जिंक सल्फेट + 0.25% बुझा चूना (75 g + 38 g / 15 L पंप), 10 दिन के अंतर पर 2 बार।",
    "placeholders": 0,
@@ -2300,6 +2316,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "12xq1ja",
+   "text": "0.6 g/लीटर",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -2365,6 +2389,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "wdth9n",
+   "text": "1 ml/लीटर",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -2454,6 +2486,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1x0vupz",
+   "text": "1–1.6 लीटर/एकड़",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -2706,11 +2746,11 @@
    ]
   },
   {
-   "key": "1hfpxys",
-   "text": "1.3 लीटर/एकड़",
+   "key": "3xgoy8",
+   "text": "1.25 ml/लीटर",
    "placeholders": 0,
    "files": [
-    "crop-variety-almanac.json"
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -2722,11 +2762,11 @@
    ]
   },
   {
-   "key": "77hpmc",
-   "text": "1.3–1.6 लीटर/एकड़",
+   "key": "pccbhm",
+   "text": "1.5 ml/लीटर",
    "placeholders": 0,
    "files": [
-    "crop-variety-almanac.json"
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -2874,8 +2914,8 @@
    ]
   },
   {
-   "key": "bx81r7",
-   "text": "13.5 g/एकड़",
+   "key": "1pozpvg",
+   "text": "13.5 g/एकड़ + सर्फेक्टेंट 500 ml",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -3087,6 +3127,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1pb6980",
+   "text": "2 g/लीटर",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -3387,6 +3435,14 @@
    ]
   },
   {
+   "key": "svm4tj",
+   "text": "2.5 g/लीटर",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
    "key": "15cc98g",
    "text": "2% यूरिया घोल (300 ग्राम / 15 L पंप) — तुरंत हरियाली हेतु।",
    "placeholders": 0,
@@ -3635,22 +3691,6 @@
    ]
   },
   {
-   "key": "vc42xg",
-   "text": "200 g/एकड़ (200 लीटर पानी)",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "590biq",
-   "text": "200–300 g/एकड़",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
    "key": "12zoidn",
    "text": "2026-10-19 शाम 05:30 बजे",
    "placeholders": 0,
@@ -3804,11 +3844,27 @@
    ]
   },
   {
-   "key": "cgsjqn",
-   "text": "250 ml/एकड़ (200 लीटर पानी)",
+   "key": "1hf810h",
+   "text": "250–300 ml/एकड़ (200 लीटर पानी)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "e44qo1",
+   "text": "3 g/लीटर",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1lnkuve",
+   "text": "3 g/लीटर (ठंडे समय में)",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -4109,8 +4165,24 @@
    ]
   },
   {
-   "key": "lv7nvp",
-   "text": "300 ml/एकड़ (200 लीटर पानी)",
+   "key": "1b2t51m",
+   "text": "300 g/एकड़ (300 लीटर पानी; हल्की मिट्टी में 200 g)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "l4ey4g",
+   "text": "300 g/एकड़ (300 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "j8s1mi",
+   "text": "300 ml/एकड़ + MSO चिपकने वाला 2 ml/लीटर (150 लीटर पानी)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -4125,14 +4197,6 @@
    ]
   },
   {
-   "key": "w74564",
-   "text": "300–400 g/एकड़",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
    "key": "1a1b89r",
    "text": "32 : 16 : 16 (+ सल्फर 16)",
    "placeholders": 0,
@@ -4141,8 +4205,16 @@
    ]
   },
   {
-   "key": "1aqg3qw",
-   "text": "36 g/एकड़ + सर्फेक्टेंट",
+   "key": "1w8fobb",
+   "text": "32–36 g/एकड़",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "320zcz",
+   "text": "360 ml/एकड़ (200 लीटर पानी)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -4639,6 +4711,14 @@
    ]
   },
   {
+   "key": "19vvo18",
+   "text": "600–700 ml/एकड़ (200 लीटर पानी)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "11dcohd",
    "text": "65 दिन में तैयार — देर से मानसून या सूखे वर्ष हेतु सबसे सुरक्षित।",
    "placeholders": 0,
@@ -4840,8 +4920,8 @@
    ]
   },
   {
-   "key": "1wkncnq",
-   "text": "8 g/एकड़",
+   "key": "1k400s",
+   "text": "8 g/एकड़ + सर्फेक्टेंट 200 ml",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -5305,6 +5385,22 @@
    ]
   },
   {
+   "key": "1ro4b6j",
+   "text": "g कार्बेन्डाजिम 50% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1u8twvl",
+   "text": "g क्लोरोथैलोनिल 75% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
    "key": "1q674yw",
    "text": "g घुलनशील गंधक 80% WP",
    "placeholders": 0,
@@ -5331,6 +5427,22 @@
   {
    "key": "1sc3455",
    "text": "g मैंकोजेब 75% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "d5bywh",
+   "text": "g मैंकोज़ेब 75% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "nw7e8d",
+   "text": "g साइमोक्सानिल + मैंकोज़ेब",
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
@@ -5760,6 +5872,14 @@
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "18eltnx",
+   "text": "ml टेबुकोनाजोल 25.9% EC",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -7186,14 +7306,6 @@
    "placeholders": 0,
    "files": [
     "privacy.html"
-   ]
-  },
-  {
-   "key": "1cyt7zl",
-   "text": "अपने नज़दीकी कृषि विज्ञान केंद्र (KVK) या राज्य कृषि अधिकारी से सलाह अवश्य लें।",
-   "placeholders": 0,
-   "files": [
-    "fertilizer-guide.js"
    ]
   },
   {
@@ -9334,6 +9446,14 @@
    ]
   },
   {
+   "key": "1614mcy",
+   "text": "इल्लियों के झुंड वाली पत्तियाँ तोड़कर नष्ट करें; नीम सत्व; ज़्यादा प्रकोप पर KVK से पूछें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "51uk9v",
    "text": "इल्ली, तना छेदक व फली छेदक नियंत्रण",
    "placeholders": 0,
@@ -9406,8 +9526,8 @@
    ]
   },
   {
-   "key": "aeynzp",
-   "text": "इस फसल के लिए कोई खरपतवारनाशी आम तौर पर सुझाया/पंजीकृत नहीं है — रसायन न डालें; निराई और मल्च ही सुरक्षित उपाय हैं।",
+   "key": "1tv926e",
+   "text": "इस फसल पर हम कोई खरपतवारनाशी नहीं सुझाते, क्योंकि आम दवाएँ इसके सरकारी लेबल पर दर्ज नहीं हैं। निराई और मल्च सुरक्षित उपाय हैं; दवा ज़रूरी लगे तो KVK से पूछें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -9483,6 +9603,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "10ub21z",
+   "text": "इस रोग की आम दवाएँ इस फसल के सरकारी लेबल पर दर्ज नहीं मिलीं। पहले दो चरण करें और दवा के लिए नज़दीकी KVK या 1800-180-1551 से पूछें।",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -10262,8 +10390,8 @@
    ]
   },
   {
-   "key": "mehiwg",
-   "text": "ऊँचे बेड; ट्राइकोडर्मा; मेटालैक्सिल-मैंकोज़ेब से भिगोना।",
+   "key": "1aelqfo",
+   "text": "ऊँचे बेड; ट्राइकोडर्मा; मेटालैक्सिल-मैंकोज़ेब से भिगोना। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -10291,6 +10419,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1p8sznp",
+   "text": "ऊपर से पानी न दें; ज़िनेब 75 WP 2 g/लीटर (600–800 g/एकड़)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -10528,6 +10664,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "j7kt27",
+   "text": "एज़ोक्सीस्ट्रोबिन 23 SC 1 ml/लीटर। कटाई से 5 दिन पहले छिड़काव बंद करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -10982,11 +11126,27 @@
    ]
   },
   {
+   "key": "glfry4",
+   "text": "कटाई से",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
    "key": "14padib",
    "text": "कटाई से पहले इंतज़ार (दिन)",
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "y2z439",
+   "text": "कटाई से पहले की प्रतीक्षा अवधि डिब्बे पर देखें।",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -11151,8 +11311,8 @@
    ]
   },
   {
-   "key": "146wl3k",
-   "text": "कंद उपचार कार्बेन्डाजिम 2 g/लीटर।",
+   "key": "10589v8",
+   "text": "कंद उपचार कार्बेन्डाजिम 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -11941,16 +12101,16 @@
    ]
   },
   {
-   "key": "1kjp75q",
-   "text": "कार्बेन्डाजिम 1 g/लीटर छिड़काव।",
+   "key": "16qaiic",
+   "text": "कार्बेन्डाजिम 50 WP 0.5 g/लीटर (120 g/एकड़); पत्तियों के बीच हवा आने दें, ग्रसित पत्तियाँ हटाएँ।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1laonu1",
-   "text": "कार्बेन्डाजिम 50 WP 1 g/लीटर, 45–50 व 65–70 दिन पर; गहरी जुताई व फसल चक्र।",
+   "key": "13byfd",
+   "text": "कार्बेन्डाजिम 50 WP 1 g/लीटर, 45–50 व 65–70 दिन पर; गहरी जुताई व फसल चक्र। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -11962,6 +12122,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "y11rx8",
+   "text": "कार्बेन्डाजिम 50% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -13543,32 +13711,24 @@
    ]
   },
   {
-   "key": "1j5k3av",
-   "text": "कॉपर ऑक्सीक्लोराइड (PPC अनुसार)।",
+   "key": "q6stdf",
+   "text": "कॉपर ऑक्सीक्लोराइड (PPC अनुसार)। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "dnmfiz",
-   "text": "कॉपर ऑक्सीक्लोराइड 3 g/लीटर।",
+   "key": "1nzqahb",
+   "text": "कॉपर ऑक्सीक्लोराइड 3 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "17k3yad",
-   "text": "कॉपर ऑक्सीक्लोराइड 50 WP 2 g/लीटर छिड़काव।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "1xbzkxj",
-   "text": "कॉपर ऑक्सीक्लोराइड 50 WP 600 g + मैंकोज़ेब 75 WP 500 g/एकड़।",
+   "key": "1cxhocd",
+   "text": "कॉपर ऑक्सीक्लोराइड 50 WP 2 g/लीटर छिड़काव। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -13616,8 +13776,8 @@
    ]
   },
   {
-   "key": "1yw5jie",
-   "text": "कॉर्म उपचार कार्बेन्डाजिम 2 g/लीटर (30 मिनट); फसल चक्र।",
+   "key": "9f4rj2",
+   "text": "कॉर्म उपचार कार्बेन्डाजिम 2 g/लीटर (30 मिनट); फसल चक्र। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -14031,6 +14191,30 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "cbq5f4",
+   "text": "क्लोरोथैलोनिल 75 WP 2 g/लीटर (कटाई से 14 दिन पहले तक) या टेबुकोनाजोल 25.9 EC 1–1.5 ml/लीटर (49 दिन पहले तक), 35 व 50 दिन पर।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1bxszi6",
+   "text": "क्लोरोथैलोनिल 75 WP 2 g/लीटर। कटाई से 14 दिन पहले छिड़काव बंद करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1byzgfi",
+   "text": "क्लोरोथैलोनिल 75% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -14690,14 +14874,6 @@
   {
    "key": "1w551fb",
    "text": "खाद बोरी गणक",
-   "placeholders": 0,
-   "files": [
-    "fertilizer-guide.js"
-   ]
-  },
-  {
-   "key": "4b8gpb",
-   "text": "खाद व दवा की सही मात्रा फसल, किस्म, मिट्टी जांच और क्षेत्र के अनुसार बदलती है। कोई भी रासायनिक खाद, कीटनाशक या अन्य इनपुट डालने से पहले",
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
@@ -15414,8 +15590,8 @@
    ]
   },
   {
-   "key": "h5gbw0",
-   "text": "गर्म पानी से बीज उपचार; कॉपर ऑक्सीक्लोराइड 3 g/लीटर।",
+   "key": "10fx3ro",
+   "text": "गर्म पानी से बीज उपचार; कॉपर ऑक्सीक्लोराइड 3 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -15815,16 +15991,16 @@
    ]
   },
   {
-   "key": "144wfn6",
-   "text": "गिरी पत्तियाँ हटाएं; मैंकोज़ेब 2.5 g/लीटर।",
+   "key": "1s9befm",
+   "text": "गिरी पत्तियाँ हटाएं; मैंकोज़ेब 2.5 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "17ebjt1",
-   "text": "गिरे फल हटाएं; मैंकोज़ेब 2 g/लीटर।",
+   "key": "qmynal",
+   "text": "गिरे फल हटाएं; मैंकोज़ेब 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -16120,14 +16296,6 @@
   {
    "key": "1v78wth",
    "text": "गुल्ली डंडा (फलेरिस), जंगली जई",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "2gobux",
-   "text": "गुल्ली डंडा, जंगली जई",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -16656,8 +16824,8 @@
    ]
   },
   {
-   "key": "3g2t1g",
-   "text": "गोभ में रेत + चूना (9:1) डालें; फेरोमोन ट्रैप 5/एकड़; इमामेक्टिन बेंज़ोएट 5 SG 80 g/एकड़ या स्पिनेटोरम 11.7 SC 100 ml/एकड़ गोभ में।",
+   "key": "eowlrl",
+   "text": "गोभ में रेत + चूना (9:1) डालें; फेरोमोन ट्रैप 5/एकड़; क्लोरएन्ट्रानिलिप्रोल 18.5 SC 80 ml/एकड़ (कटाई से 10 दिन पहले तक) या स्पिनेटोरम 11.7 SC 100 ml/एकड़ (32 दिन पहले तक), गोभ में।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -16738,8 +16906,8 @@
    ]
   },
   {
-   "key": "1ek99b9",
-   "text": "ग्रसित टहनियाँ काटकर जलाएं; घुलनशील सल्फर।",
+   "key": "f3ynd9",
+   "text": "ग्रसित टहनियाँ काटकर जलाएं; घुलनशील सल्फर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -16762,8 +16930,16 @@
    ]
   },
   {
-   "key": "1ah8ts4",
-   "text": "ग्रसित टहनियाँ तोड़कर नष्ट करें; क्लोरएन्ट्रानिलिप्रोल 18.5 SC 60 ml/एकड़।",
+   "key": "1oqo7c1",
+   "text": "ग्रसित टहनियाँ तोड़कर नष्ट करें; क्लोरएन्ट्रानिलिप्रोल 18.5 SC 60 ml/एकड़। कटाई से 22 दिन पहले छिड़काव बंद करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1499jr7",
+   "text": "ग्रसित टहनी व फल हटाएँ; एज़ोक्सीस्ट्रोबिन 23 SC 1 ml/लीटर (कटाई से 5 दिन पहले तक) या डाइफेनोकोनाजोल 25 EC 0.5 ml/लीटर (15 दिन पहले तक)।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -16778,8 +16954,8 @@
    ]
   },
   {
-   "key": "1pqrm1j",
-   "text": "ग्रसित पत्तियाँ काटें; प्रोपिकोनाजोल 25 EC 1 ml/लीटर + मिनरल ऑयल 10 ml/लीटर।",
+   "key": "up7dr9",
+   "text": "ग्रसित पत्तियाँ काटकर नष्ट करें; मैंकोज़ेब 75 WP 2–2.5 g/लीटर + चिपकने वाला पदार्थ।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -16794,8 +16970,8 @@
    ]
   },
   {
-   "key": "15e1b79",
-   "text": "ग्रसित पत्ते हटाएं; कॉपर ऑक्सीक्लोराइड 2 g/लीटर; एंटीबायोटिक प्रयोग न करें।",
+   "key": "1vqzztp",
+   "text": "ग्रसित पत्ते हटाएं; कॉपर ऑक्सीक्लोराइड 2 g/लीटर; एंटीबायोटिक प्रयोग न करें। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -16826,8 +17002,8 @@
    ]
   },
   {
-   "key": "b2uzvf",
-   "text": "ग्रसित भाग काटें; कॉपर ऑक्सीक्लोराइड 3 g/लीटर; जल निकास।",
+   "key": "1sfq07j",
+   "text": "ग्रसित भाग काटें; कॉपर ऑक्सीक्लोराइड 3 g/लीटर; जल निकास। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -17077,6 +17253,14 @@
    ]
   },
   {
+   "key": "1a7sd3j",
+   "text": "घास व चौड़ी पत्ती; कटाई से 30 दिन पहले तक",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "jqa3gy",
    "text": "घास, मोथा व चौड़ी पत्ती",
    "placeholders": 0,
@@ -17093,6 +17277,14 @@
    ]
   },
   {
+   "key": "8ev1a5",
+   "text": "घुलनशील गंधक 80% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
    "key": "l8mb3b",
    "text": "घुलनशील गंधक 80% WP @ 2.5 g/लीटर पानी (दोपहर की तेज धूप में न छिड़कें)।",
    "placeholders": 0,
@@ -17101,48 +17293,32 @@
    ]
   },
   {
-   "key": "enrvhf",
-   "text": "घुलनशील सल्फर 2 g/लीटर फल बनने पर।",
+   "key": "bmhatj",
+   "text": "घुलनशील सल्फर 2 g/लीटर फल बनने पर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1jnykfl",
-   "text": "घुलनशील सल्फर 2 g/लीटर या हेक्साकोनाजोल 1 ml/लीटर।",
+   "key": "17idcds",
+   "text": "घुलनशील सल्फर 2 g/लीटर या हेक्साकोनाजोल 5 EC 1 ml/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "2pqhno",
-   "text": "घुलनशील सल्फर 2 g/लीटर या हेक्साकोनाजोल 5 EC 1 ml/लीटर।",
+   "key": "7j7igb",
+   "text": "घुलनशील सल्फर 2 g/लीटर; अधिक पर हेक्साकोनाजोल 1 ml/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "w3oa7x",
-   "text": "घुलनशील सल्फर 2 g/लीटर या हेक्साकोनाजोल 5 EC 1 ml/लीटर। सल्फर तेज़ धूप या 32°C से ऊपर न छिड़कें, पत्ती झुलस सकती है; पहले 2–3 पौधों पर आज़माएँ।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "1125867",
-   "text": "घुलनशील सल्फर 2 g/लीटर; अधिक पर हेक्साकोनाजोल 1 ml/लीटर।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "1ljjsfh",
-   "text": "घुलनशील सल्फर 2 g/लीटर; नीम तेल।",
+   "key": "128uft1",
+   "text": "घुलनशील सल्फर 2 g/लीटर; नीम तेल। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -17157,16 +17333,32 @@
    ]
   },
   {
-   "key": "5dg9ob",
-   "text": "घुलनशील सल्फर 80 WP 2.5 g/लीटर।",
+   "key": "13tmtz1",
+   "text": "घुलनशील सल्फर 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "lctshc",
-   "text": "घुलनशील सल्फर; नीम तेल।",
+   "key": "wva9d",
+   "text": "घुलनशील सल्फर 80 WP 3 g/लीटर (ठंडे समय में) या कार्बेन्डाजिम 50 WP 100 g/एकड़।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "y5fum8",
+   "text": "घुलनशील सल्फर 80 WP 3 g/लीटर (ठंडे समय में)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1wh0wb8",
+   "text": "घुलनशील सल्फर; नीम तेल। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -17738,6 +17930,14 @@
    ]
   },
   {
+   "key": "bte9jx",
+   "text": "चरण 3:",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
    "key": "1fu3mie",
    "text": "चरण 3: कीटनाशक की आवश्यकता नहीं",
    "placeholders": 0,
@@ -17791,6 +17991,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "13dckwo",
+   "text": "चरण 3: दवा से पहले KVK से पूछें",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -18958,16 +19166,16 @@
    ]
   },
   {
-   "key": "1idgdz5",
-   "text": "जल निकास; बल्ब उपचार कार्बेन्डाजिम 2 g/लीटर।",
+   "key": "1x6s48h",
+   "text": "जल निकास; बल्ब उपचार कार्बेन्डाजिम 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1n704rs",
-   "text": "जल निकास; मेटालैक्सिल-मैंकोज़ेब से भिगोना।",
+   "key": "mlrj8c",
+   "text": "जल निकास; मेटालैक्सिल-मैंकोज़ेब से भिगोना। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -18982,8 +19190,8 @@
    ]
   },
   {
-   "key": "wn02f3",
-   "text": "जल निकास; सकर को मैंकोज़ेब/फॉसेटिल-Al में डुबोकर लगाएं।",
+   "key": "1ce1lcb",
+   "text": "जल निकास; सकर को मैंकोज़ेब/फॉसेटिल-Al में डुबोकर लगाएं। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -19086,8 +19294,8 @@
    ]
   },
   {
-   "key": "za5k4z",
-   "text": "जलभराव न हो; बीज उपचार कार्बेन्डाजिम 2 g/kg।",
+   "key": "ro6viv",
+   "text": "जलभराव न हो; बीज उपचार कार्बेन्डाजिम 2 g/kg। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -19214,8 +19422,8 @@
    ]
   },
   {
-   "key": "16e65oy",
-   "text": "जल्दी बुवाई; बीज उपचार इमिडाक्लोप्रिड 600 FS 6 ml/kg बीज।",
+   "key": "1g28hco",
+   "text": "जल्दी बुवाई; बीज उपचार थायामेथोक्साम 30 FS 10 ml/kg।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -20247,8 +20455,8 @@
    ]
   },
   {
-   "key": "1rz63d2",
-   "text": "जुलाई व सितम्बर में नीम तेल; अधिक पर क्विनालफॉस 25 EC 2 ml/लीटर।",
+   "key": "3f559a",
+   "text": "जुलाई व सितम्बर में नीम तेल; अधिक पर क्विनालफॉस 25 EC 2 ml/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -21050,27 +21258,43 @@
    ]
   },
   {
-   "key": "1a9iw4w",
-   "text": "टेबुकोनाजोल 25.9 EC 1 ml/लीटर या क्लोरोथैलोनिल 75 WP 2 g/लीटर, 35 व 50 दिन पर।",
+   "key": "v94ipy",
+   "text": "टेबुकोनाजोल 25.9 EC 1–1.5 ml/लीटर या घुलनशील सल्फर 80 WP 3 g/लीटर (ठंडे समय में)। कटाई से 5 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "15578wc",
-   "text": "टेबुकोनाजोल 25.9 EC 1 ml/लीटर या मैंकोज़ेब 2.5 g/लीटर + चिपकने वाला पदार्थ।",
+   "key": "1vaja1o",
+   "text": "टेबुकोनाजोल 25.9 EC 1.25–1.5 ml/लीटर + चिपकने वाला पदार्थ। कटाई से 21 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1xgb6wz",
-   "text": "टेबुकोनाजोल 25.9 EC 250 ml/एकड़ 200 लीटर पानी में।",
+   "key": "1cqxa6p",
+   "text": "टेबुकोनाजोल 25.9 EC 250 ml/एकड़ 200 लीटर पानी में। कटाई से 14 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "16mmcuk",
+   "text": "टेबुकोनाजोल 25.9 EC 300 ml/एकड़ 200 लीटर पानी में। कटाई से 17 दिन पहले छिड़काव बंद करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "jucg0s",
+   "text": "टेबुकोनाजोल 25.9% EC",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -21173,19 +21397,27 @@
    ]
   },
   {
-   "key": "149wg87",
-   "text": "ट्राइसाइक्लाज़ोल 75 WP 0.6 g/लीटर छिड़काव।",
+   "key": "jg62cj",
+   "text": "ट्राइसाइक्लाज़ोल 75 WP 0.6 g/लीटर छिड़काव। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1a885y6",
-   "text": "ट्राइसाइक्लाजोल 75 WP 120 g/एकड़ 200 लीटर पानी में; नाइट्रोजन ज़्यादा न दें। बासमती में ट्राइसाइक्लाजोल न डालें: अवशेष के कारण निर्यात में फसल लौट सकती है और कुछ राज्यों में रोक लगती है।",
+   "key": "i6cwkc",
+   "text": "ट्राइसाइक्लाजोल 75 WP 120–160 g/एकड़ 200 लीटर पानी में; नाइट्रोजन ज़्यादा न दें। कटाई से 30 दिन पहले छिड़काव बंद करें। बासमती में ट्राइसाइक्लाजोल न डालें: अवशेष के कारण निर्यात में फसल लौट सकती है और कुछ राज्यों में रोक लगती है।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "132wg90",
+   "text": "ट्राइसाइक्लाजोल 75% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -22088,8 +22320,8 @@
    ]
   },
   {
-   "key": "3yze1m",
-   "text": "तने पर बोर्डो पेस्ट; पौधे के पास पानी न रुके; मेटालैक्सिल-मैंकोज़ेब से भिगोना।",
+   "key": "g8t7re",
+   "text": "तने पर बोर्डो पेस्ट; पौधे के पास पानी न रुके; मेटालैक्सिल-मैंकोज़ेब से भिगोना। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -23343,6 +23575,14 @@
    ]
   },
   {
+   "key": "k40oyf",
+   "text": "दिन पहले छिड़काव बंद करें।",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
    "key": "1mchn15",
    "text": "दिन बाकी",
    "placeholders": 0,
@@ -24574,8 +24814,8 @@
    ]
   },
   {
-   "key": "om72uf",
-   "text": "नई कोपल, फूल व फल पर लैम्डा-साइहैलोथ्रिन 5 EC 0.6 ml/लीटर — तीन बार।",
+   "key": "c0evs3",
+   "text": "नई कोपल, फूल व फल पर लैम्डा-साइहैलोथ्रिन 5 EC 0.6 ml/लीटर — तीन बार। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -25024,8 +25264,8 @@
    ]
   },
   {
-   "key": "b854nw",
-   "text": "नर्सरी नेट में; नीले व पीले ट्रैप; थ्रिप्स हेतु फिप्रोनिल 5 SC 1.5 ml/लीटर, माइट हेतु घुलनशील सल्फर 2.5 g/लीटर।",
+   "key": "1qv0iuw",
+   "text": "नर्सरी नेट में; नीले व पीले ट्रैप; नीम तेल 5 ml/लीटर; थ्रिप्स बढ़ने पर फिप्रोनिल 5 SC 320–400 ml/एकड़ (2 ml/लीटर)। कटाई से 7 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -25676,16 +25916,8 @@
    ]
   },
   {
-   "key": "19g7cvx",
-   "text": "नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; माइट पर पानी की बौछार व घुलनशील गंधक 2 g/लीटर।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "1t0grud",
-   "text": "नीम तेल 5 ml/लीटर; अधिक पर इमिडाक्लोप्रिड 17.8 SL 0.3 ml/लीटर।",
+   "key": "o2qz85",
+   "text": "नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; माइट पर पानी की बौछार व घुलनशील गंधक 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -25796,14 +26028,6 @@
    ]
   },
   {
-   "key": "leedx6",
-   "text": "नीम सत्व; अधिक पर लैम्डा-साइहैलोथ्रिन 5 EC 1 ml/लीटर।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
    "key": "8fn0f",
    "text": "नीम-लेपित यूरिया 2–3 किश्तों में; दलहन/हरी खाद चक्र; जीवामृत।",
    "placeholders": 0,
@@ -25868,24 +26092,32 @@
    ]
   },
   {
-   "key": "1ar4yad",
-   "text": "नीले चिपचिपे ट्रैप; फिप्रोनिल 5 SC 1.5 ml/लीटर या स्पिनोसैड 45 SC 0.3 ml/लीटर।",
+   "key": "hrjlw8",
+   "text": "नीले चिपचिपे ट्रैप; लैम्डा-साइहैलोथ्रिन 5 EC 120 ml/एकड़ (कटाई से 5 दिन पहले तक) या फिप्रोनिल 80 WG 30 g/एकड़ (15 दिन पहले तक)।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1o32t20",
-   "text": "नीले ट्रैप; नीम तेल 5 ml/लीटर; अधिक पर फिप्रोनिल 5 SC 1.5 ml/लीटर।",
+   "key": "dtcygx",
+   "text": "नीले ट्रैप; नीम तेल 5 ml/लीटर, 7 दिन पर दोहराएँ; ज़्यादा प्रकोप पर KVK से पूछें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "n05c2m",
-   "text": "नीले/पीले चिपचिपे ट्रैप; नीम तेल 5 ml/लीटर; माइट पर घुलनशील सल्फर 2 g/लीटर।",
+   "key": "1ij8o1c",
+   "text": "नीले ट्रैप; नीम तेल 5 ml/लीटर, 7 दिन पर दोहराएँ; पॉलीहाउस में जाली; ज़्यादा प्रकोप पर KVK से पूछें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "176vbom",
+   "text": "नीले/पीले चिपचिपे ट्रैप; नीम तेल 5 ml/लीटर; माइट पर घुलनशील सल्फर 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -27016,8 +27248,8 @@
    ]
   },
   {
-   "key": "nf1qqb",
-   "text": "पहली बारिश पर प्रकाश प्रपंच; बीज उपचार क्लोरपायरीफॉस 20 EC 12 ml/kg।",
+   "key": "138bb58",
+   "text": "पहली बारिश पर प्रकाश प्रपंच; गर्मी की गहरी जुताई; प्रकोप पर क्लोरपायरीफॉस 20 EC 450 ml/एकड़ जड़ के पास।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -27297,6 +27529,14 @@
    ]
   },
   {
+   "key": "1o6ildb",
+   "text": "पानी में छिड़कें।",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
    "key": "bfjtr7",
    "text": "पायरिथायोबैक-सोडियम 10 EC",
    "placeholders": 0,
@@ -27520,14 +27760,6 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
-   ]
-  },
-  {
-   "key": "1x1koht",
-   "text": "पिनोक्साडेन 5.1 EC",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
    ]
   },
   {
@@ -27812,6 +28044,14 @@
    ]
   },
   {
+   "key": "zqxhto",
+   "text": "पीले चिपचिपे ट्रैप; नीम तेल 5 ml/लीटर, 7 दिन पर दोहराएँ; ज़्यादा प्रकोप पर KVK से पूछें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "uu22u3",
    "text": "पीले चिपचिपे ट्रैप; मित्र कीट (एनकार्सिया) संरक्षण; रासायनिक छिड़काव न करें।",
    "placeholders": 0,
@@ -27828,8 +28068,8 @@
    ]
   },
   {
-   "key": "2pevxt",
-   "text": "पीले ट्रैप; नीम तेल 1500 ppm 1 लीटर/एकड़; ज़रूरत पर फ्लोनिकामिड 50 WG 60 g/एकड़।",
+   "key": "1rmazzn",
+   "text": "पीले ट्रैप; नीम तेल 1500 ppm 1 लीटर/एकड़; ज़रूरत पर फ्लोनिकामिड 50 WG 60 g/एकड़। कटाई से 25 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -27852,8 +28092,8 @@
    ]
   },
   {
-   "key": "n97jw0",
-   "text": "पीले व नीले चिपचिपे ट्रैप 10–15/एकड़; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; माइट पर घुलनशील गंधक 80 WP 2 g/लीटर (ठंडे समय में)। ज़्यादा प्रकोप पर लेबल-अनुमोदित दवा KVK से पूछकर।",
+   "key": "15549zo",
+   "text": "पीले व नीले चिपचिपे ट्रैप 10–15/एकड़; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को; माइट पर घुलनशील गंधक 80 WP 2 g/लीटर (ठंडे समय में)। ज़्यादा प्रकोप पर लेबल-अनुमोदित दवा KVK से पूछकर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -28341,6 +28581,14 @@
    ]
   },
   {
+   "key": "1x79fqw",
+   "text": "पेंडीमेथालिन 38.7 CS",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "rhc070",
    "text": "पेड़ों के बीच केला, अनानास, काली मिर्च, कोको अंतरफसल।",
    "placeholders": 0,
@@ -28684,8 +28932,8 @@
    ]
   },
   {
-   "key": "yz81nx",
-   "text": "पौध की जड़ें कार्बेन्डाजिम 1 g/लीटर में डुबोकर रोपें; ट्राइकोडर्मा मिट्टी में।",
+   "key": "angcw5",
+   "text": "पौध की जड़ें कार्बेन्डाजिम 1 g/लीटर में डुबोकर रोपें; ट्राइकोडर्मा मिट्टी में। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -28858,8 +29106,8 @@
    ]
   },
   {
-   "key": "137ukai",
-   "text": "प्रकोपित पौधे काटें; क्लोरएन्ट्रानिलिप्रोल 18.5 SC 150 ml/एकड़ जड़ के पास।",
+   "key": "1f3r71e",
+   "text": "प्रकोपित पौधे काटें; क्लोरएन्ट्रानिलिप्रोल 18.5 SC 150 ml/एकड़ जड़ के पास, शुरुआती अवस्था में एक बार। कटाई से 208 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -29242,24 +29490,24 @@
    ]
   },
   {
-   "key": "1n6o3f4",
-   "text": "प्रतिरोधी किस्म (जैसे GPU 28); ट्राइसाइक्लाजोल 75 WP 0.6 g/लीटर बाली निकलते समय।",
+   "key": "ij3yd2",
+   "text": "प्रतिरोधी किस्म (जैसे GPU 28); बाली निकलते समय ज़िनेब 75 WP 2 g/लीटर (600–800 g/एकड़)।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "r6uemd",
-   "text": "प्रतिरोधी किस्म व स्वस्थ बीज (गन्ने के टुकड़े); टुकड़ों को कार्बेन्डाजिम 0.1% में 15 मिनट डुबोएँ; ग्रसित झुंड जलाएँ।",
+   "key": "lwdqel",
+   "text": "प्रतिरोधी किस्म व स्वस्थ बीज (गन्ने के टुकड़े); टुकड़ों को कार्बेन्डाजिम 0.1% में 15 मिनट डुबोएँ; ग्रसित झुंड जलाएँ। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "eqnpx9",
-   "text": "प्रतिरोधी किस्म; गर्मी की गहरी जुताई; बीज उपचार ट्राइकोडर्मा 4 g + कार्बेन्डाजिम 1 g/kg।",
+   "key": "1n9ax1x",
+   "text": "प्रतिरोधी किस्म; गर्मी की गहरी जुताई; बीज उपचार ट्राइकोडर्मा 4 g + कार्बेन्डाजिम 1 g/kg। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -29282,8 +29530,8 @@
    ]
   },
   {
-   "key": "1pnuj0k",
-   "text": "प्रतिरोधी किस्म; नाइट्रोजन रोकें, खेत का पानी निकालें; कॉपर हाइड्रॉक्साइड 77 WP 500 g/एकड़। (एंटीबायोटिक प्रयोग न करें।)",
+   "key": "1yyogse",
+   "text": "प्रतिरोधी किस्म; नाइट्रोजन रोकें, खेत का पानी निकालें; कॉपर हाइड्रॉक्साइड 53.8 DF 600 g/एकड़। कटाई से 10 दिन पहले छिड़काव बंद करें। (एंटीबायोटिक प्रयोग न करें।)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -29306,8 +29554,8 @@
    ]
   },
   {
-   "key": "1798c77",
-   "text": "प्रतिरोधी किस्म; बीज उपचार इमिडाक्लोप्रिड 48 FS 5 ml/kg; पीले ट्रैप; रोगी पौधे उखाड़ें।",
+   "key": "vlxfvr",
+   "text": "प्रतिरोधी किस्म; बीज उपचार इमिडाक्लोप्रिड 48 FS 5 ml/kg; पीले ट्रैप; रोगी पौधे उखाड़ें। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -29338,8 +29586,8 @@
    ]
   },
   {
-   "key": "s3avai",
-   "text": "प्रतिरोधी किस्म; रोगी पौधे शुरू में उखाड़ें; माइट हेतु घुलनशील सल्फर 80 WP 2.5 g/लीटर।",
+   "key": "nu5n2y",
+   "text": "प्रतिरोधी किस्म; रोगी पौधे शुरू में उखाड़ें; माइट हेतु घुलनशील सल्फर 80 WP 2.5 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -29506,8 +29754,8 @@
    ]
   },
   {
-   "key": "1a2xcnl",
-   "text": "प्रमाणित बीज; बीज आलू में माहू दिखने पर (जनवरी) डंठल काटें; थायामेथोक्साम 25 WG 40 g/एकड़।",
+   "key": "kmkokf",
+   "text": "प्रमाणित बीज; बीज आलू में माहू दिखने पर (जनवरी) डंठल काटें; माहू पर फ्लोनिकामिड 50 WG 80 g/एकड़। कटाई से 20 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -29702,19 +29950,19 @@
    ]
   },
   {
-   "key": "1t22b93",
-   "text": "प्रोपिकोनाजोल 25 EC 1 ml/लीटर या एज़ोक्सीस्ट्रोबिन 23 SC 1 ml/लीटर।",
+   "key": "jkk00b",
+   "text": "प्रोपिकोनाजोल 25 EC 200 ml/एकड़ 200 लीटर पानी में। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "w9z8cf",
-   "text": "प्रोपिकोनाजोल 25 EC 200 ml/एकड़ 200 लीटर पानी में।",
+   "key": "1m7owc3",
+   "text": "प्रोपिकोनाजोल 25% EC",
    "placeholders": 0,
    "files": [
-    "crop-variety-almanac.json"
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -29986,8 +30234,8 @@
    ]
   },
   {
-   "key": "4b1vqp",
-   "text": "फल बनने पर कॉपर ऑक्सीक्लोराइड 3 g/लीटर।",
+   "key": "1fbbswx",
+   "text": "फल बनने पर कॉपर ऑक्सीक्लोराइड 3 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -30567,16 +30815,8 @@
    ]
   },
   {
-   "key": "x6g8my",
-   "text": "फेरोमोन ट्रैप 40/एकड़; ग्रसित शाखाएँ/फल तोड़कर नष्ट करें; अधिक पर क्लोरएंट्रानिलिप्रोल 18.5 SC 0.3 ml/लीटर।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "1cregcq",
-   "text": "फेरोमोन ट्रैप 5/एकड़, पक्षी बैठने हेतु T-आकार खूँटी 20/एकड़; इमामेक्टिन बेंज़ोएट 5 SG 88 g/एकड़।",
+   "key": "ed5hud",
+   "text": "फेरोमोन ट्रैप 40/एकड़; ग्रसित शाखाएँ/फल तोड़कर नष्ट करें; अधिक पर क्लोरएन्ट्रानिलिप्रोल 18.5 SC 80 ml/एकड़। कटाई से 22 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -30585,6 +30825,14 @@
   {
    "key": "14va65p",
    "text": "फेरोमोन ट्रैप 5/एकड़; NPV 100 LE/एकड़ या नीम बीज अर्क 5%।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "3y4ey2",
+   "text": "फेरोमोन ट्रैप 5/एकड़; NPV 100 LE/एकड़; इमामेक्टिन बेंज़ोएट 5 SG 88 g/एकड़। कटाई से 14 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -30631,8 +30879,8 @@
    ]
   },
   {
-   "key": "kqfe0q",
-   "text": "फेरोमोन ट्रैप; गेंदा ट्रैप फसल; इमामेक्टिन बेंज़ोएट 5 SG 0.4 g/लीटर।",
+   "key": "1ckkc02",
+   "text": "फेरोमोन ट्रैप; गेंदा ट्रैप फसल; क्लोरएन्ट्रानिलिप्रोल 18.5 SC 60 ml/एकड़। कटाई से 3 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -30655,8 +30903,8 @@
    ]
   },
   {
-   "key": "jhorlk",
-   "text": "फेरोमोन ट्रैप; फूल पर NPV 250 LE/एकड़ या इमामेक्टिन बेंज़ोएट 5 SG 88 g/एकड़।",
+   "key": "1gxeuoe",
+   "text": "फेरोमोन ट्रैप; फूल पर NPV 250 LE/एकड़ या इमामेक्टिन बेंज़ोएट 5 SG 88 g/एकड़। कटाई से 14 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -30817,6 +31065,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "ojkz67",
+   "text": "फोटो जाँच में रोग मिलने पर केवल ज़िला, फसल और रोग की गिनती जुड़ती है। एक ही फ़ोन दो बार न गिना जाए, इसलिए फ़ोन में बना एक यादृच्छिक (random) नंबर और नेटवर्क पता कोड में बदलकर रखे जाते हैं। यह आपके नाम, मोबाइल या खाते से नहीं जुड़ता, और \"डेटा हटाएं\" से फ़ोन का नंबर मिट जाता है।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -31267,14 +31523,6 @@
   {
    "key": "afr3j4",
    "text": "बथुआ, कृष्णनील, सेंजी आदि चौड़ी पत्ती",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "vn8ukf",
-   "text": "बथुआ, गुल्ली डंडा आदि",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -31802,8 +32050,8 @@
    ]
   },
   {
-   "key": "1cn1e2j",
-   "text": "बादल/कोहरे से पहले मैंकोज़ेब 75 WP 2.5 g/लीटर; रोग दिखने पर साइमोक्सानिल + मैंकोज़ेब 3 g/लीटर, 7–10 दिन पर।",
+   "key": "sdfnpp",
+   "text": "बादल/कोहरे से पहले मैंकोज़ेब 75 WP 2.5 g/लीटर; रोग दिखने पर साइमोक्सानिल + मैंकोज़ेब 3 g/लीटर, 7–10 दिन पर। कटाई से 10 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -31924,8 +32172,8 @@
    ]
   },
   {
-   "key": "yxoxe9",
-   "text": "बाली निकलते समय प्रोपिकोनाजोल 25 EC 200 ml/एकड़; प्रमाणित बीज ही लें।",
+   "key": "xka0ex",
+   "text": "बाली निकलते समय प्रोपिकोनाजोल 25 EC 200 ml/एकड़; प्रमाणित बीज ही लें। कटाई से 30 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -31937,6 +32185,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "1o4p5in",
+   "text": "बासमती में यह दवा न डालें।",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -32127,8 +32383,8 @@
    ]
   },
   {
-   "key": "16s66tq",
-   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg बीज।",
+   "key": "lzwqhi",
+   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg बीज। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -32143,40 +32399,56 @@
    ]
   },
   {
-   "key": "1iasyvo",
-   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg; प्रतिरोधी किस्म।",
+   "key": "1uusxcw",
+   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg; प्रतिरोधी किस्म। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "29t0km",
-   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg; मैंकोज़ेब 2 g/लीटर छिड़काव।",
+   "key": "10bwb26",
+   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg; मैंकोज़ेब 2 g/लीटर छिड़काव। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1et842z",
-   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg; मैंकोज़ेब 2 g/लीटर।",
+   "key": "qm69lr",
+   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg; मैंकोज़ेब 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "n1hx5q",
-   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg; रोगी बालियाँ निकालकर नष्ट करें।",
+   "key": "1m4tk6",
+   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg; रोगी बालियाँ निकालकर नष्ट करें। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1g0srz2",
-   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg।",
+   "key": "1afi42u",
+   "text": "बीज उपचार कार्बेन्डाजिम 2 g/kg। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "wsyzok",
+   "text": "बीज उपचार कार्बोक्सिन 75 WP 2–2.5 g/kg या कार्बेन्डाजिम 50 WP 2 g/kg।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "zbm3v5",
+   "text": "बीज उपचार कार्बोक्सिन 75 WP 2–2.5 g/kg; अल्टरनेरिया धब्बे पर प्रोपिकोनाजोल 25 EC 200 ml/एकड़। कटाई से 23 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -32185,14 +32457,6 @@
   {
    "key": "1od8low",
    "text": "बीज उपचार कार्बोक्सिन 75 WP 2.5 g/kg बीज।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "jp3mj2",
-   "text": "बीज उपचार कार्बोक्सिन 75 WP 2.5 g/kg या टेबुकोनाजोल 2 DS 1.25 g/kg।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -32247,8 +32511,8 @@
    ]
   },
   {
-   "key": "b80yd9",
-   "text": "बीज उपचार फिप्रोनिल 5 SC 6 ml/kg; कच्ची गोबर खाद न डालें।",
+   "key": "1tzza2b",
+   "text": "बीज उपचार थायामेथोक्साम 30 FS 3.3 ml/kg या क्लोरपायरीफॉस 20 EC 3–4 ml/kg; कच्ची गोबर खाद न डालें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -32263,16 +32527,16 @@
    ]
   },
   {
-   "key": "ugbnh",
-   "text": "बीज उपचार मेटालैक्सिल 6 g/kg; रोगी पौधे उखाड़ें।",
+   "key": "1g8882d",
+   "text": "बीज उपचार मेटालैक्सिल 6 g/kg; रोगी पौधे उखाड़ें। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "fj8p3a",
-   "text": "बीज उपचार मेटालैक्सिल; लक्षण पर मैंकोज़ेब 2 g/लीटर।",
+   "key": "1ezfae6",
+   "text": "बीज उपचार मेटालैक्सिल; लक्षण पर मैंकोज़ेब 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -32392,8 +32656,8 @@
    ]
   },
   {
-   "key": "8kry1s",
-   "text": "बीज को 50°C गर्म पानी में 30 मिनट; रोगी पौधे हटाएं; कॉपर ऑक्सीक्लोराइड 3 g/लीटर।",
+   "key": "136zw90",
+   "text": "बीज को 50°C गर्म पानी में 30 मिनट; रोगी पौधे हटाएं; कॉपर ऑक्सीक्लोराइड 3 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -32432,8 +32696,8 @@
    ]
   },
   {
-   "key": "xit1w1",
-   "text": "बीज फसल में पीले ट्रैप; माहू दिखने पर इमिडाक्लोप्रिड 17.8 SL 0.3 ml/लीटर; माहू बढ़ते ही (जनवरी में) डंठल काट दें। यह केवल बीज आलू के लिए है; खाने के आलू में डंठल जल्दी न काटें।",
+   "key": "1no902h",
+   "text": "बीज फसल में पीले ट्रैप; फ्लोनिकामिड 50 WG 80 g/एकड़। कटाई से 20 दिन पहले छिड़काव बंद करें। बीज आलू में माहू बढ़ते ही (जनवरी) डंठल काट दें; खाने के आलू में डंठल जल्दी न काटें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -32592,14 +32856,6 @@
    ]
   },
   {
-   "key": "1kyg7en",
-   "text": "बुवाई के 0–2 दिन में, अंकुरण से पहले",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
    "key": "pzxeq3",
    "text": "बुवाई के 0–2 दिन में, अंकुरण से पहले, नम मिट्टी पर",
    "placeholders": 0,
@@ -32626,14 +32882,6 @@
   {
    "key": "1bc7lir",
    "text": "बुवाई के 10–25 दिन",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "14n9drj",
-   "text": "बुवाई के 15–20 दिन बाद (खरपतवार 2–4 पत्ती पर)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -32762,6 +33010,14 @@
   {
    "key": "yt4p0y",
    "text": "बुवाई के 30–60 दिन",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "lrkdzc",
+   "text": "बुवाई के 7–14 दिन बाद (खरपतवार 1–2 पत्ती पर)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -32912,14 +33168,6 @@
    ]
   },
   {
-   "key": "17rmh3d",
-   "text": "बुवाई पर DAP 35 kg + MOP 25 kg; यूरिया 50 kg दो भाग में — 30 दिन (निराई के बाद) व 60 दिन (फूल आने पर) प्रति एकड़।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
    "key": "ypc81o",
    "text": "बुवाई पर DAP 35 kg + MOP 27 kg + यूरिया 25 kg; 30 दिन पर यूरिया 35 kg प्रति एकड़।",
    "placeholders": 0,
@@ -32962,6 +33210,14 @@
   {
    "key": "msz4wy",
    "text": "बुवाई पर DAP 44 kg + MOP 33 kg + गोबर खाद 4 टन; यूरिया 50 kg दो भाग में — बेल बढ़ते समय व फूल पर प्रति एकड़।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "wk89c9",
+   "text": "बुवाई पर DAP 45–65 kg + MOP 35–50 kg; यूरिया 70–105 kg तीन भाग में — बुवाई, 30 व 60 दिन पर प्रति एकड़। असिंचित खेत में कम वाली मात्रा, सिंचित Bt कपास में अधिक।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -33064,16 +33320,16 @@
    ]
   },
   {
-   "key": "pkiu90",
-   "text": "बुवाई पर गोबर खाद 6 टन + DAP 44 kg + MOP 33 kg; यूरिया 70 kg दो भाग में (30 व 45 दिन) प्रति एकड़।",
+   "key": "1l8q181",
+   "text": "बुवाई पर गोबर खाद 6 टन + DAP 52 kg + MOP 33 kg + यूरिया 16 kg; 30 दिन पर यूरिया 16 kg प्रति एकड़।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1l8q181",
-   "text": "बुवाई पर गोबर खाद 6 टन + DAP 52 kg + MOP 33 kg + यूरिया 16 kg; 30 दिन पर यूरिया 16 kg प्रति एकड़।",
+   "key": "7cils4",
+   "text": "बुवाई पर गोबर खाद 6 टन + DAP 70 kg + MOP 40 kg; यूरिया 77 kg दो भाग में (30 व 45 दिन) प्रति एकड़।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -35198,8 +35454,8 @@
    ]
   },
   {
-   "key": "31eonx",
-   "text": "मानसून से पहले कॉपर ऑक्सीक्लोराइड का तेल-आधारित छिड़काव (रबर बोर्ड सलाह)।",
+   "key": "rors8l",
+   "text": "मानसून से पहले कॉपर ऑक्सीक्लोराइड का तेल-आधारित छिड़काव (रबर बोर्ड सलाह)। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -36504,16 +36760,8 @@
    ]
   },
   {
-   "key": "14g6dfk",
-   "text": "मेटालैक्सिल + मैंकोज़ेब 2.5 g/लीटर।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "v4ljde",
-   "text": "मेटालैक्सिल + मैंकोज़ेब 72 WP 600 g/एकड़ 200 लीटर पानी में; बीज उपचार मेटालैक्सिल 6 g/kg।",
+   "key": "k5idjf",
+   "text": "मेटालैक्सिल-M 4% + मैंकोज़ेब 64% WP 2.5 g/लीटर (1 kg/एकड़, 400 लीटर पानी)। कटाई से 60 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -36528,8 +36776,8 @@
    ]
   },
   {
-   "key": "gdiknj",
-   "text": "मेड़ पर बुवाई; बीज उपचार मेटालैक्सिल 35 SD 2 g/kg।",
+   "key": "hsl5qz",
+   "text": "मेड़ पर बुवाई; बीज उपचार मेटालैक्सिल 35 SD 2 g/kg। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -36730,64 +36978,64 @@
    ]
   },
   {
-   "key": "36v4o4",
-   "text": "मैंकोज़ेब 2 g/लीटर; कटाई से 10 दिन पहले छिड़काव बंद।",
+   "key": "zm9enk",
+   "text": "मैंकोज़ेब 2 g/लीटर; कटाई से 10 दिन पहले छिड़काव बंद। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1xa0k9v",
-   "text": "मैंकोज़ेब 2 g/लीटर।",
+   "key": "1rp4rrb",
+   "text": "मैंकोज़ेब 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "uqv8fd",
-   "text": "मैंकोज़ेब 2.5 g/लीटर + चिपकने वाला पदार्थ।",
+   "key": "9uf7bd",
+   "text": "मैंकोज़ेब 2.5 g/लीटर + चिपकने वाला पदार्थ। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "gppy01",
-   "text": "मैंकोज़ेब 2.5 g/लीटर 10–15 दिन पर।",
+   "key": "1mv2xld",
+   "text": "मैंकोज़ेब 2.5 g/लीटर 10–15 दिन पर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "e1w0zz",
-   "text": "मैंकोज़ेब 2.5 g/लीटर; जल निकास अच्छा रखें।",
+   "key": "1u0xra3",
+   "text": "मैंकोज़ेब 2.5 g/लीटर; जल निकास अच्छा रखें। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "1djcny",
-   "text": "मैंकोज़ेब 2.5 g/लीटर।",
+   "key": "13xn7fq",
+   "text": "मैंकोज़ेब 2.5 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "kunlk3",
-   "text": "मैंकोज़ेब 75 WP 2.5 g/लीटर पानी, 10 दिन के अंतर पर 2 छिड़काव।",
+   "key": "1iy0ssn",
+   "text": "मैंकोज़ेब 75 WP 2.5 g/लीटर पानी, 10 दिन के अंतर पर 2 छिड़काव। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "10v73co",
-   "text": "मैंकोज़ेब 75 WP 2.5 g/लीटर, 45 व 60 दिन पर।",
+   "key": "eqvwmk",
+   "text": "मैंकोज़ेब 75 WP 2.5 g/लीटर, 45 व 60 दिन पर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -36802,8 +37050,8 @@
    ]
   },
   {
-   "key": "3u85hs",
-   "text": "मैंकोज़ेब 75 WP 2.5 g/लीटर; पछेती में मेटालैक्सिल + मैंकोज़ेब 2.5 g/लीटर।",
+   "key": "1vgxyts",
+   "text": "मैंकोज़ेब 75 WP 2.5 g/लीटर; पछेती में साइमोक्सानिल + मैंकोज़ेब 3 g/लीटर। कटाई से 10 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -36815,6 +37063,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "b2qygx",
+   "text": "मैंकोज़ेब 75 WP 2.5 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ekox6",
+   "text": "मैंकोज़ेब 75% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
    ]
   },
   {
@@ -37182,8 +37446,8 @@
    ]
   },
   {
-   "key": "hrhtom",
-   "text": "मोज़ेक-मुक्त स्वस्थ कलम; पीले ट्रैप; माइट पर पानी की बौछार व घुलनशील गंधक 2 g/लीटर।",
+   "key": "1t4dwpq",
+   "text": "मोज़ेक-मुक्त स्वस्थ कलम; पीले ट्रैप; माइट पर पानी की बौछार व घुलनशील गंधक 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -37605,8 +37869,8 @@
    ]
   },
   {
-   "key": "112dt7e",
-   "text": "यह जानकारी केवल सामान्य शैक्षिक जागरूकता के लिए है। यह प्रमाणित कृषि-वैज्ञानिक (एग्रोनॉमिक) या कानूनी सलाह नहीं है।",
+   "key": "12aycrk",
+   "text": "यह जानकारी केवल सामान्य शैक्षिक जागरूकता के लिए है। यह प्रमाणित कृषि-वैज्ञानिक (एग्रोनॉमिक) या कानूनी सलाह नहीं है। खाद व दवा की सही मात्रा फसल, किस्म, मिट्टी जांच और क्षेत्र के अनुसार बदलती है। कोई भी रासायनिक खाद, कीटनाशक या अन्य इनपुट डालने से पहले अपने नज़दीकी कृषि विज्ञान केंद्र (KVK) या राज्य कृषि अधिकारी से सलाह अवश्य लें।",
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
@@ -38975,6 +39239,14 @@
    ]
   },
   {
+   "key": "uvh8tb",
+   "text": "रोग-कीट रडार:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "pcr330",
    "text": "रोगग्रस्त पौधा जड़ सहित अखबार में लपेटकर जिले के KVK पादप रोग वैज्ञानिक को निःशुल्क दिखाएं।",
    "placeholders": 0,
@@ -39039,8 +39311,8 @@
    ]
   },
   {
-   "key": "1v1000l",
-   "text": "रोगी पौधे उखाड़ें; पीले चिपचिपे ट्रैप 10/एकड़; बीज उपचार थायामेथोक्साम 30 FS 10 ml/kg; प्रकोप पर थायामेथोक्साम 25 WG 40 g/एकड़।",
+   "key": "mpdwbu",
+   "text": "रोगी पौधे उखाड़ें; पीले चिपचिपे ट्रैप 10/एकड़; बीज उपचार थायामेथोक्साम 30 FS 10 ml/kg; सफेद मक्खी बढ़ने पर फ्लोनिकामिड 50 WG 80 g/एकड़। कटाई से 35 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -39248,6 +39520,14 @@
    ]
   },
   {
+   "key": "1fy7n5e",
+   "text": "रोपाई के तुरंत बाद, अंकुरण से पहले",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "hi9k1c",
    "text": "रोपाई के बाद 2 सप्ताह 2–5 cm पानी भरा रखें, फिर सूखा-गीला (AWD) — पानी सूखने के 2 दिन बाद सिंचाई। कटाई से 10–15 दिन पहले पानी बंद।",
    "placeholders": 0,
@@ -39288,6 +39568,14 @@
    ]
   },
   {
+   "key": "1wac7hz",
+   "text": "रोपाई पर DAP 45–65 kg + MOP 35–50 kg; यूरिया 70–105 kg तीन भाग में — 30, 60 व 90 दिन पर प्रति एकड़। असिंचित में कम वाली मात्रा, सिंचित में अधिक।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "17z7jns",
    "text": "रोपाई पर DAP 50–100 kg + MOP 40–75 kg; यूरिया 130–220 kg तीन भाग में — रोपाई, 60 व 90–120 दिन पर (उपोष्ण क्षेत्र में कम, दक्षिण में अधिक)। प्रेसमड/FYM 4 टन।",
    "placeholders": 0,
@@ -39314,14 +39602,6 @@
   {
    "key": "1ekx5j8",
    "text": "रोपाई पर DAP 52 kg + MOP 27 kg; यूरिया 85 kg तीन भाग में — रोपाई के 7, 21 व 42 दिन (गभोट से पहले) पर। बासमती में यूरिया कम (60 kg) रखें।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "149kv1u",
-   "text": "रोपाई पर DAP 52 kg + MOP 40 kg; यूरिया 85 kg तीन भाग में — 30, 60 व 90 दिन पर प्रति एकड़।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -39392,16 +39672,16 @@
    ]
   },
   {
-   "key": "bdbmik",
-   "text": "रोपाई पर गोबर खाद 8 टन + DAP 44 kg + MOP 33 kg + सल्फर 10 kg; यूरिया 70 kg दो भाग में (30, 45 दिन) प्रति एकड़।",
+   "key": "xzartc",
+   "text": "रोपाई पर गोबर खाद 6–8 टन + DAP 70 kg + MOP 40 kg; यूरिया 77 kg तीन भाग में (30, 60, 90 दिन) प्रति एकड़।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "dnf7j0",
-   "text": "रोपाई पर गोबर खाद 8 टन + DAP 52 kg + MOP 40 kg; यूरिया 85 kg तीन भाग में (30, 60, 90 दिन) प्रति एकड़।",
+   "key": "bdbmik",
+   "text": "रोपाई पर गोबर खाद 8 टन + DAP 44 kg + MOP 33 kg + सल्फर 10 kg; यूरिया 70 kg दो भाग में (30, 45 दिन) प्रति एकड़।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -39448,6 +39728,14 @@
    ]
   },
   {
+   "key": "13ke9b7",
+   "text": "रोपाई से एक हफ़्ता पहले, या रोपाई के 15 दिन बाद",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1pctcxh",
    "text": "रोपाई से पहले अच्छा कद्दू (पडलिंग); खेत में 3–5 cm पानी बनाए रखें; 20 व 40 दिन पर निराई या कोनो-वीडर।",
    "placeholders": 0,
@@ -39464,8 +39752,8 @@
    ]
   },
   {
-   "key": "1bn0idj",
-   "text": "रोपाई/बुवाई के 15–25 दिन बाद; छिड़काव से पहले पानी निकालें, 2–3 दिन बाद फिर भरें",
+   "key": "jqc359",
+   "text": "रोपाई/बुवाई के 10–15 दिन बाद; छिड़काव से पहले पानी निकालें, 2–3 दिन बाद फिर भरें",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -39552,8 +39840,8 @@
    ]
   },
   {
-   "key": "hlsx36",
-   "text": "लक्षण दिखते ही प्रोपिकोनाजोल 25 EC 200 ml/एकड़ 200 लीटर पानी में; 15 दिन बाद दोहराएँ।",
+   "key": "17dekvr",
+   "text": "लक्षण दिखते ही प्रोपिकोनाजोल 25 EC 200 ml/एकड़ 200 लीटर पानी में; ज़रूरत हो तो 15 दिन बाद दोहराएँ। कटाई से 30 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -39576,8 +39864,8 @@
    ]
   },
   {
-   "key": "uzcc81",
-   "text": "लक्षण पर मैंकोज़ेब 2 g/लीटर।",
+   "key": "1hneyoh",
+   "text": "लक्षण पर मैंकोज़ेब 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -39704,8 +39992,8 @@
    ]
   },
   {
-   "key": "15g5ozs",
-   "text": "लगातार वर्षा में कार्बेन्डाजिम 1 g/लीटर।",
+   "key": "dj2jb0",
+   "text": "लगातार वर्षा में कार्बेन्डाजिम 1 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -41481,8 +41769,8 @@
    ]
   },
   {
-   "key": "16s2lt8",
-   "text": "शुरुआत में ग्रसित टहनियाँ तोड़ें; ज़रूरत पर थायामेथोक्साम 25 WG 40 g/एकड़ (शाम को, मधुमक्खी बचाएँ)।",
+   "key": "po4ckb",
+   "text": "शुरुआत में ग्रसित टहनियाँ तोड़ें; ज़रूरत पर थायामेथोक्साम 25 WG 20–40 g/एकड़ (शाम को, मधुमक्खी बचाएँ)। कटाई से 21 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -42836,8 +43124,8 @@
    ]
   },
   {
-   "key": "wl2uwc",
-   "text": "सल्फर/नीम आधारित; PPC अनुसार।",
+   "key": "oztog8",
+   "text": "सल्फर/नीम आधारित; PPC अनुसार। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -42957,6 +43245,22 @@
    ]
   },
   {
+   "key": "w4f0bk",
+   "text": "साइमोक्सानिल + मैंकोज़ेब 3 g/लीटर। कटाई से 10 दिन पहले छिड़काव बंद करें।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "f4psa3",
+   "text": "साइमोक्सानिल 8% + मैंकोज़ेब 64% WP",
+   "placeholders": 0,
+   "files": [
+    "leaf-vision-engine.js"
+   ]
+  },
+  {
    "key": "3ctq19",
    "text": "साठवा / विक्री थांबवा (HOLD)",
    "placeholders": 0,
@@ -42997,8 +43301,8 @@
    ]
   },
   {
-   "key": "1i00b38",
-   "text": "साफ़ बीज; 30 दिन पर निराई।",
+   "key": "1j0ql5a",
+   "text": "साफ़ बीज; 25–30 दिन पर निराई; गुल्ली डंडा व जंगली जई फूल आने से पहले उखाड़ें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -43487,8 +43791,8 @@
    ]
   },
   {
-   "key": "1tp51i2",
-   "text": "सीधी बुवाई (DSR) में बुवाई के 0–3 दिन में पेंडीमेथालिन 30 EC 1.3 लीटर/एकड़, फिर 20–25 दिन पर बिसपायरीबैक।",
+   "key": "1v7ji6s",
+   "text": "सीधी बुवाई (DSR) में बुवाई के 0–3 दिन में पेंडीमेथालिन 30 EC 1.3 लीटर/एकड़, फिर 10–15 दिन पर बिसपायरीबैक।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -44570,8 +44874,8 @@
    ]
   },
   {
-   "key": "1rj8hyh",
-   "text": "स्वस्थ बीज प्रकंद; बोने से पहले मैंकोज़ेब 2.5 g/लीटर + ट्राइकोडर्मा से उपचार; जल निकास।",
+   "key": "1c1kbih",
+   "text": "स्वस्थ बीज प्रकंद; बोने से पहले मैंकोज़ेब 2.5 g/लीटर + ट्राइकोडर्मा से उपचार; जल निकास। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -44700,8 +45004,8 @@
    ]
   },
   {
-   "key": "180vcqc",
-   "text": "हर 8–10 कतार पर 20 cm पगडंडी छोड़ें; पाइमेट्रोज़ीन 50 WG 120 g/एकड़ जड़ के पास।",
+   "key": "ajhbzr",
+   "text": "हर 8–10 कतार पर 20 cm पगडंडी छोड़ें; पाइमेट्रोज़ीन 50 WG 120 g/एकड़ जड़ के पास। कटाई से 19 दिन पहले छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -45032,8 +45336,8 @@
    ]
   },
   {
-   "key": "1fbz987",
-   "text": "हवा का आवागमन; मैंकोज़ेब 2 g/लीटर।",
+   "key": "1yfr6nn",
+   "text": "हवा का आवागमन; मैंकोज़ेब 2 g/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -45307,48 +45611,16 @@
    ]
   },
   {
-   "key": "1o0ul0w",
-   "text": "हेक्साकोनाजोल 1 ml/लीटर।",
+   "key": "k7fj10",
+   "text": "हेक्साकोनाजोल 1 ml/लीटर। (इस फसल के सरकारी लेबल पर दर्ज नहीं; KVK से पूछकर ही डालें)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
    ]
   },
   {
-   "key": "jkuqjj",
-   "text": "हेक्साकोनाजोल 5 EC 1 ml/लीटर (खरबूज में सल्फर कम मात्रा)।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "3f37ao",
-   "text": "हेक्साकोनाजोल 5 EC 1 ml/लीटर या घुलनशील सल्फर 2 g/लीटर (खरबूज में सल्फर कम मात्रा)।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "18g4nxi",
-   "text": "हेक्साकोनाजोल 5 EC 2 ml/लीटर या घुलनशील सल्फर 2.5 g/लीटर।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "1je01co",
-   "text": "हेक्साकोनाजोल 5 EC 2 ml/लीटर।",
-   "placeholders": 0,
-   "files": [
-    "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "156hczd",
-   "text": "हेक्साकोनाजोल 5 EC 400 ml/एकड़ या वैलिडामाइसिन 3 L 400 ml/एकड़, तने के निचले हिस्से पर।",
+   "key": "6a2122",
+   "text": "हेक्साकोनाजोल 5 EC 400 ml/एकड़ या वैलिडामाइसिन 3 L 800 ml/एकड़, तने के निचले हिस्से पर। कटाई से 40 दिन पहले (वैलिडामाइसिन 14 दिन) छिड़काव बंद करें।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"

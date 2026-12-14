@@ -12,6 +12,8 @@ on:
       - 'backend/src/data/crop-variety-almanac.json'
       - 'backend/src/data/soil-zone-atlas.json'
       - '!web_simulator/i18n/**'
+  schedule:
+    - cron: '30 20 * * *' # 02:00 IST every night: continues where the free daily quota stopped
   workflow_dispatch:
 
 permissions:
@@ -34,8 +36,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-            echo "### Translation skipped — add a \`GEMINI_API_KEY\` secret to keep all 20 languages complete." >> "$GITHUB_STEP_SUMMARY"
+            # Used to end green without translating anything, so nobody noticed for weeks
+            echo "### Nothing translated: the repository has no \`GEMINI_API_KEY\` secret. Settings → Secrets and variables → Actions → New repository secret." >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::GEMINI_API_KEY secret is missing: new app texts stay in Hindi in 19 languages"
+            exit 1
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
@@ -57,7 +61,8 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_TRANSLATE_MODEL }}
         run: |
           node scripts/i18n/extract_strings.mjs
-          node scripts/i18n/translate_packs.mjs --max-calls=400 | tail -25 >> "$GITHUB_STEP_SUMMARY"
+          node scripts/i18n/repair_packs.mjs | tail -20 >> "$GITHUB_STEP_SUMMARY"
+          node scripts/i18n/translate_packs.mjs --max-calls=600 | tail -25 >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit packs & redeploy
         if: steps.key.outputs.ok == 'true'

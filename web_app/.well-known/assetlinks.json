@@ -1,11 +1,13 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "in.gov.krishisahayak.guide",
       "sha256_cert_fingerprints": [
-        "F3:3A:5E:E6:EC:9D:4F:36:EA:5D:FF:84:45:AF:AC:80:4A:77:13:4A:C5:07:AC:D2:6E:1C:4F:DF:E1:AE:F8:18"
+        "23:6B:68:AE:37:B9:88:38:32:69:9B:5E:E9:C1:19:7B:90:AF:DD:36:05:FD:78:53:5F:53:40:5F:FD:40:47:E3"
       ]
     }
   }

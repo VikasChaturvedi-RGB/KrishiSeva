@@ -578,6 +578,31 @@
     return buildResult(top.code, +confidence.toFixed(3), ranked.slice(1, 4), features, ctx, null);
   }
 
+  // The spray step depends on the crop: a product may be used only on crops named on its label.
+  // Source: CIB&RC "Major Uses of Pesticides" as on 30.09.2026; per hectare ÷ 2.47. phi = days before harvest.
+  var MANCOZEB = { p: 'मैंकोज़ेब 75% WP', rate: '2.5 g/लीटर', qty: 500, unit: 'g मैंकोज़ेब 75% WP' };
+  var CYMOXANIL = { p: 'साइमोक्सानिल 8% + मैंकोज़ेब 64% WP', rate: '3 g/लीटर', qty: 600, unit: 'g साइमोक्सानिल + मैंकोज़ेब', phi: 10 };
+  var PROPI = function (phi) { return { p: 'प्रोपिकोनाजोल 25% EC', rate: '1 ml/लीटर', qty: 200, unit: 'ml प्रोपिकोनाजोल 25% EC', phi: phi }; };
+  var CHLORO = function (phi) { return { p: 'क्लोरोथैलोनिल 75% WP', rate: '2 g/लीटर', qty: 400, unit: 'g क्लोरोथैलोनिल 75% WP', phi: phi }; };
+  var SULPHUR = { p: 'घुलनशील गंधक 80% WP', rate: '3 g/लीटर (ठंडे समय में)', qty: 600, unit: 'g घुलनशील गंधक 80% WP' };
+  var CARB = { p: 'कार्बेन्डाजिम 50% WP', rate: '0.5 g/लीटर', qty: 120, unit: 'g कार्बेन्डाजिम 50% WP' };
+  var TEBU = function (qty, rate, phi) { return { p: 'टेबुकोनाजोल 25.9% EC', rate: rate, qty: qty, unit: 'ml टेबुकोनाजोल 25.9% EC', phi: phi }; };
+  var LABEL_SPRAY = {
+    RUST: { WHEAT: PROPI(30), SOYBEAN: PROPI(26), GROUNDNUT: CHLORO(14) },
+    LEAF_SPOT: { TOMATO: MANCOZEB, CHILLI: MANCOZEB, POTATO: MANCOZEB, CAULIFLOWER: MANCOZEB, BANANA: MANCOZEB, GROUNDNUT: CHLORO(14), COTTON: PROPI(23), SOYBEAN: TEBU(250, '1.25 ml/लीटर', 14), BLACKGRAM: TEBU(300, '1.5 ml/लीटर', 17), ONION: TEBU(250, '1.25 ml/लीटर', 21), WATERMELON: CHLORO(3) },
+    BLIGHT: { POTATO: CYMOXANIL, TOMATO: CYMOXANIL, MAIZE: MANCOZEB, WHEAT: MANCOZEB, CUMIN: MANCOZEB },
+    BLAST: { PADDY: { p: 'ट्राइसाइक्लाजोल 75% WP', rate: '0.6 g/लीटर', qty: 120, unit: 'g ट्राइसाइक्लाजोल 75% WP', phi: 30, extra: ' बासमती में यह दवा न डालें।' } },
+    SIGATOKA: { BANANA: MANCOZEB },
+    POWDERY_MILDEW: { CHILLI: SULPHUR, OKRA: SULPHUR, FIELD_PEA: SULPHUR, GREENGRAM: SULPHUR, BLACKGRAM: SULPHUR, COWPEA: SULPHUR, MANGO: SULPHUR, GRAPES: SULPHUR, GUAR: SULPHUR, CUMIN: SULPHUR, BOTTLE_GOURD: CARB, BITTER_GOURD: CARB, CUCUMBER: CARB, PUMPKIN: CARB, WATERMELON: CARB, MUSKMELON: CARB, MUSKMELON_VEG_ZAID: CARB }
+  };
+  // Returns the step to show for this problem on this crop (the original step when no chemical rule applies)
+  function sprayStep(code, crop, original) {
+    if (!LABEL_SPRAY[code] || !original) return original;
+    var s = LABEL_SPRAY[code][String(crop || '').replace(/^CROP_/, '').toUpperCase()];
+    if (!s) return { titleHi: 'चरण 3: दवा से पहले KVK से पूछें', actionHi: 'इस रोग की आम दवाएँ इस फसल के सरकारी लेबल पर दर्ज नहीं मिलीं। पहले दो चरण करें और दवा के लिए नज़दीकी KVK या 1800-180-1551 से पूछें।', isRecommended: true, dose: null };
+    return { titleHi: 'चरण 3: ' + s.p + ' (रोग फैलने पर ही)', actionHi: s.p + ' @ ' + s.rate + ' पानी में छिड़कें।' + (s.phi ? ' कटाई से ' + s.phi + ' दिन पहले छिड़काव बंद करें।' : ' कटाई से पहले की प्रतीक्षा अवधि डिब्बे पर देखें।') + (s.extra || ''), isRecommended: true, dose: { qtyPerAcre: s.qty, unit: s.unit, waterPerAcre: 200 } };
+  }
+
   function buildResult(code, confidence, others, features, ctx, reason) {
     var kb = KB[code] || KB.UNCERTAIN;
     var needsQuestions = code === 'UNCERTAIN' || confidence < 0.55 ||
@@ -750,7 +775,7 @@
 
   return {
     ENGINE_VERSION: ENGINE_VERSION,
-    KNOWLEDGE: KB,
+    KNOWLEDGE: KB, sprayStep: sprayStep, LABEL_SPRAY: LABEL_SPRAY,
     analyzePixels: analyzePixels,
     scoreHypotheses: scoreHypotheses,
     diagnose: diagnose,

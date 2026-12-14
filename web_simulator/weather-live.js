@@ -114,7 +114,7 @@
       (isEn() ? 'Humidity: ' : 'नमी: ') + w.humidity + '% | ' + (isEn() ? 'Wind: ' : 'हवा: ') + w.wind + ' km/h' +
       (w.rain6h !== null ? ' | ' + (isEn() ? 'Rain (6h): ' : 'बारिश (6 घं.): ') + w.rain6h + '%' : '') +
       ' • <small>' + (w.place || '') + ', ' + mins + (isEn() ? ' min ago' : ' मिनट पहले') + '</small>');
-    setHtml('homeSprayBadge', '<i class="fa-solid fa-spray-can-sparkles"></i> ' + v.text + ' &rarr;');
+    setHtml('homeSprayBadge', '<i class="fa-solid fa-spray-can-sparkles"></i> <span>' + v.text + '</span> <span aria-hidden="true">&rarr;</span>');
     var badge = document.getElementById('homeSprayBadge');
     if (badge) badge.className = v.ok ? 'badge-risk-warning' : 'badge-risk-warning badge-risk-danger';
   }

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Offline tests for the data pipelines (no network, no keys):
 //   node scripts/test_data_pipelines.mjs
+import { unapproved } from './data/merge_label_review.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,6 +67,16 @@ t('variety research keeps only grounded, official, public-sector, new varieties'
   assert.equal(res.rejected.length, 5);
   assert.equal(varietyKey('DBW 303 (Karan Vaishnavi)'), varietyKey('DBW-303'));
   assert.equal(hostOf('https://www.icar.org.in/a'), 'icar.org.in');
+});
+
+// --- pesticide advice must match the official label list (CIB&RC, 30.09.2026)
+t('every chemical remedy is on that crop\'s label, or says it is not', () => {
+  const almanac = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/data/crop-variety-almanac.json'), 'utf8'));
+  const bad = [];
+  for (const [code, c] of Object.entries(almanac.crops)) for (const d of c.agronomy.keyDiseases || []) { const u = unapproved(code, d.remedyHi); if (u.length) bad.push(`${code}/${d.nameHi}: ${u}`); }
+  assert.deepEqual(bad, []);
+  const herb = { 'पेंडीमेथालिन 30 EC': ['WHEAT', 'COTTON', 'SOYBEAN', 'PIGEONPEA'], 'पेंडीमेथालिन 38.7 CS': ['CHILLI', 'ONION', 'GROUNDNUT', 'CHICKPEA', 'MUSTARD', 'CUMIN'], 'एट्राज़िन 50 WP': ['MAIZE', 'SUGARCANE'], 'इमेज़ेथापायर 10 SL': ['SOYBEAN', 'GROUNDNUT', 'BLACKGRAM', 'GREENGRAM'], 'क्विज़ालोफ़ॉप-एथिल 5 EC': ['SOYBEAN', 'COTTON', 'GROUNDNUT', 'BLACKGRAM', 'ONION'], 'मेट्रिब्यूज़िन 70 WP': ['POTATO', 'TOMATO'], 'ऑक्सीफ्लोरफेन 23.5 EC': ['ONION', 'MENTHA'] };
+  for (const [code, c] of Object.entries(almanac.crops)) for (const h of c.agronomy.weedControl.herbicides || []) if (herb[h.product]) assert.ok(herb[h.product].includes(code), `${h.product} is not on the label for ${code}`);
 });
 
 console.log(`\n🎉 ${passed} data-pipeline tests passed`);

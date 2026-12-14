@@ -34,3 +34,4 @@ scripts/i18n/work/
 # Android signing key: never in git
 *.jks
 *.keystore
+*.p12
