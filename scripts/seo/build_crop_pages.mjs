@@ -26,6 +26,10 @@ const GROUPS = JSON.parse(catSrc.match(/window\.MRIDAK_CROP_GROUPS = (\{.*?\});/
 const CATALOG = JSON.parse(catSrc.match(/window\.MRIDAK_CROP_CATALOG = (\[.*?\]);/s)[1]);
 const reviewed = (almanac.meta && almanac.meta.lastReviewedAt) || '2026-12-01';
 
+const textScope = {};
+new Function('self', fs.readFileSync(path.join(web, 'crop-text-hi.js'), 'utf8'))(textScope);
+const HI = textScope.KrishiCropText; // the same Hindi figures the app shows
+
 // ---------------------------------------------------------------- helpers
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slugOf = (c) => String(c.en || c.code).split('/')[0].toLowerCase().replace(/\(.*?\)/g, '').normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -45,16 +49,14 @@ const TRAIT = {
   LONG_STORAGE: 'लंबा भंडारण', GOOD_STORAGE: 'अच्छा भंडारण', LONG_SHELF_LIFE: 'देर तक ताज़ा', PROCESSING_CHIPS: 'चिप्स हेतु', DESI: 'देसी', KABULI: 'काबुली', DURUM: 'कठिया (ड्यूरम)',
   CHAPATI_QUALITY: 'उत्तम चपाती गुण', SUMMER: 'गर्मी की फसल', SUMMER_FIT: 'गर्मी हेतु', WATER_SAVING: 'पानी की बचत', FODDER: 'चारा भी', HEAT_TOLERANT: 'गर्मी सहनशील', DROUGHT_TOLERANT: 'सूखा सहनशील'
 };
+const STATE_HI = { 'Uttar Pradesh': 'उत्तर प्रदेश', Bihar: 'बिहार', 'Madhya Pradesh': 'मध्य प्रदेश', Maharashtra: 'महाराष्ट्र', Punjab: 'पंजाब', Haryana: 'हरियाणा', Rajasthan: 'राजस्थान', Gujarat: 'गुजरात', 'West Bengal': 'पश्चिम बंगाल', Odisha: 'ओडिशा', Assam: 'असम', Chhattisgarh: 'छत्तीसगढ़', Jharkhand: 'झारखंड', Karnataka: 'कर्नाटक', Telangana: 'तेलंगाना', 'Andhra Pradesh': 'आंध्र प्रदेश', 'Tamil Nadu': 'तमिलनाडु', Kerala: 'केरल', 'Himachal Pradesh': 'हिमाचल प्रदेश', Uttarakhand: 'उत्तराखंड', Delhi: 'दिल्ली', 'Jammu & Kashmir': 'जम्मू-कश्मीर', 'Jammu and Kashmir': 'जम्मू-कश्मीर', Goa: 'गोवा', Ladakh: 'लद्दाख', Manipur: 'मणिपुर', Meghalaya: 'मेघालय', Mizoram: 'मिज़ोरम', Nagaland: 'नागालैंड', Sikkim: 'सिक्किम', Tripura: 'त्रिपुरा', 'Arunachal Pradesh': 'अरुणाचल प्रदेश', 'All India': 'पूरा भारत' };
+const stateHi = (s) => STATE_HI[s] || s;
 function traitHi(t) {
   if (TRAIT[t]) return TRAIT[t];
   const m = t.match(/^(.*?)_(RESISTANT|TOLERANT)$/);
   if (m && WORD[m[1]]) return WORD[m[1]] + (m[2] === 'RESISTANT' ? ' प्रतिरोधी' : ' सहनशील');
   return null;
 }
-const range = (vals) => {
-  const nums = vals.flatMap((v) => String(v || '').match(/\d+(?:\.\d+)?/g) || []).map(Number).filter((n) => n > 0);
-  return nums.length ? [Math.min(...nums), Math.max(...nums)] : null;
-};
 
 // ---------------------------------------------------------------- shared chrome
 const CSS = `
@@ -134,23 +136,26 @@ function cropPage(c) {
   const hi = a.cropNameHi || c.hi, en = a.cropNameEn || c.en;
   const name = `${hi} (${en})`;
   const seasons = (a.seasons || []).map((s) => SEASON[s] || s).join(', ');
-  const dur = range(vars.map((v) => v.durationDays));
-  const yld = range(vars.map((v) => v.yieldQtlPerAcre));
+  const dur = HI.summary(vars.map((v) => v.durationDays), 'days');
+  const yld = HI.summary(vars.map((v) => v.yieldQtlPerAcre), 'yield');
   const soils = (a.soilFit || []).map((s) => SOIL[s]).filter(Boolean);
   const states = [...new Set(vars.flatMap((v) => v.states || []))];
   const topVars = vars.slice(0, 3).map((v) => v.name);
   const group = GROUPS[c.group] || { hi: '' };
 
-  const title = `${hi} की खेती (${en}) — किस्में, बुवाई, खाद, रोग, कीट व खरपतवार | मृदक`;
-  const description = `${hi} की खेती की पूरी जानकारी: ${a.sowingWindowHi ? 'बुवाई ' + a.sowingWindowHi.split('•')[0].trim() + ', ' : ''}${vars.length} सरकारी उन्नत किस्में${topVars.length ? ' (' + topVars.slice(0, 2).join(', ') + ')' : ''}, खाद, सिंचाई, रोग, कीटनाशक और खरपतवार नियंत्रण — निःशुल्क, हिन्दी में।`.slice(0, 300);
+  // Google shows about 60 characters of a title and 155 of a description
+  const shortHi = hi.replace(/\s*[(/].*$/, ''), shortEn = en.replace(/\s*[(/].*$/, '');
+  const title = `${shortHi} की खेती (${shortEn}): किस्में, खाद, रोग | मृदक`;
+  const cut = (t, n) => (t.length <= n ? t : t.slice(0, n).replace(/[\s,;:–-]+\S*$/, '') + '…');
+  const description = cut(`${hi}: ${a.sowingWindowHi ? 'बुवाई ' + a.sowingWindowHi.split('•')[0].replace(/\(.*$/, '').trim() + '। ' : ''}${vars.length} सरकारी किस्में, प्रति एकड़ खाद, सिंचाई, रोग-कीट और खरपतवार का इलाज। मुफ़्त, हिन्दी में।`, 155);
 
   const fact = (label, val) => (val ? `<div class="fact"><b>${esc(label)}</b><span>${esc(val)}</span></div>` : '');
   const facts = [
     fact('मौसम', seasons),
     fact('बुवाई / रोपाई का समय', a.sowingWindowHi),
-    fact('अवधि', dur ? (dur[0] === dur[1] ? dur[0] : dur[0] + '–' + dur[1]) + ' दिन' : ''),
-    fact('उपज (उन्नत किस्में)', yld ? (yld[0] === yld[1] ? yld[0] : yld[0] + '–' + yld[1]) + ' क्विंटल/एकड़' : ''),
-    fact('बीज दर', a.seedRatePerAcre ? a.seedRatePerAcre + ' प्रति एकड़' : ''),
+    fact('अवधि', dur),
+    fact('उपज (उन्नत किस्में)', yld),
+    fact('बीज / पौधे (प्रति एकड़)', HI.seed(a.seedRatePerAcre)),
     fact('उपयुक्त मिट्टी', soils.join(', ')),
     fact('मिट्टी का pH', a.phRange),
     fact('पानी', [WATER[a.waterNeed], a.droughtBand ? 'सूखा सहनशीलता: ' + DROUGHT[a.droughtBand] : ''].filter(Boolean).join(' • '))
@@ -158,11 +163,10 @@ function cropPage(c) {
 
   const varHtml = vars.map((v) => {
     const tags = [...new Set((v.traits || []).map(traitHi).filter(Boolean))].slice(0, 6);
-    const unit = (x, u) => { x = String(x == null ? '' : x).trim(); return !x || x === '—' ? '' : /^[0-9–\-\s.]+$/.test(x) ? x + ' ' + u : x; };
-    const meta = [v.releasedBy, v.releaseYear ? 'वर्ष ' + v.releaseYear : v.releaseYearText, unit(v.durationDays, 'दिन'), unit(v.yieldQtlPerAcre, 'क्विं/एकड़')].filter(Boolean).join(' • ');
+    const meta = [v.releasedBy, v.releaseYear ? 'वर्ष ' + v.releaseYear : v.releaseYearText, HI.days(v.durationDays), HI.yield(v.yieldQtlPerAcre)].filter(Boolean).join(' • ');
     const ask = v.name.split('(')[0].trim();
     const otherNames = [...new Set([(v.name.match(/\(([^)]+)\)/) || [])[1], ...(v.altNames || [])].filter((x) => x && x !== ask))];
-    return `<div class="v"><h3>${esc(v.name)}</h3><p class="ask">🏪 दुकान पर माँगें: <b>${esc(ask)}</b>${otherNames.length ? ` <small>(${esc(otherNames.join(', '))} नाम से भी)</small>` : ''}</p><p>${esc(meta)}</p>${v.noteHi ? `<p>${esc(v.noteHi)}</p>` : ''}${(v.states || []).length ? `<p><b>राज्य:</b> ${esc(v.states.join(', '))}</p>` : ''}${tags.length ? `<div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
+    return `<div class="v"><h3>${esc(v.name)}</h3><p class="ask">🏪 दुकान पर माँगें: <b>${esc(ask)}</b>${otherNames.length ? ` <small>(${esc(otherNames.join(', '))} नाम से भी)</small>` : ''}</p><p>${esc(meta)}</p>${v.noteHi ? `<p>${esc(v.noteHi)}</p>` : ''}${(v.states || []).length ? `<p><b>राज्य:</b> ${esc(v.states.map(stateHi).join(', '))}</p>` : ''}${tags.length ? `<div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
   }).join('');
 
   const dis = (ag.keyDiseases || []).filter((d) => d.type !== 'pest');
@@ -186,7 +190,7 @@ function cropPage(c) {
   if (a.sowingWindowHi) faq.push([`${hi} की बुवाई का सही समय क्या है?`, a.sowingWindowHi]);
   if (topVars.length) faq.push([`${hi} की अच्छी उन्नत किस्में कौन-सी हैं?`, `सरकारी संस्थानों द्वारा जारी प्रमुख किस्में: ${vars.slice(0, 5).map((v) => v.name + (v.releasedBy ? ' (' + v.releasedBy + ')' : '')).join(', ')}। अपने राज्य के लिए सुझाई गई किस्म चुनें।`]);
   if (ag.npkKgPerAcre || ag.fertiliserPlanHi) faq.push([`${hi} में कितनी खाद डालें?`, [ag.npkKgPerAcre ? `N:P:K लगभग ${ag.npkKgPerAcre} kg प्रति एकड़।` : '', ag.fertiliserPlanHi || ''].join(' ').trim() + ' मिट्टी जाँच (सॉइल हेल्थ कार्ड) के अनुसार मात्रा घटाएँ-बढ़ाएँ।']);
-  if (dur) faq.push([`${hi} की फसल कितने दिन में तैयार होती है?`, `उन्नत किस्मों में लगभग ${dur[0] === dur[1] ? dur[0] : dur[0] + ' से ' + dur[1]} दिन।`]);
+  if (dur) faq.push([`${hi} की फसल कितने दिन में तैयार होती है?`, `उन्नत किस्मों में: ${dur}।`]);
   if (ag.waterHi) faq.push([`${hi} में सिंचाई कब करें?`, ag.waterHi]);
   if (wc) faq.push([`${hi} में खरपतवार कैसे रोकें?`, [wc.cultureHi, wc.herbicides && wc.herbicides.length ? 'खरपतवारनाशी: ' + wc.herbicides.map((h) => `${h.product} ${h.dose} (${h.timeHi})`).join('; ') + '।' : wc.noteHi || ''].filter(Boolean).join(' ')]);
   if (pests.length) faq.push([`${hi} में कौन-से कीट लगते हैं और क्या करें?`, pests.map((d) => `${d.nameHi}: ${d.remedyHi}`).join(' ')]);
@@ -195,7 +199,7 @@ function cropPage(c) {
 
   const body = `<nav class="crumbs"><a href="/">मृदक</a> › <a href="/crops">फसलें</a> › ${esc(group.hi)} › ${esc(hi)}</nav>
 <h1>${c.icon || '🌱'} ${esc(hi)} की खेती — उन्नत किस्में, बुवाई, खाद, रोग, कीट व खरपतवार</h1>
-<p class="lead">${esc(name)}${a.botanicalName ? ` <i>(${esc(a.botanicalName)})</i>` : ''}: ${esc(seasons)} की फसल। नीचे सरकारी संस्थानों (ICAR व कृषि विश्वविद्यालय) की ${vars.length} उन्नत किस्में, बुवाई का समय, खाद-पानी और प्रमुख रोगों की जानकारी है${states.length ? ` — ${esc(states.slice(0, 6).join(', '))}${states.length > 6 ? ' आदि' : ''} के लिए` : ''}।</p>
+<p class="lead">${esc(name)}${a.botanicalName ? ` <i>(${esc(a.botanicalName)})</i>` : ''}: ${esc(seasons)} की फसल। नीचे सरकारी संस्थानों (ICAR व कृषि विश्वविद्यालय) की ${vars.length} उन्नत किस्में, बुवाई का समय, खाद-पानी और प्रमुख रोगों की जानकारी है${states.length ? ` — ${esc(states.slice(0, 6).map(stateHi).join(', '))}${states.length > 6 ? ' आदि' : ''} के लिए` : ''}।</p>
 <div class="facts">${facts}</div>
 <div class="cta"><a href="/#scan">📷 ${esc(hi)} की पत्ती की फोटो से रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव देखें</a></div>
 ${vars.length ? `<h2>${esc(hi)} की उन्नत किस्में</h2><div class="card">${varHtml}</div>` : ''}

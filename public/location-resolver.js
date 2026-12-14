@@ -58,7 +58,10 @@
     'West Bengal': 'पश्चिम बंगाल', 'Odisha': 'ओडिशा', 'Assam': 'असम', 'Chhattisgarh': 'छत्तीसगढ़',
     'Jharkhand': 'झारखंड', 'Karnataka': 'कर्नाटक', 'Telangana': 'तेलंगाना', 'Andhra Pradesh': 'आंध्र प्रदेश',
     'Tamil Nadu': 'तमिलनाडु', 'Kerala': 'केरल', 'Himachal Pradesh': 'हिमाचल प्रदेश', 'Uttarakhand': 'उत्तराखंड',
-    'Delhi': 'दिल्ली', 'Jammu and Kashmir': 'जम्मू-कश्मीर', 'Goa': 'गोवा'
+    'Delhi': 'दिल्ली', 'Jammu and Kashmir': 'जम्मू-कश्मीर', 'Goa': 'गोवा', 'Ladakh': 'लद्दाख', 'Manipur': 'मणिपुर', 'Meghalaya': 'मेघालय',
+    'Mizoram': 'मिज़ोरम', 'Nagaland': 'नागालैंड', 'Sikkim': 'सिक्किम', 'Tripura': 'त्रिपुरा', 'Arunachal Pradesh': 'अरुणाचल प्रदेश',
+    'Puducherry': 'पुदुचेरी', 'Chandigarh': 'चंडीगढ़', 'Andaman and Nicobar Islands': 'अंडमान व निकोबार', 'Lakshadweep': 'लक्षद्वीप',
+    'Dadra and Nagar Haveli and Daman and Diu': 'दादरा नगर हवेली व दमन दीव'
   };
 
   function isValidPincode(pin) {
@@ -74,7 +77,14 @@
   function normaliseState(name) {
     var n = String(name || '').replace(/\s+/g, ' ').trim();
     if (/^orissa$/i.test(n)) return 'Odisha';
+    if (/ladakh/i.test(n)) return 'Ladakh';
     if (/jammu/i.test(n)) return 'Jammu and Kashmir';
+    if (/^chh?att?isgarh$/i.test(n)) return 'Chhattisgarh'; // India Post writes "Chattisgarh"
+    if (/^andaman/i.test(n)) return 'Andaman and Nicobar Islands';
+    if (/pondicherry|puducherry/i.test(n)) return 'Puducherry';
+    if (/dadra|daman/i.test(n)) return 'Dadra and Nagar Haveli and Daman and Diu';
+    if (/^uttaranchal$/i.test(n)) return 'Uttarakhand';
+    if (/^tamilnadu$/i.test(n)) return 'Tamil Nadu';
     if (/^nct of delhi|^delhi/i.test(n)) return 'Delhi';
     return n;
   }
@@ -110,7 +120,7 @@
           return offline;
         }
         var po = rec.PostOffice;
-        var state = normaliseState(po[0].State);
+        var state = normaliseState(/^194/.test(pin) ? 'Ladakh' : po[0].State);
         return {
           pincode: pin,
           state: state,

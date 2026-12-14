@@ -227,14 +227,10 @@ function getDiaryStorageKey() {
 function getPrivateFarmDiary() {
   try {
     const raw = localStorage.getItem(getDiaryStorageKey());
-    if (raw) return JSON.parse(raw);
+    // drop the three examples that older versions saved (ids d1–d3)
+    if (raw) return JSON.parse(raw).filter((e) => e && !/^d[123]$/.test(e.id));
   } catch (e) {}
-  const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { cropLabelHi: 'फसल', stateLabelHi: 'खेत' };
-  return [
-    { id: 'd1', date: '2026-10-12', type: 'EXPENSE', categoryHi: 'बीज एवं बुवाई (Seed & Sowing)', amountInr: 4200, noteHi: `${ctx.cropLabelHi} प्रमाणित बीज व बुवाई तैयारी` },
-    { id: 'd2', date: '2026-10-28', type: 'EXPENSE', categoryHi: 'संतुलित खाद (DAP + ZSB)', amountInr: 2845, noteHi: `${ctx.stateLabelHi} मृदा कार्ड अनुसार संतुलित मात्रा` },
-    { id: 'd3', date: '2026-11-08', type: 'SAVING', categoryHi: 'घरेलू नीमास्त्र व अनावश्यक स्प्रे बचत', amountInr: 2200, noteHi: 'अनावश्यक रसायन न खरीदकर शुद्ध बचत!' }
-  ];
+  return []; // starts empty: example entries used to be counted in the farmer's own totals
 }
 
 function savePrivateFarmDiary(entries) {
@@ -394,11 +390,14 @@ window.renderPrivateDiaryEntries = function() {
   if (savedEl) savedEl.innerText = `₹${totalSaved.toLocaleString('en-IN')}`;
 
   if (listEl) {
+    const safe = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    if (!entries.length) { listEl.innerHTML = '<p class="eco-desc-text">अभी कोई खर्च या बचत नहीं लिखी। ऊपर रकम लिखकर जोड़ें।</p>'; return; }
     listEl.innerHTML = entries.map(e => `
       <div class="khata-entry-card">
         <div class="khata-entry-info">
-          <h6 data-translatable="true">${e.categoryHi} <span class="badge-credit-mode" style="background:${e.type === 'SAVING' ? '#dcfce7' : '#e0f2fe'}; color:${e.type === 'SAVING' ? '#166534' : '#0369a1'};">${e.type === 'SAVING' ? (isEn ? 'Saved' : 'बचत') : (isEn ? 'Cost' : 'लागत')}</span></h6>
-          <p data-translatable="true">${e.noteHi || ''} • <small>${e.date}</small></p>
+          <h6 data-translatable="true">${safe(e.categoryHi)} <span class="badge-credit-mode" style="background:${e.type === 'SAVING' ? '#dcfce7' : '#e0f2fe'}; color:${e.type === 'SAVING' ? '#166534' : '#0369a1'};">${e.type === 'SAVING' ? (isEn ? 'Saved' : 'बचत') : (isEn ? 'Cost' : 'लागत')}</span></h6>
+          <p data-translatable="true">${safe(e.noteHi)} • <small>${safe(e.date)}</small></p>
+          <button type="button" class="btn-link" onclick="removePrivateDiaryEntry('${safe(e.id)}')">हटाएं</button>
         </div>
         <div class="khata-entry-amt">
           <strong class="${e.type === 'SAVING' ? 'text-green' : ''}">₹${Number(e.amountInr).toLocaleString('en-IN')}</strong>
@@ -406,6 +405,12 @@ window.renderPrivateDiaryEntries = function() {
       </div>
     `).join('');
   }
+};
+
+window.removePrivateDiaryEntry = function(id) {
+  if (!window.confirm('यह लिखा हुआ हिसाब हटाएं?')) return;
+  savePrivateFarmDiary(getPrivateFarmDiary().filter((e) => e.id !== id));
+  window.renderPrivateDiaryEntries();
 };
 
 window.addPrivateDiaryEntry = function() {
@@ -419,7 +424,7 @@ window.addPrivateDiaryEntry = function() {
   const entries = getPrivateFarmDiary();
   entries.unshift({
     id: 'd-' + Date.now(),
-    date: new Date().toISOString().slice(0, 10),
+    date: new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10),
     type: typeEl ? typeEl.value : 'EXPENSE',
     categoryHi: catEl ? catEl.value : 'खेत कार्य',
     amountInr: amt,

@@ -313,8 +313,13 @@
     if (season === 'PERENNIAL') {
       timing = ctx.perennialSowingMonths.indexOf(ctx.month) >= 0 ? 'SOW_NOW' : 'PREPARE_NOW';
       score -= 2;
-    } else if (ctx.sowNow.indexOf(season) >= 0) timing = 'SOW_NOW';
-    else if (ctx.prepare.indexOf(season) >= 0) timing = 'PREPARE_NOW';
+    } else if (ctx.sowNow.indexOf(season) >= 0) {
+      timing = ownWindow(crop, ctx.month, ctx.now);
+      if (timing !== 'SOW_NOW') {
+        score -= 10;
+        adj.push(timing === 'PREPARE_NOW' ? 'इस फसल की बुवाई का समय अभी आने वाला है' : 'इस मौसम में इस फसल की बुवाई का समय निकल चुका है');
+      }
+    } else if (ctx.prepare.indexOf(season) >= 0) timing = 'PREPARE_NOW';
     else if (ctx.inField.indexOf(season) >= 0) timing = 'IN_FIELD';
 
     score = Math.max(5, Math.min(99, Math.round(score)));
@@ -328,6 +333,28 @@
       marketSignal: ctx.market[entry.crop] || null,
       varieties: rankVarieties(crop, ctx)
     };
+  }
+
+  // A season's sowing months are broad (Rabi = Oct–Dec). The crop's own window decides "sow now":
+  // "15 October – 15 November" is over on 16 November although December is still Rabi sowing time.
+  var MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  function ownWindow(crop, month, now) {
+    var t = String(crop.sowingWindowEn || ''), re = /(\d{1,2})?\s*\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/gi, m, hits = [], own = [], lastDay = 0;
+    while ((m = re.exec(t))) hits.push({ mon: MONTHS.indexOf(m[2].toLowerCase()) + 1, day: Number(m[1] || 0), at: m.index, end: re.lastIndex, ends: /(–|-|\bto|\bby)\s*$/i.test(t.slice(0, m.index)) || /\d\s*[–-]\s*\d{1,2}\s*$/.test(t.slice(0, m.index + String(m[1] || '').length)) });
+    hits.forEach(function (h, i) {
+      if (own.indexOf(h.mon) < 0) own.push(h.mon);
+      if (h.mon === month && h.ends && h.day) lastDay = Math.max(lastDay, h.day);
+      var nx = hits[i + 1];
+      if (nx && /^[^•]{0,12}(–|-|to)[^•]{0,12}$/.test(t.slice(h.end, nx.at))) {
+        for (var k = h.mon % 12 + 1, guard = 0; k !== nx.mon && guard < 12; k = k % 12 + 1, guard++) if (own.indexOf(k) < 0) own.push(k);
+      }
+    });
+    if (!own.length) return 'SOW_NOW';
+    var ist = new Date(now.getTime() + 5.5 * 3600000);
+    var over = lastDay > 0 && month === ist.getUTCMonth() + 1 && ist.getUTCDate() > lastDay && own.indexOf(month % 12 + 1) < 0;
+    if (own.indexOf(month) >= 0 && !over) return 'SOW_NOW';
+    var ahead = Math.min.apply(null, own.map(function (x) { return (x - month + 12) % 12 || 12; }));
+    return ahead <= 2 ? 'PREPARE_NOW' : 'UPCOMING';
   }
 
   function recommendCrops(almanac, atlas, query, now) {
@@ -360,7 +387,7 @@
 
     var ctx = {
       month: month, irrigation: irrigation, soilType: soilTypeUsed, stateKey: stateKey,
-      sowNow: sfm.sowNow, prepare: sfm.prepare, inField: sfm.inField,
+      now: now, sowNow: sfm.sowNow, prepare: sfm.prepare, inField: sfm.inField,
       perennialSowingMonths: (almanac.seasonWindows.PERENNIAL && almanac.seasonWindows.PERENNIAL.sowingMonths) || [],
       market: (stateKey && almanac.marketSignals && almanac.marketSignals.byState && almanac.marketSignals.byState[stateKey]) || {}
     };

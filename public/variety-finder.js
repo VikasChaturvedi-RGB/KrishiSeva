@@ -21,7 +21,7 @@
   function track(n, p) { if (window.KrishiAnalytics) window.KrishiAnalytics.trackEvent(n, p || {}); }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u093c]/g, '').replace(/\u0901/g, '\u0902').replace(/[\s\-_.()/,'\u2019]+/g, ''); }
   function skel(w) { return String(w).replace(/[aeiouy]/g, ''); } // consonant skeleton: "basamati" ≈ "basmati"
-  function days(d, unit) { d = String(d == null ? '' : d).trim(); return !d || d === '—' ? '' : /^[0-9–\-\s.]+$/.test(d) ? d + ' ' + unit : d; }
+  function days(d, unit) { if (unit !== 'days' && window.KrishiCropText && window.currentLanguage !== 'en') return window.KrishiCropText.days(d); d = String(d == null ? '' : d).trim(); return !d || d === '—' ? '' : /^[0-9–\-\s.]+$/.test(d) ? d + ' ' + unit : d; }
   function cropIcon(code) { return window.KrishiCrops ? window.KrishiCrops.icon(code) : '🌱'; }
 
   function farmerState() {
@@ -36,7 +36,7 @@
     var viaIntel = window.KrishiAreaIntel && window.KrishiAreaIntel.loadDatasets
       ? window.KrishiAreaIntel.loadDatasets().then(function (d) { return d.almanac; }) : Promise.reject();
     state.loading = viaIntel.catch(function () { return fetch('data/crop-variety-almanac.json').then(function (r) { return r.json(); }); })
-      .then(function (a) { state.almanac = a; buildIndex(a); state.loading = null; return a; });
+      .then(function (a) { state.almanac = a; buildIndex(a); state.loading = null; return a; }, function (e) { state.loading = null; throw e; }); // offline once must not break it for good
     return state.loading;
   }
 
@@ -133,7 +133,7 @@
   var timer = null;
   function onInput(q) {
     clearTimeout(timer);
-    timer = setTimeout(function () { load().then(function () { paintResults(q); }); }, 180);
+    timer = setTimeout(function () { load().then(function () { paintResults(q); }, function () { var o = $('vfOut'); if (o) o.innerHTML = '<p class="vf-empty">' + esc(T('किस्मों की सूची नहीं खुली। इंटरनेट जाँचें और फिर लिखें।')) + '</p>'; }); }, 180);
   }
   function paintResults(q) {
     var out = $('vfOut');
@@ -141,7 +141,7 @@
     if (!String(q || '').trim()) { out.innerHTML = ''; return; }
     var res = search(q);
     if (!res.length) {
-      out.innerHTML = '<p class="vf-empty">' + esc(T('इस नाम की सरकारी किस्म नहीं मिली। यह किसी कंपनी का हाइब्रिड/ब्रांड हो सकता है — बोरी पर छपा किस्म का कोड या नाम लिखकर देखें, या KVK से पूछें।')) + '</p>';
+      out.innerHTML = '<p class="vf-empty">' + esc(T('यह नाम हमारी सूची में नहीं है। सूची में हर सरकारी किस्म नहीं है, और यह किसी कंपनी का ब्रांड भी हो सकता है। बोरी पर छपा कोड लिखकर देखें, या KVK 1800-180-1551 से पूछें।')) + '</p>';
       track('variety_search', { found: 0 });
       return;
     }
@@ -262,6 +262,7 @@
       '</div>';
       el.addEventListener('click', function (e) { if (e.target === el) close(); });
       document.body.appendChild(el);
+      try { if (!(window.history.state && window.history.state.overlay)) window.history.pushState({ mridakView: document.body.getAttribute('data-view') || 'viewHome', overlay: 'dealer' }, ''); } catch (e) {}
       document.addEventListener('keydown', onKey);
       var x = el.querySelector('.dc-x'); if (x) x.focus();
       track('dealer_card_opened', { crop: code });
@@ -269,7 +270,8 @@
   }
   var lastFocus = null;
   function onKey(e) { if (e.key === 'Escape') close(); }
-  function close() { var el = $('dealerCard'); if (el) el.remove(); document.removeEventListener('keydown', onKey); if (window.speechSynthesis) window.speechSynthesis.cancel(); if (el && lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} } lastFocus = null; }
+  // byBack = the phone's Back button already removed the history step
+  function close(byBack) { var el = $('dealerCard'); if (el && byBack !== true && window.history.state && window.history.state.overlay) { window.history.back(); return; } if (el) el.remove(); document.removeEventListener('keydown', onKey); if (window.speechSynthesis) window.speechSynthesis.cancel(); if (el && lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} } lastFocus = null; }
   function speak(code, i) {
     var v = state.almanac.crops[code].varieties[i], c = state.almanac.crops[code];
     if (!window.speechSynthesis) return;

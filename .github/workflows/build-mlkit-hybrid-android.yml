@@ -61,20 +61,23 @@ jobs:
             yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
           fi
 
-      - name: Prepare Release Keystore (From Secret or Auto-Generated Keystore)
+      - name: Prepare Release Keystore
+        id: signing
         working-directory: android_app/app
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_B64" ]; then
+          # Android installs an update only if it is signed with the SAME key as the installed app.
+          # Without the permanent key this run only checks that the app compiles: it must never
+          # publish an APK signed with a throw-away key (farmers would have to uninstall and lose data).
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KS_PASS" ]; then
             echo "$KEYSTORE_B64" | base64 --decode > release-keystore.jks
+            echo "permanent=true" >> "$GITHUB_OUTPUT"
+            echo "KRISHI_KEYSTORE_PATH=$GITHUB_WORKSPACE/android_app/app/release-keystore.jks" >> "$GITHUB_ENV"
           else
-            keytool -genkeypair -v \
-              -keystore release-keystore.jks \
-              -alias krishi_b2c_key \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass krishi2026free -keypass krishi2026free \
-              -dname "CN=Krishi Sahayak B2C, OU=AgriGuide, O=KrishiSahayak, L=Mumbai, S=MH, C=IN"
+            echo "permanent=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No permanent signing key (ANDROID_KEYSTORE_BASE64 + ANDROID_KEYSTORE_PASSWORD). Compile check only; no APK is published. See docs/ANDROID_SIGNING.md"
           fi
 
       - name: Setup Gradle 8.10.2
@@ -85,15 +88,15 @@ jobs:
       - name: Compile Signed Release APK & Play Store AAB
         working-directory: android_app
         env:
-          KRISHI_KEYSTORE_PATH: ${{ github.workspace }}/android_app/app/release-keystore.jks
-          KRISHI_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'krishi2026free' }}
+          KRISHI_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KRISHI_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'krishi_b2c_key' }}
-          KRISHI_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || 'krishi2026free' }}
+          KRISHI_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle assembleRelease bundleRelease --stacktrace
 
       - name: Collect APK, Play Store AAB, R8 Mapping & TWA AssetLinks Fingerprint
+        if: steps.signing.outputs.permanent == 'true'
         env:
-          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'krishi2026free' }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'krishi_b2c_key' }}
         run: |
           mkdir -p dist_android
@@ -125,7 +128,7 @@ jobs:
 
       - name: Create or Update GitHub Release with Direct APK Download
         uses: softprops/action-gh-release@v2
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.signing.outputs.permanent == 'true'
         with:
           tag_name: v2.0.0
           name: "कृषि सहायक v2.0.0 (Krishi Sahayak B2C Production Release)"
@@ -134,7 +137,7 @@ jobs:
             100% निःशुल्क किसान मार्गदर्शक (20 भारतीय भाषाएं) — फसल रोग जांच, नकली खाद पहचान, जैविक जीवामृत, मंडी भाव।
 
             ### 📥 Direct APK Download Link:
-            - **[krishi-sahayak-mlkit-release.apk](https://github.com/${{ github.repository }}/releases/download/v2.0.0/krishi-sahayak-mlkit-release.apk)** (~18 MB, Signed, Android 7.0+)
+            - **[krishi-sahayak-mlkit-release.apk](https://github.com/${{ github.repository }}/releases/download/v2.0.0/krishi-sahayak-mlkit-release.apk)** (लगभग 57 MB, Android 8.0+)
             - **Play Store AAB**: `krishi-sahayak-mlkit-playstore.aab`
           files: |
             dist_android/krishi-sahayak-mlkit-release.apk
@@ -145,7 +148,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy Direct APK & PWA to Firebase Hosting (if GCP_SA_KEY is configured)
-        if: github.ref == 'refs/heads/main' && env.GCP_SA_KEY != ''
+        if: github.ref == 'refs/heads/main' && env.GCP_SA_KEY != '' && steps.signing.outputs.permanent == 'true'
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROJECT_ID: ${{ secrets.GCP_PROJECT_ID || 'kris-seva' }}

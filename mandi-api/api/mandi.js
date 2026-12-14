@@ -118,6 +118,19 @@ function isoDate(s) {
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s || '').trim());
   return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
 }
+// Some markets report rupees per kg or per bunch in the per-quintal column (tomato "₹5/quintal").
+// Never guess the right figure: drop what cannot be a quintal price, and one-product outliers.
+const MIN_PER_QTL = 100; // ₹1 per kg
+export function usable(list) {
+  const byProduct = {};
+  for (const r of list) if (r.modalInrPerQtl >= MIN_PER_QTL) (byProduct[r.commodity] = byProduct[r.commodity] || []).push(r);
+  // One crop code can hold two products (dry and green chilli, coriander seed and leaf). Their prices
+  // must not be ranked together: keep the product most markets report.
+  const main = Object.values(byProduct).sort((a, b) => b.length - a.length)[0] || [];
+  const mid = median(main.map((r) => r.modalInrPerQtl));
+  return main.length < 3 ? main : main.filter((r) => r.modalInrPerQtl >= mid / 8 && r.modalInrPerQtl <= mid * 8);
+}
+
 function median(xs) {
   const a = xs.slice().sort((x, y) => x - y);
   if (!a.length) return null;
@@ -144,6 +157,7 @@ async function fetchPage(apiKey, state, offset) {
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
+  if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).json({ error: 'GET_ONLY' });
   const state = agmarkState(req.query.state);
   if (!state) {
     res.setHeader('Cache-Control', 'public, s-maxage=86400');
@@ -177,7 +191,7 @@ export default async function handler(req, res) {
       if (!crop || !Number.isFinite(modal) || modal <= 0) continue;
       const min = Number(r.min_price), max = Number(r.max_price);
       (byCrop[crop] = byCrop[crop] || []).push({
-        market: titleCase(r.market), district: titleCase(r.district), variety: String(r.variety || '').trim(),
+        commodity: String(r.commodity || '').trim(), market: titleCase(r.market), district: titleCase(r.district), variety: String(r.variety || '').trim(),
         arrivalDate: isoDate(r.arrival_date),
         minInrPerQtl: Number.isFinite(min) && min > 0 ? min : modal,
         maxInrPerQtl: Number.isFinite(max) && max > 0 ? max : modal,
@@ -187,12 +201,14 @@ export default async function handler(req, res) {
 
     const crops = {};
     let asOf = '';
-    for (const [crop, list] of Object.entries(byCrop)) {
+    for (const [crop, all] of Object.entries(byCrop)) {
+      const list = usable(all);
+      if (!list.length) continue;
       list.sort((a, b) => (b.arrivalDate || '').localeCompare(a.arrivalDate || '') || b.modalInrPerQtl - a.modalInrPerQtl);
       const seen = new Set();
       const markets = [];
       for (const r of list) {
-        const k = `${r.market}|${r.variety}`;
+        const k = `${r.market}|${r.commodity}|${r.variety}`;
         if (seen.has(k)) continue;
         seen.add(k);
         markets.push(r);
@@ -209,7 +225,8 @@ export default async function handler(req, res) {
     }
 
     // 6 h fresh at the CDN, then serve the old copy (up to 24 h) while refreshing in the background
-    res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
+    // (no records at all = the source is not ready yet: look again in 15 minutes)
+    res.setHeader('Cache-Control', records.length ? 'public, s-maxage=21600, stale-while-revalidate=86400' : 'public, s-maxage=900');
     return res.status(200).json({
       meta: {
         state, asOf, fetchedAt: new Date().toISOString(), records: records.length,
@@ -221,6 +238,7 @@ export default async function handler(req, res) {
   } catch (e) {
     // Don't cache failures for long; the app falls back to its last copy
     res.setHeader('Cache-Control', 'public, s-maxage=300');
-    return res.status(502).json({ error: String(e.message || e).slice(0, 200) });
+    console.error('mandi', String(e.message || e).slice(0, 200));
+    return res.status(502).json({ error: 'SOURCE_UNAVAILABLE' });
   }
 }

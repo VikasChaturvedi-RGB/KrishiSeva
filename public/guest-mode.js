@@ -74,6 +74,7 @@
   function setLoc(loc) {
     pending = loc;
     var out = $('guestLocOut');
+    if (out) out.className = 'guest-loc-out';
     if (out) out.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + esc(window.KrishiLocation ? window.KrishiLocation.describe(loc, window.currentLanguage) : loc.state);
     if (!isLoggedIn() || !readProfile().language) autoLanguage(languageForState(loc.state), 'location');
     // the language switch re-renders the sheet — set the state after it
@@ -93,7 +94,7 @@
     var pin = ($('guestPin') || {}).value || '';
     if (!window.KrishiLocation || !window.KrishiLocation.isValidPincode(pin)) { locMsg('6 अंकों का सही पिन कोड लिखें।', true); return; }
     locMsg('पिन कोड से क्षेत्र खोजा जा रहा है...');
-    window.KrishiLocation.lookupPincode(pin).then(function (loc) { $('guestLocOut').className = 'guest-loc-out'; setLoc(loc); track('guest_location', { source: 'pincode' }); }, function () { locMsg('यह पिन कोड नहीं मिला — दोबारा देखें या राज्य चुनें।', true); });
+    window.KrishiLocation.lookupPincode(pin).then(function (loc) { $('guestLocOut').className = 'guest-loc-out'; setLoc(loc); track('guest_location', { source: 'pincode' }); }, function () { pending = null; var s = $('b2cOnboardState'); if (s) s.value = ''; locMsg('यह पिन कोड नहीं मिला — दोबारा देखें या राज्य चुनें।', true); });
   }
 
   // Replace the old region list in the onboarding sheet with: GPS • PIN • exact state list
@@ -111,6 +112,15 @@
       '<div class="guest-pin-row"><input id="guestPin" class="form-control" inputmode="numeric" maxlength="6" placeholder="या पिन कोड (6 अंक)" aria-label="पिन कोड"><button type="button" class="btn btn-outline" id="guestPinBtn">भरें</button></div>' +
       '<p id="guestLocOut" class="guest-loc-out" role="status"></p>';
     sel.parentNode.insertBefore(box, sel);
+    // Land size: every dose and bag count depends on it, and the sheet never asked
+    var grid = document.querySelector('#b2cOnboardingModal .b2c-crop-grid');
+    if (grid && !$('guestArea')) {
+      var land = document.createElement('div');
+      land.className = 'guest-land';
+      land.innerHTML = '<label for="guestArea">3. कितने एकड़ में खेती है?</label><input id="guestArea" class="form-control" inputmode="decimal" maxlength="6" placeholder="जैसे 2.5">';
+      grid.insertAdjacentElement('afterend', land);
+      var had = readProfile(); if (had.state && had.areaAcres) land.querySelector('input').value = had.areaAcres;
+    }
     box.querySelector('#guestGpsBtn').addEventListener('click', detectGps);
     box.querySelector('#guestPinBtn').addEventListener('click', lookupPin);
     var p = readProfile();
@@ -133,6 +143,7 @@
   function paintHome() {
     var guest = !isLoggedIn();
     document.body.classList.toggle('is-guest', guest);
+    var hint = $('onboardCurrentLangHint'); if (hint) hint.textContent = langName(window.currentLanguage || 'hi');
     var pill = $('googleCloudStatusPill');
     if (pill && guest) pill.innerHTML = '<button type="button" class="guest-pill" onclick="switchView(\'viewAuth\')"><i class="fa-regular fa-user"></i> ' + esc(T('अतिथि • खाता बनाएं')) + '</button>';
     var card = $('guestSaveCard');
@@ -145,7 +156,7 @@
     card.id = 'guestSaveCard'; card.className = 'guest-save-card';
     card.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><div><strong>अपनी जानकारी सुरक्षित रखें (वैकल्पिक)</strong>' +
       '<p>मुफ़्त खाता बनाएं — जांच इतिहास व खेत की जानकारी का बैकअप, दूसरे फ़ोन पर भी। बिना खाते के भी पूरा ऐप चलता है।</p>' +
-      '<div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="switchView(\'viewAuth\')">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div>';
+      '<div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="KrishiGuest.signUp()">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div>';
     anchor.insertAdjacentElement('afterend', card);
     wireSaveLater(card);
   }
@@ -168,6 +179,7 @@
   }
 
   window.KrishiGuest = {
+    signUp: function () { switchView('viewAuth'); setTimeout(function () { if (window.KrishiAuth && window.KrishiAuth.startSignup) window.KrishiAuth.startSignup(); }, 120); },
     openSetup: openSetup, editFarm: editFarm, pendingLocation: pendingLocation, paintHome: paintHome,
     languageFromPhone: languageFromPhone, languageForState: languageForState, autoLanguage: autoLanguage,
     isGuest: function () { return !isLoggedIn(); }

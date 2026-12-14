@@ -4,8 +4,8 @@
 // Every confident photo diagnosis of a DISEASE or PEST adds one count to a
 // district-level cluster: state + district + crop + problem, per week.
 // Stored: district name, crop code, problem code/English name, counts, severity
-// counts and a weekly-rotating keyed hash of the sender (so one phone can't
-// pose as many farmers). Never stored: photo, name, phone, uid, IP, GPS.
+// counts and keyed hashes of the network + a random install number (so one
+// phone can't pose as many farmers, nor one shared network hide many). Never stored: photo, name, phone, uid, IP, GPS.
 // Firestore: outbreakAgg/{stateSlug}_{week} → { state, week, c: { key: cluster } }
 // ============================================================================
 import crypto from 'node:crypto';
@@ -25,7 +25,8 @@ export const MIN_CONFIDENCE = 0.55;
 export const MIN_FARMERS_SHOWN = 2;   // one farmer's report alone is never published
 export const MIN_FARMERS_ALERT = 3;
 export const MAX_CLUSTERS_PER_DOC = 400;
-export const MAX_REPORTERS = 25;
+export const MAX_REPORTERS = 60;
+export const MAX_PER_NETWORK = 3;      // phones counted behind one IP (mobile networks share IPs)
 const DAY = 86400000;
 export const weekOf = (ms) => Math.floor((ms / DAY + 3) / 7); // weeks start Monday (UTC)
 
@@ -52,7 +53,21 @@ export function reportFrom(body, result) {
   };
 }
 
-export const reporterKey = (secret, ip, week) => crypto.createHmac('sha256', secret).update(`ob:${ip}:${week}`).digest('hex').slice(0, 12);
+// "<network>.<phone>": the same phone keeps the same key in every week document, so a
+// report on Sunday and one on Monday are one farmer. Old app versions send no install number.
+const hash = (secret, text, n) => crypto.createHmac('sha256', secret).update(text).digest('hex').slice(0, n);
+export const reporterKey = (secret, ip, device) => `${hash(secret, 'ob-net:' + ip, 8)}.${/^[a-f0-9]{16}$/.test(String(device || '')) ? hash(secret, 'ob-dev:' + device, 10) : '0'}`;
+// Distinct phones, at most MAX_PER_NETWORK per network. A phone seen on two networks counts once.
+export function countFarmers(keys) {
+  const phones = new Set(), perNet = {};
+  for (const k of keys) {
+    const [net, dev] = String(k).split('.');
+    const id = dev && dev !== '0' ? 'd' + dev : 'n' + net;
+    if (phones.has(id) || (perNet[net] || 0) >= MAX_PER_NETWORK) continue;
+    phones.add(id); perNet[net] = (perNet[net] || 0) + 1;
+  }
+  return phones.size;
+}
 
 // Pure merge of one report into a week document (returns the new doc)
 export function addReport(doc, rep, reporter, now) {
@@ -89,7 +104,8 @@ export function publicClusters(docs, now) {
     }
   }
   return Object.values(merged)
-    .map(({ r, ...m }) => ({ ...m, farmers: r.size, level: r.size >= MIN_FARMERS_ALERT ? 'ALERT' : 'WATCH', lastSeen: new Date(m.lastSeen).toISOString(), firstSeen: new Date(m.firstSeen).toISOString() }))
+    .map(({ r, ...m }) => ({ ...m, farmers: countFarmers(r) }))
+    .map((m) => ({ ...m, level: m.farmers >= MIN_FARMERS_ALERT ? 'ALERT' : 'WATCH', lastSeen: new Date(m.lastSeen).toISOString(), firstSeen: new Date(m.firstSeen).toISOString() }))
     .filter((m) => m.farmers >= MIN_FARMERS_SHOWN)
     .sort((a, b) => b.farmers - a.farmers || b.severe - a.severe || (a.lastSeen < b.lastSeen ? 1 : -1))
     .slice(0, 60);

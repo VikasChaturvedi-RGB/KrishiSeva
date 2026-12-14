@@ -13,6 +13,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { CropVarietyAdvisorService, seasonsForMonth } from './services/area-intelligence/cropVarietyAdvisorService';
 import { SoilAtlasService } from './services/area-intelligence/soilAtlasService';
+import { ownWindow } from './services/area-intelligence/cropVarietyAdvisorService';
 import { computeFreshness, normaliseStateName, findKeyInsensitive } from './services/area-intelligence/areaResolver';
 
 let failures = 0;
@@ -88,6 +89,16 @@ console.log('\n--- 1. Almanac & atlas integrity ---');
 
 console.log('\n--- 2. Monthly freshness ---');
 {
+  // "Sow now" follows the crop's own window, not the whole season's months
+  const timingOn = (crop: string, iso: string) => ownWindow(almanac.crops[crop], new Date(iso).getUTCMonth() + 1, new Date(iso));
+  assert(timingOn('CHICKPEA', '2026-12-14T06:00:00Z') !== 'SOW_NOW', 'Sowing: chickpea is not "sow now" in mid-December');
+  assert(timingOn('MUSTARD', '2026-12-14T06:00:00Z') !== 'SOW_NOW', 'Sowing: mustard is not "sow now" in mid-December');
+  assert(timingOn('WHEAT', '2026-12-05T06:00:00Z') === 'SOW_NOW' && timingOn('WHEAT', '2026-12-14T06:00:00Z') !== 'SOW_NOW', 'Sowing: wheat closes after 10 December');
+  assert(timingOn('SOYBEAN', '2026-07-05T06:00:00Z') === 'SOW_NOW', 'Sowing: soybean is "sow now" in early July');
+  // Farm-safety wording that review found wrong once
+  const remedies = (code: string) => JSON.stringify(almanac.crops[code].agronomy);
+  assert(!/मैंकोज़ेब 2 g/.test(remedies('SORGHUM')), 'Advice: no mancozeb dose on sorghum');
+  assert(!/TR4[^।]*3 वर्ष/.test(almanac.crops.BANANA.rotationAdviceHi), 'Advice: TR4 field is never called safe after 3 years');
   const dec1 = computeFreshness('2026.12', '2026-12-01', new Date('2026-12-13T10:00:00+05:30'));
   assert(dec1.nextRefreshDueOn === '2027-01-01' && !dec1.isStale, 'Freshness: a 1st-of-month review (IST) is due next month, not stale mid-month');
   const fresh = computeFreshness('2026.11', '2026-11-28', new Date('2026-12-03T10:00:00+05:30'));

@@ -129,6 +129,7 @@
     if (out == null) { nodes.delete(node); return; }
     out = keepSpacing(src, out);
     nodes.set(node, { src: src, out: out });
+    if (nodes.size > pruneAt) prune();
     if (val !== out) node.nodeValue = out;
   }
 
@@ -225,6 +226,14 @@
   function changed() { try { document.dispatchEvent(new Event('krishi:i18n')); } catch (e) {} }
 
   var applySeq = 0;
+  // Screens are redrawn often; without this every removed text stayed in memory
+  var pruneAt = 4000;
+  function prune() {
+    nodes.forEach(function (v, n) { if (!n.isConnected) nodes.delete(n); });
+    attrNodes.forEach(function (v, e) { if (!e.isConnected) attrNodes.delete(e); });
+    pruneAt = Math.max(4000, nodes.size * 2);
+  }
+
   function apply(lang) {
     var seq = ++applySeq;
     if (!lang || lang === 'hi') {

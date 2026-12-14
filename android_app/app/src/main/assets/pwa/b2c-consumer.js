@@ -22,7 +22,7 @@ const B2C_CROPS = [
 ];
 
 window.KrishiB2C = {
-  selectedCrops: JSON.parse(localStorage.getItem('krishi_b2c_crops') || '["SOYBEAN","WHEAT"]'),
+  selectedCrops: JSON.parse(localStorage.getItem('krishi_b2c_crops') || '[]'),
   alertsEnabled: JSON.parse(localStorage.getItem('krishi_b2c_alerts') || '{"weather":true,"mandi":true,"outbreak":true}'),
 
   init() {
@@ -63,7 +63,7 @@ window.KrishiB2C = {
 
   toggleOnboardingCrop(cropCode, btn) {
     if (this.selectedCrops.includes(cropCode)) {
-      if (this.selectedCrops.length > 1) {
+      {
         this.selectedCrops = this.selectedCrops.filter(x => x !== cropCode);
       }
     } else {
@@ -77,7 +77,11 @@ window.KrishiB2C = {
     const stateSel = document.getElementById('b2cOnboardState');
     // Guest setup sheet (guest-mode.js) finds the exact state + district from GPS / PIN code
     const loc = window.KrishiGuest && window.KrishiGuest.pendingLocation ? window.KrishiGuest.pendingLocation() : null;
-    const chosenState = (loc && loc.state) || (stateSel && stateSel.value) || 'Madhya Pradesh';
+    const chosenState = (loc && loc.state) || (stateSel && stateSel.value) || '';
+    const say = (t, el) => { this.showToast(window.KrishiI18n ? window.KrishiI18n.t(t) : t); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    if (!chosenState) { say('पहले अपना राज्य चुनें या पिन कोड लिखें।', stateSel); return; }
+    if (!this.selectedCrops.length) { say('कम से कम एक फसल चुनें।', document.querySelector('.b2c-crop-grid')); return; }
+    const area = Number(String((document.getElementById('guestArea') || {}).value || '').replace(',', '.'));
     const locFields = loc ? { district: loc.district || '', pincode: loc.pincode || '', locationSource: loc.source || '' } : {};
     const primaryCrop = this.selectedCrops[0] || (window.resolveMridakRegion ? window.resolveMridakRegion(chosenState).defaultCrop : 'WHEAT');
     const nowIso = new Date().toISOString();
@@ -85,7 +89,7 @@ window.KrishiB2C = {
     const existing = JSON.parse(localStorage.getItem('krishi_farmer_profile_v2') || '{}');
     const updated = Object.assign({
       name: 'किसान मित्र',
-      areaAcres: 3.5,
+      areaAcres: 1,
       landUnit: window.KRISHI_LAND_UNIT || 'ACRE'
     }, existing, {
       state: chosenState,
@@ -93,7 +97,7 @@ window.KrishiB2C = {
       crops: this.selectedCrops,
       language: window.currentLanguage || 'hi',
       updatedAt: nowIso
-    }, locFields);
+    }, locFields, area > 0 && area <= 1000 ? { areaAcres: area } : {});
 
     localStorage.setItem('krishi_farmer_profile_v2', JSON.stringify(updated));
     localStorage.setItem('krishi_b2c_onboarded_v1', 'true');
@@ -150,8 +154,9 @@ window.KrishiB2C = {
     if (modal) modal.classList.add('hidden');
     if (window.KrishiPersona) window.KrishiPersona.renderHome();
     if (window.KrishiGuest) window.KrishiGuest.paintHome();
-    if (window.KrishiAlerts) window.KrishiAlerts.refresh();
-    if (window.KrishiWeather) window.KrishiWeather.refresh(true);
+    // Weather first: the alerts use its place, and must not keep the old district's forecast
+    Promise.resolve(window.KrishiWeather ? window.KrishiWeather.refresh(true) : null).catch(() => null)
+      .then(() => { if (window.KrishiAlerts) window.KrishiAlerts.refresh(true); });
     if (typeof reRenderActiveScreen === 'function') reRenderActiveScreen();
     if (typeof loadDiagnosisHistory === 'function') loadDiagnosisHistory();
     this.showToast(`✅ क्षेत्र व फसल अपडेट: ${window.getFarmerContext ? window.getFarmerContext().stateLabelHi : chosenState}`);
@@ -196,9 +201,7 @@ window.KrishiB2C = {
         : '🌾 किसान मित्रों के लिए 100% निःशुल्क "मृदक (Mridak.com)" ऐप — 20 भाषाओं में बोलकर पत्ती जांच, जीवामृत विधि, नकली खाद पहचान व मंडी मार्गदर्शन पाएं:';
     }
 
-    const shareUrl = (window.location.origin && !window.location.origin.includes('localhost'))
-      ? window.location.origin
-      : 'https://mridak.com';
+    const shareUrl = 'https://mridak.com'; // never the Android app's private address
 
     if (window.AndroidBridge && typeof window.AndroidBridge.shareText === 'function') {
       window.AndroidBridge.shareText(`${body}\n${shareUrl}`);
@@ -247,13 +250,17 @@ window.KrishiB2C = {
 
   // DPDP Act 2023 Consumer Data Portability & Right to Erasure
   exportMyFarmData() {
+    const pick = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } };
     const payload = {
       exportedAt: new Date().toISOString(),
-      app: 'Krishi Sahayak (100% Free B2C Farmer Guide)',
-      profile: JSON.parse(localStorage.getItem('krishi_farmer_profile_v2') || '{}'),
+      app: 'मृदक (Mridak)',
+      profile: pick('krishi_farmer_profile_v2', '{}'),
       crops: this.selectedCrops,
-      privateSeasonDiary: JSON.parse(localStorage.getItem('krishi_private_farm_diary_v1') || '[]'),
-      scanHistory: JSON.parse(localStorage.getItem('agriscan_search_history') || '[]')
+      sprayDiary: pick('mridak_spray_diary_v1', '[]'),
+      expenseDiary: pick('krishi_private_farm_diary_v1', '[]'),
+      scanHistory: pick('agriscan_search_history', '[]'),
+      weatherPlace: pick('mridak_weather_geo_v1', 'null'),
+      settings: { language: localStorage.getItem('agriscan_language'), landUnit: localStorage.getItem('krishi_land_unit'), alerts: pick('mridak_alert_prefs_v1', '{}') }
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -284,15 +291,10 @@ window.KrishiB2C = {
       ? 'Delete all saved farm profile, scan history, and diary entries from this device?'
       : 'क्या आप इस फोन से अपना सहेजा गया खेत विवरण, जांच इतिहास और डायरी डेटा हटाना चाहते हैं?');
     if (!ok) return;
-    [
-      'mridak_customer_session_v1',
-      'mridak_device_accounts_v1',
-      'krishi_farmer_profile_v2',
-      'krishi_private_farm_diary_v1',
-      'agriscan_search_history',
-      'krishi_b2c_crops',
-      'krishi_b2c_onboarded_v1'
-    ].forEach(k => localStorage.removeItem(k));
+    // Everything this app ever saved here, not a fixed list: new features must not be forgotten
+    Object.keys(localStorage).filter(k => /^(krishi_|mridak_|agriscan_)/.test(k)).forEach(k => localStorage.removeItem(k));
+    try { sessionStorage.clear(); } catch (e) {}
+    if (window.caches) caches.delete('mridak-alerts-ctx').catch(() => {});
     window.location.reload();
   }
 };

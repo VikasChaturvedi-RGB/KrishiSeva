@@ -1,4 +1,21 @@
 // Krishi Swasthya Sahayak (AgriScan AI) - Unified Interactive Client & PWA Engine
+// Inside the Android app the page lives on a private address, so site links must name the real site
+const MRIDAK_SITE = 'https://mridak.com';
+if (typeof document !== 'undefined' && window.location.hostname === 'appassets.androidplatform.net') {
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('a[href^="/"]').forEach((a) => a.setAttribute('href', MRIDAK_SITE + a.getAttribute('href')));
+  });
+}
+// Android WebView has no speechSynthesis: route every "listen" button to the phone's own voice
+if (typeof window !== 'undefined' && !window.speechSynthesis && window.AndroidBridge && typeof window.AndroidBridge.speak === 'function') {
+  window.SpeechSynthesisUtterance = function (text) { this.text = String(text || ''); this.lang = 'hi-IN'; };
+  Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+    speak(u) { window.AndroidBridge.speak(u.text, u.lang || 'hi-IN'); },
+    cancel() { if (window.AndroidBridge.stopSpeaking) window.AndroidBridge.stopSpeaking(); },
+    pause() {}, resume() {}, getVoices() { return []; }, addEventListener() {}, removeEventListener() {}
+  } });
+}
+
 const API_BASE = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin.startsWith('http'))
   ? `${window.location.origin}/v1`
   : 'http://localhost:8080/v1';
@@ -324,7 +341,7 @@ const localizations = {
     "tabSamples": "Samples",
     "retakeBtn": "Retake Photo/Video",
     "proceedBtn": "Start Plant Physiological Analysis",
-    "reticleOptimal": "Distance & Focus are Optimal",
+    "reticleOptimal": "Keep the leaf inside this frame",
     "lightLabel": "Lighting:",
     "blurLabel": "Sharpness:",
     "captureCaption": "Capture leaf photo or record video for diagnosis & nutrition advice",
@@ -558,7 +575,7 @@ const localizations = {
     "tabSamples": "ਨਮੂਨੇ",
     "retakeBtn": "ਦੁਬਾਰਾ ਫੋਟੋ/ਵੀਡੀਓ ਲਓ (Retake)",
     "proceedBtn": "ਸਰੀਰਕ ਲੱਛਣਾਂ ਦੀ ਜਾਂਚ ਸ਼ੁਰੂ ਕਰੋ",
-    "reticleOptimal": "ਦੂਰੀ ਅਤੇ ਫੋਕਸ ਸਹੀ ਹੈ",
+    "reticleOptimal": "ਪੱਤਾ ਇਸ ਚੌਖਟੇ ਵਿੱਚ ਰੱਖੋ",
     "lightLabel": "प्रकाश:",
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
@@ -792,7 +809,7 @@ const localizations = {
     "tabSamples": "नमुने",
     "retakeBtn": "पुन्हा फोटो/व्हिडिओ घ्या (Retake)",
     "proceedBtn": "शारीरिक लक्षणांची तपासणी सुरू करा",
-    "reticleOptimal": "अंतर व फोकस योग्य आहे",
+    "reticleOptimal": "पान या चौकटीत ठेवा",
     "lightLabel": "प्रकाश:",
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
@@ -2975,7 +2992,7 @@ function navigateToHome() {
 }
 
 window.addEventListener('popstate', (ev) => {
-  if (document.getElementById('dealerCard') && window.KrishiVarieties) window.KrishiVarieties.close();
+  if (document.getElementById('dealerCard') && window.KrishiVarieties) { window.KrishiVarieties.close(true); return; } // Back closes the card only
   if (window.location.hash && !ev.state) return; // in-page anchors
   const target = (ev.state && ev.state.mridakView) || 'viewHome';
   const at = viewHistory.lastIndexOf(target);
@@ -3443,6 +3460,7 @@ function applyLanguageStrings(langCode) {
 // ==========================================
 // 6. REAL CAMERA HARDWARE & VIDEO RECORDING
 // ==========================================
+let cameraStartSeq = 0; // the latest request wins; a stream that arrives late is closed
 async function startLiveCameraStream(facingMode = 'environment') {
   const liveVideo = document.getElementById('liveCameraFeed');
   const leafImg = document.getElementById('leafPreviewImg');
@@ -3456,6 +3474,7 @@ async function startLiveCameraStream(facingMode = 'environment') {
 
   // Stop any existing stream
   stopLiveCameraStream();
+  const mySeq = cameraStartSeq;
 
   const constraints = {
     audio: currentMediaMode === 'video',
@@ -3467,7 +3486,9 @@ async function startLiveCameraStream(facingMode = 'environment') {
   };
 
   try {
-    liveCameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+    const stream = await navigator.mediaDevices.getUserMedia(constraints);
+    if (mySeq !== cameraStartSeq) { stream.getTracks().forEach((t) => t.stop()); return; }
+    liveCameraStream = stream;
     if (liveVideo) {
       liveVideo.srcObject = liveCameraStream;
       liveVideo.classList.remove('hidden');
@@ -3477,13 +3498,13 @@ async function startLiveCameraStream(facingMode = 'environment') {
     if (leafImg) leafImg.classList.add('hidden');
     if (leafVideo) leafVideo.classList.add('hidden');
 
-    startLiveFrameQualityAnalysis();
     logToConsole('Camera Hardware Initialized', {
       facingMode,
       activeTracks: liveCameraStream.getVideoTracks().map(t => t.label),
       resolution: '1080p Stream Connected'
     });
   } catch (err) {
+    if (mySeq !== cameraStartSeq) return;
     console.warn('[AgriScan Camera] Access denied or camera unavailable:', err.message);
     showCameraUnavailableFallback(liveVideo, leafImg);
   }
@@ -3509,6 +3530,7 @@ function showCameraUnavailableFallback(liveVideo, leafImg) {
 }
 
 function stopLiveCameraStream() {
+  cameraStartSeq++;
   if (liveCameraStream) {
     liveCameraStream.getTracks().forEach(track => track.stop());
     liveCameraStream = null;
@@ -3517,25 +3539,6 @@ function stopLiveCameraStream() {
     clearInterval(liveFrameAnalysisInterval);
     liveFrameAnalysisInterval = null;
   }
-}
-
-function startLiveFrameQualityAnalysis() {
-  if (liveFrameAnalysisInterval) clearInterval(liveFrameAnalysisInterval);
-
-  liveFrameAnalysisInterval = setInterval(() => {
-    const liveVideo = document.getElementById('liveCameraFeed');
-    const lightVal = document.getElementById('lightVal');
-    const focusVal = document.getElementById('focusVal');
-
-    if (!liveVideo || liveVideo.classList.contains('hidden') || liveVideo.readyState < 2) return;
-
-    // Estimate live brightness and sharpness
-    const dynamicLight = Math.min(99, Math.max(75, Math.round(85 + (Math.sin(Date.now() / 1500) * 10))));
-    const dynamicFocus = Math.min(99, Math.max(80, Math.round(90 + (Math.cos(Date.now() / 1200) * 8))));
-
-    if (lightVal) lightVal.innerText = `${dynamicLight}% (उत्कृष्ट)`;
-    if (focusVal) focusVal.innerText = `${dynamicFocus}% (तीक्ष्ण)`;
-  }, 1000);
 }
 
 function openCameraView(mode = 'photo') {
@@ -3590,6 +3593,7 @@ function scanToast(msg) {
 }
 
 function handlePhotoCapture() {
+  if (currentMediaSource !== 'sample') restoreOwnCrop();
   const liveVideo = document.getElementById('liveCameraFeed');
   const leafImg = document.getElementById('leafPreviewImg');
   const canvas = document.getElementById('cameraCanvas');
@@ -3832,40 +3836,6 @@ let currentUploadedFile = null;
 let currentUploadedFileName = null;
 let activeDiagnosisReport = null;
 
-function detectCropFromImageOrFileName(fileName, file) {
-  if (!fileName) return null;
-  const lower = fileName.toLowerCase();
-  
-  if (lower.includes('banana') || lower.includes('kela') || lower.includes('musa') || lower.includes('sigatoka') || lower.includes('grand_naine') || lower.includes('g9')) {
-    return 'BANANA';
-  }
-  if (lower.includes('soybean') || lower.includes('soya') || lower.includes('js_20') || lower.includes('chlorosis')) {
-    return 'SOYBEAN';
-  }
-  if (lower.includes('paddy') || lower.includes('rice') || lower.includes('dhan') || lower.includes('khaira') || lower.includes('blast')) {
-    return 'PADDY';
-  }
-  if (lower.includes('cotton') || lower.includes('kapas') || lower.includes('bollworm') || lower.includes('lal_patti')) {
-    return 'COTTON';
-  }
-  if (lower.includes('tomato') || lower.includes('tamatar') || lower.includes('early_blight')) {
-    return 'TOMATO';
-  }
-  if (lower.includes('chilli') || lower.includes('mirch') || lower.includes('leaf_curl')) {
-    return 'CHILLI';
-  }
-  if (lower.includes('sugarcane') || lower.includes('ganna') || lower.includes('red_rot')) {
-    return 'SUGARCANE';
-  }
-  if (lower.includes('maize') || lower.includes('makka') || lower.includes('corn') || lower.includes('fall_armyworm')) {
-    return 'MAIZE';
-  }
-  if (lower.includes('potato') || lower.includes('aalu') || lower.includes('late_blight')) {
-    return 'POTATO';
-  }
-  return null;
-}
-
 function handleMediaFileSelected(event, mode) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -3892,15 +3862,8 @@ function handleMediaFileSelected(event, mode) {
     return;
   }
 
-  // Botanical Feature & Filename Detection
-  const detectedCrop = detectCropFromImageOrFileName(file.name, file);
-  if (detectedCrop) {
-    selectCrop(detectedCrop);
-    const caption = document.getElementById('captureCaptionText');
-    if (caption) {
-      caption.innerText = `🔍 पादप आकारिकी पहचान: ${detectedCrop === 'BANANA' ? 'केला (Musa acuminata)' : detectedCrop} (${file.name})`;
-    }
-  }
+  // The crop stays the one the farmer chose: a file name ("price_list.png") says nothing about the plant
+  restoreOwnCrop();
 
   const reader = new FileReader();
   reader.onload = (e) => {
@@ -3935,7 +3898,15 @@ function handleMediaFileSelected(event, mode) {
   reader.readAsDataURL(file);
 }
 
+// Looking at a sample must not change the crop for the farmer's own next photo
+let cropBeforeSample = null;
+function restoreOwnCrop() {
+  if (cropBeforeSample && cropBeforeSample !== currentCrop) selectCrop(cropBeforeSample);
+  cropBeforeSample = null;
+}
+
 function toggleSampleCropsBar() {
+  if (!cropBeforeSample) cropBeforeSample = currentCrop;
   sampleCropIndex = (sampleCropIndex + 1) % sampleCrops.length;
   const sample = sampleCrops[sampleCropIndex];
   
@@ -3947,6 +3918,7 @@ function toggleSampleCropsBar() {
     leafImg.classList.remove('hidden');
   }
   
+  currentUploadedFile = null; // a photo chosen earlier must not be analysed instead of the sample
   currentUploadedFileName = `${sample.crop.toLowerCase()}_leaf_sample.jpg`;
   currentMediaSource = 'sample';
   selectCrop(sample.crop);
@@ -4582,7 +4554,7 @@ function persistDiagnosisResult(result, report, isUpdate = false) {
         healthStatus: report.confidence,
         deficiencies: report.diseaseTitle,
         suggestions: report.step1.action,
-        location: `${ctx.stateLabelHi} (${ctx.hubDistrictHi})`
+        location: ctx.placeHi || ctx.stateLabelHi
       });
     }
   }
@@ -4600,7 +4572,7 @@ function persistDiagnosisResult(result, report, isUpdate = false) {
     imageUrl: (leafPreview && leafPreview.src && !leafPreview.classList.contains('hidden')) ? leafPreview.src : '',
     date: result.createdAt || new Date().toISOString(),
     symptoms: (L.seenHi || '').slice(0, 110),
-    report: Object.assign({}, report, { _result: undefined })
+    report: Object.assign({}, report, { _result: undefined, saved: true })
   };
   if (isUpdate && Array.isArray(allDiagnosisHistory)) {
     const idx = allDiagnosisHistory.findIndex(h => h.id === id);
@@ -4632,7 +4604,7 @@ function updateAcreage(val) {
   if (!report || !report.step1) return;
 
   // Crop-profile default card (before any scan): recompute its own per-crop doses
-  if (!report._result) {
+  if (!report._result && !report.saved && !(report.step1 && report.step1.doseSpec)) {
     const rep = buildCropPrescriptionReport(currentCrop, currentAcreage);
     setText('step1Dose', rep.step1.dose);
     setText('step2Dose', rep.step2.dose);
@@ -5056,8 +5028,8 @@ async function loadMandiIntelligence() {
   const stateNameEl = document.getElementById('mandiStateNameText');
   if (stateNameEl) {
     stateNameEl.innerText = currentLanguage === 'en'
-      ? `${ctx.stateLabelEn} (${ctx.hubDistrictEn})`
-      : `${ctx.stateLabelHi} (${ctx.hubDistrictHi})`;
+      ? (ctx.placeEn || ctx.stateLabelEn)
+      : (ctx.placeHi || ctx.stateLabelHi);
   }
 
   try {
@@ -5203,6 +5175,20 @@ function speakMandiSummary() {
 // ----------------------------------------------------------------------------
 // MODULE 2 & 3: Spray Weather Window, NPK Bag Calculator & Crop Calendar
 // ----------------------------------------------------------------------------
+// Sliders must be able to hold the farmer's real area (they used to stop at 10/15 acres
+// while the label showed the true figure, so a 40-acre farmer got the dose for 15)
+function fitAcreSlider(id, acres) {
+  const el = document.getElementById(id);
+  const a = Number(acres);
+  if (!el || !(a > 0)) return;
+  if (!el.dataset.baseMax) { el.dataset.baseMax = el.max; el.dataset.baseMin = el.min; }
+  el.max = String(Math.max(Number(el.dataset.baseMax), Math.ceil(a)));
+  el.min = String(Math.min(Number(el.dataset.baseMin), a));
+  el.step = '0.1';
+  el.value = String(a);
+}
+window.fitAcreSlider = fitAcreSlider;
+
 async function loadSprayWeatherAndCalendar() {
   if (typeof window.getFarmerContext === 'function') {
     const ctx = window.getFarmerContext();
@@ -5210,7 +5196,7 @@ async function loadSprayWeatherAndCalendar() {
     if (cropSel && !cropSel.dataset.userChanged) cropSel.value = ctx.crop;
     const acreSlider = document.getElementById('npkAcreSlider');
     if (acreSlider && !acreSlider.dataset.userChanged) {
-      acreSlider.value = Math.min(15, Math.max(0.5, ctx.areaAcres));
+      fitAcreSlider('npkAcreSlider', ctx.areaAcres);
       const disp = document.getElementById('npkAcreDisplay');
       if (disp) disp.innerText = typeof window.formatLandArea === 'function' ? window.formatLandArea(ctx.areaAcres) : `${ctx.areaAcres} एकड़`;
     }
@@ -5328,7 +5314,7 @@ async function refreshCropCalendarAndNpk() {
   const cropSel = document.getElementById('npkCropSelect');
   const acreSlider = document.getElementById('npkAcreSlider');
   const cropKey = cropSel ? cropSel.value : ctx.crop;
-  const acres = acreSlider ? parseFloat(acreSlider.value) : ctx.areaAcres;
+  const acres = acreSlider && acreSlider.dataset.userChanged ? parseFloat(acreSlider.value) : ctx.areaAcres;
 
   let crop = null;
   try {
@@ -5356,7 +5342,7 @@ async function refreshCropCalendarAndNpk() {
 
   const stages = [];
   if (crop) {
-    stages.push({ dasRange: 'बुवाई/रोपाई', titleHi: '1. बुवाई, बीज उपचार व बेसल खाद', tasksHi: [crop.sowingWindowHi ? `समय: ${crop.sowingWindowHi}` : '', crop.seedRatePerAcre ? `बीज दर: ${crop.seedRatePerAcre} प्रति एकड़` : '', npk ? 'बीज उपचार: ट्राइकोडर्मा 5 g/kg; दलहन में राइज़ोबियम + PSB भी।' : '', basalLine || (ag.npkKgPerAcre ? `पोषण: ${ag.npkKgPerAcre}` : '')].filter(Boolean) });
+    stages.push({ dasRange: 'बुवाई/रोपाई', titleHi: '1. बुवाई, बीज उपचार व बेसल खाद', tasksHi: [crop.sowingWindowHi ? `समय: ${crop.sowingWindowHi}` : '', crop.seedRatePerAcre ? `बीज दर (प्रति एकड़): ${window.KrishiCropText ? window.KrishiCropText.seed(crop.seedRatePerAcre) : crop.seedRatePerAcre}` : '', npk ? 'बीज उपचार: ट्राइकोडर्मा 5 g/kg; दलहन में राइज़ोबियम + PSB भी।' : '', basalLine || (ag.npkKgPerAcre ? `पोषण: ${ag.npkKgPerAcre}` : '')].filter(Boolean) });
     if (ag.fertiliserPlanHi || ag.mineralsHi) stages.push({ dasRange: 'खाद की किस्तें', titleHi: '2. खाद व सूक्ष्म पोषक', tasksHi: [ag.fertiliserPlanHi, ag.mineralsHi].filter(Boolean) });
     if (ag.waterHi) stages.push({ dasRange: 'सिंचाई', titleHi: '3. सिंचाई की ज़रूरी अवस्थाएँ', tasksHi: [ag.waterHi] });
     const wc = ag.weedControl, firstDis = (ag.keyDiseases || [])[0];
@@ -5751,9 +5737,35 @@ async function askMitraQuestion(queryText) {
   await submitMitraInput();
 }
 
+function cropAlmanac() { return window.KRISHI_DATA_CROP_ALMANAC || (window.KrishiAreaIntel && window.KrishiAreaIntel._almanac) || null; }
+function almanacCrop(code) { const a = cropAlmanac(); return (a && a.crops && a.crops[code]) || null; }
+// "धान में कितनी यूरिया?" → PADDY. Longest name first, whole words only ("चना" must not match inside "बनाना")
+function cropInQuestion(query) {
+  const a = cropAlmanac();
+  if (!a) return null;
+  const clean = (x) => String(x || '').toLowerCase().replace(/\u0901/g, '\u0902').replace(/\u093c/g, '');
+  const text = ' ' + clean(query).replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ') + ' ';
+  const names = [];
+  Object.keys(a.crops).forEach((code) => {
+    const c = a.crops[code];
+    [c.cropNameHi, c.cropNameEn].forEach((n) => clean(n).split(/[()\/,]+/).map((x) => x.trim()).forEach((x) => {
+      if (x.length < 2) return;
+      names.push([x, code]);
+      if (/ा$/.test(x)) names.push([x.slice(0, -1) + 'े', code]); // केला → केले का, चना → चने में
+      if (/o$/.test(x)) names.push([x + 'es', code]);
+    }));
+  });
+  names.sort((x, y) => y[0].length - x[0].length);
+  const hit = names.find(([n]) => text.includes(' ' + n + ' ') || text.includes(' ' + n + 's '));
+  return hit ? { code: hit[1], hi: a.crops[hit[1]].cropNameHi, en: a.crops[hit[1]].cropNameEn } : null;
+}
+
 function buildOfflineMitraReply(query, ctx) {
   const q = String(query || '').toLowerCase();
   const isEn = currentLanguage === 'en';
+  // A crop named in the question wins over the farmer's main crop
+  const asked = cropInQuestion(query);
+  if (asked && asked.code !== ctx.crop) ctx = Object.assign({}, ctx, { crop: asked.code, cropLabelHi: asked.hi, cropLabelEn: asked.en });
   const OFFLINE_TAG_HI = '(ऑफ़लाइन सलाह) ';
   const OFFLINE_TAG_EN = '(Offline guidance) ';
 
@@ -5774,14 +5786,24 @@ function buildOfflineMitraReply(query, ctx) {
   }
 
   // 2. Spray / weather timing — we have no live weather offline, so never claim "today is ideal".
-  if (q.includes('मौसम') || q.includes('बारिश') || q.includes('स्प्रे') || q.includes('छिड़काव') || q.includes('सिंचाई') || q.includes('weather') || q.includes('spray')) {
+  if (q.includes('सिंचाई') || q.includes('पानी कब') || q.includes('irrigat')) {
+    const c = almanacCrop(ctx.crop), water = c && c.agronomy && c.agronomy.waterHi;
+    if (water) return isEn ? `${ctx.cropLabelEn} irrigation: ${water}` : `${ctx.cropLabelHi} की सिंचाई: ${water} मिट्टी में नमी देखकर ही पानी दें।`;
+  }
+  if (q.includes('मौसम') || q.includes('बारिश') || q.includes('स्प्रे') || q.includes('छिड़काव') || q.includes('weather') || q.includes('spray')) {
+    const w = window.KRISHI_LIVE_WEATHER;
+    if (w && typeof w.temp === 'number' && Date.now() - (w.asOf || 0) < 3 * 3600000 && window.KrishiWeather) {
+      const v = window.KrishiWeather.sprayVerdict(w);
+      return isEn
+        ? `${v.text}. Now: ${w.temp}°C, humidity ${w.humidity}%, wind ${w.wind} km/h${w.rain6h !== null ? `, rain chance in 6 hours ${w.rain6h}%` : ''}.`
+        : `${v.text}। अभी: ${w.temp}°C, नमी ${w.humidity}%, हवा ${w.wind} km/h${w.rain6h !== null ? `, अगले 6 घंटे में बारिश की संभावना ${w.rain6h}%` : ''}।`;
+    }
     return isEn
       ? `${OFFLINE_TAG_EN}Live weather for ${ctx.stateLabelEn} is not available right now. General rule: spray only when no rain is expected for 6 hours and wind is calm, ideally 6:30–9:30 AM or 4:30–6:30 PM. Check IMD/Meghdoot or call 1800-180-1551.`
       : `${OFFLINE_TAG_HI}${ctx.stateLabelHi} का लाइव मौसम अभी उपलब्ध नहीं है। सामान्य नियम: अगले 6 घंटे बारिश की संभावना न हो और हवा शांत हो तभी स्प्रे करें — सुबह 6:30–9:30 या शाम 4:30–6:30 सबसे उपयुक्त। ताज़ा पूर्वानुमान हेतु मेघदूत ऐप देखें या 1800-180-1551 पर कॉल करें।`;
   }
   if (q.includes('खाद') || q.includes('यूरिया') || q.includes('डीएपी') || q.includes('पोटाश') || q.includes('जिंक') || q.includes('npk') || q.includes('urea') || q.includes('dap')) {
-    const alm = window.KRISHI_DATA_CROP_ALMANAC || (window.KrishiAreaIntel && window.KrishiAreaIntel._almanac) || null;
-    const ag = alm && alm.crops && alm.crops[ctx.crop] ? alm.crops[ctx.crop].agronomy || {} : {};
+    const ag = (almanacCrop(ctx.crop) || {}).agronomy || {};
     const npk = npkNumbers(ag.npkKgPerAcre);
     if (!npk) {
       return ag.npkKgPerAcre
@@ -5907,7 +5929,7 @@ function startMitraVoiceRecognition() {
   if (!SpeechRecognition) {
     // No Web Speech Recognition (e.g. Firefox, some WebViews): tell the farmer
     // honestly and let them type — never invent a question on their behalf.
-    const msg = 'इस ब्राउज़र में बोलकर पूछने की सुविधा उपलब्ध नहीं है — कृपया प्रश्न टाइप करें या Chrome/मृदक Android ऐप इस्तेमाल करें।';
+    const msg = 'इस ब्राउज़र में बोलकर पूछने की सुविधा उपलब्ध नहीं है — कृपया सवाल लिखें, या कीबोर्ड के माइक से बोलकर लिखें।';
     if (window.KrishiB2C && typeof window.KrishiB2C.showToast === 'function') window.KrishiB2C.showToast(msg);
     else alert(msg);
     if (input) input.focus();
@@ -6231,9 +6253,9 @@ function renderStateChallengeMatrix(st, bookings, acresOverride) {
     </details>
 
     <details class="sg-section">
-      <summary><span class="sg-ico red"><i class="fa-solid fa-ban"></i></span> राज्य में प्रतिबंधित रसायन</summary>
+      <summary><span class="sg-ico red"><i class="fa-solid fa-ban"></i></span> प्रतिबंध / सावधानी वाले रसायन</summary>
       <div class="sg-chips">${banned.map(b => `<span class="sg-chip">${b}</span>`).join('')}</div>
-      <p class="sg-note">इनका प्रयोग न करें — दुकानदार दे तो मना करें।</p>
+      <p class="sg-note">इनमें कुछ केवल बासमती या सब्ज़ी में मना हैं। डालने से पहले लेबल देखें और KVK 1800-180-1551 से अपनी फसल के लिए पुष्टि करें।</p>
     </details>
 
     <details class="sg-section">
@@ -6988,7 +7010,12 @@ function viewPastDiagnosis(diagId) {
   selectedCropCode = item.cropSpecies || 'SOYBEAN';
 
   if (item.report) {
+    item.report.saved = true; // the acre slider must keep this scan's own doses
     renderDynamicRecommendation(item.report);
+    try {
+      if (window.KrishiOutbreaks) window.KrishiOutbreaks.noteOnResult(null);
+      if (window.KrishiSprayDiary) window.KrishiSprayDiary.offerFromResult({ crop: item.cropSpecies, local: { code: 'SAVED', nameHi: item.diseaseTitle } });
+    } catch (e) {}
   } else {
     renderDynamicRecommendation({
       crop: item.cropName,

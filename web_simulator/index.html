@@ -866,7 +866,7 @@
               <div class="hm-panel" data-panel="money" id="hmPanelMoney" role="tabpanel" aria-labelledby="hmTabMoney">
                 <div class="hm-hero">
                   <div class="hm-hero-row">
-                    <div><h3>फसल खराब हुई? 72 घंटे में बताएं</h3><p>देर हुई तो बीमा का पैसा अटक सकता है।</p></div>
+                    <div><h3>फसल खराब हुई? 72 घंटे में बताएं</h3><p>देर हुई तो बीमा का पैसा अटक सकता है।</p><p class="hm-note" id="homeInsNote" hidden>आपके राज्य में PMFBY लागू न हो तो राज्य की अपनी योजना पूछें: ज़िला कृषि कार्यालय या 1800-180-1551।</p></div>
                     <svg class="hm-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 104V64M42 104V48M64 104V56M86 104V40M106 104V62" stroke="#86a9dd" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#86a9dd" stroke-width="3" stroke-linecap="round"><path d="M20 78l-9-9M20 78l9-9M42 64l-9-9M42 64l9-9M64 72l-9-9M64 72l9-9M86 56l-9-9M86 56l9-9M106 78l-8-8M106 78l8-8"/></g><path d="M14 50c0-20 20-36 46-36s46 16 46 36c-8-7-17-7-23 0-6-7-17-7-23 0-6-7-17-7-23 0-6-7-15-7-23 0z" fill="#fff"/><path d="M60 14c-9 8-14 20-14 33M60 14c9 8 14 20 14 33M60 6v8" fill="none" stroke="#24509a" stroke-width="2.5" stroke-linecap="round"/><path d="M60 46v60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M6 106h108" stroke="#c5d8f2" stroke-width="4" stroke-linecap="round"/></svg>
                   </div>
                   <a class="hm-cta" href="tel:14447"><i class="fa-solid fa-phone"></i> <span>बीमा हेल्पलाइन 14447</span></a>
@@ -950,7 +950,7 @@
                 </button>
               </div>
 
-              <div id="guestSaveCard" class="guest-save-card"><i class="fa-solid fa-cloud-arrow-up"></i><div><strong>फ़ोन बदले तो भी जानकारी न खोए</strong><p>मुफ़्त खाते में जाँच इतिहास और खेत की जानकारी सुरक्षित रहती है। खाता ज़रूरी नहीं है।</p><div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="switchView('viewAuth')">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div></div>
+              <div id="guestSaveCard" class="guest-save-card"><i class="fa-solid fa-cloud-arrow-up"></i><div><strong>फ़ोन बदले तो भी जानकारी न खोए</strong><p>मुफ़्त खाते में जाँच इतिहास और खेत की जानकारी सुरक्षित रहती है। खाता ज़रूरी नहीं है।</p><div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="KrishiGuest.signUp()">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div></div>
               <script>/* hide at once for signed-in farmers or after "अभी नहीं" (guest-mode.js wires the buttons) */
                 try { var _s = JSON.parse(localStorage.getItem('mridak_customer_session_v1') || 'null'); if ((_s && _s.authenticated && _s.user) || localStorage.getItem('mridak_guest_save_card_dismissed')) document.getElementById('guestSaveCard').remove(); } catch (e) {}
               </script>
@@ -2168,6 +2168,7 @@
   <script src="guidance-modules.js"></script>
   <script src="google-cloud-client.js"></script>
   <script src="crop-catalog-data.js"></script>
+  <script src="crop-text-hi.js"></script>
   <script src="crop-catalog.js"></script>
   <script src="b2c-consumer.js"></script>
   <script src="ga4-analytics.js"></script>

@@ -188,8 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Hook screen switches, language switches, voice companion & WhatsApp shares
   const origSelectLang = window.selectPhoneLanguage;
   if (typeof origSelectLang === 'function') {
-    window.selectPhoneLanguage = function(langCode) {
-      origSelectLang(langCode);
+    window.selectPhoneLanguage = function(langCode, byUser) {
+      origSelectLang(langCode, byUser); // byUser === false: set from the location, not the farmer's own choice
       window.KrishiAnalytics.trackEvent('language_selected', { selected_lang: langCode });
     };
   }

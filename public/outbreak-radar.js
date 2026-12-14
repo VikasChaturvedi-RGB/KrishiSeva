@@ -49,7 +49,7 @@
       c[stateEn] = { at: Date.now(), data: d };
       writeJson(CACHE_KEY, c);
       return d;
-    }).catch(function () { return hit ? hit.data : null; })
+    }).catch(function () { return hit && Date.now() - hit.at < 24 * 3600000 ? hit.data : null; }) // older than a day: say "unknown", never "no outbreak"
       .then(function (d) { delete inflight[stateEn]; return d; });
     return inflight[stateEn];
   }

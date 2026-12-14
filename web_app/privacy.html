@@ -81,6 +81,7 @@
       <li>आपकी फसल पसंद और निजी सीजन खर्च डायरी मुख्य रूप से आपके अपने फोन (Local Storage) पर सुरक्षित रहती है।</li>
       <li>क्लाउड बैकअप सक्षम होने पर गुमनाम (Anonymous) किसान प्रोफाइल Google Cloud (`asia-south1` मुंबई, भारत) में HTTPS/TLS एन्क्रिप्शन और सख्त Firestore Security Rules के साथ सुरक्षित रहती है।</li>
       <li>ऐप सुधार हेतु गुमनाम आंकड़े (Google Analytics 4 / Firebase Analytics) में IP अनाम रहता है (`anonymize_ip: true`), विज्ञापन सिग्नल पूर्णतः बंद रहते हैं (`allow_ad_personalization_signals: false`), और नाम या मोबाइल नंबर कभी नहीं भेजा जाता।</li>
+      <li><strong>रोग-कीट रडार:</strong> फोटो जाँच में रोग मिलने पर केवल ज़िला, फसल और रोग की गिनती जुड़ती है। एक ही फ़ोन दो बार न गिना जाए, इसलिए फ़ोन में बना एक यादृच्छिक (random) नंबर और नेटवर्क पता कोड में बदलकर रखे जाते हैं। यह आपके नाम, मोबाइल या खाते से नहीं जुड़ता, और "डेटा हटाएं" से फ़ोन का नंबर मिट जाता है।</li>
     </ul>
 
     <h2>3. अपना डेटा डाउनलोड या तुरंत हटाने का अधिकार (DPDP Data Export &amp; Instant Deletion)</h2>
@@ -97,6 +98,7 @@
       <li><strong>No Commercial Selling / No Ads / No Advertising ID:</strong> Krishi Sahayak does not collect `com.google.android.gms.permission.AD_ID`, does not serve ads, and never sells or shares user data with third-party marketers or agro-chemical vendors.</li>
       <li><strong>No Mandatory Login:</strong> Farmers access all features without phone OTP, email, or password.</li>
       <li><strong>Permissions:</strong> Camera (leaf pathology scan), Microphone (voice query in 20 Indian languages), Coarse Location (regional weather &amp; mandi guidance), Notifications (weather/outbreak alerts) — all optional and user-revocable at any time.</li>
+      <li><strong>Disease radar:</strong> When a photo check finds a disease or pest, only the district, crop and problem are counted. A random number made on the phone and the network address are stored as keyed codes so that one phone is counted once. They are not linked to a name, phone number or account.</li>
       <li><strong>Contact &amp; Public Agricultural Helpline:</strong> For agricultural emergencies, farmers can call Govt. of India Toll-Free Kisan Call Centre at <strong>1800-180-1551</strong> or PMFBY Helpline <strong>14447</strong>. Repository &amp; issue tracker: <a href="https://github.com/VikasChaturvedi-RGB/KrishiSeva" target="_blank" rel="noopener">github.com/VikasChaturvedi-RGB/KrishiSeva</a>.</li>
     </ul>
   </div>

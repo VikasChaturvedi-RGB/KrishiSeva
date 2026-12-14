@@ -97,7 +97,21 @@
     return max;
   }
 
+  // Middle value of the varieties' longest durations: one 5-month variety must not keep every paddy field standing
+  function typicalDays(crop) {
+    var d = (crop.varieties || []).map(function (v) { return maxDurationDays({ varieties: [v] }); }).filter(Boolean).sort(function (a, b) { return a - b; });
+    return d.length ? d[Math.floor((d.length - 1) / 2)] : 120;
+  }
+
   // Where is this crop in its calendar this month?
+  // "up to 10 December" and today is the 14th → sowing is over even though December is named
+  function sowingOver(crop, own, month) {
+    var now = new Date(Date.now() + 5.5 * 3600000);
+    if (month !== now.getUTCMonth() + 1 || own.indexOf(month % 12 + 1) >= 0) return false;
+    var re = /(?:(\d{1,2})\s*)?(–|-|\bto\b|\bup to\b|\bby\b)\s*(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/gi, m, last = 0;
+    while ((m = re.exec(String(crop.sowingWindowEn || '')))) if (MON[m[4].toLowerCase()] === month) last = Math.max(last, Number(m[3]));
+    return last > 0 && now.getUTCDate() > last;
+  }
   // Months named in the crop's own sowing window ("Timely: 15 Oct – 15 Nov • Late: up to 10 December")
   var MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
   function ownSowMonths(crop) {
@@ -122,19 +136,22 @@
     var s;
     // The season's sowing months are broad (Rabi = Oct–Dec); a crop's own window can be shorter
     // (chickpea ends mid-Nov). Past its own window the crop is in the field, not "sowing time".
+    var own = ownSowMonths(crop);
+    var evergreen = seasons.indexOf('PERENNIAL') >= 0;
+    // could it still be standing, counting from its own last sowing month and its longest variety?
+    var standing = evergreen || !own.length || own.some(function (m) { var since = (month - m + 12) % 12; return since > 0 && since <= Math.floor(typicalDays(crop) / 30 + 0.5); });
     if ((s = pick('sowingMonths'))) {
-      var own = ownSowMonths(crop);
-      if (!own.length || own.indexOf(month) >= 0) return { id: 'SOW', season: s, crop: crop };
-      if (own.indexOf(month === 1 ? 12 : month - 1) >= 0 || own.indexOf(month <= 2 ? month + 10 : month - 2) >= 0) return { id: 'GROW', season: s, crop: crop };
+      if (!own.length || (own.indexOf(month) >= 0 && !sowingOver(crop, own, month))) return { id: 'SOW', season: s, crop: crop };
+      if (standing || own.indexOf(month) >= 0 || own.indexOf(month === 1 ? 12 : month - 1) >= 0 || own.indexOf(month <= 2 ? month + 10 : month - 2) >= 0) return { id: 'GROW', season: s, crop: crop };
       // the crop's own window is in another season altogether (Kharif paddy in December)
       var ahead = Math.min.apply(null, own.map(function (m) { return (m - month + 12) % 12; }));
       if (ahead <= 2) return { id: 'PLAN', season: s, crop: crop };
       return { id: 'OFF', season: seasons[0], crop: crop };
     }
-    if ((s = pick('growingMonths'))) return { id: 'GROW', season: s, crop: crop };
+    if (standing && (s = pick('growingMonths'))) return { id: 'GROW', season: s, crop: crop };
     // Long crops (cotton, arhar, cane, banana…) stay in the field past the season's months:
     // in field = from first sowing month until the longest variety's duration
-    for (var i = 0; i < seasons.length; i++) {
+    for (var i = 0; standing && i < seasons.length; i++) {
       var w = win[seasons[i]], first = w && (w.sowingMonths || [])[0];
       if (!first) continue;
       var span = Math.ceil(maxDurationDays(crop) / 30);
@@ -159,6 +176,7 @@
     [/tissue-culture plants/gi, 'टिशू कल्चर पौधे'], [/bottle gourd/gi, 'लौकी'], [/melon/gi, 'खरबूजा'], [/okra/gi, 'भिंडी'], [/, ?1\.5 inch deep on ridges/gi, '']
   ];
   function seedText(s) {
+    if (window.KrishiCropText && window.currentLanguage !== 'en') return window.KrishiCropText.seed(s);
     var out = String(s || '');
     SEED_WORDS.forEach(function (w) { out = out.replace(w[0], function () { return w[1] ? T(w[1]) : ''; }); });
     return out;

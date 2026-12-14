@@ -145,6 +145,8 @@
     var p = persona();
     if (!p) return;
     var list = p.schemes().map(function (s) { var a = AMOUNT.filter(function (x) { return x[0].test(s.t); })[0] || ['', '', '']; return { amt: a[1], unit: a[2], t: s.t, d: s.d }; });
+    // States that have stayed out of PMFBY or run their own scheme; the farmer should ask locally too
+    var note = $('homeInsNote'); if (note) note.hidden = ['Punjab', 'Bihar', 'West Bengal'].indexOf(ctx().exactState) < 0;
     var st = typeof window.flagshipFor === 'function' ? window.flagshipFor(ctx()) : null;
     if (st) list.splice(1, 0, { amt: st.annualBenefitInr ? inr(st.annualBenefitInr) : '<i class="fa-solid fa-landmark"></i>', raw: true, unit: st.annualBenefitInr ? 'हर साल' : 'राज्य योजना', t: st.titleHi, d: st.descHi });
     put('homeBook', list.map(function (s) {

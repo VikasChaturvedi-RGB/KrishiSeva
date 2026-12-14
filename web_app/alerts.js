@@ -42,7 +42,7 @@
   function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function T(s) { return window.KrishiI18n && window.KrishiI18n.t ? window.KrishiI18n.t(String(s)) : String(s); }
   function track(n, p) { if (window.KrishiAnalytics) window.KrishiAnalytics.trackEvent(n, p || {}); }
-  function today() { var n = new Date(); return new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 5.5 * 3600000).toISOString().slice(0, 10); }
+  function today() { return new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10); } // the date in India
   function daysAgo(iso) { return Math.floor((Date.parse(today()) - Date.parse(String(iso).slice(0, 10))) / 86400000); }
 
   function prefs() { return Object.assign({ weather: true, diary: true, outbreak: true, scheme: true, variety: true, feature: true }, readJson(PREF_KEY, {})); }
@@ -123,8 +123,9 @@
     return daysAgo(it.date) <= (MAX_AGE_DAYS[it.type] || 30) && daysAgo(it.date) >= -10;
   }
 
-  function refresh() {
-    if (state.loading) return state.loading;
+  function refresh(force) {
+    // force = the farm changed: an answer already on its way is for the old place, so ask again after it
+    if (state.loading) return force === true ? state.loading.then(function () { return refresh(); }) : state.loading;
     var pr = profile();
     var cache = readJson(CACHE_KEY, { parts: {} });
     state.loading = Promise.all([weatherSource(pr), feedSource(), newsSchemes(pr), varietySource(pr), outbreakSource()]).then(function (r) {
@@ -135,9 +136,10 @@
       var all = [].concat(diary, parts.weather, parts.outbreak, parts.feed, parts.news, parts.variety).filter(function (it) { return it && it.type && fitsFarmer(it, pr); });
       var sevRank = { high: 0, medium: 1 };
       all.sort(function (a, b) {
+        var sev = function (x) { return x.sev in sevRank ? sevRank[x.sev] : 2; }; // high is 0, so "|| 2" put it last
         var urg = function (x) { return x.type === 'weather' ? 0 : x.type === 'diary' ? 1 : x.type === 'outbreak' ? 2 : 3; };
         if (urg(a) !== urg(b)) return urg(a) - urg(b);
-        if (a.type === 'weather' || a.type === 'outbreak' || a.type === 'diary') return (sevRank[a.sev] || 2) - (sevRank[b.sev] || 2) || (a.date < b.date ? -1 : 1);
+        if (a.type === 'weather' || a.type === 'outbreak' || a.type === 'diary') return sev(a) - sev(b) || (a.date < b.date ? -1 : 1);
         return a.date < b.date ? 1 : -1;
       });
       state.list = all;

@@ -345,7 +345,7 @@ window.getFarmerContext = function() {
   const cropMeta = window.MRIDAK_CROP_META[cropCode] || window.MRIDAK_CROP_META.WHEAT;
   const rawCrops = Array.isArray(base.crops) && base.crops.length > 0 ? base.crops : [cropCode];
   const crops = [cropCode, ...rawCrops.filter((c) => c !== cropCode)];
-  const areaAcres = Math.max(0.2, Number(base.areaAcres || 3.5));
+  const areaAcres = Math.max(0.2, Number(base.areaAcres || 1));
   const landUnit = base.landUnit || window.KRISHI_LAND_UNIT || 'ACRE';
 
   return {
@@ -362,8 +362,12 @@ window.getFarmerContext = function() {
     locationSource: base.locationSource || '',
     stateLabelHi: exactStateHi || region.labelHi,
     stateLabelEn: exactState || region.labelEn,
-    hubDistrictHi: base.district || region.hubHi,
-    hubDistrictEn: base.district || region.hubEn,
+    // A known state without a district shows just the state, never the towns of a whole region
+    hubDistrictHi: base.district || (exactState ? '' : region.hubHi),
+    hubDistrictEn: base.district || (exactState ? '' : region.hubEn),
+    placeHi: (exactStateHi || region.labelHi) + (base.district ? ` (${base.district})` : ''),
+    placeEn: (exactState || region.labelEn) + (base.district ? ` (${base.district})` : ''),
+    farmSet: Boolean(base.state), // false = setup skipped: screens show an example, and must say so
     sampleVillageHi: region.sampleVillageHi,
     crop: cropCode,
     cropLabelHi: cropMeta.hi,
@@ -434,7 +438,7 @@ window.syncAllModulesToFarmerContext = function() {
   if (typeof currentAcreage !== 'undefined') currentAcreage = ctx.areaAcres;
   if (typeof currentSelectedStateCode !== 'undefined') currentSelectedStateCode = ctx.stateCode;
   if (window.KrishiB2C) {
-    window.KrishiB2C.selectedCrops = ctx.crops;
+    window.KrishiB2C.selectedCrops = ctx.farmSet ? ctx.crops : []; // the example farm's crop is not the farmer's choice
     localStorage.setItem('krishi_b2c_crops', JSON.stringify(ctx.crops));
     if (typeof window.KrishiB2C.updatePersonalizedDailyBrief === 'function') {
       window.KrishiB2C.updatePersonalizedDailyBrief();
@@ -457,8 +461,12 @@ window.syncAllModulesToFarmerContext = function() {
   setVal('profileUnitSelect', ctx.landUnit);
   setVal('b2cOnboardState', ctx.state);
   setVal('npkCropSelect', ctx.crop);
-  setVal('npkAcreSlider', Math.min(15, Math.max(0.5, ctx.areaAcres)));
-  setVal('acreageSlider', Math.min(10, Math.max(0.5, ctx.areaAcres)));
+  if (window.fitAcreSlider) {
+    const npkS = document.getElementById('npkAcreSlider');
+    if (npkS) delete npkS.dataset.userChanged; // a new farm size replaces an old slider position
+    window.fitAcreSlider('npkAcreSlider', ctx.areaAcres);
+    window.fitAcreSlider('acreageSlider', ctx.areaAcres);
+  }
 
   const npkDisp = document.getElementById('npkAcreDisplay');
   if (npkDisp) npkDisp.innerText = fmtArea;
@@ -472,7 +480,7 @@ window.syncAllModulesToFarmerContext = function() {
   if (mandiQtyLbl) mandiQtyLbl.innerText = isEn ? `${estLotQtl} Quintals` : `${estLotQtl} क्विंटल`;
 
   const mandiStateBanner = document.getElementById('mandiStateNameText');
-  if (mandiStateBanner) mandiStateBanner.innerText = isEn ? `${ctx.stateLabelEn} (${ctx.hubDistrictEn})` : `${ctx.stateLabelHi} (${ctx.hubDistrictHi})`;
+  if (mandiStateBanner) mandiStateBanner.innerText = isEn ? ctx.placeEn : ctx.placeHi;
 
   // 3. Sync Active Chips on Camera Crop Bar & State Matrix Bar
   const camBar = document.getElementById('cropSelectionBar');
@@ -497,7 +505,12 @@ window.syncAllModulesToFarmerContext = function() {
   if (farmerNameEl) farmerNameEl.innerText = ctx.name;
   const locMetaEl = document.getElementById('homeLocationMeta');
   if (locMetaEl) {
-    locMetaEl.innerHTML = `${isEn ? ctx.stateLabelEn : ctx.stateLabelHi} (${isEn ? ctx.hubDistrictEn : ctx.hubDistrictHi}) • <strong>${fmtArea}</strong>`;
+    if (ctx.farmSet) {
+      locMetaEl.textContent = `${isEn ? ctx.placeEn : ctx.placeHi} • `;
+      const areaEl = document.createElement('strong'); areaEl.textContent = fmtArea; locMetaEl.appendChild(areaEl);
+    } else {
+      locMetaEl.textContent = 'अभी उदाहरण दिख रहा है। राज्य और फसल चुनें।';
+    }
   }
 
   const tileMandiSub = document.getElementById('homeTileMandiSub');
@@ -544,8 +557,8 @@ window.syncAllModulesToFarmerContext = function() {
   const parcelEl = document.getElementById('farmParcelMeta');
   if (parcelEl) {
     parcelEl.innerHTML = isEn
-      ? `Region: <strong>${ctx.stateLabelEn} (${ctx.hubDistrictEn})</strong> | Area: <strong>${fmtArea}</strong>`
-      : `क्षेत्र: <strong>${ctx.stateLabelHi} (${ctx.hubDistrictHi})</strong> | रकबा: <strong>${fmtArea}</strong>`;
+      ? `Region: <strong>${String(ctx.placeEn).replace(/[<>&]/g, '')}</strong> | Area: <strong>${fmtArea}</strong>`
+      : `क्षेत्र: <strong>${String(ctx.placeHi).replace(/[<>&]/g, '')}</strong> | रकबा: <strong>${fmtArea}</strong>`;
   }
   const soilTypeEl = document.getElementById('soilTypeDesc');
   if (soilTypeEl) {

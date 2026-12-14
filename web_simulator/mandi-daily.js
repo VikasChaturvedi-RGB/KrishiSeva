@@ -65,7 +65,7 @@
     var live = fetchJson(LIVE_API + encodeURIComponent(state), 12000)
       .then(function (d) { return d && d.crops && Object.keys(d.crops).length ? d : null; })
       .catch(function () { return null; });
-    var remote = fetchJson(REMOTE_BASE + key + '.json', 7000).catch(function () { return null; });
+    var remote = live.then(function (d) { return d ? null : fetchJson(REMOTE_BASE + key + '.json', 7000).catch(function () { return null; }); }); // backup only
     // The bundled copy is only a last resort (usually not deployed): no wasted requests when online
     var local = function () {
       return (location.protocol === 'file:' ? loadViaScript(key) : fetchJson('data/mandi/' + key + '.json', 5000)

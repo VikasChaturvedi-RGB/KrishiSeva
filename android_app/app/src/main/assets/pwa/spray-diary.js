@@ -28,20 +28,27 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function T(s) { return window.KrishiI18n && window.KrishiI18n.t ? window.KrishiI18n.t(String(s)) : String(s); }
   function track(n, p) { if (window.KrishiAnalytics) window.KrishiAnalytics.trackEvent(n, p || {}); }
-  function today() { var n = new Date(); return new Date(n.getTime() + n.getTimezoneOffset() * 60000 + 5.5 * 3600000).toISOString().slice(0, 10); }
+  function today() { return new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10); } // the date in India
   function addDays(iso, n) { var d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + Number(n || 0)); return d.toISOString().slice(0, 10); }
   function diff(a, b) { return Math.round((Date.parse(a) - Date.parse(b)) / 86400000); } // a − b in days
   function fmt(iso) {
     try { return new Date(iso + 'T00:00:00+05:30').toLocaleDateString(window.currentLanguage === 'en' ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'short' }); } catch (e) { return iso; }
   }
-  function num(v, max) { var n = Number(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) && n >= 0 && n <= max ? n : null; }
+  // "1,500" "₹1500" "१५००" "2.5" → number. Blank → null. Anything else → NaN, so the form can say so.
+  function num(v, max) {
+    var t = String(v == null ? '' : v).replace(/[०-९]/g, function (d) { return '०१२३४५६७८९'.indexOf(d); }).replace(/[₹\s]|rs\.?|रु\.?|रुपये|\/-/gi, '');
+    if (!t) return null;
+    t = /^\d{1,3}(,\d{2,3})*,\d{3}(\.\d+)?$/.test(t) ? t.replace(/,/g, '') : t.replace(',', '.');
+    return /^\d+(\.\d+)?$/.test(t) && Number(t) <= max ? Number(t) : NaN;
+  }
   function txt(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001F<>]/g, '').trim().slice(0, n); }
 
   function read() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function write(list) {
     list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.createdAt || 0) - (a.createdAt || 0); });
-    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); } catch (e) { window.alert(T('फ़ोन में जगह नहीं बची, इसलिए डायरी सहेजी नहीं गई। पुरानी फोटो या ऐप हटाकर फिर कोशिश करें।')); return false; }
     if (window.KrishiAlerts) window.KrishiAlerts.refresh();
+    return true;
   }
 
   function farmerCrops() {
@@ -189,6 +196,8 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
     var product = txt(val('sdProduct'), 80);
     if (!product) { var p = $('sdProduct'); if (p) p.focus(); return; }
+    var bad = [['sdArea', 10000], ['sdCost', 10000000], ['sdRepeat', 90], ['sdWait', 120]].filter(function (x) { return num(val(x[0]), x[1]) !== num(val(x[0]), x[1]); })[0]; // NaN
+    if (bad) { window.alert(T('यह संख्या समझ नहीं आई। केवल अंक लिखें, जैसे 1500 या 2.5')); $(bad[0]).focus(); return; }
     var list = read();
     var base = state.editing ? list.filter(function (x) { return x.id === state.editing.id; })[0] : null;
     var e = Object.assign(base || { id: 'sd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), createdAt: Date.now() }, {
@@ -200,7 +209,7 @@
     });
     if (base && base.date !== date) e.repeatDone = false;
     if (!base) list.unshift(e);
-    write(list);
+    if (!write(list)) return; // the form stays open with what was typed
     track(base ? 'spray_diary_edited' : 'spray_diary_added', { kind: e.kind, crop: e.crop || '', has_repeat: e.repeatDays ? 'yes' : 'no', has_wait: e.waitDays ? 'yes' : 'no', from: state.prefill ? 'diagnosis' : 'diary' });
     state.editing = null; state.prefill = null; state.formOpen = false;
     render();

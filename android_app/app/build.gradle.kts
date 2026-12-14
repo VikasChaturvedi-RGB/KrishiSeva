@@ -18,8 +18,9 @@ android {
         applicationId = "in.gov.krishisahayak.guide"
         minSdk = 26 // Android 8.0+ (covers >98.5% of Indian Android devices + native Adaptive Icons)
         targetSdk = 35
-        versionCode = 3
-        versionName = "2.0.0-india-b2c"
+        // Rises with every release build, so a newer APK always installs over an older one
+        versionCode = 100 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
+        versionName = "2.1.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
 
         // Primary Domain: mridak.com (Firebase kris-seva); falls back to bundled offline assets/pwa/
         buildConfigField(
@@ -41,9 +42,9 @@ android {
             val ksPath = System.getenv("KRISHI_KEYSTORE_PATH")
             if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
                 storeFile = file(ksPath)
-                storePassword = System.getenv("KRISHI_KEYSTORE_PASSWORD") ?: "krishi2026free"
-                keyAlias = System.getenv("KRISHI_KEY_ALIAS") ?: "krishi_b2c_key"
-                keyPassword = System.getenv("KRISHI_KEY_PASSWORD") ?: "krishi2026free"
+                storePassword = System.getenv("KRISHI_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KRISHI_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "krishi_b2c_key"
+                keyPassword = System.getenv("KRISHI_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: System.getenv("KRISHI_KEYSTORE_PASSWORD")
             }
         }
     }

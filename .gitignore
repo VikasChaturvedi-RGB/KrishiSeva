@@ -30,3 +30,7 @@ Thumbs.db
 .env.*.local
 .firebase/
 scripts/i18n/work/
+
+# Android signing key: never in git
+*.jks
+*.keystore

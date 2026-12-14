@@ -190,3 +190,15 @@ body[data-view="viewCamera"] .floating-voice-btn { display: none !important; }
 [hidden] { display: none !important; } /* flex/grid rules must never override the hidden attribute */
 .ai-health-pill, .ai-health-pill.ok, .ai-health-pill.pending { background: #edf7f0; border: 1px solid #a9d8b9; color: #14532d; } .ai-health-pill.warn { background: #fdf5e3; color: #78350f; }
 #viewCamera .btn-capture { width: 80px; height: 80px; padding: 0; flex: 0 0 80px; } #viewCamera .capture-inner-ring { width: 62px; height: 62px; flex: 0 0 62px; border-radius: 50%; } #viewCamera .capture-inner-ring i { font-size: 22px; color: #fff; }
+
+/* The language list must open above the setup sheet it is opened from */
+#phoneLangModal.phone-modal-overlay { z-index: 1001; }
+#guestPin { border: 1px solid var(--c-line); border-radius: var(--c-r-in); padding: 10px 12px; font: inherit; }
+/* "safe / suits you / sow now" keep their own green in every mode */
+.sd-tag.done, .vf-fit.ok { background: #edf7f0; color: #14532d; }
+/* room for the cards that arrive with the crop data, so nothing below jumps */
+.hm-watch { min-height: 218px; }
+
+.guest-land { display: grid; grid-template-columns: minmax(0, 1fr) 110px; align-items: center; gap: 10px; margin: 12px 0; } .guest-land label { font-size: var(--t-s); font-weight: 700; color: var(--ds-brand-dark); } #guestArea { width: 100%; min-height: 48px; border: 1px solid var(--c-line); border-radius: var(--c-r-in); padding: 10px 12px; font: inherit; }
+/* large text: wrap instead of cutting the place or the install line */
+#viewHome .farmer-farm-meta, #inAppPwaPrompt .pwa-card-sub { white-space: normal; overflow: visible; text-overflow: clip; }

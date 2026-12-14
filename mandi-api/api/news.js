@@ -136,6 +136,7 @@ async function refresh(store) {
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
+  if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(405).json({ error: 'GET_ONLY' });
   // One cached URL: any other query (cache-busting bots) is redirected to /api/news, so it is
   // answered from the CDN instead of reading ~240 Firestore documents each time.
   const keyOk = process.env.AUTH_SECRET && req.headers['x-refresh-key'] === process.env.AUTH_SECRET;

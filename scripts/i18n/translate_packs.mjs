@@ -62,11 +62,21 @@ export function looksHinglish(s) { return (String(s).match(HINGLISH) || []).leng
 
 // Models sometimes slip in Greek, Cyrillic, Hebrew, Thai, CJK or Korean letters, or Latin letters in the middle of an Indian word
 const FOREIGN = /[\u0370-\u03FF\u0400-\u052F\u0590-\u05FF\u0E00-\u0E7F\u1100-\u11FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\u00BF\uFFFD]/;
+const STRAY = /[԰-֏؀-ۿހ-޿඀-෿຀-࿿က-႟Ⴀ-ჿሀ-፿ក-៿　-〿＀-￯]|<bos>|<eos>|Translate to|\bI\d{3}_/;
+// Land units other than acre, per language. A dose "per acre" must never become "per bigha".
+const OTHER_LAND_UNIT = /बीघा|बिघा|बिगहा|रोपनी|कट्ठा|कनाल|गुंठ|डिसमिल|বিঘা|কাঠা|ਕਨਾਲ|ਵਿੱਘਾ|ਬਿੱਘਾ|વીઘા|ગુંઠા|గుంట|సెంటు|சென்ட்|ಗುಂಟೆ|സെന്റ്|ମାଣ|ଗୁଣ୍ଠ|\b(?:bigha|guntha|cent|kanal)s?\b/i;
+const DIGIT_SETS = ['०१२३४५६७८९', '০১২৩৪৫৬৭৮৯', '੦੧੨੩੪੫੬੭੮੯', '૦૧૨૩૪૫૬૭૮૯', '୦୧୨୩୪୫୬୭୮୯', '௦௧௨௩௪௫௬௭௮௯', '౦౧౨౩౪౫౬౭౮౯', '೦೧೨೩೪೫೬೭೮೯', '൦൧൨൩൪൫൬൭൮൯'];
+const asciiDigits = (s) => DIGIT_SETS.reduce((t, set) => t.replace(new RegExp(`[${set}]`, 'g'), (d) => set.indexOf(d)), String(s));
+// Every number of 2+ digits, and every number next to a unit, must survive translation
+export function numbersOf(s) { return (asciiDigits(s).replace(/(\d),(?=\d)/g, '$1').match(/\d+(?:\.\d+)?/g) || []).filter((n) => n.length > 1).sort().join(' '); }
 const LATIN_INSIDE = /[\u0900-\u0D7F][a-z]+[\u0900-\u0D7F]/;
 
 export function validTranslation(src, tgt, lang) {
   if (typeof tgt !== 'string' || !tgt.trim()) return false;
   if (FOREIGN.test(tgt) && !FOREIGN.test(src)) return false;
+  if (STRAY.test(tgt) && !STRAY.test(src)) return false;
+  if (/एकड़/.test(src) && !OTHER_LAND_UNIT.test(src) && OTHER_LAND_UNIT.test(tgt)) return false;
+  if (numbersOf(src) !== numbersOf(tgt)) return false;
   if (lang !== 'en' && LATIN_INSIDE.test(tgt) && !LATIN_INSIDE.test(src)) return false;
   if (lang === 'en' && looksHinglish(tgt)) return false;
   if (placeholders(src) !== placeholders(tgt)) return false;

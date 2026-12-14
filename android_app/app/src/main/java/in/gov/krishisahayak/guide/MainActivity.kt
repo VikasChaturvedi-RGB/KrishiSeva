@@ -1,13 +1,14 @@
 package `in`.gov.krishisahayak.guide
 
 import android.Manifest
+import android.content.pm.PackageManager
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.GeolocationPermissions
 import android.webkit.PermissionRequest
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ValueCallback
@@ -30,13 +31,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
 import androidx.webkit.WebViewAssetLoader
 import com.google.androidbrowserhelper.trusted.TwaLauncher
 import `in`.gov.krishisahayak.guide.bridge.KrishiJsBridge
@@ -67,8 +68,8 @@ class MainActivity : ComponentActivity() {
                 if (wv != null && wv.canGoBack()) {
                     wv.goBack()
                 } else {
-                    isEnabled = false
-                    onBackPressedDispatcher.onBackPressed()
+                    // Leave like the Home button does; disabling this callback would break Back after reopening
+                    moveTaskToBack(true)
                 }
             }
         })
@@ -113,6 +114,17 @@ fun KrishiFarmerB2CScreen(
     onWebViewCreated: (WebView) -> Unit
 ) {
     val context = LocalContext.current
+    // Permissions are asked when a feature needs them (camera on Scan, location on "find my place")
+    val pendingWebPermission = remember { mutableStateOf<PermissionRequest?>(null) }
+    val pendingGeo = remember { mutableStateOf<Pair<String, GeolocationPermissions.Callback>?>(null) }
+    fun granted(p: String) = ContextCompat.checkSelfPermission(context, p) == PackageManager.PERMISSION_GRANTED
+    fun answerWebPermission(request: PermissionRequest) {
+        val ok = request.resources.filter {
+            (it == PermissionRequest.RESOURCE_VIDEO_CAPTURE && granted(Manifest.permission.CAMERA)) ||
+                (it == PermissionRequest.RESOURCE_AUDIO_CAPTURE && granted(Manifest.permission.RECORD_AUDIO))
+        }.toTypedArray()
+        if (ok.isNotEmpty()) request.grant(ok) else request.deny()
+    }
     val pendingFileCallback = remember { mutableStateOf<ValueCallback<Array<Uri>>?>(null) }
 
     // Google Play Security Best Practice: Serve bundled offline PWA over virtual HTTPS origin
@@ -125,7 +137,12 @@ fun KrishiFarmerB2CScreen(
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
-    ) { /* Non-blocking: app works offline/text/samples even if camera or mic denied */ }
+    ) {
+        pendingWebPermission.value?.let { answerWebPermission(it) }
+        pendingWebPermission.value = null
+        pendingGeo.value?.let { (origin, cb) -> cb.invoke(origin, granted(Manifest.permission.ACCESS_COARSE_LOCATION), false) }
+        pendingGeo.value = null
+    }
 
     val photoPickerLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.PickVisualMedia()
@@ -133,14 +150,6 @@ fun KrishiFarmerB2CScreen(
         val cb = pendingFileCallback.value
         if (uri != null) cb?.onReceiveValue(arrayOf(uri)) else cb?.onReceiveValue(null)
         pendingFileCallback.value = null
-    }
-
-    LaunchedEffect(Unit) {
-        val perms = mutableListOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            perms.add(Manifest.permission.POST_NOTIFICATIONS)
-        }
-        permissionLauncher.launch(perms.toTypedArray())
     }
 
     AndroidView(
@@ -240,19 +249,53 @@ fun KrishiFarmerB2CScreen(
                         view: WebView?,
                         detail: RenderProcessGoneDetail?
                     ): Boolean {
-                        // Prevent app crash on 2GB RAM budget Android phones if OS reclaims WebView renderer
-                        view?.reload()
+                        // Low-memory phones can lose the page process. That WebView is dead for good,
+                        // so build the screen again instead of reloading it.
+                        (view?.parent as? ViewGroup)?.removeView(view)
+                        view?.destroy()
+                        (ctx as? ComponentActivity)?.recreate()
                         return true
                     }
                 }
 
                 webChromeClient = object : WebChromeClient() {
                     override fun onPermissionRequest(request: PermissionRequest) {
-                        val allowed = request.resources.filter {
-                            it == PermissionRequest.RESOURCE_VIDEO_CAPTURE ||
-                                it == PermissionRequest.RESOURCE_AUDIO_CAPTURE
-                        }.toTypedArray()
-                        if (allowed.isNotEmpty()) request.grant(allowed) else request.deny()
+                        // Only our own pages may use the camera or microphone
+                        val host = request.origin?.host?.lowercase() ?: ""
+                        if (host != "appassets.androidplatform.net" && host != "mridak.com" && host != "kris-seva.web.app") {
+                            request.deny()
+                            return
+                        }
+                        val need = mutableListOf<String>()
+                        if (PermissionRequest.RESOURCE_VIDEO_CAPTURE in request.resources && !granted(Manifest.permission.CAMERA)) {
+                            need.add(Manifest.permission.CAMERA)
+                        }
+                        if (PermissionRequest.RESOURCE_AUDIO_CAPTURE in request.resources && !granted(Manifest.permission.RECORD_AUDIO)) {
+                            need.add(Manifest.permission.RECORD_AUDIO)
+                        }
+                        if (need.isEmpty()) {
+                            answerWebPermission(request)
+                        } else {
+                            pendingWebPermission.value?.deny()
+                            pendingWebPermission.value = request
+                            permissionLauncher.launch(need.toTypedArray())
+                        }
+                    }
+
+                    override fun onPermissionRequestCanceled(request: PermissionRequest) {
+                        if (pendingWebPermission.value == request) pendingWebPermission.value = null
+                    }
+
+                    override fun onGeolocationPermissionsShowPrompt(
+                        origin: String,
+                        callback: GeolocationPermissions.Callback
+                    ) {
+                        if (granted(Manifest.permission.ACCESS_COARSE_LOCATION)) {
+                            callback.invoke(origin, true, false)
+                        } else {
+                            pendingGeo.value = origin to callback
+                            permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION))
+                        }
                     }
 
                     override fun onShowFileChooser(

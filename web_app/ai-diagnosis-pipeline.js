@@ -203,6 +203,16 @@
     return c.toDataURL('image/jpeg', 0.85);
   }
 
+  // A random number for this install, only so that one phone is not counted as two farmers in the
+  // outbreak radar. It is not linked to a name, number or account, and "delete my data" removes it.
+  function installId() {
+    try {
+      var k = 'mridak_install_id_v1', v = localStorage.getItem(k);
+      if (!/^[a-f0-9]{16}$/.test(v || '')) { v = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); localStorage.setItem(k, v); }
+      return v;
+    } catch (e) { return ''; }
+  }
+
   async function askAi(payload) {
     if (!navigator.onLine) return { ok: false, reason: 'OFFLINE' };
     var ctrl = window.AbortController ? new AbortController() : null;
@@ -299,7 +309,7 @@
     onStage(3, 'फोटो AI को भेजी गई — जवाब की प्रतीक्षा...');
     var ai = opts.offline || !images.length ? { ok: false, reason: 'OFFLINE' } : await askAi({
       images: images, crop: opts.crop, state: opts.state || '', district: opts.district || '',
-      humidity: typeof opts.humidity === 'number' ? opts.humidity : undefined, lang: window.currentLanguage || 'hi'
+      humidity: typeof opts.humidity === 'number' ? opts.humidity : undefined, lang: window.currentLanguage || 'hi', device: installId()
     });
     var final = local;
     if (ai.ok) final = localFromAi(ai.data.result, ai.data.model, engine, features);

@@ -256,7 +256,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "नमस्ते किसान मित्र! कृषि सहायक पूर्णतः निःशुल्क मार्गदर्शक है।"
   },
   "en": {
-    "appName": "Mridak — Krishi Sahayak",
+    "appName": "Mridak",
     "zeroSellPledge": "100% Free Farmer Guide • No Selling • No Ads",
     "home": "Home",
     "cropDoctor": "Leaf Scan",
@@ -300,7 +300,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "Welcome farmer friend! Krishi Sahayak is a 100% free, unbiased farming guide."
   },
   "mr": {
-    "appName": "कृषी सहाय्यक",
+    "appName": "मृदक (Mridak)",
     "zeroSellPledge": "१००% मोफत शेतकरी मार्गदर्शक • कोणतीही विक्री नाही • निष्पक्ष सल्ला",
     "home": "मुख्य पान",
     "cropDoctor": "पान तपासणी",
@@ -314,7 +314,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "stopBtn": "थांबा",
     "speakAskBtn": "तुमच्या भाषेत बोलून विचारा",
     "unitAcre": "एकर",
-    "unitBigha": "गुंठा/बिघा",
+    "unitBigha": "बिघा",
     "unitHectare": "हेक्टर",
     "per15LPump": "प्रति १५ लिटर पंप प्रमाण",
     "guideTitle": "स्वावलंबी शेती व अस्सल खत-बियाणे ओळख केंद्र",
@@ -344,7 +344,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "नमस्कार शेतकरी मित्रांनो! कृषी सहाय्यक हे १००% मोफत मार्गदर्शन अॅप आहे."
   },
   "pa": {
-    "appName": "ਕ੍ਰਿਸ਼ੀ ਸਹਾਇਕ",
+    "appName": "ਮ੍ਰਿਦਕ (Mridak)",
     "zeroSellPledge": "100% ਮੁਫ਼ਤ ਕਿਸਾਨ ਮਾਰਗਦਰਸ਼ਕ • ਕੋਈ ਵਿਕਰੀ ਨਹੀਂ • ਨਿਰਪੱਖ ਸਲਾਹ",
     "home": "ਮੁੱਖ ਪੰਨਾ",
     "cropDoctor": "ਪੱਤਾ ਜਾਂਚ",
@@ -358,7 +358,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "stopBtn": "ਰੋਕੋ",
     "speakAskBtn": "ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਬੋਲ ਕੇ ਪੁੱਛੋ",
     "unitAcre": "ਏਕੜ (ਕਿੱਲਾ)",
-    "unitBigha": "ਕਨਾਲ/ਬਿੱਘਾ",
+    "unitBigha": "ਵਿੱਘਾ",
     "unitHectare": "ਹੈਕਟੇਅਰ",
     "per15LPump": "ਪ੍ਰਤੀ 15 ਲੀਟਰ ਪੰਪ ਮਾਤਰਾ",
     "guideTitle": "ਆਤਮ-ਨਿਰਭਰ ਖੇਤੀ ਅਤੇ ਅਸਲੀ ਖਾਦ-ਬੀਜ ਪਛਾਣ ਕੇਂਦਰ",
@@ -388,7 +388,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਕਿਸਾਨ ਵੀਰੋ! ਕ੍ਰਿਸ਼ੀ ਸਹਾਇਕ 100% ਮੁਫ਼ਤ ਖੇਤੀ ਮਾਰਗਦਰਸ਼ਕ ਹੈ।"
   },
   "gu": {
-    "appName": "કૃષિ સહાયક",
+    "appName": "મૃદક (Mridak)",
     "zeroSellPledge": "૧૦૦% નિઃશુલ્ક ખેડૂત માર્ગદર્શક • કોઈ વેચાણ નહીં • નિષ્પક્ષ સલાહ",
     "home": "હોમ",
     "cropDoctor": "પાન તપાસ",
@@ -432,7 +432,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "નમસ્તે ખેડૂત મિત્રો! કૃષિ સહાયક ૧૦૦% નિઃશુલ્ક માર્ગદર્શક છે."
   },
   "bn": {
-    "appName": "কৃষি সহায়ক",
+    "appName": "মৃদক (Mridak)",
     "zeroSellPledge": "১০০% বিনামূল্যে কৃষক নির্দেশিকা • কোনো বিক্রি নয় • নিরপেক্ষ পরামর্শ",
     "home": "হোম",
     "cropDoctor": "পাতা পরীক্ষা",
@@ -476,7 +476,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "নমস্কার কৃষক বন্ধু! কৃষি সহায়ক সম্পূর্ণ বিনামূল্যে কৃষি নির্দেশিকা।"
   },
   "te": {
-    "appName": "కృషి సహాయక్",
+    "appName": "మృదక్ (Mridak)",
     "zeroSellPledge": "100% ఉచిత రైతు మార్గదర్శి • ఎలాంటి అమ్మకాలు లేవు • నిష్పాక్షిక సలహా",
     "home": "హోమ్",
     "cropDoctor": "ఆకు పరీక్ష",
@@ -490,7 +490,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "stopBtn": "ఆపండి",
     "speakAskBtn": "మీ భాషలో మాట్లాడి అడగండి",
     "unitAcre": "ఎకరం",
-    "unitBigha": "గుంట/బిఘా",
+    "unitBigha": "బిఘా",
     "unitHectare": "హెక్టారు",
     "per15LPump": "15 లీటర్ల స్ప్రే ట్యాంక్ మోతాదు",
     "guideTitle": "స్వావలంబన వ్యవసాయం & అసలైన ఎరువులు-విత్తనాల గుర్తింపు కేంద్రం",
@@ -520,7 +520,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "నమస్కారం రైతు మిత్రులారా! కృషి సహాయక్ పూర్తిగా ఉచిత వ్యవసాయ మార్గదర్శి."
   },
   "ta": {
-    "appName": "கிருஷி சஹாயக்",
+    "appName": "மிருதக் (Mridak)",
     "zeroSellPledge": "100% இலவச விவசாய வழிகாட்டி • விற்பனை இல்லை • நடுநிலை ஆலோசனை",
     "home": "முகப்பு",
     "cropDoctor": "இலை சோதனை",
@@ -534,7 +534,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "stopBtn": "நிறுத்து",
     "speakAskBtn": "உங்கள் மொழியில் பேசி கேளுங்கள்",
     "unitAcre": "ஏக்கர்",
-    "unitBigha": "சென்ட்/பிகா",
+    "unitBigha": "பிகா",
     "unitHectare": "ஹெக்டேர்",
     "per15LPump": "15 லிட்டர் டேங்க் அளவு",
     "guideTitle": "தற்சார்பு விவசாயம் & அசல் உரம்-விதை கண்டறியும் மையம்",
@@ -564,7 +564,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "வணக்கம் விவசாய நண்பர்களே! கிருஷி சஹாயக் முற்றிலும் இலவச வழிகாட்டி."
   },
   "kn": {
-    "appName": "ಕೃಷಿ ಸಹಾಯಕ್",
+    "appName": "ಮೃದಕ್ (Mridak)",
     "zeroSellPledge": "100% ಉಚಿತ ರೈತ ಮಾರ್ಗದರ್ಶಿ • ಯಾವುದೇ ಮಾರಾಟವಿಲ್ಲ • ನಿಷ್ಪಕ್ಷಪಾತ ಸಲಹೆ",
     "home": "ಮುಖಪುಟ",
     "cropDoctor": "ಎಲೆ ಪರೀಕ್ಷೆ",
@@ -578,7 +578,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "stopBtn": "ನಿಲ್ಲಿಸಿ",
     "speakAskBtn": "ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಿ ಕೇಳಿ",
     "unitAcre": "ಎಕರೆ",
-    "unitBigha": "ಗುಂಟೆ",
+    "unitBigha": "ಬಿಘಾ",
     "unitHectare": "ಹೆಕ್ಟೇರ್",
     "per15LPump": "ಪ್ರತಿ 15 ಲೀಟರ್ ಪಂಪ್ ಪ್ರಮಾಣ",
     "guideTitle": "ಸ್ವಾವಲಂಬಿ ಕೃಷಿ ಮತ್ತು ಅಸಲಿ ಗೊಬ್ಬರ-ಬೀಜ ಗುರುತಿಸುವ ಕೇಂದ್ರ",
@@ -608,7 +608,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "ನಮಸ್ಕಾರ ರೈತ ಮಿತ್ರರೇ! ಕೃಷಿ ಸಹಾಯಕ್ ಸಂಪೂರ್ಣ ಉಚಿತ ಕೃಷಿ ಮಾರ್ಗದರ್ಶಿ."
   },
   "ml": {
-    "appName": "കൃഷി സഹായക്",
+    "appName": "മൃദക് (Mridak)",
     "zeroSellPledge": "100% സൗജന്യ കർഷക മാർഗ്ഗനിർദ്ദേശം • വിൽപ്പനയില്ല • നിഷ്പക്ഷ ഉപദേശം",
     "home": "ഹോം",
     "cropDoctor": "ഇല പരിശോധന",
@@ -622,7 +622,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "stopBtn": "നിർത്തുക",
     "speakAskBtn": "നിങ്ങളുടെ ഭാഷയിൽ സംസാരിച്ച് ചോദിക്കൂ",
     "unitAcre": "ഏക്കർ",
-    "unitBigha": "സെന്റ്",
+    "unitBigha": "ബിഘ",
     "unitHectare": "ഹെക്ടർ",
     "per15LPump": "15 ലിറ്റർ പമ്പ് അളവ്",
     "guideTitle": "സ്വാശ്രയ കൃഷിയും വ്യാജ വളം-വിത്ത് തിരിച്ചറിയൽ കേന്ദ്രവും",
@@ -652,7 +652,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "നമസ്കാരം കർഷക സുഹൃത്തുക്കളെ! കൃഷി സഹായക് പൂർണ്ണമായും സൗജന്യ മാർഗ്ഗനിർദ്ദേശമാണ്."
   },
   "or": {
-    "appName": "କୃଷି ସହାୟକ",
+    "appName": "ମୃଦକ (Mridak)",
     "zeroSellPledge": "୧୦୦% ମାଗଣା ଚାଷୀ ମାର୍ଗଦର୍ଶକ • କୌଣସି ବିକ୍ରି ନାହିଁ • ନିରପେକ୍ଷ ପରାମର୍ଶ",
     "home": "ମୁଖ୍ୟ ପୃଷ୍ଠା",
     "cropDoctor": "ପତ୍ର ପରୀକ୍ଷା",
@@ -666,7 +666,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "stopBtn": "ରୋକନ୍ତୁ",
     "speakAskBtn": "ନିଜ ଭାଷାରେ କହି ପଚାରନ୍ତୁ",
     "unitAcre": "ଏକର",
-    "unitBigha": "ମାଣ/ବିଘା",
+    "unitBigha": "ବିଘା",
     "unitHectare": "ହେକ୍ଟର",
     "per15LPump": "ପ୍ରତି ୧୫ ଲିଟର ପମ୍ପ ମାତ୍ରା",
     "guideTitle": "ସ୍ୱାବଲମ୍ବୀ ଚାଷ ଓ ଅସଲି ସାର-ବିହନ ଚିହ୍ନଟ କେନ୍ଦ୍ର",
@@ -696,7 +696,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "ନମସ୍କାର ଚାଷୀ ଭାଇ ଓ ଭଉଣୀମାନେ! କୃଷି ସହାୟକ ସମ୍ପୂର୍ଣ୍ଣ ମାଗଣା କୃଷି ମାର୍ଗଦର୍ଶକ।"
   },
   "as": {
-    "appName": "কৃষি সহায়ক",
+    "appName": "মৃদক (Mridak)",
     "zeroSellPledge": "১০০% বিনামূলীয়া কৃষক নিৰ্দেশিকা • কোনো বিক্ৰী নাই • নিৰপেক্ষ পৰামৰ্শ",
     "home": "মূল পৃষ্ঠা",
     "cropDoctor": "পাত পৰীক্ষা",
@@ -740,7 +740,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "নমস্কাৰ কৃষক বন্ধু! কৃষি সহায়ক সম্পূৰ্ণ বিনামূলীয়া কৃষি নিৰ্দেশিকা।"
   },
   "bho": {
-    "appName": "कृषि सहायक (भोजपुरी)",
+    "appName": "मृदक (Mridak)",
     "zeroSellPledge": "100% मुफ़्त किसान सलाहकार • कवनो दुकानदारी ना • साँच मार्गदर्शन",
     "home": "घर",
     "cropDoctor": "पत्ता जांच",
@@ -784,7 +784,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "रउआ सब किसान भाई के प्रणाम! कृषि सहायक एकदम मुफ्त खेती सलाहकार बा।"
   },
   "mai": {
-    "appName": "कृषि सहायक (मैथिली)",
+    "appName": "मृदक (Mridak)",
     "zeroSellPledge": "100% निःशुल्क किसान मार्गदर्शक • कोनो बिक्री नहि • निष्पक्ष सलाह",
     "home": "मुख्य पृष्ठ",
     "cropDoctor": "पात जांच",
@@ -828,7 +828,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "प्रणाम किसान भाई लोकनि! कृषि सहायक पूर्णतः निःशुल्क खेती मार्गदर्शक अछि।"
   },
   "hne": {
-    "appName": "कृषि सहायक (छत्तीसगढ़ी)",
+    "appName": "मृदक (Mridak)",
     "zeroSellPledge": "100% मुफ़्त किसान संगवारी • कोनो बेचे के काम नहीं • सही सलाह",
     "home": "मुख पन्ना",
     "cropDoctor": "पाना जांच",
@@ -872,7 +872,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "जय जोहार किसान संगी हो! कृषि सहायक पूरा मुफ़्त खेती सलाह संगवारी आय।"
   },
   "raj": {
-    "appName": "कृषि सहायक (राजस्थानी)",
+    "appName": "मृदक (Mridak)",
     "zeroSellPledge": "100% मुफ़्त किसान साथी • कोई सौदा-बिक्री कोनी • साचो मार्गदर्शन",
     "home": "मुख्य पानड़ो",
     "cropDoctor": "पानड़ा जांच",
@@ -916,7 +916,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "खम्मा घणी किसान भायां! कृषि सहायक एकदम मुफ़्त खेती रो साचो साथी है।"
   },
   "bgc": {
-    "appName": "कृषि सहायक (हरियाणवी)",
+    "appName": "मृदक (Mridak)",
     "zeroSellPledge": "100% मुफ़्त किसान सलाहकार • किमे बेचण का काम कोन्या • साची सलाह",
     "home": "घर",
     "cropDoctor": "पत्ता जांच",
@@ -960,7 +960,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "राम-राम किसान भाइयो! कृषि सहायक सौ फीसदी मुफ़्त खेती का सच्चा सलाहकार सै।"
   },
   "kok": {
-    "appName": "कृषी सहाय्यक (कोंकणी)",
+    "appName": "मृदक (Mridak)",
     "zeroSellPledge": "१००% फुकट शेतकार मार्गदर्शक • कसलीच विक्री ना",
     "home": "मुखेल पान",
     "cropDoctor": "पानां तपासणी",
@@ -1004,7 +1004,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "देव बरे करूं शेतकार भाव! कृषी सहाय्यक पूर्णपणान फुकट शेतकी मार्गदर्शक आसा."
   },
   "ne": {
-    "appName": "कृषि सहायक (नेपाली)",
+    "appName": "मृदक (Mridak)",
     "zeroSellPledge": "१००% निःशुल्क किसान मार्गदर्शक • कुनै व्यापार छैन • निष्पक्ष सल्लाह",
     "home": "गृहपृष्ठ",
     "cropDoctor": "पात जाँच",
@@ -1048,7 +1048,7 @@ window.KRISHI_GUIDANCE_PACKS = {
     "welcome": "नमस्कार किसान मित्रहरू! कृषि सहायक पूर्ण रूपमा निःशुल्क कृषि मार्गदर्शक हो।"
   },
   "doi": {
-    "appName": "कृषि सहायक (डोगरी)",
+    "appName": "मृदक (Mridak)",
     "zeroSellPledge": "100% मुफ़्त करसान सलाहकार • कोई बिक्री नेईं • सच्ची सलाह",
     "home": "मुक्ख पन्ना",
     "cropDoctor": "पत्तर जांच",
@@ -1098,9 +1098,14 @@ window.KRISHI_LAND_UNIT = localStorage.getItem('krishi_land_unit') || 'ACRE'; //
 window.KRISHI_FONT_SCALE = parseFloat(localStorage.getItem('krishi_font_scale') || '1');
 
 // Conversion factors relative to 1 Acre (Standard Indian average: 1 Hectare = 2.471 Acres, 1 Pucca Bigha ≈ 0.625 Acre -> 1 Acre = 1.6 Bigha)
+// A bigha is a different size in every state, and unknown in the south. Bighas per acre:
+const BIGHA_PER_ACRE = { 'West Bengal': 3.025, 'Assam': 3.025, 'Tripura': 2.5, 'Gujarat': 2.5, 'Himachal Pradesh': 5, 'Uttarakhand': 5, 'Uttar Pradesh': 1.6, 'Bihar': 1.6, 'Jharkhand': 1.6, 'Rajasthan': 1.6, 'Madhya Pradesh': 1.6, 'Haryana': 1.6, 'Delhi': 1.6 };
+function bighaPerAcre() {
+  try { const c = window.getFarmerContext ? window.getFarmerContext() : {}; return BIGHA_PER_ACRE[c.exactState] || 0; } catch (e) { return 0; }
+}
 window.KRISHI_UNIT_FACTORS = {
   ACRE: { factorFromAcre: 1.0, key: 'unitAcre' },
-  BIGHA: { factorFromAcre: 1.6, key: 'unitBigha' },
+  BIGHA: { get factorFromAcre() { return bighaPerAcre() || 1.6; }, key: 'unitBigha' },
   HECTARE: { factorFromAcre: 0.4047, key: 'unitHectare' }
 };
 
@@ -1132,7 +1137,8 @@ window.gp = gp;
 
 // Format acreage into farmer's chosen local land unit (Acre / Bigha / Hectare)
 window.formatLandArea = function(acresValue) {
-  const unit = window.KRISHI_LAND_UNIT || 'ACRE';
+  let unit = window.KRISHI_LAND_UNIT || 'ACRE';
+  if (unit === 'BIGHA' && !bighaPerAcre()) unit = 'ACRE'; // moved to a state that does not use bighas
   const cfg = window.KRISHI_UNIT_FACTORS[unit] || window.KRISHI_UNIT_FACTORS.ACRE;
   const converted = (Number(acresValue || 1) * cfg.factorFromAcre).toFixed(1);
   return `${converted} ${gp(cfg.key, 'एकड़')}`;
@@ -1293,7 +1299,7 @@ window.cycleFontScale = function() {
 };
 
 window.cycleLandUnit = function() {
-  const order = ['ACRE', 'BIGHA', 'HECTARE'];
+  const order = bighaPerAcre() ? ['ACRE', 'BIGHA', 'HECTARE'] : ['ACRE', 'HECTARE'];
   const next = order[(order.indexOf(window.KRISHI_LAND_UNIT) + 1) % order.length];
   window.KRISHI_LAND_UNIT = next;
   localStorage.setItem('krishi_land_unit', next);

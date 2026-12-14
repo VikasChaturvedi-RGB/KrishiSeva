@@ -1,7 +1,7 @@
 // Krishi Sahayak - Offline-First Google-First PWA Service Worker
 // CACHE_NAME is re-stamped by scripts/build_pwa.mjs with a content hash on every
 // build, so installed apps pick up new code and the monthly datasets automatically.
-const CACHE_NAME = 'mridak-krishi-sahayak-pwa-3159195e32';
+const CACHE_NAME = 'mridak-krishi-sahayak-pwa-2506ab3240';
 importScripts('./alerts-rules.js');
 
 const STATIC_ASSETS = [
@@ -19,6 +19,7 @@ const STATIC_ASSETS = [
   './spray-diary.js',
   './variety-finder.js',
   './home-modes.js',
+  './crop-text-hi.js',
   './modes.css',
   './alerts.js',
   './guest-mode.js',
@@ -137,6 +138,10 @@ self.addEventListener('fetch', (event) => {
         caches.match(event.request).then((cached) => {
           if (cached) return cached;
           if (event.request.mode === 'navigate') {
+            // A page under a folder (/crops/wheat) cannot be drawn from the saved home page:
+            // its relative files would be looked for in /crops/. Go to the app itself instead.
+            const home = new URL(self.registration.scope).pathname;
+            if (url.pathname !== home && url.pathname.slice(home.length).includes('/')) return Response.redirect(self.registration.scope, 302);
             return caches.match('./');
           }
           return undefined;

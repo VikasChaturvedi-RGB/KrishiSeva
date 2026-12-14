@@ -142,6 +142,38 @@ function resolveDataFile(fileName: string): string {
   throw new Error(`Area-intelligence dataset not found: ${fileName}`);
 }
 
+// The crop's own sowing window decides "sow now"; a season's months are broader (Rabi = Oct–Dec).
+// Keep identical to ownWindow() in web_simulator/area-intelligence-engine.js (parity test).
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+export function ownWindow(crop: any, month: number, now: Date): 'SOW_NOW' | 'PREPARE_NOW' | 'UPCOMING' {
+  const t = String(crop.sowingWindowEn || '');
+  const re = /(\d{1,2})?\s*\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/gi;
+  const hits: Array<{ mon: number; day: number; at: number; end: number; ends: boolean }> = [];
+  const own: number[] = [];
+  let m: RegExpExecArray | null;
+  let lastDay = 0;
+  while ((m = re.exec(t))) {
+    hits.push({
+      mon: MONTHS.indexOf(m[2].toLowerCase()) + 1, day: Number(m[1] || 0), at: m.index, end: re.lastIndex,
+      ends: /(–|-|\bto|\bby)\s*$/i.test(t.slice(0, m.index)) || /\d\s*[–-]\s*\d{1,2}\s*$/.test(t.slice(0, m.index + String(m[1] || '').length))
+    });
+  }
+  hits.forEach((h, i) => {
+    if (!own.includes(h.mon)) own.push(h.mon);
+    if (h.mon === month && h.ends && h.day) lastDay = Math.max(lastDay, h.day);
+    const nx = hits[i + 1];
+    if (nx && /^[^•]{0,12}(–|-|to)[^•]{0,12}$/.test(t.slice(h.end, nx.at))) {
+      for (let k = (h.mon % 12) + 1, guard = 0; k !== nx.mon && guard < 12; k = (k % 12) + 1, guard++) if (!own.includes(k)) own.push(k);
+    }
+  });
+  if (!own.length) return 'SOW_NOW';
+  const ist = new Date(now.getTime() + 5.5 * 3600000);
+  const over = lastDay > 0 && month === ist.getUTCMonth() + 1 && ist.getUTCDate() > lastDay && !own.includes((month % 12) + 1);
+  if (own.includes(month) && !over) return 'SOW_NOW';
+  const ahead = Math.min(...own.map((x) => ((x - month + 12) % 12) || 12));
+  return ahead <= 2 ? 'PREPARE_NOW' : 'UPCOMING';
+}
+
 export function seasonsForMonth(month: number, seasonWindows: Record<string, any>): { sowNow: SeasonCode[]; prepare: SeasonCode[]; inField: SeasonCode[] } {
   const sowNow: SeasonCode[] = [];
   const prepare: SeasonCode[] = [];
@@ -209,7 +241,7 @@ export class CropVarietyAdvisorService {
         const crop = almanac.crops[entry.crop];
         if (!crop) continue;
         ranked.push(this.scoreCrop(entry, crop, season, {
-          month, irrigation, soilType: soilTypeUsed, stateKey,
+          month, now, irrigation, soilType: soilTypeUsed, stateKey,
           sowNow, prepare, inField,
           perennialSowingMonths: almanac.seasonWindows.PERENNIAL?.sowingMonths || [],
           market: (stateKey && almanac.marketSignals?.byState?.[stateKey]) || {}
@@ -254,7 +286,7 @@ export class CropVarietyAdvisorService {
     entry: any,
     crop: any,
     season: SeasonCode,
-    ctx: { month: number; irrigation: IrrigationAccess; soilType: string; stateKey: string | null; sowNow: SeasonCode[]; prepare: SeasonCode[]; inField: SeasonCode[]; perennialSowingMonths: number[]; market: Record<string, any> }
+    ctx: { month: number; now: Date; irrigation: IrrigationAccess; soilType: string; stateKey: string | null; sowNow: SeasonCode[]; prepare: SeasonCode[]; inField: SeasonCode[]; perennialSowingMonths: number[]; market: Record<string, any> }
   ): RankedCrop {
     let score = Number(entry.fitScore) || 60;
     const adjustmentsHi: string[] = [];
@@ -286,7 +318,11 @@ export class CropVarietyAdvisorService {
       timing = ctx.perennialSowingMonths.includes(ctx.month) ? 'SOW_NOW' : 'PREPARE_NOW';
       score -= 2; // multi-year commitment
     } else if (ctx.sowNow.includes(season)) {
-      timing = 'SOW_NOW';
+      timing = ownWindow(crop, ctx.month, ctx.now);
+      if (timing !== 'SOW_NOW') {
+        score -= 10;
+        adjustmentsHi.push(timing === 'PREPARE_NOW' ? 'इस फसल की बुवाई का समय अभी आने वाला है' : 'इस मौसम में इस फसल की बुवाई का समय निकल चुका है');
+      }
     } else if (ctx.prepare.includes(season)) {
       timing = 'PREPARE_NOW';
     } else if (ctx.inField.includes(season)) {

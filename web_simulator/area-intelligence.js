@@ -23,7 +23,7 @@
   ];
   var MONTHS_HI = ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
   var SEASON_HI = { KHARIF: 'खरीफ', RABI: 'रबी', ZAID: 'जायद', PERENNIAL: 'बारहमासी' };
-  var TIMING_HI = { SOW_NOW: '🌱 अभी बुवाई का समय', PREPARE_NOW: '🗓️ अभी तैयारी करें', UPCOMING: '⏳ आगामी', IN_FIELD: '🌾 खेत में फसल' };
+  var TIMING_HI = { SOW_NOW: '🌱 अभी बुवाई का समय', PREPARE_NOW: '🗓️ अभी तैयारी करें', UPCOMING: '⏳ अगले मौसम में', IN_FIELD: '🌾 खेत में फसल' };
   var BAND_HI = { EXCELLENT: 'सर्वोत्तम', GOOD: 'अच्छा', FAIR: 'ठीक', RISKY: 'जोखिम' };
   var SEVERITY_HI = { VERY_HIGH: 'अत्यधिक', HIGH: 'अधिक', MEDIUM: 'मध्यम', LOW: 'कम' };
   var IRRIGATION_HI = { IRRIGATED: 'पूरी सिंचाई', LIMITED: '1–3 सिंचाई', RAINFED: 'असिंचित (वर्षा)' };
@@ -298,8 +298,11 @@
   // One variety = one expandable card with the 6 sections farmers asked for:
   // 1 name/year/developer • 2 commercial names • 3 fertiliser, minerals, water, resistance
   // 4 diseases • 5 insect pests • 6 weed control & herbicides • 7 duration • 8 yield
-  // Unit only after a plain number range ("26–32"); tree crops give their own unit ("nuts/palm/year")
-  function yieldText(y, unit) { y = String(y == null ? '' : y); return /^[0-9–\-\s.,]+$/.test(y) ? y + unit : y; }
+  // Hindi text and unit for durations, yields and seed rates (crop-text-hi.js); English readers keep the original
+  function en() { return window.currentLanguage === 'en' || !window.KrishiCropText; }
+  function cropDays(d) { return en() ? String(d == null ? '' : d) + (/^[0-9–\-\s.]+$/.test(String(d)) ? ' days' : '') : window.KrishiCropText.days(d) || '—'; }
+  function cropYield(y) { return en() ? String(y == null ? '' : y) + (/^[0-9–\-\s.]+$/.test(String(y)) ? ' qtl/acre' : '') : window.KrishiCropText.yield(y) || '—'; }
+  function cropSeed(x) { return en() ? x : window.KrishiCropText.seed(x); }
 
   function varietyCard(v, c, idx) {
     var ag = c.agronomy || {};
@@ -326,7 +329,7 @@
     return '<details class="ai-variety vcard"' + (idx === 0 ? ' open' : '') + '>' +
       '<summary class="vc-sum">' +
       '  <div class="ai-v-head"><strong>' + esc(v.name) + '</strong><small>' + esc(v.releasedBy) + (year ? ' • ' + esc(year) : '') + '</small></div>' +
-      '  <div class="ai-v-meta"><span><i class="fa-regular fa-clock"></i><span class="vc-stat-t">' + esc(v.durationDays) + (/^[0-9–\-\s.]+$/.test(String(v.durationDays)) ? ' दिन' : '') + '</span></span><span><i class="fa-solid fa-scale-balanced"></i><span class="vc-stat-t">' + esc(yieldText(v.yieldQtlPerAcre, ' क्विं/एकड़')) + '</span></span></div>' +
+      '  <div class="ai-v-meta"><span><i class="fa-regular fa-clock"></i><span class="vc-stat-t">' + esc(cropDays(v.durationDays)) + '</span></span><span><i class="fa-solid fa-scale-balanced"></i><span class="vc-stat-t">' + esc(cropYield(v.yieldQtlPerAcre)) + '</span></span></div>' +
       (v.matchReasonsHi && v.matchReasonsHi.length ? '<div class="ai-v-tags">' + v.matchReasonsHi.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       '</summary>' +
       '<div class="vc-body">' +
@@ -341,14 +344,14 @@
         '<button type="button" class="btn btn-primary vc-dealer-btn" onclick="KrishiVarieties.dealerByName(' + esc(JSON.stringify(v.name)) + ',' + esc(JSON.stringify(c.cropNameEn || '')) + ')"><i class="fa-solid fa-store"></i> दुकानदार को दिखाएँ / भेजें</button>') +
       sec(3, 'fa-flask-vial', 'खाद, पोषक तत्व, पानी व रोग प्रतिरोध',
         row('NPK (kg/एकड़)', ag.npkKgPerAcre) + row('खाद कैसे दें', ag.fertiliserPlanHi) + row('सूक्ष्म पोषक / खनिज', ag.mineralsHi) +
-        row('🌾 बीज दर', c.seedRatePerAcre) + row('💧 पानी', ag.waterHi) +
+        row('🌾 बीज दर', cropSeed(c.seedRatePerAcre)) + row('💧 पानी', ag.waterHi) +
         '<div class="vc-row"><span>रोग प्रतिरोध</span>' + resist + '</div>') +
       sec(4, 'fa-shield-virus', 'मुख्य रोग व उपचार (फफूंदनाशक)', diseases ? '<ul class="vc-dis">' + diseases + '</ul>' + safety : none) +
       sec(5, 'fa-bug', 'मुख्य कीट व कीटनाशक', pests ? '<ul class="vc-dis">' + pests + '</ul>' + safety : none) +
       sec(6, 'fa-seedling', 'खरपतवार नियंत्रण व खरपतवारनाशी', weeds || none) +
       sec(7, 'fa-hourglass-half', 'अवधि (बुवाई से कटाई)',
-        row('अवधि', v.durationDays + (/^[0-9–\-\s.]+$/.test(String(v.durationDays)) ? ' दिन' : '')) + row('📅 बुवाई का समय', c.sowingWindowHi)) +
-      sec(8, 'fa-scale-balanced', 'उपज', row('औसत उपज', yieldText(v.yieldQtlPerAcre, ' क्विंटल/एकड़')) +
+        row('अवधि', cropDays(v.durationDays)) + row('📅 बुवाई का समय', c.sowingWindowHi)) +
+      sec(8, 'fa-scale-balanced', 'उपज', row('औसत उपज', cropYield(v.yieldQtlPerAcre)) +
         '<p class="vc-muted">अच्छे प्रबंधन में; मिट्टी, पानी व मौसम से कम-ज़्यादा हो सकती है।</p>') +
       '</div></details>';
   }
@@ -380,7 +383,7 @@
         (c.cautionHi ? '  <p class="ai-caution"><i class="fa-solid fa-triangle-exclamation"></i> ' + esc(c.cautionHi) + '</p>' : '') +
         (c.adjustmentsHi.length ? '  <div class="ai-adjust">' + c.adjustmentsHi.map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '') +
         '  <div class="ai-kv"><span>📅 बुवाई</span><p>' + esc(c.sowingWindowHi) + '</p></div>' +
-        '  <div class="ai-kv"><span>🌾 बीज दर</span><p>' + esc(c.seedRatePerAcre) + '</p></div>' +
+        '  <div class="ai-kv"><span>🌾 बीज दर</span><p>' + esc(cropSeed(c.seedRatePerAcre)) + '</p></div>' +
         '  <div class="ai-kv"><span>🔄 फसल चक्र</span><p>' + esc(c.rotationAdviceHi) + '</p></div>' +
         (c.marketSignal ? '  <div class="ai-kv"><span>💹 मंडी भाव</span><p>₹' + Number(c.marketSignal.modalInrPerQtl).toLocaleString('en-IN') + '/क्विं (मध्य मॉडल भाव, ' + c.marketSignal.marketsReporting + ' मंडियाँ, ' + esc(r.marketSignalsAsOf || '') + ')</p></div>' : '') +
         '  <h6>उपयुक्त सरकारी/ICAR किस्में <small>(किस्म पर टैप करें — पूरी जानकारी)</small></h6><div class="ai-variety-list">' + varieties + '</div>' +
@@ -411,7 +414,7 @@
       out.innerHTML = '<div class="ai-crop-card band-good"><div class="ai-crop-title" style="padding:14px 14px 0"><span class="ai-crop-name">' + esc(c.cropNameHi) + '</span><small>' + esc(c.cropNameEn) + ' • ' + esc(seasons) + '</small></div>' +
         '<div class="ai-crop-body">' +
         '  <div class="ai-kv"><span>📅 बुवाई</span><p>' + esc(c.sowingWindowHi) + '</p></div>' +
-        '  <div class="ai-kv"><span>🌾 बीज दर</span><p>' + esc(c.seedRatePerAcre) + '</p></div>' +
+        '  <div class="ai-kv"><span>🌾 बीज दर</span><p>' + esc(cropSeed(c.seedRatePerAcre)) + '</p></div>' +
         '  <div class="ai-kv"><span>🔄 फसल चक्र</span><p>' + esc(c.rotationAdviceHi) + '</p></div>' +
         '  <h6>सरकारी/ICAR किस्में <small>(किस्म पर टैप करें — पूरी जानकारी)</small></h6><div class="ai-variety-list">' +
         (c.varieties || []).map(function (v, i) { return varietyCard(v, c, i); }).join('') + '</div>' +

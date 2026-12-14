@@ -138,7 +138,7 @@ async function recordOutbreak(db, secret, ip, body, result) {
     if (!rep) return false;
     const now = Date.now(), week = weekOf(now);
     const ref = db.collection('outbreakAgg').doc(`${rep.stateSlug}_${week}`);
-    const who = reporterKey(secret, ip, week);
+    const who = reporterKey(secret, ip, body && body.device);
     await db.runTransaction(async (t) => {
       const snap = await t.get(ref);
       t.set(ref, addReport(snap.exists ? snap.data() : null, rep, who, now));
