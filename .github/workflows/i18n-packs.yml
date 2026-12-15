@@ -29,6 +29,7 @@ jobs:
     # Runs only in the public KrishiSeva repo: Actions there are free; the private mirror would use the paid quota
     if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
     runs-on: ubuntu-latest
+    timeout-minutes: 330
     steps:
       - name: Check Gemini key
         id: key
@@ -62,10 +63,12 @@ jobs:
         run: |
           node scripts/i18n/extract_strings.mjs
           node scripts/i18n/repair_packs.mjs | tail -20 >> "$GITHUB_STEP_SUMMARY"
-          node scripts/i18n/translate_packs.mjs --max-calls=600 | tail -25 >> "$GITHUB_STEP_SUMMARY"
+          # Stops by itself at Google's daily limit or after 4.5 h, so the commit step below always runs
+          node scripts/i18n/translate_packs.mjs --max-calls=600 --max-minutes=270 | tee /tmp/translate.log | tail -25 >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit packs & redeploy
-        if: steps.key.outputs.ok == 'true'
+        # Save whatever was translated, even if the step above failed
+        if: ${{ !cancelled() && steps.key.outputs.ok == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -116,8 +116,9 @@ function prompt(lang, batch) {
 }
 
 let activeModel = MODEL;
+const outOfQuota = new Set();
 async function callGemini(apiKey, text) {
-  const models = [activeModel, ...FALLBACK_MODELS.filter((m) => m !== activeModel)];
+  const models = [activeModel, ...FALLBACK_MODELS.filter((m) => m !== activeModel)].filter((m) => !outOfQuota.has(m));
   let last = '';
   for (const model of models) {
     for (let attempt = 0; attempt < 4; attempt++) {
@@ -136,11 +137,19 @@ async function callGemini(apiKey, text) {
       }
       last = `HTTP ${res.status}`;
       if (res.status === 404 || res.status === 400) break;          // try next model
-      if (res.status === 429) await sleep(30000 * (attempt + 1));   // rate limit
+      if (res.status === 429) {
+        const body = await res.text().catch(() => '');
+        // Daily free quota used up: retrying only burns the 6-hour job limit and nothing gets saved
+        if (/per.?day|PerDay|daily/i.test(body)) { outOfQuota.add(model); last = 'daily quota used up'; break; } // try the next model
+        await sleep(30000 * (attempt + 1));                          // per-minute limit
+      }
       else await sleep(8000 * (attempt + 1));                        // 503 overload / network
     }
   }
-  throw new Error(`Gemini failed: ${last}`);
+  const e = new Error(`Gemini failed: ${last}`);
+  // Every model's free daily quota is used up: stop instead of retrying until the 6-hour job limit
+  if (!models.length || models.every((m) => outOfQuota.has(m))) { e.message = 'daily quota used up on every model'; e.quota = true; }
+  throw e;
 }
 
 export function writePack(lang, pack, sourceByKey) {
@@ -161,6 +170,9 @@ async function main() {
   const sourceByKey = new Map(strings.map((s) => [s.key, s]));
   const langs = typeof args.langs === 'string' ? args.langs.split(',') : Object.keys(LANGS);
   let callsLeft = Number(args['max-calls'] || 100000);
+  // Stop well before GitHub's 6-hour job limit so the commit step always runs
+  const deadline = Date.now() + Number(args['max-minutes'] || 100000) * 60000;
+  let stopped = '', failStreak = 0;
 
   for (const lang of langs) {
     if (!LANGS[lang]) { console.warn(`skip unknown ${lang}`); continue; }
@@ -173,7 +185,8 @@ async function main() {
     console.log(`${lang}: ${Object.keys(pack.strings).length} done, ${todo.length} to translate`);
     let batch = [], size = 0, failed = 0;
     const flush = async () => {
-      if (!batch.length || callsLeft <= 0) return;
+      if (!batch.length || callsLeft <= 0 || stopped) return;
+      if (Date.now() > deadline) { stopped = 'time budget reached'; return; }
       callsLeft--;
       try {
         const res = await callGemini(apiKey, prompt(lang, batch));
@@ -185,9 +198,12 @@ async function main() {
         pack.model = activeModel;
         writePack(lang, pack, sourceByKey);
         process.stdout.write(`  ${lang} ${Object.keys(pack.strings).length}/${strings.length}\r`);
+        failStreak = 0;
       } catch (e) {
         console.warn(`\n  ${lang}: batch failed (${e.message}) — will retry on next run`);
         failed += batch.length;
+        if (e.quota) stopped = 'Gemini free daily quota used up';
+        else if (++failStreak >= 5) stopped = '5 batches in a row failed';
       }
       batch = []; size = 0;
       await sleep(4500); // stay under free-tier requests-per-minute
@@ -200,6 +216,7 @@ async function main() {
     writePack(lang, pack, sourceByKey);
     console.log(`\n✓ ${lang}: ${Object.keys(pack.strings).length}/${strings.length} translated${failed ? `, ${failed} need another run` : ''}`);
     if (callsLeft <= 0) { console.log('max-calls reached — run again to continue'); break; }
+    if (stopped) { console.log(`Stopped: ${stopped}. Saved what was done; the next run continues.`); break; }
   }
 }
 
