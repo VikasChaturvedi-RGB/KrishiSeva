@@ -78,6 +78,22 @@ jobs:
           git add scripts/i18n/source-strings.json web_simulator/i18n web_app/i18n public/i18n android_app/app/src/main/assets/pwa/i18n
           if git diff --cached --quiet; then echo "No translation changes."; exit 0; fi
           git commit -m "i18n: update language packs"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # main may have moved during the long run (an app push changes the list of texts).
+          # Keep this run's translations, rebuild the text list on top, and retry the push.
+          for i in 1 2 3; do
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then
+              # only the generated text list can still clash: take main's copy, regenerate below
+              git checkout --ours -- scripts/i18n/source-strings.json 2>/dev/null || true
+              git add scripts/i18n/source-strings.json
+              GIT_EDITOR=true git rebase --continue || { git rebase --abort; echo "::error::could not combine with main"; exit 1; }
+            fi
+            node scripts/i18n/extract_strings.mjs
+            npm run build
+            git add scripts/i18n/source-strings.json web_simulator/i18n web_app/i18n public/i18n android_app/app/src/main/assets/pwa/i18n
+            git diff --cached --quiet || git commit --amend --no-edit
+            if git push origin HEAD:main; then break; fi
+            [ "$i" = 3 ] && { echo "::error::push failed 3 times"; exit 1; }
+            sleep 20
+          done
           gh workflow run deploy-firebase-hosting.yml --ref main || echo "::warning::deploy not dispatched"
