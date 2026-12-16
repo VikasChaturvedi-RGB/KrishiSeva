@@ -39,7 +39,7 @@
     if (h < 24) return h + ' घंटे पहले';
     var d = Math.round(h / 24);
     if (d < 8) return d + ' दिन पहले';
-    try { return new Date(ts).toLocaleDateString('hi-IN', { day: 'numeric', month: 'short' }); } catch (e) { return d + ' दिन पहले'; }
+    try { return new Date(ts).toLocaleDateString((window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN'), { day: 'numeric', month: 'short' }); } catch (e) { return d + ' दिन पहले'; }
   }
 
   function readCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) { return null; } }

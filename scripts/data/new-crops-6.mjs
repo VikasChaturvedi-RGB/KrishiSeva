@@ -15,7 +15,7 @@ const WINTER = {
 const winter = (o) => crop(Object.assign({}, WINTER, o));
 const SHRUB = {
   seasons: ['PERENNIAL'], soil: ['SANDY_LOAM', 'RED_LATERITIC', 'ALLUVIAL'], ph: '6.0–7.5', water: 'IRRIGATED', drought: 'MEDIUM', winHi: 'जून – सितम्बर (मानसून में)', winEn: 'June – September (monsoon)',
-  npk: 'per plant/year: 50 : 50 : 50 g', fertHi: 'प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।', minHi: 'आमतौर पर अलग ज़रूरत नहीं।', waterHi: 'गर्मी में 7–10 दिन पर।'
+  npk: 'प्रति पौधा, हर साल: 50 : 50 : 50 g', fertHi: 'प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।', minHi: 'आमतौर पर अलग ज़रूरत नहीं।', waterHi: 'गर्मी में 7–10 दिन पर।'
 };
 const shrub = (o) => crop(Object.assign({}, SHRUB, o));
 const pub = (name, by, note, states, traits) => v(name, by, '—', '—', traits || ['HARDY'], states, note);

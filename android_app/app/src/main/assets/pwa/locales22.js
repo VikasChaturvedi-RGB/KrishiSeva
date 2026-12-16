@@ -6,6 +6,13 @@
 //   Tier 2: "Bolo aur Suno" Universal Voice Companion, Per-Card TTS, RTL & Font/Land-Unit Scaling
 // ============================================================================
 
+// Dates ("15 दिस॰") in the farmer's language; dialects without their own calendar names use Hindi
+window.mridakDateLocale = function () {
+  var l = window.currentLanguage || 'hi';
+  var own = { en: 'en-IN', mr: 'mr-IN', pa: 'pa-IN', gu: 'gu-IN', bn: 'bn-IN', te: 'te-IN', ta: 'ta-IN', kn: 'kn-IN', ml: 'ml-IN', or: 'or-IN', as: 'as-IN', ne: 'ne-NP' };
+  return own[l] || 'hi-IN';
+};
+
 window.KRISHI_SUPPORTED_LANGUAGES = [
   {
     "code": "hi",

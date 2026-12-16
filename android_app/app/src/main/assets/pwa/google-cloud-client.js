@@ -522,7 +522,7 @@ window.syncAllModulesToFarmerContext = function() {
     window.KrishiMandiDaily.loadForContext(ctx).then((daily) => {
       const r = daily ? window.KrishiMandiDaily.bestFor(daily, ctx.crop, ctx.district) : null;
       if (!r) return;
-      const d = new Date(r.arrivalDate + 'T00:00:00+05:30').toLocaleDateString(isEn ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'short' });
+      const d = new Date(r.arrivalDate + 'T00:00:00+05:30').toLocaleDateString((window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN'), { day: 'numeric', month: 'short' });
       tileMandiSub.innerText = isEn
         ? `${r.market}: ₹${r.modalInrPerQtl.toLocaleString('en-IN')}/qtl (${d})`
         : `${r.market}: ₹${r.modalInrPerQtl.toLocaleString('en-IN')}/क्विं (${d})`;

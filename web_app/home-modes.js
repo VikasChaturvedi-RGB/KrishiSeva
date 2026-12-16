@@ -122,7 +122,7 @@
     if (top) {
       var r = top.r, lo = r.minInrPerQtl, hi = r.maxInrPerQtl, pos = hi > lo ? Math.max(4, Math.min(96, (r.modalInrPerQtl - lo) / (hi - lo) * 100)) : 50;
       put('homeSellHero', '<h2>' + icon(top.code) + ' <span>' + esc(name(top.code)) + '</span></h2>' +
-        '<p class="hm-price" data-no-i18n>' + inr(r.modalInrPerQtl) + '<small> / क्विंटल</small></p>' +
+        '<p class="hm-price"><span data-no-i18n>' + inr(r.modalInrPerQtl) + '</span><small> / क्विंटल</small></p>' +
         '<p><span data-no-i18n>' + esc(r.market) + '</span> · ' + esc(M.fmtDate(r.arrivalDate)) + ' · ' + (String(r.district).toLowerCase() === mine ? '<span>आपके ज़िले में सबसे ऊँचा भाव</span>' : '<span>राज्य में सबसे ऊँचा भाव</span>') + '</p>' +
         (hi > lo ? '<div class="hm-range"><div><i style="left:' + pos.toFixed(0) + '%"></i></div><p><span><span>कम से कम</span> ' + inr(lo) + '</span><span><span>ज़्यादा से ज़्यादा</span> ' + inr(hi) + '</span></p></div>' : '') +
         '<button type="button" class="hm-cta" onclick="openEcosystemView(\'viewMandi\')">सभी मंडियों से तुलना करें</button>');

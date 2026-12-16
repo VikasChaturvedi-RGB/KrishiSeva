@@ -185,11 +185,13 @@ function cropPage(c) {
       (wc.noteHi ? `<p><i>${esc(wc.noteHi)}</i></p>` : '') + '</div>' : '') +
     (dis.length || pests.length || (wc && wc.herbicides && wc.herbicides.length) ? SAFETY : '');
 
+  // Per-tree / per-plant amounts (fruit trees, flowers) are not kg per acre
+  const perAcre = /^\s*[\d.]+(\s*[–-]\s*[\d.]+)?\s*:\s*[\d.]+/.test(ag.npkKgPerAcre || '');
   // FAQ: answers come straight from the data shown on the page
   const faq = [];
   if (a.sowingWindowHi) faq.push([`${hi} की बुवाई का सही समय क्या है?`, a.sowingWindowHi]);
   if (topVars.length) faq.push([`${hi} की अच्छी उन्नत किस्में कौन-सी हैं?`, `सरकारी संस्थानों द्वारा जारी प्रमुख किस्में: ${vars.slice(0, 5).map((v) => v.name + (v.releasedBy ? ' (' + v.releasedBy + ')' : '')).join(', ')}। अपने राज्य के लिए सुझाई गई किस्म चुनें।`]);
-  if (ag.npkKgPerAcre || ag.fertiliserPlanHi) faq.push([`${hi} में कितनी खाद डालें?`, [ag.npkKgPerAcre ? `N:P:K लगभग ${ag.npkKgPerAcre} kg प्रति एकड़।` : '', ag.fertiliserPlanHi || ''].join(' ').trim() + ' मिट्टी जाँच (सॉइल हेल्थ कार्ड) के अनुसार मात्रा घटाएँ-बढ़ाएँ।']);
+  if (ag.npkKgPerAcre || ag.fertiliserPlanHi) faq.push([`${hi} में कितनी खाद डालें?`, [ag.npkKgPerAcre ? (perAcre ? `N:P:K लगभग ${ag.npkKgPerAcre} kg प्रति एकड़।` : `खाद (N:P:K): ${ag.npkKgPerAcre}।`) : '', ag.fertiliserPlanHi || ''].join(' ').trim() + ' मिट्टी जाँच (सॉइल हेल्थ कार्ड) के अनुसार मात्रा घटाएँ-बढ़ाएँ।']);
   if (dur) faq.push([`${hi} की फसल कितने दिन में तैयार होती है?`, `उन्नत किस्मों में: ${dur}।`]);
   if (ag.waterHi) faq.push([`${hi} में सिंचाई कब करें?`, ag.waterHi]);
   if (wc) faq.push([`${hi} में खरपतवार कैसे रोकें?`, [wc.cultureHi, wc.herbicides && wc.herbicides.length ? 'खरपतवारनाशी: ' + wc.herbicides.map((h) => `${h.product} ${h.dose} (${h.timeHi})`).join('; ') + '।' : wc.noteHi || ''].filter(Boolean).join(' ')]);
@@ -203,7 +205,7 @@ function cropPage(c) {
 <div class="facts">${facts}</div>
 <div class="cta"><a href="/#scan">📷 ${esc(hi)} की पत्ती की फोटो से रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव देखें</a></div>
 ${vars.length ? `<h2>${esc(hi)} की उन्नत किस्में</h2><div class="card">${varHtml}</div>` : ''}
-${ag.npkKgPerAcre || ag.fertiliserPlanHi ? `<h2>${esc(hi)} में खाद व पोषण</h2><div class="card">${ag.npkKgPerAcre ? `<p><b>N : P : K (kg/एकड़):</b> ${esc(ag.npkKgPerAcre)}</p>` : ''}${ag.fertiliserPlanHi ? `<p>${esc(ag.fertiliserPlanHi)}</p>` : ''}${ag.mineralsHi ? `<p><b>सूक्ष्म पोषक:</b> ${esc(ag.mineralsHi)}</p>` : ''}</div>` : ''}
+${ag.npkKgPerAcre || ag.fertiliserPlanHi ? `<h2>${esc(hi)} में खाद व पोषण</h2><div class="card">${ag.npkKgPerAcre ? `<p><b>N : P : K${perAcre ? ' (kg/एकड़)' : ''}:</b> ${esc(ag.npkKgPerAcre)}</p>` : ''}${ag.fertiliserPlanHi ? `<p>${esc(ag.fertiliserPlanHi)}</p>` : ''}${ag.mineralsHi ? `<p><b>सूक्ष्म पोषक:</b> ${esc(ag.mineralsHi)}</p>` : ''}</div>` : ''}
 ${ag.waterHi ? `<h2>${esc(hi)} में सिंचाई</h2><div class="card"><p>${esc(ag.waterHi)}</p></div>` : ''}
 ${disHtml}
 ${a.rotationAdviceHi ? `<h2>फसल चक्र सलाह</h2><div class="card"><p>${esc(a.rotationAdviceHi)}</p></div>` : ''}

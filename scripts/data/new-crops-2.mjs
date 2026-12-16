@@ -204,7 +204,7 @@ export default {
     hi: 'सहजन (मुनगा)', en: 'Drumstick (Moringa)', bot: 'Moringa oleifera', seasons: ['PERENNIAL'],
     seed: '200–250 g seed (≈ 640 plants at 2.5 × 2.5 m)', winHi: 'जून – सितम्बर (वर्षा में रोपाई)', winEn: 'June – September (plant in rains)',
     soil: ['SANDY_LOAM', 'RED_LATERITIC', 'MEDIUM_BLACK'], ph: '6.0–8.0', water: 'RAINFED_OK', drought: 'HIGH', rotHi: 'साल में 2 बार फली वाली (वार्षिक) किस्में; मेड़ पर भी लगा सकते हैं।',
-    npk: '18 : 12 : 12 (per plant: 45:15:30 g)', fertHi: 'प्रति पौधा गोबर खाद 10 kg; 3 माह पर यूरिया 100 g + SSP 100 g + MOP 50 g; 6 माह पर फिर यूरिया 100 g।', minHi: 'आमतौर पर ज़रूरत नहीं।',
+    npk: '18 : 12 : 12 (प्रति पौधा: 45:15:30 g)', fertHi: 'प्रति पौधा गोबर खाद 10 kg; 3 माह पर यूरिया 100 g + SSP 100 g + MOP 50 g; 6 माह पर फिर यूरिया 100 g।', minHi: 'आमतौर पर ज़रूरत नहीं।',
     waterHi: 'स्थापना तक हर सप्ताह; फिर सूखा सह लेता है। फूल पर अधिक सिंचाई से फूल झड़ते हैं।', dis: [d('बालदार सुंडी', 'pest', 'तने पर इकट्ठी सुंडियाँ जला दें/नष्ट करें; नीम सत्व 5%।'), FRUITFLY],
     vars: [v('PKM 1', 'TNAU Periyakulam', '6–7 months to first pods', '80–100 (pods)', ['EARLY', 'HIGH_YIELD'], ['Tamil Nadu', 'Karnataka', 'Andhra Pradesh', 'Maharashtra', 'Gujarat'], 'बीज से वार्षिक सहजन।'),
       v('PKM 2', 'TNAU Periyakulam', '6–7 months to first pods', '90–110 (pods)', ['HIGH_YIELD'], ['Tamil Nadu', 'Kerala', 'Karnataka'], 'लंबी फलियाँ।')]

@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-14T14:52:09.357Z",
- "count": 5661,
+ "generatedAt": "2026-12-15T16:30:11.974Z",
+ "count": 5707,
  "strings": [
   {
    "key": "ftarqz",
@@ -1870,6 +1870,14 @@
    ]
   },
   {
+   "key": "o4cm31",
+   "text": "🧪 खाद (N:P:K):",
+   "placeholders": 0,
+   "files": [
+    "personalise.js"
+   ]
+  },
+  {
    "key": "174vr5s",
    "text": "🧪 नकली खाद-बीज परखें",
    "placeholders": 0,
@@ -3082,6 +3090,14 @@
    ]
   },
   {
+   "key": "169avph",
+   "text": "18 : 12 : 12 (प्रति पौधा: 45:15:30 g)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "l5ckt6",
    "text": "18:46:0 • 50 kg बोरी",
    "placeholders": 0,
@@ -3448,6 +3464,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "8dpqvn",
+   "text": "20 : 8 : 28 (पुरानी बेलें)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
    ]
   },
   {
@@ -4069,6 +4093,14 @@
    ]
   },
   {
+   "key": "3cuibo",
+   "text": "30 : 30 : 60 (फल देने वाले बाग)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "19wa75e",
    "text": "30 दिन पर निराई व मिट्टी चढ़ाना; बेल फैलने के बाद खरपतवार दब जाते हैं।",
    "placeholders": 0,
@@ -4361,6 +4393,14 @@
   {
    "key": "1ldjrg9",
    "text": "40 : 20 : 20 (+ सल्फर 20)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1c4vxa9",
+   "text": "40 : 32 : 48 (ड्रिप से)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -4986,6 +5026,14 @@
   {
    "key": "bqv3cv",
    "text": "8–9 माह की फसल; मेड़/बेड पर लगाएं, पत्तियों की मल्चिंग से उपज बढ़ती है।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "m7zs8n",
+   "text": "80 : 80 : 80 (हर साल)",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -6037,6 +6085,14 @@
   {
    "key": "ctj4tl",
    "text": "NPK (kg/एकड़)",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "17bimyl",
+   "text": "NPK (खाद)",
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
@@ -13590,9 +13646,9 @@
    ]
   },
   {
-   "key": "xzrs00",
-   "text": "कैमरा उपलब्ध नहीं — अपनी पत्ती की फोटो \"गैलरी\" से चुनें। अभी नमूना दिख रहा है: {0}",
-   "placeholders": 1,
+   "key": "1bu6omz",
+   "text": "कैमरा उपलब्ध नहीं — अपनी पत्ती की फोटो \"गैलरी\" से चुनें। अभी नमूना दिख रहा है: {0} — {1}",
+   "placeholders": 2,
    "files": [
     "app.js"
    ]
@@ -21871,6 +21927,14 @@
    ]
   },
   {
+   "key": "z3ldid",
+   "text": "ड्रिप से थोड़ी-थोड़ी मात्रा (अमोनियम वाली खाद)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1w1hy7q",
    "text": "ड्रिप से रोज़ 500–700 ml/पौधा।",
    "placeholders": 0,
@@ -21889,6 +21953,22 @@
   {
    "key": "9gil2p",
    "text": "ड्रिप से रोज़ थोड़ा; फल पर पानी न लगे।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "135r0bw",
+   "text": "ड्रिप से: 10 : 15 : 20 g प्रति वर्ग मीटर, हर महीने",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "i293qq",
+   "text": "ड्रिप से: 20 : 10 : 20 g प्रति वर्ग मीटर, हर महीने",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -26521,6 +26601,22 @@
    ]
   },
   {
+   "key": "1fsn0lh",
+   "text": "पत्तियों पर छिड़काव: 19:19:19 का 2 g प्रति लीटर घोल, हर सप्ताह",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "15pl4vi",
+   "text": "पत्तियों पर छिड़काव: 20:20:20 का 2 g प्रति लीटर घोल, सप्ताह में दो बार",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1e0kftd",
    "text": "पत्तियों पर बैंगनी/लाल-बैंगनी रंगत, गहरी हरी-नीली पत्तियाँ; जड़ें कमजोर।",
    "placeholders": 0,
@@ -29162,6 +29258,30 @@
    ]
   },
   {
+   "key": "1dmk7kt",
+   "text": "प्रति एकड़, हर साल (kg): 200 N : 200 P : 240 K (अवस्था के अनुसार बाँटकर)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1dkx8dr",
+   "text": "प्रति एकड़, हर साल (पूरी बढ़ी फसल, kg): 40–60 N : 10 : 40–60 K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "4j6zn7",
+   "text": "प्रति एकड़, हर साल (फल देने वाले बाग, kg): 32–48 N : 24–36 P : 32–48 K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1hn0jux",
    "text": "प्रति एकर २०० लिटर पाण्यात ५०० ग्रॅम झिंक सल्फेट २१% + २५० ग्रॅम चुना फवारा.",
    "placeholders": 0,
@@ -29172,6 +29292,46 @@
   {
    "key": "wsvcm8",
    "text": "प्रति खंभा गोबर खाद 10–15 kg; वर्ष में 3–4 बार 19:19:19 या यूरिया+SSP+MOP थोड़ा-थोड़ा (फूल पर पोटाश अधिक)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "rcltq6",
+   "text": "प्रति खंभा, हर साल: 100 : 50 : 100 g (दूसरे साल से)",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "bs4ovs",
+   "text": "प्रति ताड़ पेड़, हर साल: 1.2 kg N : 0.6 kg P : 1.2 kg K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1kblmxf",
+   "text": "प्रति ताड़ पेड़, हर साल: 100 g N : 40 g P : 140 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "11fa0yc",
+   "text": "प्रति ताड़ पेड़, हर साल: 500 g N : 320 g P : 1200 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "18q7q9r",
+   "text": "प्रति ताड़ पेड़, हर साल: 600 : 300 : 600 g",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -29292,6 +29452,134 @@
   {
    "key": "ek67rz",
    "text": "प्रति पेड़ प्रति वर्ष: गोबर खाद 25–50 kg + यूरिया 1.1 kg + SSP 2 kg + MOP 2 kg, दो भाग में (मई-जून व सितम्बर-अक्टूबर)।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "b5lnof",
+   "text": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 1 kg N : 0.5 kg P : 1 kg K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "itrn57",
+   "text": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 1 kg N : 500 g P : 500 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1vukesf",
+   "text": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 500 : 250 : 500 g",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1paiufo",
+   "text": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 500 g N : 250 g P : 500 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1sik51z",
+   "text": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 700 g N : 350 g P : 700 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "hyaro2",
+   "text": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 250 g N : 125 g P : 125 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ux8vq0",
+   "text": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 300 : 150 : 300 g",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1couo80",
+   "text": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 400 : 200 : 400 g",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1hpiwhi",
+   "text": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 500 g N : 250 g P : 250 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1hwwylm",
+   "text": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 500 g N : 250 g P : 500 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1k6s6gj",
+   "text": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 600 g N : 300 g P : 300 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "mcqwph",
+   "text": "प्रति पेड़, हर साल (6 साल से पुराने पेड़): 600 g N : 200 g P : 100 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "2hon6s",
+   "text": "प्रति पेड़, हर साल (6 साल से पुराने पेड़): 600 g N : 200 g P : 200 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "adxunl",
+   "text": "प्रति पेड़, हर साल: 400 : 200 : 400 g",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "y5h2e7",
+   "text": "प्रति पेड़, हर साल: 500 g N : 125 g P : 125 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "obn7uh",
+   "text": "प्रति पेड़, हर साल: 600 g N : 200 g P : 300 g K",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -29442,6 +29730,62 @@
    ]
   },
   {
+   "key": "4tac2x",
+   "text": "प्रति पौधा, हर साल (5 साल से पुराने पौधे): 625 g N : 250 g P : 250 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "f2wblp",
+   "text": "प्रति पौधा, हर साल: 100 g N : 150 g P : 100 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "8pvx58",
+   "text": "प्रति पौधा, हर साल: 200 g N : 200 g P : 250 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1j9wtum",
+   "text": "प्रति पौधा, हर साल: 250 : 125 : 250 g",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1r3wrgt",
+   "text": "प्रति पौधा, हर साल: 50 : 50 : 50 g",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "10sqmov",
+   "text": "प्रति पौधा, हर साल: 60 g N : 120 g P : 120 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1h3u2gq",
+   "text": "प्रति पौधा: 12 g N : 4 g P : 12 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
    "key": "1hrbp2k",
    "text": "प्रति पौधा: गोबर खाद 20 kg + यूरिया 1.35 kg + SSP 1.55 kg + MOP 420 g — बहार की शुरुआत व फल बनने पर।",
    "placeholders": 0,
@@ -29476,6 +29820,22 @@
   {
    "key": "10dsvcc",
    "text": "प्रति बेल गोबर खाद 30 kg + यूरिया 1.1 kg + SSP 1.5 kg + MOP 850 g — फरवरी व मई।",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "114663q",
+   "text": "प्रति बेल, हर साल (5 साल से पुरानी बेलें): 500 g N : 250 g P : 500 g K",
+   "placeholders": 0,
+   "files": [
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "jk4ws5",
+   "text": "प्रति बेल, हर साल: 110 : 60 : 140 g",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
@@ -38366,6 +38726,14 @@
    "placeholders": 0,
    "files": [
     "crop-catalog-data.js",
+    "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "5bql43",
+   "text": "रबर बोर्ड का मिश्रण (जैसे 10:10:4:1.5 NPKMg)",
+   "placeholders": 0,
+   "files": [
     "crop-variety-almanac.json"
    ]
   },

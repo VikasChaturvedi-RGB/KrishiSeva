@@ -32,7 +32,7 @@
   function addDays(iso, n) { var d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + Number(n || 0)); return d.toISOString().slice(0, 10); }
   function diff(a, b) { return Math.round((Date.parse(a) - Date.parse(b)) / 86400000); } // a − b in days
   function fmt(iso) {
-    try { return new Date(iso + 'T00:00:00+05:30').toLocaleDateString(window.currentLanguage === 'en' ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'short' }); } catch (e) { return iso; }
+    try { return new Date(iso + 'T00:00:00+05:30').toLocaleDateString((window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN'), { day: 'numeric', month: 'short' }); } catch (e) { return iso; }
   }
   // "1,500" "₹1500" "१५००" "2.5" → number. Blank → null. Anything else → NaN, so the form can say so.
   function num(v, max) {

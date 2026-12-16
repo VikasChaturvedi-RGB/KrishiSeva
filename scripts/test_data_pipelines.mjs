@@ -79,4 +79,19 @@ t('every chemical remedy is on that crop\'s label, or says it is not', () => {
   for (const [code, c] of Object.entries(almanac.crops)) for (const h of c.agronomy.weedControl.herbicides || []) if (herb[h.product]) assert.ok(herb[h.product].includes(code), `${h.product} is not on the label for ${code}`);
 });
 
+// --- per-tree / per-plant fertilizer must never be shown as "kg per acre"
+t('N:P:K texts are per acre, or Hindi text that says per tree/plant', () => {
+  const almanac = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/data/crop-variety-almanac.json'), 'utf8'));
+  const perAcre = /^\s*[\d.]+(\s*[–-]\s*[\d.]+)?\s*:\s*[\d.]+/;
+  const bad = [];
+  for (const [code, c] of Object.entries(almanac.crops)) {
+    const v = (c.agronomy || {}).npkKgPerAcre; if (!v) continue;
+    if (/[A-Za-z]{4,}/.test(v.replace(/NPKMg/g, ''))) bad.push(`${code}: English "${v}"`);
+    if (!perAcre.test(v) && !/प्रति|ड्रिप|छिड़काव|मिश्रण/.test(v)) bad.push(`${code}: unit unclear "${v}"`);
+  }
+  assert.deepEqual(bad, []);
+  const page = fs.readFileSync(path.join(root, 'web_app/crops/mango.html'), 'utf8');
+  assert.ok(!/प्रति पेड़[^<]*kg प्रति एकड़/.test(page), 'mango page calls a per-tree dose kg per acre');
+});
+
 console.log(`\n🎉 ${passed} data-pipeline tests passed`);

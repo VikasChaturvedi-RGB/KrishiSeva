@@ -2992,6 +2992,8 @@ function navigateToHome() {
 }
 
 window.addEventListener('popstate', (ev) => {
+  const langModal = document.getElementById('phoneLangModal');
+  if (langModal && !langModal.classList.contains('hidden')) { hidePhoneLangModal(true); return; } // Back closes the language list only
   if (document.getElementById('dealerCard') && window.KrishiVarieties) { window.KrishiVarieties.close(true); return; } // Back closes the card only
   if (window.location.hash && !ev.state) return; // in-page anchors
   const target = (ev.state && ev.state.mridakView) || 'viewHome';
@@ -3142,15 +3144,24 @@ function logoutFarmer() {
 function togglePhoneLangModal() {
   const modal = document.getElementById('phoneLangModal');
   if (!modal) return;
-  modal.classList.toggle('hidden');
+  if (!modal.classList.contains('hidden')) { hidePhoneLangModal(); return; }
+  modal.classList.remove('hidden');
+  // A history step, so the phone's Back button closes the list instead of leaving the screen
+  try { if (!(window.history.state && window.history.state.overlay)) window.history.pushState({ mridakView: document.body.getAttribute('data-view') || 'viewHome', overlay: 'lang' }, ''); } catch (e) {}
+}
+// byBack = the Back button already removed the history step
+function hidePhoneLangModal(byBack) {
+  const modal = document.getElementById('phoneLangModal');
+  if (!modal || modal.classList.contains('hidden')) return;
+  modal.classList.add('hidden');
+  if (byBack !== true && window.history.state && window.history.state.overlay === 'lang') { try { window.history.back(); } catch (e) {} }
 }
 
 function closePhoneLangModal(event) {
   if (event && event.target && event.target.closest('.phone-lang-sheet') && !event.target.closest('.btn-sheet-close')) {
     return;
   }
-  const modal = document.getElementById('phoneLangModal');
-  if (modal) modal.classList.add('hidden');
+  hidePhoneLangModal();
 }
 
 // byUser === false: chosen automatically (phone / location); anything else is the farmer's own choice
@@ -3178,8 +3189,7 @@ function selectPhoneLanguage(langCode, byUser) {
   if (window.KrishiI18n) window.KrishiI18n.apply(langCode);
 
   // Close modal
-  const modal = document.getElementById('phoneLangModal');
-  if (modal) modal.classList.add('hidden');
+  hidePhoneLangModal();
 
   logToConsole('Language Changed', {
     selectedLanguage: langCode,
@@ -3511,6 +3521,9 @@ async function startLiveCameraStream(facingMode = 'environment') {
 // clearly-labelled simulated sample leaf (never an unrelated stock photo).
 function showCameraUnavailableFallback(liveVideo, leafImg) {
   if (liveVideo) liveVideo.classList.add('hidden');
+  // Show the farmer's own crop when we have a sample for it (a wheat rust leaf for cotton confused testers)
+  const own = sampleCrops.findIndex((x) => x.crop === String(typeof currentCrop !== 'undefined' ? currentCrop : '').toUpperCase());
+  if (own >= 0) sampleCropIndex = own;
   const sample = sampleCrops[sampleCropIndex];
   if (leafImg) {
     leafImg.src = getSampleLeafImage(sample);
@@ -3521,8 +3534,8 @@ function showCameraUnavailableFallback(liveVideo, leafImg) {
   const caption = document.getElementById('captureCaptionText');
   if (caption) {
     caption.innerText = currentLanguage === 'en'
-      ? `Camera unavailable — use "Gallery" to upload your leaf photo. Showing sample: ${sample.disorder}`
-      : `कैमरा उपलब्ध नहीं — अपनी पत्ती की फोटो "गैलरी" से चुनें। अभी नमूना दिख रहा है: ${sample.disorder}`;
+      ? `Camera unavailable — use "Gallery" to upload your leaf photo. Showing sample: ${sample.name} — ${sample.disorder}`
+      : `कैमरा उपलब्ध नहीं — अपनी पत्ती की फोटो "गैलरी" से चुनें। अभी नमूना दिख रहा है: ${sample.name} — ${sample.disorder}`;
   }
 }
 
@@ -4969,6 +4982,23 @@ let lastMitraSpokenText = '';
 
 function openEcosystemView(viewId, navBtn) {
   switchView(viewId);
+}
+
+// "खाद की बोरियाँ गिनें" must land on the calculator, not on the calendar above it
+function openFertilizerCalculator() {
+  switchView('viewCalendar');
+  const toCalc = () => {
+    const el = document.getElementById('npkSectionTitleText');
+    const box = el && (el.closest('.eco-section-card') || el);
+    if (!box) return;
+    const head = document.querySelector('.phone-header, header');
+    const headH = head && getComputedStyle(head).position.match(/fixed|sticky/) ? head.getBoundingClientRect().height : 0;
+    const top = box.getBoundingClientRect().top - headH - 8;
+    // instant: a smooth scroll is slow on cheap phones and the screen may redraw under it
+    if (Math.abs(top) > 40) window.scrollTo({ top: window.scrollY + top, behavior: 'instant' });
+  };
+  // the screen draws in steps; check again once it has settled
+  setTimeout(toCalc, 350); setTimeout(toCalc, 1200);
 }
 
 // ----------------------------------------------------------------------------

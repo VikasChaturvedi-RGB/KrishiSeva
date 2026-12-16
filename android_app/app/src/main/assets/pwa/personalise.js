@@ -198,6 +198,8 @@
         (note ? '<span class="fy-note">' + esc(note) + '</span>' : '');
     }).join('');
   }
+  // Fruit trees and flowers give amounts per tree/plant, not kg per acre
+  var PER_ACRE = /^\s*[\d.]+(\s*[–-]\s*[\d.]+)?\s*:\s*[\d.]+/;
   function npkHtml(raw) {
     var t = T(raw), m = /^([\d–\-.]+)\s*:\s*([\d–\-.]+)\s*:\s*([\d–\-.]+)\s*(?:\((.*)\))?$/.exec(t);
     if (!m) return '<span class="fy-val"><b>' + esc(t) + '</b></span>';
@@ -245,7 +247,7 @@
     out.push(factRow('fa-calendar-days', 'amber', label('📅 बुवाई'), windowHtml(c.sowingWindowHi)));
     if (st.id === 'SOW') {
       out.push(factRow('fa-seedling', 'green', label('🌾 बीज दर:'), seedHtml(c.seedRatePerAcre)));
-      if (ag.npkKgPerAcre) out.push(factRow('fa-flask', 'plum', label('🧪 खाद (N:P:K kg/एकड़):'), npkHtml(ag.npkKgPerAcre)));
+      if (ag.npkKgPerAcre) out.push(factRow('fa-flask', 'plum', label(PER_ACRE.test(ag.npkKgPerAcre) ? '🧪 खाद (N:P:K kg/एकड़):' : '🧪 खाद (N:P:K):'), npkHtml(ag.npkKgPerAcre)));
     } else if (st.id === 'PLAN') {
       out.push(factRow('fa-seedling', 'green', label('🌾 बीज दर:'), seedHtml(c.seedRatePerAcre)));
     }
@@ -352,7 +354,7 @@
       var c = a.crops[code], ag = c && c.agronomy;
       if (!ag) return '';
       return '<details class="fg-foryou-crop" id="fgFor_' + code + '"' + (code === p.mainCrop ? ' open' : '') + '><summary>' + cropIcon(code) + ' ' + esc(c.cropNameHi) +
-        ' <small>N:P:K ' + esc(ag.npkKgPerAcre || '') + ' kg/एकड़</small></summary>' +
+        ' <small>N:P:K ' + esc(ag.npkKgPerAcre || '') + (PER_ACRE.test(ag.npkKgPerAcre || '') ? ' kg/एकड़' : '') + '</small></summary>' +
         (ag.fertiliserPlanHi ? '<p>🧪 ' + esc(ag.fertiliserPlanHi) + '</p>' : '') +
         (ag.mineralsHi ? '<p>⚗️ ' + esc(ag.mineralsHi) + '</p>' : '') +
         (ag.waterHi ? '<p>💧 ' + esc(ag.waterHi) + '</p>' : '') + '</details>';

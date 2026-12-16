@@ -69,6 +69,8 @@ const DIGIT_SETS = ['०१२३४५६७८९', '০১২৩৪৫৬৭�
 const asciiDigits = (s) => DIGIT_SETS.reduce((t, set) => t.replace(new RegExp(`[${set}]`, 'g'), (d) => set.indexOf(d)), String(s));
 // Every number of 2+ digits, and every number next to a unit, must survive translation
 export function numbersOf(s) { return (asciiDigits(s).replace(/(\d),(?=\d)/g, '$1').match(/\d+(?:\.\d+)?/g) || []).filter((n) => n.length > 1).sort().join(' '); }
+function allNumbers(s) { return asciiDigits(s).replace(/(\d),(?=\d)/g, '$1').match(/\d+(?:\.\d+)?/g) || []; }
+function rangesOf(s) { return (asciiDigits(s).match(/\d+(?:\.\d+)?\s*[–—-]\s*\d+(?:\.\d+)?/g) || []).map((r) => r.replace(/\s*[–—-]\s*/, '–')); }
 const LATIN_INSIDE = /[\u0900-\u0D7F][a-z]+[\u0900-\u0D7F]/;
 
 export function validTranslation(src, tgt, lang) {
@@ -77,6 +79,12 @@ export function validTranslation(src, tgt, lang) {
   if (STRAY.test(tgt) && !STRAY.test(src)) return false;
   if (/एकड़/.test(src) && !OTHER_LAND_UNIT.test(src) && OTHER_LAND_UNIT.test(tgt)) return false;
   if (numbersOf(src) !== numbersOf(tgt)) return false;
+  // Single digits too: "7–10 दिन" became "5–10" and stray digits got into words ("दबा 3 ले").
+  // A number may be written as a word ("2 बार" → "twice"), but no new number may appear…
+  const srcAll = allNumbers(src);
+  for (const n of allNumbers(tgt)) if (n !== '1' && !srcAll.includes(n)) return false;
+  // …and every range ("4–6", "7-10") must stay exactly as it is
+  for (const r of rangesOf(src)) if (!rangesOf(tgt).includes(r)) return false;
   if (lang !== 'en' && LATIN_INSIDE.test(tgt) && !LATIN_INSIDE.test(src)) return false;
   if (lang === 'en' && looksHinglish(tgt)) return false;
   if (placeholders(src) !== placeholders(tgt)) return false;

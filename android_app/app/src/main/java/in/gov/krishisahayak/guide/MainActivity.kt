@@ -43,6 +43,14 @@ import com.google.androidbrowserhelper.trusted.TwaLauncher
 import `in`.gov.krishisahayak.guide.bridge.KrishiJsBridge
 import `in`.gov.krishisahayak.guide.mlkit.OnDeviceTranslatorManager
 
+// Our own pages: only these stay inside the app, get the JavaScript bridge, camera,
+// microphone and location. Exact names only: a substring test let "k.com" in.
+private val APP_HOSTS = setOf(
+    "appassets.androidplatform.net", "mridak.com", "www.mridak.com",
+    "kris-seva.web.app", "kris-seva.firebaseapp.com"
+)
+private fun isAppHost(host: String?): Boolean = host != null && host.lowercase() in APP_HOSTS
+
 private val KrishiColorScheme = lightColorScheme(
     primary = Color(0xFF14532D),
     onPrimary = Color.White,
@@ -210,7 +218,7 @@ fun KrishiFarmerB2CScreen(
                         }
 
                         // 2. External WhatsApp Share / Mailto / SMS / Official Portal Links
-                        if (scheme in listOf("whatsapp", "mailto", "sms", "intent") ||
+                        if (scheme in listOf("whatsapp", "mailto", "sms") ||
                             host == "wa.me" || host == "api.whatsapp.com"
                         ) {
                             try {
@@ -224,9 +232,7 @@ fun KrishiFarmerB2CScreen(
                         }
 
                         // 3. Keep internal virtual HTTPS assets & verified PWA host inside WebView
-                        if (host == "appassets.androidplatform.net" ||
-                            BuildConfig.PWA_HOST_URL.contains(host)
-                        ) {
+                        if (scheme == "https" && isAppHost(host)) {
                             return false
                         }
 
@@ -261,8 +267,7 @@ fun KrishiFarmerB2CScreen(
                 webChromeClient = object : WebChromeClient() {
                     override fun onPermissionRequest(request: PermissionRequest) {
                         // Only our own pages may use the camera or microphone
-                        val host = request.origin?.host?.lowercase() ?: ""
-                        if (host != "appassets.androidplatform.net" && host != "mridak.com" && host != "kris-seva.web.app") {
+                        if (request.origin?.scheme != "https" || !isAppHost(request.origin?.host)) {
                             request.deny()
                             return
                         }
@@ -290,6 +295,12 @@ fun KrishiFarmerB2CScreen(
                         origin: String,
                         callback: GeolocationPermissions.Callback
                     ) {
+                        // Location only for our own pages, never for any other site
+                        val o = Uri.parse(origin)
+                        if (o.scheme != "https" || !isAppHost(o.host)) {
+                            callback.invoke(origin, false, false)
+                            return
+                        }
                         if (granted(Manifest.permission.ACCESS_COARSE_LOCATION)) {
                             callback.invoke(origin, true, false)
                         } else {

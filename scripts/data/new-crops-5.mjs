@@ -18,7 +18,7 @@ export default {
     seed: 'Open field ~4,000 budded plants (1 × 1 m); polyhouse 25,000–28,000', winHi: 'मैदान: अक्टूबर – नवम्बर • पहाड़: फरवरी – मार्च; छँटाई: अक्टूबर', winEn: 'Plains: Oct – Nov • Hills: Feb – Mar; prune in October',
     soil: ['SANDY_LOAM', 'ALLUVIAL', 'RED_LATERITIC'], ph: '6.0–7.5', water: 'IRRIGATED', drought: 'LOW',
     rotHi: 'खुले खेत में देसी गुलाब (माला/पूजा) व पॉलीहाउस में कटे फूल; 6–8 साल तक फूल।',
-    npk: '80 : 80 : 80 (per year)', fertHi: 'छँटाई के बाद प्रति पौधा गोबर खाद 5 kg + नीम खली 100 g; प्रति एकड़ वर्ष में यूरिया 175 kg + SSP 500 kg + MOP 130 kg, 3–4 भाग में।',
+    npk: '80 : 80 : 80 (हर साल)', fertHi: 'छँटाई के बाद प्रति पौधा गोबर खाद 5 kg + नीम खली 100 g; प्रति एकड़ वर्ष में यूरिया 175 kg + SSP 500 kg + MOP 130 kg, 3–4 भाग में।',
     minHi: 'मैग्नीशियम सल्फेट व जिंक सल्फेट 0.2% नई कोपल पर।', waterHi: 'सर्दी में 7–10, गर्मी में 4–5 दिन पर; ड्रिप सर्वोत्तम।',
     dis: [d('काला धब्बा (ब्लैक स्पॉट)', 'disease', 'गिरी पत्तियाँ हटाएं; मैंकोज़ेब 2.5 g/लीटर।'), PM, d('डाईबैक (टहनी सूखना)', 'disease', 'सूखी टहनी स्वस्थ भाग तक काटें; कटे सिरे पर बोर्डो पेस्ट।'), THRIPS_MITE],
     vars: [v('Pusa Arun', 'ICAR-IARI New Delhi', 'Flowers from 4–5 months', '—', ['HIGH_YIELD'], ['Delhi', 'Uttar Pradesh', 'Haryana', 'Punjab'], 'गहरा लाल हाइब्रिड टी।'),
@@ -40,7 +40,7 @@ export default {
     seed: '~2,700 rooted cuttings per acre (1.2 × 1.2 m)', winHi: 'जून – सितम्बर (मानसून में); छँटाई: नवम्बर-दिसम्बर', winEn: 'Plant Jun – Sep; prune Nov – Dec',
     soil: ['SANDY_LOAM', 'RED_LATERITIC', 'ALLUVIAL'], ph: '6.0–7.5', water: 'IRRIGATED', drought: 'MEDIUM',
     rotHi: 'तमिलनाडु (मदुरै मल्ली — GI), कर्नाटक, उ.प्र.; मार्च–जुलाई में सबसे अधिक भाव।',
-    npk: 'per plant/year: 60 g N : 120 g P : 120 g K', fertHi: 'प्रति पौधा प्रति वर्ष गोबर खाद 10 kg + यूरिया 130 g + SSP 750 g + MOP 200 g, दो भाग में (छँटाई के बाद व जून)।', minHi: 'जिंक सल्फेट 0.25% + फेरस सल्फेट 0.5% छिड़काव।',
+    npk: 'प्रति पौधा, हर साल: 60 g N : 120 g P : 120 g K', fertHi: 'प्रति पौधा प्रति वर्ष गोबर खाद 10 kg + यूरिया 130 g + SSP 750 g + MOP 200 g, दो भाग में (छँटाई के बाद व जून)।', minHi: 'जिंक सल्फेट 0.25% + फेरस सल्फेट 0.5% छिड़काव।',
     waterHi: 'गर्मी में 4–5 दिन पर; छँटाई के बाद 2 सप्ताह पानी रोकें।', dis: [d('कली छेदक', 'pest', 'ग्रसित कलियाँ तोड़ें; नीम सत्व 5%।'), d('जैस्मिन माइट / सफेद मक्खी', 'pest', 'घुलनशील सल्फर 2 g/लीटर; नीम तेल।'), WILT],
     vars: [v('Ramanathapuram Gundumalli', 'Traditional, TNAU recommended', 'Flowers from year 1', '30–40 (flowers)', ['GI_TAG', 'LOCAL_PREMIUM'], ['Tamil Nadu', 'Karnataka', 'Andhra Pradesh'], 'मदुरै मल्ली — सुगंध के लिए प्रसिद्ध।'),
       v('Arka Aradhana', 'ICAR-IIHR Bengaluru', 'Flowers from year 1', '30–35 (flowers)', ['HIGH_YIELD'], ['Karnataka', 'Tamil Nadu', 'Kerala'], 'सुगंधित, अधिक कलियाँ।')]
@@ -49,7 +49,7 @@ export default {
     hi: 'चमेली (जाई)', en: 'Jasmine — Chameli (Spanish)', bot: 'Jasminum grandiflorum', seasons: ['PERENNIAL'],
     seed: '~2,700 rooted cuttings per acre', winHi: 'जून – सितम्बर', winEn: 'June – September',
     soil: ['SANDY_LOAM', 'RED_LATERITIC'], ph: '6.0–7.5', water: 'IRRIGATED', drought: 'MEDIUM', rotHi: 'इत्र (कंक्रीट) उद्योग में माँग; बेल को सहारा दें।',
-    npk: 'per plant/year: 100 g N : 150 g P : 100 g K', fertHi: 'प्रति पौधा गोबर खाद 10 kg + यूरिया 220 g + SSP 950 g + MOP 170 g, दो भाग में।', minHi: 'जिंक सल्फेट 0.25% छिड़काव।',
+    npk: 'प्रति पौधा, हर साल: 100 g N : 150 g P : 100 g K', fertHi: 'प्रति पौधा गोबर खाद 10 kg + यूरिया 220 g + SSP 950 g + MOP 170 g, दो भाग में।', minHi: 'जिंक सल्फेट 0.25% छिड़काव।',
     waterHi: '5–7 दिन पर।', dis: [d('कली छेदक', 'pest', 'नीम सत्व 5%।'), d('पत्ती झुलसा', 'disease', 'मैंकोज़ेब 2 g/लीटर।')],
     vars: [v('Arka Surabhi', 'ICAR-IIHR Bengaluru', 'Flowers from year 1', '25–30 (flowers)', ['HIGH_OIL'], ['Karnataka', 'Tamil Nadu', 'Uttar Pradesh'], 'इत्र हेतु।'), v('CO 1 (Pitchi)', 'TNAU Coimbatore', 'Flowers from year 1', '25–30 (flowers)', ['HIGH_YIELD'], ['Tamil Nadu', 'Kerala'], 'दक्षिण हेतु।')]
   }),
@@ -57,7 +57,7 @@ export default {
     hi: 'जूही (मुल्लै)', en: 'Jasmine — Juhi (Mullai)', bot: 'Jasminum auriculatum', seasons: ['PERENNIAL'],
     seed: '~4,000 rooted cuttings per acre', winHi: 'जून – सितम्बर', winEn: 'June – September',
     soil: ['SANDY_LOAM', 'RED_LATERITIC'], ph: '6.0–7.5', water: 'IRRIGATED', drought: 'MEDIUM', rotHi: 'तमिलनाडु में बरसात के मौसम का प्रमुख फूल।',
-    npk: 'per plant/year: 100 g N : 150 g P : 100 g K', fertHi: 'प्रति पौधा गोबर खाद 10 kg + यूरिया 220 g + SSP 950 g + MOP 170 g।', minHi: 'आमतौर पर ज़रूरत नहीं।', waterHi: '5–7 दिन पर।',
+    npk: 'प्रति पौधा, हर साल: 100 g N : 150 g P : 100 g K', fertHi: 'प्रति पौधा गोबर खाद 10 kg + यूरिया 220 g + SSP 950 g + MOP 170 g।', minHi: 'आमतौर पर ज़रूरत नहीं।', waterHi: '5–7 दिन पर।',
     dis: [d('कली छेदक', 'pest', 'नीम सत्व 5%।'), WILT], vars: [v('CO 1 Mullai', 'TNAU Coimbatore', 'Flowers from year 1', '30–40 (flowers)', ['HIGH_YIELD'], ['Tamil Nadu', 'Karnataka'], 'अधिक फूल।'), v('Parimullai', 'TNAU Coimbatore', 'Flowers from year 1', '25–30 (flowers)', ['LOCAL_PREMIUM'], ['Tamil Nadu'], 'सुगंधित।')]
   }),
   CHRYSANTHEMUM: crop({
@@ -75,7 +75,7 @@ export default {
     hi: 'जरबेरा', en: 'Gerbera', bot: 'Gerbera jamesonii', seasons: ['PERENNIAL'],
     seed: '~24,000–26,000 tissue-culture plants per acre (polyhouse)', winHi: 'पॉलीहाउस: सितम्बर – नवम्बर या फरवरी – मार्च', winEn: 'Polyhouse: Sep – Nov or Feb – Mar',
     soil: ['SANDY_LOAM', 'RED_LATERITIC'], ph: '5.5–6.5', water: 'IRRIGATED', drought: 'LOW', rotHi: 'ऊँचे बेड व पॉलीहाउस में; 2–3 साल फूल; NHM में पॉलीहाउस अनुदान।',
-    npk: 'fertigation: 10 : 15 : 20 g/m²/month', fertHi: 'बेड में गोबर खाद 25 टन/एकड़; फिर ड्रिप से 19:19:19 व पोटाश घुलनशील खाद साप्ताहिक (फूल पर K अधिक)।', minHi: 'कैल्शियम नाइट्रेट व बोरॉन ड्रिप से; आयरन कमी में चिलेटेड आयरन।',
+    npk: 'ड्रिप से: 10 : 15 : 20 g प्रति वर्ग मीटर, हर महीने', fertHi: 'बेड में गोबर खाद 25 टन/एकड़; फिर ड्रिप से 19:19:19 व पोटाश घुलनशील खाद साप्ताहिक (फूल पर K अधिक)।', minHi: 'कैल्शियम नाइट्रेट व बोरॉन ड्रिप से; आयरन कमी में चिलेटेड आयरन।',
     waterHi: 'ड्रिप से रोज़ 500–700 ml/पौधा।', dis: [d('जड़ व कॉलर सड़न (फाइटोफ्थोरा)', 'disease', 'ऊँचे बेड; ट्राइकोडर्मा; मेटालैक्सिल-मैंकोज़ेब से भिगोना।'), PM, THRIPS_MITE],
     vars: [v('Arka Krishika', 'ICAR-IIHR Bengaluru', 'Flowers from 3 months', '45–50 flowers/plant/year', ['HIGH_YIELD'], ['Karnataka', 'Maharashtra', 'Tamil Nadu'], 'सार्वजनिक संकर; ज़्यादातर किसान आयातित (लाइसेंस) किस्में भी लगाते हैं।'),
       v('Arka Nesara', 'ICAR-IIHR Bengaluru', 'Flowers from 3 months', '40–45 flowers/plant/year', ['HIGH_YIELD'], ['Karnataka', 'Maharashtra'], 'लाल फूल।')]
@@ -84,7 +84,7 @@ export default {
     hi: 'कार्नेशन', en: 'Carnation', bot: 'Dianthus caryophyllus', seasons: ['PERENNIAL'],
     seed: '~80,000–100,000 rooted cuttings per acre (polyhouse)', winHi: 'पॉलीहाउस: सितम्बर – अक्टूबर (मैदान) • पहाड़: फरवरी – मार्च', winEn: 'Polyhouse: Sep – Oct (plains) • Hills: Feb – Mar',
     soil: ['SANDY_LOAM', 'HILL_ACIDIC'], ph: '6.0–6.8', water: 'IRRIGATED', drought: 'LOW', rotHi: 'ठंडी जलवायु (हिमाचल, पुणे, बेंगलुरु) के पॉलीहाउस में; जाल (नेटिंग) से सहारा।',
-    npk: 'fertigation: 20 : 10 : 20 g/m²/month', fertHi: 'बेड में गोबर खाद 25 टन/एकड़; ड्रिप से संतुलित घुलनशील NPK साप्ताहिक।', minHi: 'बोरॉन कमी से तना फटना — बोरॉन ड्रिप से।',
+    npk: 'ड्रिप से: 20 : 10 : 20 g प्रति वर्ग मीटर, हर महीने', fertHi: 'बेड में गोबर खाद 25 टन/एकड़; ड्रिप से संतुलित घुलनशील NPK साप्ताहिक।', minHi: 'बोरॉन कमी से तना फटना — बोरॉन ड्रिप से।',
     waterHi: 'ड्रिप; पत्तियों पर पानी न लगे।', dis: [d('फ्यूज़ेरियम उकठा', 'disease', 'रोगमुक्त कटिंग; मिट्टी उपचार; ग्रसित पौधे हटाएं।'), THRIPS_MITE],
     vars: [v('Licensed imported cultivars', 'Private breeders (licensed)', 'Flowers from 4–5 months', '200–250 stems/m²/year', ['HIGH_YIELD'], ['Himachal Pradesh', 'Maharashtra', 'Karnataka'], 'सार्वजनिक किस्में कम — लाइसेंस वाले विश्वसनीय नर्सरी से पौध लें; YSPUHF नौणी से सलाह।')]
   }),
@@ -101,7 +101,7 @@ export default {
     hi: 'ऑर्किड (डेंड्रोबियम)', en: 'Orchid (Dendrobium)', bot: 'Dendrobium hybrids', seasons: ['PERENNIAL'],
     seed: '~40,000 plants per acre (shade-net benches)', winHi: 'फरवरी – अप्रैल या अगस्त – सितम्बर (शेड नेट में)', winEn: 'Feb – Apr or Aug – Sep (under shade net)',
     soil: ['HILL_ACIDIC', 'RED_LATERITIC'], ph: '5.5–6.5', water: 'IRRIGATED', drought: 'LOW', rotHi: 'केरल, पूर्वोत्तर, सिक्किम; 50% शेड नेट, नारियल भूसी/कोयले में — मिट्टी में नहीं।',
-    npk: 'foliar 20:20:20 @ 2 g/L twice a week', fertHi: 'पत्तियों पर 19:19:19 (2 g/लीटर) सप्ताह में दो बार; फूल पर 10:20:20।', minHi: 'आमतौर पर अलग ज़रूरत नहीं।',
+    npk: 'पत्तियों पर छिड़काव: 20:20:20 का 2 g प्रति लीटर घोल, सप्ताह में दो बार', fertHi: 'पत्तियों पर 19:19:19 (2 g/लीटर) सप्ताह में दो बार; फूल पर 10:20:20।', minHi: 'आमतौर पर अलग ज़रूरत नहीं।',
     waterHi: 'रोज़ फव्वारा/मिस्ट; जड़ें सूखें पर गलें नहीं।', dis: [d('काला सड़न / कली सड़न', 'disease', 'हवा का आवागमन; मैंकोज़ेब 2 g/लीटर।'), d('घोंघे व थ्रिप्स', 'pest', 'हाथ से हटाएं; नीम तेल।')],
     vars: [v('Dendrobium Sonia type', 'Imported hybrids (licensed nurseries)', 'Flowers from year 2', '8–12 spikes/plant/year', ['HIGH_YIELD'], ['Kerala', 'Sikkim', 'Meghalaya', 'Karnataka'], 'ICAR-NRC Orchids (पाक्योंग) व KAU से पौध/सलाह।')]
   }),
@@ -109,7 +109,7 @@ export default {
     hi: 'एन्थूरियम', en: 'Anthurium', bot: 'Anthurium andraeanum', seasons: ['PERENNIAL'],
     seed: '~24,000 tissue-culture plants per acre (shade net)', winHi: 'फरवरी – मार्च या अगस्त – सितम्बर', winEn: 'Feb – Mar or Aug – Sep',
     soil: ['HILL_ACIDIC', 'RED_LATERITIC'], ph: '5.5–6.5', water: 'IRRIGATED', drought: 'LOW', rotHi: '70–80% छाया व अधिक नमी — केरल, पूर्वोत्तर, कर्नाटक तट।',
-    npk: 'foliar 19:19:19 @ 2 g/L weekly', fertHi: 'पत्तियों/मीडिया पर 19:19:19 (2 g/लीटर) साप्ताहिक; गोबर खाद व नारियल भूसी मीडिया।', minHi: 'आमतौर पर अलग ज़रूरत नहीं।',
+    npk: 'पत्तियों पर छिड़काव: 19:19:19 का 2 g प्रति लीटर घोल, हर सप्ताह', fertHi: 'पत्तियों/मीडिया पर 19:19:19 (2 g/लीटर) साप्ताहिक; गोबर खाद व नारियल भूसी मीडिया।', minHi: 'आमतौर पर अलग ज़रूरत नहीं।',
     waterHi: 'मिस्ट/ड्रिप; नमी 70–80%।', dis: [d('जीवाणु झुलसा', 'disease', 'ग्रसित पत्ते हटाएं; कॉपर ऑक्सीक्लोराइड 2 g/लीटर; एंटीबायोटिक प्रयोग न करें।'), d('थ्रिप्स व स्केल', 'pest', 'नीम तेल 5 ml/लीटर।')],
     vars: [v('Licensed tissue-culture cultivars', 'Private / KAU tissue-culture labs', 'Flowers from year 1–2', '6–8 flowers/plant/year', ['HIGH_YIELD'], ['Kerala', 'Karnataka', 'Mizoram'], 'प्रमाणित TC पौधे ही लें।')]
   }),
@@ -177,7 +177,7 @@ export default {
     hi: 'गुड़हल', en: 'Hibiscus', bot: 'Hibiscus rosa-sinensis', seasons: ['PERENNIAL'],
     seed: '~1,600 rooted cuttings per acre (1.5 × 1.5 m)', winHi: 'जून – सितम्बर', winEn: 'June – September', soil: ['SANDY_LOAM', 'RED_LATERITIC', 'ALLUVIAL'], ph: '6.0–7.5',
     water: 'IRRIGATED', drought: 'MEDIUM', rotHi: 'पूजा के फूल, बाड़ व हर्बल चाय (सूखी पंखुड़ियाँ)।',
-    npk: 'per plant/year: 50 : 50 : 50 g', fertHi: 'प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।', minHi: 'मैग्नीशियम सल्फेट 0.2% छिड़काव।', waterHi: '5–7 दिन पर।',
+    npk: 'प्रति पौधा, हर साल: 50 : 50 : 50 g', fertHi: 'प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।', minHi: 'मैग्नीशियम सल्फेट 0.2% छिड़काव।', waterHi: '5–7 दिन पर।',
     dis: [d('मिलीबग', 'pest', 'नीम तेल 5 ml/लीटर; ग्रसित टहनियाँ काटें।'), d('पत्ती धब्बा', 'disease', 'मैंकोज़ेब 2 g/लीटर।')],
     vars: [v('Red single (local)', 'Traditional', 'Flowers from 6 months', '—', ['HARDY'], ['Kerala', 'Tamil Nadu', 'West Bengal', 'Maharashtra'], 'पूजा हेतु लाल गुड़हल।')]
   }),
@@ -185,7 +185,7 @@ export default {
     hi: 'कनेर', en: 'Nerium (Kaner, Arali)', bot: 'Nerium oleander', seasons: ['PERENNIAL'],
     seed: '~1,600 rooted cuttings per acre', winHi: 'जून – सितम्बर', winEn: 'June – September', soil: ['SANDY_LOAM', 'RED_LATERITIC', 'SANDY_ARID'], ph: '6.0–8.0',
     water: 'RAINFED_OK', drought: 'VERY_HIGH', rotHi: 'तमिलनाडु में माला हेतु (अरली); पौधा ज़हरीला — पशुओं को न खाने दें।',
-    npk: 'per plant/year: 50 : 50 : 50 g', fertHi: 'प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g।', minHi: 'आमतौर पर ज़रूरत नहीं।', waterHi: 'गर्मी में 10 दिन पर।',
+    npk: 'प्रति पौधा, हर साल: 50 : 50 : 50 g', fertHi: 'प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g।', minHi: 'आमतौर पर ज़रूरत नहीं।', waterHi: 'गर्मी में 10 दिन पर।',
     dis: [d('माहू व स्केल', 'pest', 'नीम तेल 5 ml/लीटर।')], vars: [v('Pink / red double', 'Traditional, TNAU recommended', 'Flowers from year 1', '—', ['HARDY'], ['Tamil Nadu', 'Karnataka', 'Andhra Pradesh'], 'माला हेतु।')]
   }),
   GOLDENROD: cut({

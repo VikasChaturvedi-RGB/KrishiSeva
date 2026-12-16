@@ -7149,7 +7149,7 @@
       "droughtBand": "HIGH",
       "rotationAdviceHi": "साल में 2 बार फली वाली (वार्षिक) किस्में; मेड़ पर भी लगा सकते हैं।",
       "agronomy": {
-        "npkKgPerAcre": "18 : 12 : 12 (per plant: 45:15:30 g)",
+        "npkKgPerAcre": "18 : 12 : 12 (प्रति पौधा: 45:15:30 g)",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 10 kg; 3 माह पर यूरिया 100 g + SSP 100 g + MOP 50 g; 6 माह पर फिर यूरिया 100 g।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "स्थापना तक हर सप्ताह; फिर सूखा सह लेता है। फूल पर अधिक सिंचाई से फूल झड़ते हैं।",
@@ -7943,7 +7943,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "सुपारी, नारियल व कॉफी बागान में सहारे पर बेल।",
       "agronomy": {
-        "npkKgPerAcre": "20 : 8 : 28 (mature vines)",
+        "npkKgPerAcre": "20 : 8 : 28 (पुरानी बेलें)",
         "fertiliserPlanHi": "प्रति बेल (3+ वर्ष): गोबर खाद 10 kg + यूरिया 110 g + SSP 250 g + MOP 230 g, दो भाग में (मई-जून व सितम्बर)।",
         "mineralsHi": "अम्लीय मिट्टी में चूना 500 g/बेल (अप्रैल-मई)।",
         "waterHi": "वर्षा आधारित; गर्मी में (जनवरी–मई) सिंचाई से उपज बढ़ती है।",
@@ -8021,7 +8021,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "केरल-कर्नाटक-तमिलनाडु के छायादार पहाड़ी जंगल-बागान।",
       "agronomy": {
-        "npkKgPerAcre": "30 : 30 : 60 (bearing)",
+        "npkKgPerAcre": "30 : 30 : 60 (फल देने वाले बाग)",
         "fertiliserPlanHi": "फल देने वाले बागान में प्रति एकड़ यूरिया 65 kg + SSP 190 kg + MOP 100 kg, दो भाग में (मई-जून व सितम्बर-अक्टूबर)।",
         "mineralsHi": "जिंक सल्फेट 0.5% छिड़काव।",
         "waterHi": "गर्मी (फरवरी–मई) में 10–15 दिन पर छिड़काव/ड्रिप सिंचाई।",
@@ -8100,7 +8100,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "पेड़ों के बीच केला, अनानास, काली मिर्च, कोको अंतरफसल।",
       "agronomy": {
-        "npkKgPerAcre": "per palm/year: 500 g N : 320 g P : 1200 g K",
+        "npkKgPerAcre": "प्रति ताड़ पेड़, हर साल: 500 g N : 320 g P : 1200 g K",
         "fertiliserPlanHi": "प्रति पेड़ प्रति वर्ष: गोबर खाद 25–50 kg + यूरिया 1.1 kg + SSP 2 kg + MOP 2 kg, दो भाग में (मई-जून व सितम्बर-अक्टूबर)।",
         "mineralsHi": "मैग्नीशियम सल्फेट 500 g व बोरेक्स 50 g प्रति पेड़ प्रति वर्ष।",
         "waterHi": "गर्मी में ड्रिप से 40–60 लीटर/पेड़/दिन; नारियल की भूसी से थाला ढकें।",
@@ -8204,7 +8204,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "काली मिर्च, केला, कोको अंतरफसल।",
       "agronomy": {
-        "npkKgPerAcre": "per palm/year: 100 g N : 40 g P : 140 g K",
+        "npkKgPerAcre": "प्रति ताड़ पेड़, हर साल: 100 g N : 40 g P : 140 g K",
         "fertiliserPlanHi": "प्रति पेड़ प्रति वर्ष: गोबर खाद 12 kg + यूरिया 220 g + SSP 250 g + MOP 235 g, दो भाग में।",
         "mineralsHi": "अम्लीय मिट्टी में चूना 500 g/पेड़।",
         "waterHi": "गर्मी में 4–7 दिन पर; ड्रिप सर्वोत्तम।",
@@ -8289,7 +8289,7 @@
       "droughtBand": "HIGH",
       "rotationAdviceHi": "कोंकण, गोवा, ओडिशा, आंध्र तट; ढलान वाली लैटेराइट ज़मीन हेतु।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year: 500 g N : 125 g P : 125 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल: 500 g N : 125 g P : 125 g K",
         "fertiliserPlanHi": "प्रति पेड़ प्रति वर्ष (5+ वर्ष): यूरिया 1.1 kg + SSP 750 g + MOP 200 g, मानसून में।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "वर्षा आधारित; फूल-फल पर 2–3 सिंचाई से उपज बढ़ती है।",
@@ -8385,7 +8385,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "छाया वृक्ष ज़रूरी; छोटे चाय किसान (असम, उत्तर बंगाल) हेतु चाय बोर्ड योजनाएँ।",
       "agronomy": {
-        "npkKgPerAcre": "per acre/year (mature): 40–60 N : 10 : 40–60 K",
+        "npkKgPerAcre": "प्रति एकड़, हर साल (पूरी बढ़ी फसल, kg): 40–60 N : 10 : 40–60 K",
         "fertiliserPlanHi": "चाय बोर्ड/TRA सलाह अनुसार: परिपक्व बागान में यूरिया 90–130 kg + MOP 70–100 kg प्रति एकड़, 2–3 भाग में।",
         "mineralsHi": "जिंक सल्फेट 2% छिड़काव; अम्लता अधिक हो तो डोलोमाइट।",
         "waterHi": "वर्षा आधारित; सर्दी-बसंत के सूखे में सिंचाई से पहली फ्लश बेहतर।",
@@ -8468,7 +8468,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "कर्नाटक (कोडगु, चिकमगलूर), केरल (वायनाड), तमिलनाडु; छाया में काली मिर्च के साथ।",
       "agronomy": {
-        "npkKgPerAcre": "per acre/year (bearing): 32–48 N : 24–36 P : 32–48 K",
+        "npkKgPerAcre": "प्रति एकड़, हर साल (फल देने वाले बाग, kg): 32–48 N : 24–36 P : 32–48 K",
         "fertiliserPlanHi": "कॉफी बोर्ड सलाह अनुसार: फल देने वाले बागान में 3 भाग में — ब्लॉसम पूर्व, मानसून पूर्व व मानसून बाद।",
         "mineralsHi": "जिंक सल्फेट + बोरॉन पत्तियों पर; अम्लता हो तो चूना।",
         "waterHi": "फरवरी–मार्च में \"ब्लॉसम\" व \"बैकिंग\" सिंचाई निर्णायक।",
@@ -8547,7 +8547,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "केरल, त्रिपुरा, असम; टैपिंग से पहले 6–7 साल अनानास/केला अंतरफसल।",
       "agronomy": {
-        "npkKgPerAcre": "Rubber Board mixture (e.g. 10:10:4:1.5 NPKMg)",
+        "npkKgPerAcre": "रबर बोर्ड का मिश्रण (जैसे 10:10:4:1.5 NPKMg)",
         "fertiliserPlanHi": "रबर बोर्ड की मिट्टी-पत्ती जाँच आधारित खाद; आमतौर पर मानसून से पहले व बाद दो भाग में।",
         "mineralsHi": "मैग्नीशियम कमी में मैग्नीशियम सल्फेट।",
         "waterHi": "वर्षा आधारित; युवा पौधों को गर्मी में सिंचाई व छाया।",
@@ -8633,7 +8633,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "NMEO-OP मिशन में पौध व रखरखाव अनुदान; पहले 3 साल अंतरफसल।",
       "agronomy": {
-        "npkKgPerAcre": "per palm/year: 1.2 kg N : 0.6 kg P : 1.2 kg K",
+        "npkKgPerAcre": "प्रति ताड़ पेड़, हर साल: 1.2 kg N : 0.6 kg P : 1.2 kg K",
         "fertiliserPlanHi": "प्रति पेड़ प्रति वर्ष (4+ वर्ष): यूरिया 2.6 kg + SSP 3.75 kg + MOP 2 kg + मैग्नीशियम सल्फेट 0.5 kg, 2–3 भाग में।",
         "mineralsHi": "बोरेक्स 100 g/पेड़/वर्ष।",
         "waterHi": "रोज़ 150–200 लीटर/पेड़ (ड्रिप) — पानी की कमी से उपज घटती है।",
@@ -8943,7 +8943,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "पहले 4–5 साल बीच में दलहन/सब्जी अंतरफसल; पुराने बाग़ों का जीर्णोद्धार (कटाई-छँटाई) करें।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (10+ yr): 1 kg N : 0.5 kg P : 1 kg K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 1 kg N : 0.5 kg P : 1 kg K",
         "fertiliserPlanHi": "प्रति पेड़ (10 वर्ष+): गोबर खाद 50 kg + यूरिया 2.2 kg + SSP 3 kg + MOP 1.7 kg — फल तोड़ने के बाद (जून-जुलाई) व आधा सितम्बर में।",
         "mineralsHi": "बोरेक्स 0.2% व जिंक सल्फेट 0.5% फूल से पहले — फल झड़ना कम।",
         "waterHi": "फल बनने से पकने तक 10–15 दिन पर; फूल आने से 2–3 माह पहले सिंचाई बंद।",
@@ -9074,7 +9074,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "नागपुर (विदर्भ), मध्य प्रदेश (आगर-मालवा), राजस्थान (झालावाड़) प्रमुख; जड़ के पास पानी न ठहरे।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (6+ yr): 600 g N : 200 g P : 100 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (6 साल से पुराने पेड़): 600 g N : 200 g P : 100 g K",
         "fertiliserPlanHi": "प्रति पेड़ (6 वर्ष+): गोबर खाद 40 kg + यूरिया 1.3 kg + SSP 1.25 kg + MOP 170 g — बहार के अनुसार दो भाग में।",
         "mineralsHi": "जिंक, मैंगनीज़ व आयरन सल्फेट 0.5% नई कोपल पर।",
         "waterHi": "बहार (अंबिया/मृग) के अनुसार पानी रोकें व फिर दें; ड्रिप सर्वोत्तम।",
@@ -9161,7 +9161,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "मराठवाड़ा (जालना, औरंगाबाद), आंध्र (अनंतपुर) प्रमुख।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (6+ yr): 600 g N : 200 g P : 200 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (6 साल से पुराने पेड़): 600 g N : 200 g P : 200 g K",
         "fertiliserPlanHi": "प्रति पेड़: गोबर खाद 40 kg + यूरिया 1.3 kg + SSP 1.25 kg + MOP 330 g, दो भाग में।",
         "mineralsHi": "जिंक सल्फेट 0.5% नई कोपल पर।",
         "waterHi": "ड्रिप; बहार उपचार हेतु पानी रोकना।",
@@ -9241,7 +9241,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "गर्मी में भाव ऊँचा — हस्त बहार (सितम्बर-अक्टूबर फूल) से गर्मी में फल।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year: 600 g N : 200 g P : 300 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल: 600 g N : 200 g P : 300 g K",
         "fertiliserPlanHi": "प्रति पेड़ (5 वर्ष+): गोबर खाद 30 kg + यूरिया 1.3 kg + SSP 1.25 kg + MOP 500 g।",
         "mineralsHi": "जिंक सल्फेट 0.5% कोपल पर।",
         "waterHi": "7–10 दिन पर; ड्रिप।",
@@ -9322,7 +9322,7 @@
       "droughtBand": "HIGH",
       "rotationAdviceHi": "सर्दी की (मृग बहार) फसल का भाव व गुणवत्ता सबसे अच्छी — बरसात की फसल कम करें।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (5+ yr): 600 g N : 300 g P : 300 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 600 g N : 300 g P : 300 g K",
         "fertiliserPlanHi": "प्रति पेड़: गोबर खाद 50 kg + यूरिया 1.3 kg + SSP 1.9 kg + MOP 500 g, दो भाग में (जून व सितम्बर)।",
         "mineralsHi": "जिंक सल्फेट 0.5% व बोरेक्स 0.3% फूल से पहले।",
         "waterHi": "गर्मी में 10–15 दिन पर; बहार नियमन हेतु अप्रैल-मई में पानी रोकें।",
@@ -9426,7 +9426,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "जलभराव से तुरंत मरता है — ऊँची मेड़ पर लगाएं; 2 साल की फसल।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 200 g N : 200 g P : 250 g K",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 200 g N : 200 g P : 250 g K",
         "fertiliserPlanHi": "प्रति पौधा प्रति वर्ष: गोबर खाद 10 kg + यूरिया 450 g + SSP 1.25 kg + MOP 400 g — हर 2 माह पर बराबर भाग।",
         "mineralsHi": "बोरेक्स 0.1% व जिंक 0.5% छिड़काव (फल विकृति रोके)।",
         "waterHi": "गर्मी में 6–8 दिन, सर्दी में 10–12 दिन पर; तने के पास पानी न लगे।",
@@ -9532,7 +9532,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "नासिक-सांगली-बीजापुर प्रमुख; निर्यात हेतु GrapeNet पंजीकरण व MRL पालन।",
       "agronomy": {
-        "npkKgPerAcre": "per acre/year: 200 N : 200 P : 240 K (split by stage)",
+        "npkKgPerAcre": "प्रति एकड़, हर साल (kg): 200 N : 200 P : 240 K (अवस्था के अनुसार बाँटकर)",
         "fertiliserPlanHi": "ICAR-NRC Grapes की चरण-आधारित (फर्टिगेशन) अनुसूची अपनाएं — फल छँटाई के बाद P व K अधिक।",
         "mineralsHi": "मैग्नीशियम, जिंक, बोरॉन — पत्ती जाँच अनुसार।",
         "waterHi": "ड्रिप; फल पकते समय सीमित पानी (मिठास व रंग)।",
@@ -9633,7 +9633,7 @@
       "droughtBand": "HIGH",
       "rotationAdviceHi": "सोलापुर-नासिक, गुजरात (कच्छ), राजस्थान (बाड़मेर) — कम पानी में उच्च आय; तेलिया रोग से सावधान।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year (5+ yr): 625 g N : 250 g P : 250 g K",
+        "npkKgPerAcre": "प्रति पौधा, हर साल (5 साल से पुराने पौधे): 625 g N : 250 g P : 250 g K",
         "fertiliserPlanHi": "प्रति पौधा: गोबर खाद 20 kg + यूरिया 1.35 kg + SSP 1.55 kg + MOP 420 g — बहार की शुरुआत व फल बनने पर।",
         "mineralsHi": "जिंक, बोरॉन व आयरन 0.3–0.5% फूल से पहले।",
         "waterHi": "ड्रिप; बहार से पहले 30–40 दिन विश्राम; फल पकते समय एकसार नमी (फल फटना रोके)।",
@@ -9720,7 +9720,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "जम्मू-कश्मीर, हिमाचल, उत्तराखंड; परागण हेतु 20–30% परागणकर्ता किस्में व मधुमक्खी बक्से।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (10+ yr): 700 g N : 350 g P : 700 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 700 g N : 350 g P : 700 g K",
         "fertiliserPlanHi": "प्रति पेड़ (10 वर्ष+): गोबर खाद 50 kg + यूरिया 1.5 kg + SSP 2.2 kg + MOP 1.2 kg — फूल से 2–3 सप्ताह पहले।",
         "mineralsHi": "बोरॉन, जिंक व कैल्शियम छिड़काव (कड़वा गड्ढा रोके)।",
         "waterHi": "वर्षा आधारित; फल विकास पर सूखा हो तो ड्रिप।",
@@ -9804,7 +9804,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "पूर्वोत्तर, केरल, पश्चिम बंगाल; रबर/नारियल की अंतरफसल।",
       "agronomy": {
-        "npkKgPerAcre": "per plant: 12 g N : 4 g P : 12 g K",
+        "npkKgPerAcre": "प्रति पौधा: 12 g N : 4 g P : 12 g K",
         "fertiliserPlanHi": "प्रति पौधा N 12 g व K 12 g, 4–6 भाग में (रोपण से 12 माह तक); P पूरी मात्रा रोपण पर।",
         "mineralsHi": "अम्लीय मिट्टी में डोलोमाइट।",
         "waterHi": "वर्षा आधारित; सूखे में 15–20 दिन पर।",
@@ -9890,7 +9890,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "गुजरात (नवसारी-वलसाड), महाराष्ट्र (दहानू-घोलवड), कर्नाटक तट; लगभग पूरे साल फल।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (10+ yr): 1 kg N : 500 g P : 500 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 1 kg N : 500 g P : 500 g K",
         "fertiliserPlanHi": "प्रति पेड़: गोबर खाद 50 kg + यूरिया 2.2 kg + SSP 3 kg + MOP 850 g, दो भाग में।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "गर्मी में 10–15 दिन पर।",
@@ -9971,7 +9971,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "मुजफ्फरपुर (बिहार) — शाही लीची GI टैग; फल पकते समय नमी से फल फटना कम।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (10+ yr): 500 g N : 250 g P : 500 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 500 g N : 250 g P : 500 g K",
         "fertiliserPlanHi": "प्रति पेड़: गोबर खाद 50 kg + यूरिया 1.1 kg + SSP 1.5 kg + MOP 850 g — फल तोड़ने के बाद (जून-जुलाई) व फूल से पहले।",
         "mineralsHi": "बोरेक्स 0.2% छिड़काव (फल फटना कम)।",
         "waterHi": "फल बनने से तुड़ाई तक (मार्च–मई) 5–7 दिन पर; फूल से पहले 2 माह पानी रोकें।",
@@ -10052,7 +10052,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "केरल, कर्नाटक, असम, झारखंड, उ.प्र.; कच्चा कटहल सब्जी के रूप में अच्छा भाव।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (10+ yr): 500 g N : 250 g P : 500 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 500 g N : 250 g P : 500 g K",
         "fertiliserPlanHi": "प्रति पेड़: गोबर खाद 50 kg + यूरिया 1.1 kg + SSP 1.5 kg + MOP 850 g, दो भाग में।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "वर्षा आधारित; छोटे पौधों को गर्मी में सिंचाई।",
@@ -10132,7 +10132,7 @@
       "droughtBand": "VERY_HIGH",
       "rotationAdviceHi": "ऊसर/बंजर भूमि हेतु श्रेष्ठ; प्रतापगढ़ (उ.प्र.) प्रमुख। परागण हेतु 2–3 किस्में साथ लगाएं।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (10+ yr): 1 kg N : 500 g P : 500 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 1 kg N : 500 g P : 500 g K",
         "fertiliserPlanHi": "प्रति पेड़: गोबर खाद 50 kg + यूरिया 2.2 kg + SSP 3 kg + MOP 850 g, दो भाग में।",
         "mineralsHi": "बोरॉन 0.4% व जिंक 0.5% फल बनने पर (फल सड़न/फटना कम)।",
         "waterHi": "वर्षा आधारित; फल विकास पर सूखा हो तो 1–2 सिंचाई।",
@@ -10212,7 +10212,7 @@
       "droughtBand": "VERY_HIGH",
       "rotationAdviceHi": "शुष्क क्षेत्र का फल; मई में कड़ी छँटाई ज़रूरी।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (5+ yr): 500 g N : 250 g P : 250 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 500 g N : 250 g P : 250 g K",
         "fertiliserPlanHi": "प्रति पेड़: गोबर खाद 30 kg + यूरिया 1.1 kg + SSP 1.5 kg + MOP 420 g — छँटाई के बाद जुलाई में।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "फल विकास (अक्टूबर–जनवरी) में 15–20 दिन पर 2–4 सिंचाई।",
@@ -10294,7 +10294,7 @@
       "droughtBand": "VERY_HIGH",
       "rotationAdviceHi": "पथरीली, ढलान व कम पानी वाली ज़मीन पर अच्छी आय।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (5+ yr): 250 g N : 125 g P : 125 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 250 g N : 125 g P : 125 g K",
         "fertiliserPlanHi": "प्रति पेड़: गोबर खाद 20 kg + यूरिया 550 g + SSP 800 g + MOP 200 g — जून-जुलाई में।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "वर्षा आधारित; फूल-फल पर (जून–अगस्त) सूखा हो तो सिंचाई।",
@@ -10376,7 +10376,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "महाबलेश्वर (महाराष्ट्र), हिमाचल, उत्तराखंड; मल्चिंग व ड्रिप ज़रूरी।",
       "agronomy": {
-        "npkKgPerAcre": "40 : 32 : 48 (fertigation)",
+        "npkKgPerAcre": "40 : 32 : 48 (ड्रिप से)",
         "fertiliserPlanHi": "बेड तैयारी में गोबर खाद 10 टन + DAP 70 kg + MOP 40 kg; बाकी NPK ड्रिप से साप्ताहिक।",
         "mineralsHi": "कैल्शियम व बोरॉन छिड़काव — फल ठोस।",
         "waterHi": "ड्रिप से रोज़ थोड़ा; फल पर पानी न लगे।",
@@ -10457,7 +10457,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "खुले खेत में देसी गुलाब (माला/पूजा) व पॉलीहाउस में कटे फूल; 6–8 साल तक फूल।",
       "agronomy": {
-        "npkKgPerAcre": "80 : 80 : 80 (per year)",
+        "npkKgPerAcre": "80 : 80 : 80 (हर साल)",
         "fertiliserPlanHi": "छँटाई के बाद प्रति पौधा गोबर खाद 5 kg + नीम खली 100 g; प्रति एकड़ वर्ष में यूरिया 175 kg + SSP 500 kg + MOP 130 kg, 3–4 भाग में।",
         "mineralsHi": "मैग्नीशियम सल्फेट व जिंक सल्फेट 0.2% नई कोपल पर।",
         "waterHi": "सर्दी में 7–10, गर्मी में 4–5 दिन पर; ड्रिप सर्वोत्तम।",
@@ -10647,7 +10647,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "तमिलनाडु (मदुरै मल्ली — GI), कर्नाटक, उ.प्र.; मार्च–जुलाई में सबसे अधिक भाव।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 60 g N : 120 g P : 120 g K",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 60 g N : 120 g P : 120 g K",
         "fertiliserPlanHi": "प्रति पौधा प्रति वर्ष गोबर खाद 10 kg + यूरिया 130 g + SSP 750 g + MOP 200 g, दो भाग में (छँटाई के बाद व जून)।",
         "mineralsHi": "जिंक सल्फेट 0.25% + फेरस सल्फेट 0.5% छिड़काव।",
         "waterHi": "गर्मी में 4–5 दिन पर; छँटाई के बाद 2 सप्ताह पानी रोकें।",
@@ -10732,7 +10732,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "इत्र (कंक्रीट) उद्योग में माँग; बेल को सहारा दें।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 100 g N : 150 g P : 100 g K",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 100 g N : 150 g P : 100 g K",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 10 kg + यूरिया 220 g + SSP 950 g + MOP 170 g, दो भाग में।",
         "mineralsHi": "जिंक सल्फेट 0.25% छिड़काव।",
         "waterHi": "5–7 दिन पर।",
@@ -10810,7 +10810,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "तमिलनाडु में बरसात के मौसम का प्रमुख फूल।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 100 g N : 150 g P : 100 g K",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 100 g N : 150 g P : 100 g K",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 10 kg + यूरिया 220 g + SSP 950 g + MOP 170 g।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "5–7 दिन पर।",
@@ -10989,7 +10989,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "ऊँचे बेड व पॉलीहाउस में; 2–3 साल फूल; NHM में पॉलीहाउस अनुदान।",
       "agronomy": {
-        "npkKgPerAcre": "fertigation: 10 : 15 : 20 g/m²/month",
+        "npkKgPerAcre": "ड्रिप से: 10 : 15 : 20 g प्रति वर्ग मीटर, हर महीने",
         "fertiliserPlanHi": "बेड में गोबर खाद 25 टन/एकड़; फिर ड्रिप से 19:19:19 व पोटाश घुलनशील खाद साप्ताहिक (फूल पर K अधिक)।",
         "mineralsHi": "कैल्शियम नाइट्रेट व बोरॉन ड्रिप से; आयरन कमी में चिलेटेड आयरन।",
         "waterHi": "ड्रिप से रोज़ 500–700 ml/पौधा।",
@@ -11072,7 +11072,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "ठंडी जलवायु (हिमाचल, पुणे, बेंगलुरु) के पॉलीहाउस में; जाल (नेटिंग) से सहारा।",
       "agronomy": {
-        "npkKgPerAcre": "fertigation: 20 : 10 : 20 g/m²/month",
+        "npkKgPerAcre": "ड्रिप से: 20 : 10 : 20 g प्रति वर्ग मीटर, हर महीने",
         "fertiliserPlanHi": "बेड में गोबर खाद 25 टन/एकड़; ड्रिप से संतुलित घुलनशील NPK साप्ताहिक।",
         "mineralsHi": "बोरॉन कमी से तना फटना — बोरॉन ड्रिप से।",
         "waterHi": "ड्रिप; पत्तियों पर पानी न लगे।",
@@ -11231,7 +11231,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "केरल, पूर्वोत्तर, सिक्किम; 50% शेड नेट, नारियल भूसी/कोयले में — मिट्टी में नहीं।",
       "agronomy": {
-        "npkKgPerAcre": "foliar 20:20:20 @ 2 g/L twice a week",
+        "npkKgPerAcre": "पत्तियों पर छिड़काव: 20:20:20 का 2 g प्रति लीटर घोल, सप्ताह में दो बार",
         "fertiliserPlanHi": "पत्तियों पर 19:19:19 (2 g/लीटर) सप्ताह में दो बार; फूल पर 10:20:20।",
         "mineralsHi": "आमतौर पर अलग ज़रूरत नहीं।",
         "waterHi": "रोज़ फव्वारा/मिस्ट; जड़ें सूखें पर गलें नहीं।",
@@ -11294,7 +11294,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "70–80% छाया व अधिक नमी — केरल, पूर्वोत्तर, कर्नाटक तट।",
       "agronomy": {
-        "npkKgPerAcre": "foliar 19:19:19 @ 2 g/L weekly",
+        "npkKgPerAcre": "पत्तियों पर छिड़काव: 19:19:19 का 2 g प्रति लीटर घोल, हर सप्ताह",
         "fertiliserPlanHi": "पत्तियों/मीडिया पर 19:19:19 (2 g/लीटर) साप्ताहिक; गोबर खाद व नारियल भूसी मीडिया।",
         "mineralsHi": "आमतौर पर अलग ज़रूरत नहीं।",
         "waterHi": "मिस्ट/ड्रिप; नमी 70–80%।",
@@ -12021,7 +12021,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "पूजा के फूल, बाड़ व हर्बल चाय (सूखी पंखुड़ियाँ)।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 50 : 50 : 50 g",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 50 : 50 : 50 g",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।",
         "mineralsHi": "मैग्नीशियम सल्फेट 0.2% छिड़काव।",
         "waterHi": "5–7 दिन पर।",
@@ -12085,7 +12085,7 @@
       "droughtBand": "VERY_HIGH",
       "rotationAdviceHi": "तमिलनाडु में माला हेतु (अरली); पौधा ज़हरीला — पशुओं को न खाने दें।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 50 : 50 : 50 g",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 50 : 50 : 50 g",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "गर्मी में 10 दिन पर।",
@@ -12324,7 +12324,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "गर्म-नम तट व पूर्वोत्तर; लंबे समय टिकने वाला कटा फूल।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 50 : 50 : 50 g",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 50 : 50 : 50 g",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।",
         "mineralsHi": "आमतौर पर अलग ज़रूरत नहीं।",
         "waterHi": "गर्मी में 7–10 दिन पर।",
@@ -13016,7 +13016,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "सुगंधित फूल — पूजा, गजरा व इत्र; 4–5 साल में फूल।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 50 : 50 : 50 g",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 50 : 50 : 50 g",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।",
         "mineralsHi": "आमतौर पर अलग ज़रूरत नहीं।",
         "waterHi": "गर्मी में 7–10 दिन पर।",
@@ -13192,7 +13192,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "बाड़, बगीचे व पूजा; दक्षिण व तटीय क्षेत्र।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 50 : 50 : 50 g",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 50 : 50 : 50 g",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।",
         "mineralsHi": "आमतौर पर अलग ज़रूरत नहीं।",
         "waterHi": "गर्मी में 7–10 दिन पर।",
@@ -13250,7 +13250,7 @@
       "droughtBand": "VERY_HIGH",
       "rotationAdviceHi": "नर्सरी, सड़क किनारे व बगीचे — गमलों की बिक्री; सूखा सहनशील।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 50 : 50 : 50 g",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 50 : 50 : 50 g",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।",
         "mineralsHi": "आमतौर पर अलग ज़रूरत नहीं।",
         "waterHi": "गर्मी में 7–10 दिन पर।",
@@ -13582,7 +13582,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "तमिलनाडु-कर्नाटक में खुला सफेद फूल (माला/गुलदस्ता)।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 50 : 50 : 50 g",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 50 : 50 : 50 g",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।",
         "mineralsHi": "आमतौर पर अलग ज़रूरत नहीं।",
         "waterHi": "गर्मी में 7–10 दिन पर।",
@@ -13645,7 +13645,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "बगीचे, पार्क व नर्सरी; गीली ज़मीन सह लेता है।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 50 : 50 : 50 g",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 50 : 50 : 50 g",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 5 kg + यूरिया 110 g + SSP 300 g + MOP 85 g, दो भाग में।",
         "mineralsHi": "आमतौर पर अलग ज़रूरत नहीं।",
         "waterHi": "गर्मी में 7–10 दिन पर।",
@@ -13705,7 +13705,7 @@
       "droughtBand": "HIGH",
       "rotationAdviceHi": "कम पानी में अधिक आय — गुजरात, महाराष्ट्र, कर्नाटक, राजस्थान; MIDH में खंभे-पौध अनुदान।",
       "agronomy": {
-        "npkKgPerAcre": "per pole/year: 100 : 50 : 100 g (yr 2+)",
+        "npkKgPerAcre": "प्रति खंभा, हर साल: 100 : 50 : 100 g (दूसरे साल से)",
         "fertiliserPlanHi": "प्रति खंभा गोबर खाद 10–15 kg; वर्ष में 3–4 बार 19:19:19 या यूरिया+SSP+MOP थोड़ा-थोड़ा (फूल पर पोटाश अधिक)।",
         "mineralsHi": "मैग्नीशियम सल्फेट 0.5% छिड़काव।",
         "waterHi": "ड्रिप; फूल-फल (जून–नवम्बर) में नियमित, सर्दी में कम।",
@@ -13789,7 +13789,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "कर्नाटक (कूर्ग, चिकमगलूर), तमिलनाडु (नीलगिरि), केरल, सिक्किम; जलभराव बिल्कुल न सहे।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (5+ yr): 500 g N : 250 g P : 500 g K",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 500 g N : 250 g P : 500 g K",
         "fertiliserPlanHi": "प्रति पेड़ गोबर खाद 30 kg + यूरिया 1.1 kg + SSP 1.5 kg + MOP 850 g, दो भाग में।",
         "mineralsHi": "जिंक व बोरॉन छिड़काव फूल से पहले।",
         "waterHi": "ड्रिप; जड़ के पास नमी पर जलभराव नहीं।",
@@ -13873,7 +13873,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "अरुणाचल (ज़ीरो), हिमाचल, नागालैंड, सिक्किम, उत्तराखंड — 900–2000 m ऊँचाई; नर-मादा दोनों पौधे ज़रूरी।",
       "agronomy": {
-        "npkKgPerAcre": "per vine/year (5+ yr): 500 g N : 250 g P : 500 g K",
+        "npkKgPerAcre": "प्रति बेल, हर साल (5 साल से पुरानी बेलें): 500 g N : 250 g P : 500 g K",
         "fertiliserPlanHi": "प्रति बेल गोबर खाद 30 kg + यूरिया 1.1 kg + SSP 1.5 kg + MOP 850 g — फरवरी व मई।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "गर्मी में 7–10 दिन पर; ड्रिप।",
@@ -13960,7 +13960,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "पूर्वोत्तर (मिज़ोरम, मणिपुर, नागालैंड), केरल, कर्नाटक; रस उद्योग की माँग।",
       "agronomy": {
-        "npkKgPerAcre": "per vine/year: 110 : 60 : 140 g",
+        "npkKgPerAcre": "प्रति बेल, हर साल: 110 : 60 : 140 g",
         "fertiliserPlanHi": "प्रति बेल गोबर खाद 10 kg + यूरिया 240 g + SSP 375 g + MOP 230 g, 2–3 भाग में।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "7–10 दिन पर।",
@@ -14041,7 +14041,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "बहुत अम्लीय मिट्टी चाहिए — कोकोपीट/पाइन बार्क में; नई फसल, उच्च लागत।",
       "agronomy": {
-        "npkKgPerAcre": "small doses through drip (ammonium form)",
+        "npkKgPerAcre": "ड्रिप से थोड़ी-थोड़ी मात्रा (अमोनियम वाली खाद)",
         "fertiliserPlanHi": "अमोनियम सल्फेट रूप में नाइट्रोजन, ड्रिप से थोड़ा-थोड़ा; यूरिया/नाइट्रेट व चूना न डालें।",
         "mineralsHi": "आयरन कमी (पीलापन) में चिलेटेड आयरन; pH 5 के आसपास रखें।",
         "waterHi": "ड्रिप; मीडिया नम रहे।",
@@ -14104,7 +14104,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "केरल, तमिलनाडु (कल्लार-बर्लियार), कर्नाटक तट — नम छायादार जलवायु; 8–10 साल में फल; नारियल-सुपारी बाग़ में अंतरफसल।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (10+ yr): 500 : 250 : 500 g",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 500 : 250 : 500 g",
         "fertiliserPlanHi": "प्रति पेड़ गोबर खाद 30 kg + यूरिया 1.1 kg + SSP 1.5 kg + MOP 850 g।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "गर्मी में सिंचाई; छोटे पौधों को छाया।",
@@ -14166,7 +14166,7 @@
       "droughtBand": "LOW",
       "rotationAdviceHi": "केरल, कर्नाटक तट, तमिलनाडु — गर्म-नम; बडेड पौधे 3–4 साल में फल।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (5+ yr): 400 : 200 : 400 g",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 400 : 200 : 400 g",
         "fertiliserPlanHi": "प्रति पेड़ गोबर खाद 25 kg + यूरिया 900 g + SSP 1.25 kg + MOP 700 g।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "फूल-फल पर (जनवरी–मई) नियमित सिंचाई।",
@@ -14222,7 +14222,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "हिमाचल, उत्तराखंड, जम्मू-कश्मीर, नीलगिरि; सेब से कम देखभाल।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (10+ yr): 500 : 250 : 500 g",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 500 : 250 : 500 g",
         "fertiliserPlanHi": "प्रति पेड़ गोबर खाद 40 kg + यूरिया 1.1 kg + SSP 1.5 kg + MOP 850 g — फरवरी में।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "वर्षा आधारित; फल विकास पर सूखा हो तो सिंचाई।",
@@ -14301,7 +14301,7 @@
       "droughtBand": "HIGH",
       "rotationAdviceHi": "पुणे (पुरंदर अंजीर — GI), कर्नाटक, गुजरात, राजस्थान; छँटाई से बहार नियंत्रण।",
       "agronomy": {
-        "npkKgPerAcre": "per plant/year: 250 : 125 : 250 g",
+        "npkKgPerAcre": "प्रति पौधा, हर साल: 250 : 125 : 250 g",
         "fertiliserPlanHi": "प्रति पौधा गोबर खाद 20 kg + यूरिया 550 g + SSP 800 g + MOP 420 g — छँटाई के बाद।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "फल विकास में 7–10 दिन पर; पकते समय कम।",
@@ -14380,7 +14380,7 @@
       "droughtBand": "HIGH",
       "rotationAdviceHi": "कच्छ (गुजरात) व पश्चिमी राजस्थान; लवणीय पानी सह लेता है; बारिश से पहले (जून-जुलाई) डोका अवस्था में तोड़ें।",
       "agronomy": {
-        "npkKgPerAcre": "per palm/year: 600 : 300 : 600 g",
+        "npkKgPerAcre": "प्रति ताड़ पेड़, हर साल: 600 : 300 : 600 g",
         "fertiliserPlanHi": "प्रति पेड़ गोबर खाद 40–50 kg + यूरिया 1.3 kg + SSP 1.9 kg + MOP 1 kg, दो भाग में।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "गर्मी में ड्रिप से नियमित; परागण हाथ से (मादा फूल पर नर पराग)।",
@@ -14453,7 +14453,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "केरल, बंगाल, असम, कर्नाटक; साल में 2–3 बार फल।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (5+ yr): 300 : 150 : 300 g",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (5 साल से पुराने पेड़): 300 : 150 : 300 g",
         "fertiliserPlanHi": "प्रति पेड़ गोबर खाद 20 kg + यूरिया 650 g + SSP 950 g + MOP 500 g।",
         "mineralsHi": "आमतौर पर ज़रूरत नहीं।",
         "waterHi": "7–10 दिन पर।",
@@ -14512,7 +14512,7 @@
       "droughtBand": "MEDIUM",
       "rotationAdviceHi": "लीची जैसी देखभाल — बिहार, बंगाल; लीची के बाद पकता है (अगस्त)।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year (10+ yr): 500 : 250 : 500 g",
+        "npkKgPerAcre": "प्रति पेड़, हर साल (10 साल से पुराने पेड़): 500 : 250 : 500 g",
         "fertiliserPlanHi": "प्रति पेड़ गोबर खाद 40 kg + यूरिया 1.1 kg + SSP 1.5 kg + MOP 850 g।",
         "mineralsHi": "बोरॉन छिड़काव।",
         "waterHi": "फल विकास में नियमित।",
@@ -14689,7 +14689,7 @@
       "droughtBand": "HIGH",
       "rotationAdviceHi": "राजस्थान (ओलिव मिशन) व हिमाचल-कश्मीर में प्रयोग; अच्छी फलन हेतु सर्दी की ठंड ज़रूरी।",
       "agronomy": {
-        "npkKgPerAcre": "per tree/year: 400 : 200 : 400 g",
+        "npkKgPerAcre": "प्रति पेड़, हर साल: 400 : 200 : 400 g",
         "fertiliserPlanHi": "प्रति पेड़ गोबर खाद 25 kg + यूरिया 900 g + SSP 1.25 kg + MOP 700 g।",
         "mineralsHi": "बोरॉन छिड़काव फूल से पहले।",
         "waterHi": "ड्रिप; फल विकास में नियमित।",

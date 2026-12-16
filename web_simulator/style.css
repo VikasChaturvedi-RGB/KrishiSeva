@@ -163,9 +163,14 @@ body.farmer-portal-body {
   font-size: var(--t-m);
   font-weight: 700;
   letter-spacing: -0.2px;
-  white-space: nowrap;
+  /* Two lines, not "…": Tamil, Malayalam and English titles are much longer than Hindi */
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 

@@ -144,7 +144,7 @@
   function fmtDate(iso) {
     if (!iso) return '';
     var d = new Date(iso + 'T00:00:00+05:30');
-    return d.toLocaleDateString(isEn() ? 'en-IN' : 'hi-IN', { day: 'numeric', month: 'short' });
+    return d.toLocaleDateString((window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN'), { day: 'numeric', month: 'short' });
   }
 
   function cropLabel(code) {

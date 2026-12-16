@@ -77,12 +77,13 @@
             </intent-filter>
 
             <!-- Deep Links & Verified TWA Origin for WhatsApp Shared Farmer Guidance Cards -->
+            <!-- No www.mridak.com here: it redirects, and Android never follows a redirect when
+                 it verifies app links, so on Android 8–11 every host in this filter failed -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="mridak.com" />
-                <data android:scheme="https" android:host="www.mridak.com" />
                 <data android:scheme="https" android:host="kris-seva.web.app" />
                 <data android:scheme="https" android:host="kris-seva.firebaseapp.com" />
             </intent-filter>

@@ -343,7 +343,7 @@
         '<p class="vc-muted">सरकारी किस्म — प्रमाणित बीज NSC, राज्य बीज निगम, KVK/कृषि विश्वविद्यालय व लाइसेंसधारी विक्रेताओं से इसी नाम से लें। पक्का बिल व टैग (नीला/सफेद) ज़रूर लें।</p>' +
         '<button type="button" class="btn btn-primary vc-dealer-btn" onclick="KrishiVarieties.dealerByName(' + esc(JSON.stringify(v.name)) + ',' + esc(JSON.stringify(c.cropNameEn || '')) + ')"><i class="fa-solid fa-store"></i> दुकानदार को दिखाएँ / भेजें</button>') +
       sec(3, 'fa-flask-vial', 'खाद, पोषक तत्व, पानी व रोग प्रतिरोध',
-        row('NPK (kg/एकड़)', ag.npkKgPerAcre) + row('खाद कैसे दें', ag.fertiliserPlanHi) + row('सूक्ष्म पोषक / खनिज', ag.mineralsHi) +
+        row(/^\s*[\d.]+(\s*[–-]\s*[\d.]+)?\s*:\s*[\d.]+/.test(ag.npkKgPerAcre || '') ? 'NPK (kg/एकड़)' : 'NPK (खाद)', ag.npkKgPerAcre) + row('खाद कैसे दें', ag.fertiliserPlanHi) + row('सूक्ष्म पोषक / खनिज', ag.mineralsHi) +
         row('🌾 बीज दर', cropSeed(c.seedRatePerAcre)) + row('💧 पानी', ag.waterHi) +
         '<div class="vc-row"><span>रोग प्रतिरोध</span>' + resist + '</div>') +
       sec(4, 'fa-shield-virus', 'मुख्य रोग व उपचार (फफूंदनाशक)', diseases ? '<ul class="vc-dis">' + diseases + '</ul>' + safety : none) +
