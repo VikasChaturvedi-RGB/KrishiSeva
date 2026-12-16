@@ -71,15 +71,33 @@
   function refresh() { try { MODES[home].render(); } catch (e) { console.warn('[home-modes]', e); } }
 
   // ------------------------------------------------------------------ doctor
+  // First disease + pest of each crop. data/home-watch.json is small, so the cards show
+  // at once; the full almanac (~95 KB) is only needed once a crop is opened.
+  var watch = null, watchLoading = null;
+  function loadWatch() {
+    if (!watchLoading) watchLoading = fetch('data/home-watch.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (w) { watch = w; return w; }).catch(function () { watchLoading = null; return null; });
+    return watchLoading;
+  }
+  function watchList(code, a) {
+    if (a) {
+      var list = ((a.crops[code] || {}).agronomy || {}).keyDiseases || [];
+      return [list.filter(function (x) { return x.type !== 'pest'; })[0], list.filter(function (x) { return x.type === 'pest'; })[0]].filter(Boolean);
+    }
+    return (watch && watch[code]) || [];
+  }
   function renderDoctor() {
     var p = persona(), a = p && p.almanac();
-    if (p && !a) { p.loadAlmanac().then(function (x) { if (x) refresh(); }); return; }
-    if (!a) return;
+    if (!a && !watch) {
+      loadWatch().then(function (w) {
+        if (w) refresh();
+        else if (p) p.loadAlmanac().then(function (x) { if (x) refresh(); });
+      });
+      return;
+    }
     var cards = [];
     crops().forEach(function (code) {
-      var ag = (a.crops[code] || {}).agronomy || {}, list = ag.keyDiseases || [];
-      var d = list.filter(function (x) { return x.type !== 'pest'; })[0], i = list.filter(function (x) { return x.type === 'pest'; })[0];
-      [d, i].forEach(function (x) { if (x) cards.push({ code: code, d: x }); });
+      watchList(code, a).forEach(function (x) { cards.push({ code: code, d: x }); });
     });
     put('homeWatch', cards.slice(0, 8).map(function (c) {
       var pest = c.d.type === 'pest';

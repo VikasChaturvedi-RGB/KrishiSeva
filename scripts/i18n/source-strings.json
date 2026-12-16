@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-16T08:49:48.150Z",
- "count": 5707,
+ "generatedAt": "2026-12-16T08:54:16.030Z",
+ "count": 5708,
  "strings": [
   {
    "key": "ftarqz",
@@ -39099,6 +39099,14 @@
   {
    "key": "ogis5e",
    "text": "राज्य गाइड",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "bmpuav",
+   "text": "राज्य चुनें / Select state",
    "placeholders": 0,
    "files": [
     "index.html"

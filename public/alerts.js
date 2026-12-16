@@ -96,7 +96,10 @@
   }
 
   function varietySource(pr) {
-    var load = window.KrishiAreaIntel && window.KrishiAreaIntel._almanac ? Promise.resolve(window.KrishiAreaIntel._almanac)
+    // share the one download of the crop file with the rest of the app
+    var ai = window.KrishiAreaIntel;
+    var load = ai && ai._almanac ? Promise.resolve(ai._almanac)
+      : ai && ai.loadDatasets ? ai.loadDatasets().then(function (d) { return d.almanac; })
       : fetch('data/crop-variety-almanac.json').then(function (r) { return r.json(); });
     var year = Number(today().slice(0, 4));
     return load.then(function (a) {
@@ -262,7 +265,8 @@
     var cache = readJson(CACHE_KEY, null);
     if (cache && cache.parts) state.list = [].concat(window.KrishiSprayDiary ? window.KrishiSprayDiary.alertItems() : [], cache.parts.weather || [], cache.parts.outbreak || [], cache.parts.feed || [], cache.parts.news || [], cache.parts.variety || []).filter(function (it) { return fitsFarmer(it, profile()); });
     paintBadge();
-    setTimeout(refresh, 3500);
+    // first refresh after the page has loaded (it fetches news, weather and the crop file)
+    if (document.readyState === 'complete') setTimeout(refresh, 3500); else window.addEventListener('load', function () { setTimeout(refresh, 3500); });
     setInterval(refresh, 3 * 3600 * 1000);
     if ('Notification' in window && Notification.permission === 'granted') registerPeriodic();
     fromHash();

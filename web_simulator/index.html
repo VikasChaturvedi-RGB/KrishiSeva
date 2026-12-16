@@ -27,7 +27,23 @@
       event: 'gtm.js'
     });
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBCCK936"></script>
+  <script>
+    // Google Tag Manager (188 KB) loads once the page is ready, so it does not compete with
+    // the app on slow phone connections. Events pushed before then wait in dataLayer.
+    (function () {
+      var done = false;
+      function gtm() {
+        if (done) return; done = true;
+        var s = document.createElement('script'); s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MBCCK936';
+        document.head.appendChild(s);
+      }
+      window.addEventListener('load', function () {
+        if (window.requestIdleCallback) requestIdleCallback(gtm, { timeout: 2500 }); else setTimeout(gtm, 1500);
+      });
+      ['pointerdown', 'keydown', 'scroll'].forEach(function (e) { window.addEventListener(e, gtm, { once: true, passive: true }); });
+    })();
+  </script>
   <script>
     // The old Cloud Run backend (/v1/*) is not deployed on the hosted site: answer those calls
     // at once from here instead of a 404 round-trip (every caller already has an offline fallback).
@@ -201,6 +217,8 @@
   </script>
 
   <!-- Google Fonts: Noto Sans for every script (see typography.css) -->
+  <!-- The Home warning cards (the largest thing on the first screen) start downloading at once -->
+  <link rel="preload" href="data/home-watch.json" as="fetch" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Only Latin + Devanagari load up front; the farmer's own script is added
@@ -263,8 +281,9 @@
             <div class="header-right">
             <!-- Compact 1-tap accessibility controls (were a separate row) -->
             <span id="hdrViewAction" class="hdr-view-action hidden"></span>
-            <button type="button" class="hdr-icon-btn hdr-alerts-btn" id="hdrAlertsBtn" onclick="KrishiAlerts.open()" title="अलर्ट" aria-label="अलर्ट">
-              <i class="fa-solid fa-bell"></i><span class="alerts-badge" hidden>0</span>
+            <button type="button" class="hdr-icon-btn hdr-alerts-btn" id="hdrAlertsBtn" onclick="KrishiAlerts.open()" title="अलर्ट">
+              <!-- name comes from the text, so it includes the visible count ("अलर्ट 4") -->
+              <i class="fa-solid fa-bell" aria-hidden="true"></i><span class="sr-only">अलर्ट</span> <span class="alerts-badge" hidden>0</span>
             </button>
             <button type="button" class="hdr-icon-btn" onclick="headerListen()" title="पूरा पन्ना सुनें / Listen" aria-label="पूरा पन्ना सुनें / Listen">
               <i class="fa-solid fa-volume-high"></i><span id="headerListenBtnText" class="sr-only">सुनें</span>
@@ -320,7 +339,7 @@
               </button>
 
               <label style="font-size:var(--t-xs); font-weight:700; color:var(--ds-brand-dark); display:block; margin-bottom:4px;" data-translatable="true">1. आपका राज्य / क्षेत्र:</label>
-              <select id="b2cOnboardState" class="form-select" style="margin-bottom:10px;">
+              <select id="b2cOnboardState" aria-label="राज्य चुनें / Select state" class="form-select" style="margin-bottom:10px;">
                 <option value="Madhya Pradesh">मध्य प्रदेश (Madhya Pradesh)</option>
                 <option value="Punjab & Haryana">पंजाब एवं हरियाणा (Punjab & Haryana)</option>
                 <option value="Maharashtra">महाराष्ट्र (Maharashtra)</option>

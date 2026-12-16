@@ -40,6 +40,21 @@ for (const ds of DATASETS) {
   console.log(`✓ data/${ds.file} + data/${jsName}`);
 }
 
+// 1a. Home "watch for these" cards: the first disease and pest of every crop (~10 KB
+//     compressed). The Home screen shows them at once instead of waiting for the whole
+//     almanac (~95 KB compressed), which made them the slowest thing on the page.
+{
+  const alm = JSON.parse(fs.readFileSync(path.join(dataSrc, 'crop-variety-almanac.json'), 'utf8'));
+  const watch = {};
+  for (const [code, c] of Object.entries(alm.crops)) {
+    const list = (c.agronomy && c.agronomy.keyDiseases) || [];
+    const d = list.filter((x) => x.type !== 'pest')[0], i = list.filter((x) => x.type === 'pest')[0];
+    watch[code] = [d, i].filter(Boolean).map((x) => ({ type: x.type, nameHi: x.nameHi, remedyHi: x.remedyHi }));
+  }
+  fs.writeFileSync(path.join(dataOut, 'home-watch.json'), JSON.stringify(watch));
+  console.log('✓ data/home-watch.json');
+}
+
 // 1b. Daily mandi prices (scripts/refresh_mandi_prices.mjs) — one file per state,
 //     fetched on demand by the app (not precached: they change every day).
 const mandiSrc = path.join(dataSrc, 'mandi');

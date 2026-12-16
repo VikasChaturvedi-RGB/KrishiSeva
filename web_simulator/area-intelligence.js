@@ -587,6 +587,8 @@
     _last: function () { return { cropFit: lastCropFit, soil: lastSoil }; }
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkMonthlyUpdate);
-  else checkMonthlyUpdate();
+  // The monthly-update notice needs the whole crop file (~95 KB): fetch it only after the
+  // page has finished loading, so it does not slow the first screen on a phone
+  function whenIdle() { if (window.requestIdleCallback) requestIdleCallback(checkMonthlyUpdate, { timeout: 4000 }); else setTimeout(checkMonthlyUpdate, 2000); }
+  if (document.readyState === 'complete') whenIdle(); else window.addEventListener('load', whenIdle);
 })();

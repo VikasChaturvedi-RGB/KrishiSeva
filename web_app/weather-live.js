@@ -54,10 +54,18 @@
     return tryName(0);
   }
 
+  // Several cards ask for the weather while the page loads: one request serves them all
+  var inflight = {};
   function fetchWeather(geo) {
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + geo.lat.toFixed(2) + '&longitude=' + geo.lon.toFixed(2) +
       '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation' +
       '&hourly=precipitation_probability,wind_speed_10m,temperature_2m&forecast_hours=36&timezone=Asia%2FKolkata';
+    if (inflight[url]) return inflight[url];
+    var p = inflight[url] = fetchWeatherUrl(url, geo);
+    p.then(function () { delete inflight[url]; }, function () { delete inflight[url]; });
+    return p;
+  }
+  function fetchWeatherUrl(url, geo) {
     return timeout(fetch(url), 8000).then(function (r) { return r.json(); }).then(function (d) {
       var c = d && d.current;
       if (!c || typeof c.temperature_2m !== 'number') throw new Error('NO_WEATHER');

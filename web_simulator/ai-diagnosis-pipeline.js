@@ -448,12 +448,15 @@
     }
   }
 
+  // The self-test (≈0.5 s of work on a cheap phone) runs only when the photo screen is
+  // open, never while the Home screen is loading
+  function onPhotoScreen() { return document.body && document.body.getAttribute('data-view') === 'viewCamera'; }
   function scheduleSelfTest() {
-    var go = function () { runSelfTest(false); };
-    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 });
-    else setTimeout(go, 1500);
+    var go = function () { if (onPhotoScreen()) setTimeout(function () { runSelfTest(false); }, 400); };
+    go();
+    if (window.MutationObserver && document.body) new MutationObserver(go).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') runSelfTest(false); // daily re-check (cached within 24h)
+      if (document.visibilityState === 'visible') go(); // daily re-check (cached within 24h)
     });
   }
 
