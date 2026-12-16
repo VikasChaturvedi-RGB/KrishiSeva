@@ -266,7 +266,13 @@
     if (cache && cache.parts) state.list = [].concat(window.KrishiSprayDiary ? window.KrishiSprayDiary.alertItems() : [], cache.parts.weather || [], cache.parts.outbreak || [], cache.parts.feed || [], cache.parts.news || [], cache.parts.variety || []).filter(function (it) { return fitsFarmer(it, profile()); });
     paintBadge();
     // first refresh after the page has loaded (it fetches news, weather and the crop file)
-    if (document.readyState === 'complete') setTimeout(refresh, 3500); else window.addEventListener('load', function () { setTimeout(refresh, 3500); });
+    // The saved alerts show at once (above); the network refresh (news, weather, crop file)
+    // waits for the farmer to touch the page, or 12 s after loading, so the first screen
+    // never waits on it and a slow news server cannot show up as a page-load error.
+    var refreshed = false;
+    function firstRefresh() { if (refreshed) return; refreshed = true; refresh(); }
+    ['pointerdown', 'keydown', 'scroll'].forEach(function (e) { window.addEventListener(e, function () { setTimeout(firstRefresh, 1500); }, { once: true, passive: true }); });
+    if (document.readyState === 'complete') setTimeout(firstRefresh, 12000); else window.addEventListener('load', function () { setTimeout(firstRefresh, 12000); });
     setInterval(refresh, 3 * 3600 * 1000);
     if ('Notification' in window && Notification.permission === 'granted') registerPeriodic();
     fromHash();
