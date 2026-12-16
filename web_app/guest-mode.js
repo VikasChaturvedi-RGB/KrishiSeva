@@ -6,7 +6,8 @@
 //     it adds cloud backup and use on another phone (DPDP consent at sign-up).
 //   • First open: a short setup sheet — location (GPS or PIN code), crops, language.
 //   • Default language: the phone's language if we support it, otherwise the main
-//     language of the farmer's state once it is known. A language the farmer picks
+//     language of the farmer's state — first guessed from the internet connection
+//     (mandi-api/api/geo.js, no permission prompt), then from GPS / PIN / saved farm. A language the farmer picks
 //     themselves always wins (mridak_lang_chosen).
 // ============================================================================
 (function () {
@@ -181,9 +182,31 @@
   window.KrishiGuest = {
     signUp: function () { switchView('viewAuth'); setTimeout(function () { if (window.KrishiAuth && window.KrishiAuth.startSignup) window.KrishiAuth.startSignup(); }, 120); },
     openSetup: openSetup, editFarm: editFarm, pendingLocation: pendingLocation, paintHome: paintHome,
-    languageFromPhone: languageFromPhone, languageForState: languageForState, autoLanguage: autoLanguage,
+    languageFromPhone: languageFromPhone, languageForState: languageForState, autoLanguage: autoLanguage, languageFromNetwork: function () { languageFromNetwork(readProfile()); },
     isGuest: function () { return !isLoggedIn(); }
   };
+
+  // First open, before the farmer gives a location: guess the state from the internet
+  // connection (no permission prompt) and use its language. Asked once per phone; a
+  // language the farmer picked, the phone's own language, or a saved state always win.
+  var GEO_API = 'https://mandi-api-black.vercel.app/api/geo';
+  var GEO_KEY = 'mridak_net_state_v1';
+  function languageFromNetwork(p) {
+    if (userChoseLanguage() || (p && p.state) || languageFromPhone()) return;
+    try { if (localStorage.getItem(GEO_KEY)) return; } catch (e) { return; }
+    if (!window.fetch || navigator.onLine === false) return;
+    var ctl = window.AbortController ? new AbortController() : null;
+    if (ctl) setTimeout(function () { ctl.abort(); }, 5000);
+    fetch(GEO_API, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (g) {
+        try { localStorage.setItem(GEO_KEY, (g && g.state) || '-'); } catch (e) {}
+        // the farmer may have picked a language or a location while we waited
+        if (!g || !g.state || userChoseLanguage() || readProfile().state || pending) return;
+        autoLanguage(languageForState(g.state), 'network');
+      })
+      .catch(function () { /* offline or blocked: stay on the current language, try again next open */ });
+  }
 
   function init() {
     addSkipLink();
@@ -191,6 +214,7 @@
     // Profile already has a state but language never chosen → use the state's language
     var p = readProfile();
     if (p.state && !/&/.test(p.state) && !userChoseLanguage()) autoLanguage(languageForState(p.state), 'saved_state');
+    else languageFromNetwork(p);
     if (!isLoggedIn() && needsSetup()) setTimeout(openSetup, 700);
     document.addEventListener('krishi:i18n', paintHome);
   }
