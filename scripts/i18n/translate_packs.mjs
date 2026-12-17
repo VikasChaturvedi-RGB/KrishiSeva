@@ -16,7 +16,9 @@ const SRC = path.join(root, 'scripts/i18n/source-strings.json');
 const OUT = path.join(root, 'web_simulator/i18n');
 const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
 const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-latest'];
-const BATCH_CHARS = 3500;
+// Google's free plan limits requests per day, not text per request: send big batches
+// (~250 short app texts) so one night covers far more. --batch-chars overrides.
+const BATCH_CHARS = Number((process.argv.find((a) => a.startsWith('--batch-chars=')) || '').split('=')[1]) || 24000;
 
 // code → [language name for the prompt, script regex the answer must use]
 export const LANGS = {
@@ -123,6 +125,17 @@ function prompt(lang, batch) {
   ].join('\n');
 }
 
+// Complete "id": "text" pairs from a JSON object that may be cut off part-way
+export function salvageJson(out) {
+  const res = {};
+  const re = /"((?:[^"\\]|\\.)+)"\s*:\s*"((?:[^"\\]|\\.)*)"\s*(?=[,}])/g;
+  let m;
+  while ((m = re.exec(String(out || '')))) {
+    try { res[JSON.parse('"' + m[1] + '"')] = JSON.parse('"' + m[2] + '"'); } catch { /* skip a broken pair */ }
+  }
+  return res;
+}
+
 let activeModel = MODEL;
 const outOfQuota = new Set();
 async function callGemini(apiKey, text) {
@@ -135,13 +148,19 @@ async function callGemini(apiKey, text) {
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text }] }],
-          generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+          generationConfig: { temperature: 0.2, responseMimeType: 'application/json', maxOutputTokens: 60000 }
         })
       }).catch((e) => ({ ok: false, status: 0, text: async () => e.message, json: async () => ({}) }));
       if (res.ok) {
         const d = await res.json();
         const out = ((d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || []).map((p) => p.text || '').join('');
-        try { activeModel = model; return JSON.parse(out); } catch { last = 'bad JSON'; await sleep(3000); continue; }
+        activeModel = model;
+        try { return JSON.parse(out); } catch {}
+        // A long answer cut off at the output limit: keep every entry that arrived complete
+        // (the rest stays untranslated and goes in the next batch / run) instead of wasting the request
+        const part = salvageJson(out);
+        if (Object.keys(part).length) return part;
+        last = 'bad JSON'; await sleep(3000); continue;
       }
       last = `HTTP ${res.status}`;
       if (res.status === 404 || res.status === 400) break;          // try next model
