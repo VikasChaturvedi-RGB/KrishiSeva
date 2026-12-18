@@ -8,7 +8,6 @@ import Rules from './alerts-rules.cjs'; // copied from web_simulator by npm run 
 
 const HOUR = 3600000, DAY = 24 * HOUR;
 export const isTopic = (s) => typeof s === 'string' && /^d1_[a-z]{3,40}_[a-z]{1,40}$/.test(s);
-export const isNight = (now) => { const h = new Date(now + 19800000).getUTCHours(); return h < 6 || h >= 21; }; // India time
 // Same patience as the phone: fog for a week is one message, a new storm the next day is a new one
 const waitFor = (kind) => (/^(storm|hail|rain)$/.test(kind) ? 20 * HOUR : 3 * DAY);
 

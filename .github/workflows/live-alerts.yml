@@ -1,7 +1,8 @@
 name: Live alerts
 
+# Backup for the 15-minute Vercel schedule in mandi-api/vercel.json: GitHub often starts late or skips.
 # Asks the server every 10 minutes to look for new official warnings and push them to the
-# districts they concern (mandi-api/api/live.js). GitHub may start a run some minutes late.
+# districts they concern (mandi-api/api/live.js).
 on:
   schedule:
     - cron: '3-59/10 * * * *'

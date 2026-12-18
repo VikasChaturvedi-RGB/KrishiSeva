@@ -116,7 +116,7 @@ object CropAlerts {
     fun setPermissionAsked(context: Context) = prefs(context).edit().putBoolean("asked", true).apply()
 
     @SuppressLint("MissingPermission") // areNotificationsEnabled() is false without it
-    fun show(context: Context, tag: String, title: String, body: String) {
+    fun show(context: Context, tag: String, title: String, body: String, silent: Boolean = false) {
         val manager = NotificationManagerCompat.from(context)
         if (!manager.areNotificationsEnabled()) return
         (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(
@@ -133,6 +133,7 @@ object CropAlerts {
             .setContentText(body.lineSequence().firstOrNull() ?: "")
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setAutoCancel(true)
+            .setSilent(silent) // at night, what can wait until morning
             .setContentIntent(tap)
             .build()
         // one per danger: a newer message about the same danger replaces the older one
@@ -177,7 +178,7 @@ class CropAlertWorker(context: Context, params: WorkerParameters) : CoroutineWor
         val notes = out.getJSONArray("notes")
         for (i in 0 until notes.length()) {
             val n = notes.getJSONObject(i)
-            CropAlerts.show(applicationContext, n.getString("id"), n.getString("title"), n.getString("body"))
+            CropAlerts.show(applicationContext, n.getString("id"), n.getString("title"), n.getString("body"), n.optBoolean("silent"))
         }
         CropAlerts.saveTold(applicationContext, out.getJSONObject("told"))
     }

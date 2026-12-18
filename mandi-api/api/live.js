@@ -1,8 +1,8 @@
 // ============================================================================
 // /api/live — live alerts on the phone
 //  GET   look for new official warnings and outbreaks and push them to the districts they
-//        concern. Called every 10 minutes by .github/workflows/live-alerts.yml and by
-//        api/warnings.js whenever the app is in use. Safe for anyone
+//        concern. Called day and night every 15 minutes by Vercel Schedules (vercel.json), by
+//        api/warnings.js whenever the app is in use, and by .github/workflows/live-alerts.yml. Safe for anyone
 //        to call: the answer is cached, and nothing is ever sent twice (liveAlerts/state).
 //  POST  { token, topic, old } — a browser joins its district's channel (a web page cannot do
 //        that itself; the Android app can). The token is passed to Google and not stored here.

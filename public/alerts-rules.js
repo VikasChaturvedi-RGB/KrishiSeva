@@ -386,13 +386,23 @@
     });
     return { show: show, told: next };
   }
+  // Alerts arrive day and night. From 9 pm to 6 am only a danger of today or tomorrow that the
+  // farmer can still act on rings; the rest is there, without sound, when they wake.
+  function ringsAtNight(a, now) { return /^(storm|hail|rain|harvest|frost)$/.test(a.kind) && a.date <= addDays(indiaDay(now), 1); }
+  function isNight(now) { var h = new Date(now + 19800000).getUTCHours(); return h < 6 || h >= 21; }
+  function notesFor(alerts, ctx, now) {
+    return alerts.map(function (a) {
+      var n = notification(a, ctx);
+      if (isNight(now) && !ringsAtNight(a, now)) n.silent = true;
+      return n;
+    });
+  }
   // One call for the service worker and the Android worker. ctx is what the page saved:
   // { on, crops, district, stateEn, names, tr, locale, told }
   function background(ctx, forecast, warnings, now) {
-    var hour = new Date(now + 19800000).getUTCHours();
-    if (!ctx || !ctx.on || hour < 6 || hour >= 21) return { notes: [], told: (ctx && ctx.told) || {} }; // let the farmer sleep
+    if (!ctx || !ctx.on) return { notes: [], told: (ctx && ctx.told) || {} };
     var r = toTell(build(ctx, forecast, warnings, now), ctx.told, now);
-    return { notes: r.show.map(function (a) { return notification(a, ctx); }), told: r.told };
+    return { notes: notesFor(r.show, ctx, now), told: r.told };
   }
 
   // ------------------------------------------------------------ live alerts (push)
@@ -407,19 +417,19 @@
   // msg = { t: 'wx', w: '[warnings]' } or { t: 'ob', c: '{crop, name, category, farmers, id}' }.
   // must = the browser insists on showing something: then the plain official sentence, without sound
   function live(ctx, msg, now, must) {
-    var none = { notes: [], told: (ctx && ctx.told) || {} }, tr = function (s) { return (ctx.tr && ctx.tr[s]) || s; }, hour = new Date(now + 19800000).getUTCHours(), quiet = hour < 6 || hour >= 21;
+    var none = { notes: [], told: (ctx && ctx.told) || {} }, tr = function (s) { return (ctx.tr && ctx.tr[s]) || s; };
     if (!ctx || !msg) return none;
     if (msg.t === 'ob') {
       var c = JSON.parse(msg.c), key = 'ob-' + c.id + ':high';
-      if (!ctx.outbreak || quiet || (ctx.crops || []).indexOf(c.crop) < 0 || now - (none.told[key] || 0) < 7 * 86400000) return none;
+      if (!ctx.outbreak || (ctx.crops || []).indexOf(c.crop) < 0 || now - (none.told[key] || 0) < 7 * 86400000) return none;
       var told = Object.assign({}, none.told), name = (ctx.names && ctx.names[c.crop]) || '';
       told[key] = now;
-      return { told: told, notes: [{ id: 'ob-' + c.id, title: (name ? name + ': ' : '') + tr(OUTBREAK[c.category] || OUTBREAK.DISEASE),
+      return { told: told, notes: [{ id: 'ob-' + c.id, silent: isNight(now), title: (name ? name + ': ' : '') + tr(OUTBREAK[c.category] || OUTBREAK.DISEASE),
         body: (c.name ? c.name + '\n' : '') + fill(tr(OUTBREAK.seen), c.farmers) + '\n' + tr(LABEL.act) + ': ' + tr(OUTBREAK.act) }] };
     }
     if (msg.t !== 'wx' || !ctx.on) return none;
-    var w = JSON.parse(msg.w), r = quiet ? { show: [], told: none.told } : toTell(build(ctx, null, w, now), ctx.told, now, 2, true);
-    var notes = r.show.map(function (a) { return notification(a, ctx); });
+    var w = JSON.parse(msg.w), r = toTell(build(ctx, null, w, now), ctx.told, now, 2, true);
+    var notes = notesFor(r.show, ctx, now);
     if (!notes.length && must) official(ctx, w, now).live.slice(0, 1).forEach(function (o) { notes.push({ id: 'official-' + o.kind, title: tr(o.titleHi), body: tr(o.textHi), silent: true }); });
     return { notes: notes, told: r.told };
   }

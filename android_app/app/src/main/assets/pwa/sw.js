@@ -1,7 +1,7 @@
 // Krishi Sahayak - Offline-First Google-First PWA Service Worker
 // CACHE_NAME is re-stamped by scripts/build_pwa.mjs with a content hash on every
 // build, so installed apps pick up new code and the monthly datasets automatically.
-const CACHE_NAME = 'mridak-krishi-sahayak-pwa-acdb3b5a15';
+const CACHE_NAME = 'mridak-krishi-sahayak-pwa-ac42773a34';
 importScripts('./alerts-rules.js');
 
 const STATIC_ASSETS = [
@@ -212,7 +212,7 @@ self.addEventListener('periodicsync', (event) => {
     const [forecast, official] = await Promise.all([json(R.forecastUrl(ctx.lat, ctx.lon)), json(R.WARNINGS_URL)]);
     const out = R.background(ctx, forecast, official && official.warnings, Date.now());
     for (const n of out.notes) {
-      await self.registration.showNotification(n.title, { body: n.body, tag: n.id, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: self.registration.scope + '#alerts' } });
+      await self.registration.showNotification(n.title, { body: n.body, tag: n.id, silent: !!n.silent, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: self.registration.scope + '#alerts' } });
     }
     ctx.told = out.told;
     await cache.put(self.registration.scope + 'alerts-ctx', new Response(JSON.stringify(ctx), { headers: { 'Content-Type': 'application/json' } }));

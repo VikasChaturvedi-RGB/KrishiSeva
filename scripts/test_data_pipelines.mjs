@@ -12,7 +12,7 @@ import { groupByStateAndCrop, stateSlug } from './refresh_mandi_prices.mjs';
 import { parseDay, joinDays } from '../mandi-api/lib/imd-core.js';
 import IMD from '../mandi-api/lib/imd-districts.js';
 import { parseCap, kindsOf, kindsInText } from '../mandi-api/lib/warnings-core.js';
-import { planWarnings, planOutbreaks, isTopic, isNight } from '../mandi-api/lib/live-core.js';
+import { planWarnings, planOutbreaks, isTopic } from '../mandi-api/lib/live-core.js';
 import LGD from '../mandi-api/lib/lgd-districts.js';
 import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mjs';
 
@@ -183,7 +183,7 @@ t('every listed district place belongs to a real district, found under its other
   for (const [a, b] of pairs) assert.equal(Rules.placeKey(a), Rules.placeKey(b), a);
 });
 
-t('the phone rings once per danger, not every day, and not at night', () => {
+t('the phone tells each danger once, not every day', () => {
   const f = forecast({ daily: { temperature_2m_min: { 2: 3, 3: 3, 4: 3 } } });
   const ctx = { on: true, ...up(['POTATO']), names: { POTATO: 'आलू' }, tr: {}, locale: 'hi-IN', told: {} };
   const one = Rules.background(ctx, f, null, NOW);
@@ -193,7 +193,7 @@ t('the phone rings once per danger, not every day, and not at night', () => {
   assert.equal(Rules.background({ ...ctx, told: one.told }, f, null, NOW + 86400000).notes.length, 0);
   const worse = forecast({ daily: { temperature_2m_min: { 3: 0 } } });
   assert.equal(Rules.background({ ...ctx, told: one.told }, worse, null, NOW + 86400000).notes.length, 1);
-  assert.equal(Rules.background(ctx, f, null, Date.parse('2026-12-18T23:00:00+05:30')).notes.length, 0);
+  assert.equal(Rules.background(ctx, f, null, Date.parse('2026-12-18T23:00:00+05:30')).notes.length, 1); // at night too
   assert.equal(Rules.background({ ...ctx, on: false }, f, null, NOW).notes.length, 0);
 });
 
@@ -263,8 +263,6 @@ t('a new warning is pushed once, only to its districts; worse or fresh ones go o
   const hail = planWarnings([warn(['hail'], AZ)], {}, NOW);
   assert.equal(planWarnings([warn(['hail'], AZ, 'medium', NOW + 30 * HR)], hail.sent, NOW + 24 * HR).messages.length, 1);
   assert.equal(planWarnings([warn(['fog'], AZ, 'high', NOW - 1)], {}, NOW).messages.length, 0); // ended
-  assert.equal(isNight(Date.parse('2026-12-18T23:00:00+05:30')), true);
-  assert.equal(isNight(NOW), false);
 });
 
 t('a full load of warnings stays inside the size Google allows', () => {
@@ -285,7 +283,19 @@ t('the phone turns a live warning into its own crop message, once, and stays qui
   assert.deepEqual(Rules.live(cane, msg, NOW, true).notes.map((n) => n.silent), [true]); // a browser must show something
   assert.equal(Rules.live({ ...ctx, district: 'Varanasi' }, msg, NOW, true).notes.length, 0);
   assert.equal(Rules.live({ ...ctx, on: false }, msg, NOW).notes.length, 0);
-  assert.equal(Rules.live(ctx, msg, Date.parse('2026-12-18T23:00:00+05:30')).notes.length, 0);
+});
+
+t('alerts work day and night: urgent ones ring, the rest arrive without sound', () => {
+  const at = (h) => Date.parse(`2026-12-18T${h}:30:00+05:30`), ctx = { on: true, outbreak: true, ...up(['POTATO', 'WHEAT'], 'Azamgarh'), names: {}, tr: {}, told: {} };
+  const push = (kind, now, from = now - HR) => Rules.live(ctx, { t: 'wx', w: JSON.stringify([{ ...warn([kind], AZ, 'medium', from + 20 * HR), from: new Date(from).toISOString() }]) }, now).notes;
+  for (const h of ['21', '23', '02', '05']) {
+    for (const k of ['storm', 'hail', 'rain', 'frost']) { const n = push(k, at(h)); assert.ok(n.length, k + h); assert.ok(n.every((x) => !x.silent), k + h); }
+    for (const k of ['fog']) { const n = push(k, at(h)); assert.ok(n.length, k + h); assert.ok(n.every((x) => x.silent), k + h); }
+  }
+  assert.ok(push('storm', at('23'), at('23') + 40 * HR).every((x) => x.silent)); // the day after tomorrow can wait
+  assert.ok(push('fog', at('10')).every((x) => !x.silent));
+  const w = [{ ...warn(['storm'], AZ, 'high', at('23') + 5 * HR), from: new Date(at('23')).toISOString() }];
+  assert.equal(Rules.background(ctx, null, w, at('23')).notes.some((n) => !n.silent), true); // the phone's own check too
 });
 
 t('an outbreak is pushed at 3 farmers on 2 networks, to that crop only', () => {
