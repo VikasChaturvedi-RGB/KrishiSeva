@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T12:41:41.759Z",
+ "generatedAt": "2026-12-18T13:30:41.139Z",
  "count": 5827,
  "strings": [
   {
@@ -14332,6 +14332,14 @@
    ]
   },
   {
+   "key": "ke5bxe",
+   "text": "कोहरा",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "19yowzy",
    "text": "कौन-सी नई सुविधा या जानकारी चाहिए? जितना विस्तार से लिखेंगे, उतना अच्छा।",
    "placeholders": 0,
@@ -17532,14 +17540,6 @@
    "placeholders": 0,
    "files": [
     "agri-news.js"
-   ]
-  },
-  {
-   "key": "iuh1i4",
-   "text": "घना कोहरा",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
    ]
   },
   {
@@ -43984,8 +43984,8 @@
    ]
   },
   {
-   "key": "gm7cgp",
-   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में घना कोहरा रहेगा।",
+   "key": "1ritnez",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में कोहरा रह सकता है।",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"

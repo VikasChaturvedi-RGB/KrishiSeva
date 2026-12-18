@@ -9,7 +9,9 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { normaliseRecord, isoFromAgmarkDate, median } from './lib/agmarknet.mjs';
 import { groupByStateAndCrop, stateSlug } from './refresh_mandi_prices.mjs';
-import { parseCap, kindsOf } from '../mandi-api/lib/warnings-core.js';
+import { parseDay, joinDays } from '../mandi-api/lib/imd-core.js';
+import IMD from '../mandi-api/lib/imd-districts.js';
+import { parseCap, kindsOf, kindsInText } from '../mandi-api/lib/warnings-core.js';
 import { planWarnings, planOutbreaks, isTopic, isNight } from '../mandi-api/lib/live-core.js';
 import LGD from '../mandi-api/lib/lgd-districts.js';
 import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mjs';
@@ -207,6 +209,47 @@ t('every official district name gives a channel Google accepts, and the phone fi
   assert.notEqual(Rules.topic('Bilaspur', 'Chhattisgarh'), Rules.topic('Bilaspur', 'Himachal Pradesh'));
   assert.equal(Rules.topic('', 'Bihar'), '');
   assert.equal(fs.readFileSync(path.join(root, 'mandi-api/lib/alerts-rules.cjs'), 'utf8'), fs.readFileSync(path.join(root, 'web_simulator/alerts-rules.js'), 'utf8'));
+});
+
+// IMD's map page, with every district on it. set = { IMD number: [colour, ...labels] }
+const imdPage = (date, set = {}, rename = {}) => Object.entries(IMD).map(([id, p]) => {
+  const [color, ...labels] = set[id] || ['#7CFC00'];
+  const text = labels.length ? labels.map((l) => `<img src=img\\/warning_images\\/14.png><p>${l}<\\/p><\\/img>`).join('') : 'No warning';
+  return `{ "title": "${rename[id] || p[0]}", "id": "${id}", "color": "${color}", "balloonText": "${p[0]}<BR>Date: ${date} :<\\/br>${text}<p><\\/p><p>Updated on:2026-12-18<\\/p>" }`;
+}).join(',\n');
+const Y = '#FFFF00', O = '#FFA500';
+
+t('IMD\'s district map becomes warnings for the right district and days', () => {
+  const days = [parseDay(imdPage('2026-12-18', { 152: [Y, 'Fog'], 561: [O, 'Cold Wave'] })), parseDay(imdPage('2026-12-19', { 152: [Y, 'Fog'] })), parseDay(imdPage('2026-12-21', { 152: [Y, 'Fog'] }))];
+  const w = joinDays(days), fog = w.filter((x) => x.kinds[0] === 'fog');
+  assert.deepEqual(fog.map((x) => [x.from, x.to]), [['2026-12-18T03:00:00.000Z', '2026-12-20T03:00:00.000Z'], ['2026-12-21T03:00:00.000Z', '2026-12-22T03:00:00.000Z']]);
+  assert.deepEqual(fog[0].d, [['Koraput', 'Odisha']]);
+  const cold = w.find((x) => x.kinds[0] === 'coldwave');
+  assert.deepEqual([cold.sev, cold.d], ['high', [['Hamirpur', 'Himachal Pradesh']]]); // not the one in Uttar Pradesh
+  assert.equal(Rules.build({ crops: ['POTATO'], district: 'Koraput', stateEn: 'Odisha' }, null, w, NOW)[0].official, true);
+  assert.equal(Rules.build({ crops: ['POTATO'], district: 'Kandhamal', stateEn: 'Odisha' }, null, w, NOW).length, 0);
+  assert.equal(parseDay(imdPage('2026-12-18', { 152: [Y, 'Fog'] }, { 152: 'SOMEWHERE ELSE' })).length, 0); // the number now means another district
+  assert.throws(() => parseDay('<html>maintenance</html>'), /changed/);
+});
+
+t('a yellow storm or rain, and fog, from IMD is shown but not pushed; orange is pushed', () => {
+  const storm = (c, ...l) => joinDays([parseDay(imdPage('2026-12-18', { 152: [c, ...l] }))]);
+  const yellow = storm(Y, 'Thunderstorm & Lightning, Squall etc');
+  assert.equal(yellow[0].watch, true);
+  assert.equal(planWarnings(yellow, {}, NOW).messages.length, 0);
+  assert.ok(Rules.build({ crops: ['BANANA'], district: 'Koraput', stateEn: 'Odisha' }, null, yellow, NOW).length);
+  assert.equal(planWarnings(storm(O, 'Heavy Rain'), {}, NOW).messages.length, 1);
+  assert.equal(planWarnings(storm(O, 'Fog'), {}, NOW).messages.length, 0); // the map does not say how dense
+  assert.equal(planWarnings(storm(Y, 'Hailstorm'), {}, NOW).messages.length, 1);
+  assert.equal(storm(O, 'Fog', 'Cold Day').find((x) => x.kinds[0] === 'coldday').sev, 'medium'); // the colour may be for the fog
+});
+
+t('a storm filed as "Moderate Rain" is found in its headline', () => {
+  assert.deepEqual(kindsInText('Moderate Thunderstorm with moderate rainfall 5-15 mm/hour and gusty wind speed reaching 50 kmph'), ['storm']);
+  assert.deepEqual(kindsInText('Light Thunderstorm with gusty wind 30 - 40 kmph'), []);
+  assert.deepEqual(kindsInText('Light to Moderate Rain is likely to occur at isolated places over Tenkasi in next 3 hours.'), []);
+  const cap = CAP('Moderate Rain', 'Alappuzha,Kottayam districts of Kerala').replace('<cap:severity>', '<cap:headline>Moderate Thunderstorm with gusty wind speed less than 50 KMPH</cap:headline><cap:severity>');
+  assert.deepEqual(parseCap(cap, '3').kinds, ['storm']);
 });
 
 t('a new warning is pushed once, only to its districts; worse or fresh ones go out again', () => {

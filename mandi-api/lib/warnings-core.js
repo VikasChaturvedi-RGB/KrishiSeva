@@ -22,6 +22,15 @@ export function kindsOf(event) {
   return k;
 }
 
+// A state sometimes files a storm under "Moderate Rain" and names the wind only in the headline.
+// Hail always counts; wind from 50 km/h, the same limit the app uses for its own forecast.
+export function kindsInText(headline) {
+  const h = String(headline || '').toLowerCase();
+  if (/hail/.test(h)) return ['hail'];
+  const speeds = [...h.matchAll(/(\d{2,3})\s*(?:km\s*\/\s*h|kmph|kmh|km per hour|kilomet)/g)].map((m) => Number(m[1]));
+  return speeds.some((v) => v >= 50) ? ['storm'] : [];
+}
+
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 const text = (s) => String(s || '').replace(/&(amp|lt|gt|quot|apos);/g, (_, e) => ENT[e]).trim();
 const tag = (x, name) => { const m = new RegExp(`<(?:cap:)?${name}>([\\s\\S]*?)</`).exec(x); return m ? text(m[1]) : ''; };
@@ -54,7 +63,8 @@ export function parseCap(xml, id) {
   const infos = xml.match(/<(?:cap:)?info>[\s\S]*?<\/(?:cap:)?info>/g) || [];
   const info = infos.find((i) => /^en/i.test(tag(i, 'language'))) || infos[0];
   if (!info) return null;
-  const kinds = kindsOf(tag(info, 'event'));
+  let kinds = kindsOf(tag(info, 'event'));
+  if (!kinds.length && !/avalanche|fire/i.test(tag(info, 'event'))) kinds = kindsInText(tag(info, 'headline'));
   const from = Date.parse(tag(info, 'effective')), to = Date.parse(tag(info, 'expires'));
   const seen = new Set();
   const d = districtsOf(info).filter((x) => !seen.has(x.join()) && seen.add(x.join()));

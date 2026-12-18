@@ -18,7 +18,7 @@ export function planWarnings(warnings, sent, now) {
   for (const [k, v] of Object.entries(sent || {})) if (now - v[0] < 15 * DAY) next[k] = v;
   for (const w of warnings) {
     const to = Date.parse(w.to);
-    if (!(to > now) || Date.parse(w.from) > now + 2 * DAY) continue;
+    if (w.watch || !(to > now) || Date.parse(w.from) > now + 2 * DAY) continue;
     for (const pair of w.d) {
       const topic = Rules.topic(pair[0], pair[1]);
       if (!isTopic(topic)) continue;

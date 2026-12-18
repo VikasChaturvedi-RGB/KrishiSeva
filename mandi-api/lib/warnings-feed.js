@@ -1,7 +1,11 @@
 // ============================================================================
-// Reads the official warnings from NDMA SACHET (used by api/warnings.js and api/live.js)
+// Reads the official warnings (used by api/warnings.js and lib/live-send.js) from
+//   1. NDMA SACHET: what IMD and the state disaster authorities send out, hour by hour
+//   2. IMD's own district map for today and the next 4 days: SACHET does not carry all of it
+// Either one is enough for an answer.
 // ============================================================================
 import { parseFeed, parseCap } from './warnings-core.js';
+import { parseDay, joinDays } from './imd-core.js';
 
 const BASE = 'https://sachet.ndma.gov.in/cap_public_website/';
 const LOOK_BACK_MS = 3 * 86400000; // a warning older than this has ended
@@ -13,8 +17,34 @@ async function get(url, ms) {
   return r.text();
 }
 
-// → { warnings, failed }: every warning of the last 3 days that could be read, ended ones too
+// IMD changes its map a few times a day: ask at most every 30 minutes, and after a failure every 10
+const IMD_PAGE = 'https://mausam.imd.gov.in/responsive/districtWiseWarning.php?day=Day_';
+let imd = { at: 0, ok: false, warnings: [] }, imdBusy = null;
+function readImd(now) {
+  if (now - imd.at < (imd.ok ? 30 : 10) * 60000) return Promise.resolve(imd);
+  imdBusy = imdBusy || Promise.allSettled([1, 2, 3, 4, 5].map(async (n) => parseDay(await get(IMD_PAGE + n, 12000)))).then((r) => {
+    const days = r.filter((x) => x.status === 'fulfilled').map((x) => x.value), bad = r.find((x) => x.status === 'rejected');
+    if (bad) console.error('imd', days.length + ' of 5 days read:', bad.reason && bad.reason.message);
+    // Nothing read: keep the last map, its warnings end by themselves
+    imd = { at: now, ok: !bad, warnings: days.length ? joinDays(days) : imd.warnings, read: days.length };
+    return imd;
+  }).finally(() => { imdBusy = null; });
+  return imdBusy;
+}
+
+// → { warnings, failed, sources }: every warning of the last 3 days that could be read, ended ones too
 export async function readWarnings(now, budgetMs) {
+  const [a, b] = await Promise.allSettled([readSachet(now, budgetMs), readImd(now)]);
+  const map = b.status === 'fulfilled' ? b.value : { warnings: [], read: 0 };
+  if (a.status === 'rejected') {
+    console.error('sachet', a.reason && a.reason.message);
+    if (!map.read) throw a.reason;
+  }
+  const own = a.status === 'fulfilled' ? a.value : { warnings: [], failed: 1 };
+  return { warnings: own.warnings.concat(map.warnings), failed: own.failed, sources: { sachet: a.status === 'fulfilled', imdDays: map.read || 0 } };
+}
+
+async function readSachet(now, budgetMs) {
   const feed = parseFeed(await get(BASE + 'rss/rss_india.xml', 10000));
   if (!feed.length) throw new Error('empty feed');
   const queue = feed.filter((f) => now - f.at < LOOK_BACK_MS);
