@@ -281,6 +281,13 @@ button:focus-visible, summary:focus-visible, .news-card a:focus-visible { outlin
 .al-b h6 { margin: 0; font-size: var(--t-m); font-weight: 700; color: var(--c-ink); line-height: 1.4; } .al-b p { margin: 0; font-size: var(--t-s); color: var(--c-body); line-height: 1.5; }
 .al-crops { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; } .al-crops span { padding: 2px 9px; border-radius: 99px; background: var(--wash); color: var(--c-ink); font-size: var(--t-xs); }
 .al-src { color: var(--c-mute); font-size: var(--t-xs); }
+.al-when { font-size: var(--t-xs); font-weight: 700; color: var(--c-ink); }
+.al-row { display: flex; gap: 10px; padding: 8px 0 0; } .al-row > i { flex: 0 0 20px; margin-top: 3px; text-align: center; color: var(--c-mute); font-size: var(--t-s); }
+.al-row b { display: block; font-size: var(--t-xs); color: var(--c-mute); font-weight: 700; } 
+.al-b .al-row p { font-size: var(--t-m); color: var(--c-ink); line-height: 1.5; }
+.al-row.loss > i, .al-row.loss b { color: var(--c-red); }
+.al-row.act { margin-top: 6px; padding: 10px; border-radius: 12px; background: var(--c-green-wash); } .al-row.act > i, .al-row.act b { color: var(--c-green); }
+.al-ask { padding: 14px; border-radius: var(--c-r); background: var(--c-green-wash); display: flex; flex-direction: column; gap: 10px; } .al-ask p { margin: 0; font-size: var(--t-m); color: var(--c-ink); line-height: 1.5; }
 .al-link { align-self: flex-start; margin-top: 4px; min-height: 36px !important; padding: 6px 0; border: 0; background: none; color: var(--c-green-deep); font: inherit; font-size: var(--t-s); font-weight: 700; text-decoration: none; cursor: pointer; }
 .al-empty { padding: 28px 16px; text-align: center; color: var(--c-mute); border: 1px dashed var(--c-line); border-radius: var(--c-r); background: var(--c-sunk); } .al-empty i { font-size: 28px; color: var(--c-green); margin-bottom: 8px; } .al-empty p { margin: 0; font-size: var(--t-s); }
 .al-settings { margin-top: 8px; padding: 14px; border: 1px solid var(--c-line); border-radius: var(--c-r); background: var(--c-card); display: flex; flex-direction: column; gap: 4px; }

@@ -3,11 +3,15 @@ package `in`.gov.krishisahayak.guide.bridge
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.speech.tts.TextToSpeech
 import android.webkit.JavascriptInterface
+import androidx.core.app.NotificationManagerCompat
 import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
+import `in`.gov.krishisahayak.guide.alerts.CropAlerts
 import `in`.gov.krishisahayak.guide.mlkit.OnDeviceTranslatorManager
 import org.json.JSONObject
 import java.util.Locale
@@ -22,7 +26,8 @@ import java.util.Locale
  */
 class KrishiJsBridge(
     private val context: Context,
-    private val translatorManager: OnDeviceTranslatorManager
+    private val translatorManager: OnDeviceTranslatorManager,
+    private val askNotificationPermission: () -> Unit = {}
 ) {
     private var tts: TextToSpeech? = null
     private var ttsReady = false
@@ -90,6 +95,34 @@ class KrishiJsBridge(
         } catch (_: Exception) {
             // Safe no-op offline or before google-services.json is attached
         }
+    }
+
+    // ---- Crop alerts on the phone (see alerts/CropAlerts.kt) ----
+
+    /** Farm, crops and words for the background check; kept on this phone only */
+    @JavascriptInterface
+    fun saveAlertContext(json: String) {
+        try { CropAlerts.save(context.applicationContext, json) } catch (_: Exception) {}
+    }
+
+    /** "granted", "default" (can still be asked) or "denied" (only the phone's settings help) */
+    @JavascriptInterface
+    fun alertPermission(): String = when {
+        NotificationManagerCompat.from(context).areNotificationsEnabled() -> "granted"
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !CropAlerts.permissionAsked(context) -> "default"
+        else -> "denied"
+    }
+
+    @JavascriptInterface
+    fun requestAlertPermission() = askNotificationPermission()
+
+    @JavascriptInterface
+    fun openAlertSettings() {
+        context.startActivity(
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
     }
 
     fun shutdown() {

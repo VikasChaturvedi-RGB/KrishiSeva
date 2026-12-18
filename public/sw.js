@@ -1,7 +1,7 @@
 // Krishi Sahayak - Offline-First Google-First PWA Service Worker
 // CACHE_NAME is re-stamped by scripts/build_pwa.mjs with a content hash on every
 // build, so installed apps pick up new code and the monthly datasets automatically.
-const CACHE_NAME = 'mridak-krishi-sahayak-pwa-724a676777';
+const CACHE_NAME = 'mridak-krishi-sahayak-pwa-726dce3f92';
 importScripts('./alerts-rules.js');
 
 const STATIC_ASSETS = [
@@ -188,19 +188,15 @@ self.addEventListener('periodicsync', (event) => {
     const res = await cache.match(self.registration.scope + 'alerts-ctx');
     if (!res) return;
     const ctx = await res.json();
-    if (!ctx.lat || !ctx.prefs || !ctx.prefs.weather) return;
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + Number(ctx.lat).toFixed(2) + '&longitude=' + Number(ctx.lon).toFixed(2) +
-      '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max,weather_code&forecast_days=6&timezone=Asia%2FKolkata';
-    const d = await (await fetch(url)).json();
-    const month = new Date().getMonth() + 1;
-    const alerts = self.MridakAlertRules.weatherAlerts(d.daily, ctx.crops || [], month, ctx.label || '');
-    const done = new Set(ctx.notified || []);
-    const fresh = alerts.filter((a) => !done.has(a.id)).slice(0, 2);
-    for (const a of fresh) {
-      await self.registration.showNotification(a.titleHi, { body: a.bodyHi.slice(0, 180), tag: a.id, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: self.registration.scope + '#alerts' } });
-      done.add(a.id);
+    if (!ctx.lat || !ctx.on) return;
+    const R = self.MridakAlertRules;
+    const json = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const [forecast, official] = await Promise.all([json(R.forecastUrl(ctx.lat, ctx.lon)), json(R.WARNINGS_URL)]);
+    const out = R.background(ctx, forecast, official && official.warnings, Date.now());
+    for (const n of out.notes) {
+      await self.registration.showNotification(n.title, { body: n.body, tag: n.id, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: self.registration.scope + '#alerts' } });
     }
-    ctx.notified = [...done].slice(-200);
+    ctx.told = out.told;
     await cache.put(self.registration.scope + 'alerts-ctx', new Response(JSON.stringify(ctx), { headers: { 'Content-Type': 'application/json' } }));
   })().catch(() => {}));
 });

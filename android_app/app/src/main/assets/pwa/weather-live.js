@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   var CACHE_KEY = 'mridak_live_weather_v2'; // v2 adds the hourly forecast
-  var GEO_KEY = 'mridak_weather_geo_v1';
+  var GEO_KEY = 'mridak_weather_geo_v2';
   var MAX_AGE_MS = 60 * 60 * 1000;
 
   function readJson(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -39,19 +39,29 @@
     if (cached && cached.key === place.key && cached.lat) return Promise.resolve(cached);
     if (!place.names.length) return Promise.reject(new Error('NO_PLACE'));
     var st = place.state.toLowerCase();
+    function save(lat, lon, label) { var geo = { key: place.key, lat: lat, lon: lon, label: label }; writeJson(GEO_KEY, geo); return geo; }
+    var rules = window.MridakAlertRules;
+    function inDistrict(name) { return !!(rules && place.district && rules.placeKey(name) === rules.placeKey(place.district)); }
     function tryName(i) {
       if (i >= place.names.length) return Promise.reject(new Error('GEOCODE_MISS'));
       var url = 'https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&countryCode=IN&name=' + encodeURIComponent(place.names[i]);
       return timeout(fetch(url), 8000).then(function (r) { return r.json(); }).then(function (d) {
         var rows = (d && d.results) || [];
-        var pick = rows.filter(function (x) { return st && String(x.admin1 || '').toLowerCase() === st; })[0] || (st ? null : rows[0]);
+        var here = rows.filter(function (x) { return st && String(x.admin1 || '').toLowerCase() === st; });
+        // Villages share names with districts: prefer the one inside the farmer's own district
+        var pick = here.filter(function (x) { return inDistrict(x.admin2); })[0] || here[0] || (st ? null : rows[0]);
         if (!pick) return tryName(i + 1);
-        var geo = { key: place.key, lat: pick.latitude, lon: pick.longitude, label: pick.name };
-        writeJson(GEO_KEY, geo);
-        return geo;
+        return save(pick.latitude, pick.longitude, pick.name);
       });
     }
-    return tryName(0);
+    if (!place.district || !place.state || !rules) return tryName(0);
+    // About 225 districts are not found by name (Udham Singh Nagar, Kushi Nagar…) or lead to a
+    // village elsewhere (Ballia): for those the app carries the headquarters town's position
+    return fetch('data/district-places.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (all) {
+      var farm = { district: place.district, stateEn: place.state };
+      for (var s in all) for (var d in all[s]) if (rules.samePlace([d, s], farm)) return save(all[s][d][0], all[s][d][1], place.district);
+      return tryName(0);
+    });
   }
 
   // Several cards ask for the weather while the page loads: one request serves them all

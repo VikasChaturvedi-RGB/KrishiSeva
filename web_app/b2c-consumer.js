@@ -259,7 +259,7 @@ window.KrishiB2C = {
       sprayDiary: pick('mridak_spray_diary_v1', '[]'),
       expenseDiary: pick('krishi_private_farm_diary_v1', '[]'),
       scanHistory: pick('agriscan_search_history', '[]'),
-      weatherPlace: pick('mridak_weather_geo_v1', 'null'),
+      weatherPlace: pick('mridak_weather_geo_v2', 'null'),
       settings: { language: localStorage.getItem('agriscan_language'), landUnit: localStorage.getItem('krishi_land_unit'), alerts: pick('mridak_alert_prefs_v1', '{}') }
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });

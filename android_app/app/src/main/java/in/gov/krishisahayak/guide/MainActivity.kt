@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -40,6 +41,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.webkit.WebViewAssetLoader
 import com.google.androidbrowserhelper.trusted.TwaLauncher
+import `in`.gov.krishisahayak.guide.alerts.CropAlerts
 import `in`.gov.krishisahayak.guide.bridge.KrishiJsBridge
 import `in`.gov.krishisahayak.guide.mlkit.OnDeviceTranslatorManager
 
@@ -65,10 +67,38 @@ class MainActivity : ComponentActivity() {
     private lateinit var jsBridge: KrishiJsBridge
     private var webViewRef: WebView? = null
 
+    private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        CropAlerts.setPermissionAsked(this)
+        runInPage("KrishiAlerts.onPermission(AndroidBridge.alertPermission())")
+    }
+
+    private fun runInPage(call: String) {
+        webViewRef?.evaluateJavascript("window.KrishiAlerts && $call", null)
+    }
+
+    private fun askNotificationPermission() = runOnUiThread {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    /** True once when the app was opened by tapping a crop alert */
+    private fun takeOpenAlerts(from: Intent?): Boolean {
+        val open = from?.getBooleanExtra(CropAlerts.EXTRA_OPEN_ALERTS, false) == true
+        from?.removeExtra(CropAlerts.EXTRA_OPEN_ALERTS)
+        return open
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (takeOpenAlerts(intent)) runInPage("KrishiAlerts.open()")
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         translatorManager = OnDeviceTranslatorManager()
-        jsBridge = KrishiJsBridge(this, translatorManager)
+        jsBridge = KrishiJsBridge(this, translatorManager, ::askNotificationPermission)
+        val startPage = if (takeOpenAlerts(intent)) "#alerts" else ""
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -92,6 +122,7 @@ class MainActivity : ComponentActivity() {
                 ) {
                     KrishiFarmerB2CScreen(
                         jsBridge = jsBridge,
+                        startPage = startPage,
                         onWebViewCreated = { webViewRef = it }
                     )
                 }
@@ -119,6 +150,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun KrishiFarmerB2CScreen(
     jsBridge: KrishiJsBridge,
+    startPage: String,
     onWebViewCreated: (WebView) -> Unit
 ) {
     val context = LocalContext.current
@@ -330,9 +362,9 @@ fun KrishiFarmerB2CScreen(
                 }
 
                 if (hasBundledOfflinePwa) {
-                    loadUrl("https://appassets.androidplatform.net/assets/pwa/index.html")
+                    loadUrl("https://appassets.androidplatform.net/assets/pwa/index.html$startPage")
                 } else {
-                    loadUrl(BuildConfig.PWA_HOST_URL)
+                    loadUrl(BuildConfig.PWA_HOST_URL + startPage)
                 }
 
                 onWebViewCreated(this)

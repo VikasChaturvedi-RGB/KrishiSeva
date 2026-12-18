@@ -9,6 +9,8 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { normaliseRecord, isoFromAgmarkDate, median } from './lib/agmarknet.mjs';
 import { groupByStateAndCrop, stateSlug } from './refresh_mandi_prices.mjs';
+import { parseCap, kindsOf } from '../mandi-api/lib/warnings-core.js';
+import LGD from '../mandi-api/lib/lgd-districts.js';
 import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -92,6 +94,92 @@ t('N:P:K texts are per acre, or Hindi text that says per tree/plant', () => {
   assert.deepEqual(bad, []);
   const page = fs.readFileSync(path.join(root, 'web_app/crops/mango.html'), 'utf8');
   assert.ok(!/प्रति पेड़[^<]*kg प्रति एकड़/.test(page), 'mango page calls a per-tree dose kg per acre');
+});
+
+// --- Crop alerts: official warnings and the rules that make them personal
+const Rules = require(path.join(root, 'web_simulator/alerts-rules.js'));
+const NOW = Date.parse('2026-12-18T10:00:00+05:30');
+// Open-Meteo-shaped answer: 2 past days + 6 days, calm winter weather unless changed
+function forecast(change = {}) {
+  const days = Array.from({ length: 8 }, (_, i) => new Date(Date.parse('2026-12-16') + i * 86400000).toISOString().slice(0, 10));
+  const fill = (v) => days.map(() => v);
+  const daily = { time: days, temperature_2m_max: fill(24), temperature_2m_min: fill(11), precipitation_sum: fill(0), wind_gusts_10m_max: fill(15), weather_code: fill(1) };
+  for (const [k, o] of Object.entries(change.daily || {})) for (const [i, v] of Object.entries(o)) daily[k][i] = v;
+  const hours = days.flatMap((d) => Array.from({ length: 24 }, (_, h) => `${d}T${String(h).padStart(2, '0')}:00`));
+  return { elevation: change.elevation || 120, daily, hourly: { time: hours, relative_humidity_2m: hours.map(() => change.rh || 60), temperature_2m: hours.map(() => change.t || 15), visibility: hours.map((h) => (change.fog && h.startsWith(change.fog) && h.slice(11, 13) < '08' ? 150 : 9000)) } };
+}
+const up = (crops, district = 'Lakhimpur Kheri') => ({ crops, district, stateEn: 'Uttar Pradesh' });
+
+t('alerts name the farmer\'s own crops, each with its own effect', () => {
+  const a = Rules.build(up(['POTATO', 'MUSTARD', 'WHEAT']), forecast({ daily: { temperature_2m_min: { 4: 1 } } }), null, NOW);
+  assert.deepEqual(a.map((x) => x.crops), [['POTATO'], ['MUSTARD']]); // wheat stands this cold
+  assert.equal(a[0].date, '2026-12-20');
+  assert.equal(a[0].sev, 'high');
+  assert.notEqual(a[0].effectHi, a[1].effectHi);
+  for (const x of a) for (const k of ['titleHi', 'causeHi', 'effectHi', 'lossHi', 'actHi']) assert.ok(x[k], k);
+  assert.equal(Rules.build(up(['WHEAT']), forecast({ daily: { temperature_2m_min: { 4: 1 } } }), null, NOW).length, 0);
+  assert.equal(Rules.build(up(['POTATO']), forecast({ daily: { temperature_2m_min: { 0: 1 } } }), null, NOW).length, 0); // the day before yesterday
+});
+
+t('late blight needs a week of wet, cool hours; it replaces the fog card', () => {
+  const b = Rules.build(up(['POTATO', 'WHEAT']), forecast({ rh: 92, fog: '2026-12-19' }), null, NOW);
+  assert.deepEqual(b.map((x) => [x.kind, x.crops.join()]), [['blight', 'POTATO'], ['fog', 'WHEAT']]);
+  assert.equal(Rules.build(up(['POTATO']), forecast({ rh: 92, t: 5 }), null, NOW).length, 0); // too cold
+});
+
+t('crops that are not standing get no alert; rain on a ripe crop does', () => {
+  const may = Date.parse('2027-05-10T10:00:00+05:30');
+  const shift = (f, d) => { f.daily.time = f.daily.time.map((_, i) => new Date(Date.parse(d) + i * 86400000).toISOString().slice(0, 10)); f.hourly = null; return f; };
+  const hot = Rules.build(up(['WHEAT', 'OKRA']), shift(forecast({ daily: { temperature_2m_max: { 3: 43 } } }), '2027-05-08'), null, may);
+  assert.deepEqual(hot.map((x) => x.crops.join()), ['OKRA']);
+  const apr = Rules.build(up(['WHEAT']), shift(forecast({ daily: { precipitation_sum: { 3: 22 } } }), '2027-04-08'), null, Date.parse('2027-04-10T10:00:00+05:30'));
+  assert.deepEqual(apr.map((x) => x.kind), ['harvest']);
+});
+
+const CAP = (event, area, codes = []) => `<cap:alert><cap:status>Actual</cap:status><cap:msgType>Alert</cap:msgType><cap:info><cap:language>en-IN</cap:language><cap:event>${event}</cap:event><cap:severity>Severe</cap:severity><cap:effective>2026-12-18T06:00:00+05:30</cap:effective><cap:expires>2026-12-19T10:00:00+05:30</cap:expires><cap:area><cap:areaDesc>${area}</cap:areaDesc>${codes.map((c) => `<cap:geocode><cap:valueName>LGD District Code</cap:valueName>\n<cap:value>${c}</cap:value></cap:geocode>`).join('')}</cap:area></cap:info></cap:alert>`;
+t('official warnings reach only farmers of that district', () => {
+  const w = [parseCap(CAP('Very Dense Fog', '2 districts of Uttar Pradesh', [133, 180]), '1')];
+  assert.deepEqual(w[0].d, [['Budaun', 'Uttar Pradesh'], ['Shahjahanpur', 'Uttar Pradesh']]);
+  const hit = Rules.build(up(['WHEAT'], 'Badaun'), null, w, NOW); // other spelling, same place
+  assert.equal(hit.length, 1);
+  assert.equal(hit[0].official, true);
+  assert.equal(Rules.build(up(['WHEAT'], 'Varanasi'), null, w, NOW).length, 0);
+  assert.equal(Rules.build({ crops: ['WHEAT'], district: 'Budaun', stateEn: 'Bihar' }, null, w, NOW).length, 0);
+  assert.equal(Rules.build(up(['WHEAT'], 'Badaun'), null, w, NOW + 2 * 86400000).length, 0); // ended
+  assert.deepEqual(parseCap(CAP('Frost', 'Haridwar,Udham Singh Nagar districts of Uttarakhand'), '2').d.map((x) => x[0]), ['Haridwar', 'Udham Singh Nagar']);
+  for (const e of ['Avalanche', 'Pre Fire Alert', 'Light Rain', 'Shallow to Moderate Fog', 'Moderate Rain']) assert.deepEqual(kindsOf(e), [], e);
+  assert.deepEqual(kindsOf('Cold Day condition with Dense Fog'), ['coldday', 'fog']);
+  assert.deepEqual(kindsOf('Thunderstorms with Hail'), ['hail']);
+});
+
+t('two districts of one state are never taken for each other', () => {
+  const seen = {};
+  for (const [name, state] of Object.values(LGD)) { const k = state + '|' + Rules.placeKey(name); assert.ok(!seen[k] || seen[k] === name, `${seen[k]} = ${name}`); seen[k] = name; }
+});
+
+t('every listed district place belongs to a real district, found under its other names too', () => {
+  const places = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/data/district-places.json'), 'utf8'));
+  const real = new Set(Object.values(LGD).map((x) => x.join('|')));
+  for (const [st, ds] of Object.entries(places)) for (const [d, [lat, lon]] of Object.entries(ds)) {
+    assert.ok(real.has(`${d}|${st}`), d);
+    assert.ok(lat > 6 && lat < 37 && lon > 68 && lon < 98, d);
+  }
+  const pairs = [['North 24 Parganas', '24 Paraganas North'], ['East Champaran District', 'Purbi Champaran'], ['Kheri', 'Lakhimpur Kheri'], ['Purba Medinipur', 'Medinipur East'], ['South Delhi', 'South'], ['Pakke-Kessang district', 'Pakke Kessang'], ['Lahaul & Spiti', 'Lahul and Spiti'], ['Gautam Budh Nagar', 'Gautam Buddha Nagar']];
+  for (const [a, b] of pairs) assert.equal(Rules.placeKey(a), Rules.placeKey(b), a);
+});
+
+t('the phone rings once per danger, not every day, and not at night', () => {
+  const f = forecast({ daily: { temperature_2m_min: { 2: 3, 3: 3, 4: 3 } } });
+  const ctx = { on: true, ...up(['POTATO']), names: { POTATO: 'आलू' }, tr: {}, locale: 'hi-IN', told: {} };
+  const one = Rules.background(ctx, f, null, NOW);
+  assert.equal(one.notes.length, 1);
+  assert.equal(one.notes[0].title, 'आलू: पाला गिरने का खतरा (18 दिसंबर)');
+  assert.equal(one.notes[0].body.split('\n').length, 4);
+  assert.equal(Rules.background({ ...ctx, told: one.told }, f, null, NOW + 86400000).notes.length, 0);
+  const worse = forecast({ daily: { temperature_2m_min: { 3: 0 } } });
+  assert.equal(Rules.background({ ...ctx, told: one.told }, worse, null, NOW + 86400000).notes.length, 1);
+  assert.equal(Rules.background(ctx, f, null, Date.parse('2026-12-18T23:00:00+05:30')).notes.length, 0);
+  assert.equal(Rules.background({ ...ctx, on: false }, f, null, NOW).notes.length, 0);
 });
 
 console.log(`\n🎉 ${passed} data-pipeline tests passed`);

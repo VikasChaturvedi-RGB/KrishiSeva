@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-17T11:10:15.714Z",
- "count": 5708,
+ "generatedAt": "2026-12-18T07:46:58.992Z",
+ "count": 5804,
  "strings": [
   {
    "key": "ftarqz",
@@ -72,14 +72,6 @@
    "placeholders": 0,
    "files": [
     "mandi-daily.js"
-   ]
-  },
-  {
-   "key": "1yc90x5",
-   "text": ": हवा",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
    ]
   },
   {
@@ -5794,14 +5786,6 @@
    ]
   },
   {
-   "key": "1i87zqh",
-   "text": "km/h तक",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
-   ]
-  },
-  {
    "key": "bn07pk",
    "text": "Kolar APMC Tomato Market (कर्नाटक)",
    "placeholders": 0,
@@ -7491,6 +7475,14 @@
    ]
   },
   {
+   "key": "1d82b6s",
+   "text": "अभी सिंचाई न करें, गीली मिट्टी में फसल जल्दी गिरती है। बिजली चमके तो खेत और पेड़ से दूर पक्के घर में रहें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1wm6kgu",
    "text": "अभी स्प्रे न करें:",
    "placeholders": 0,
@@ -8264,6 +8256,7 @@
    "text": "आज",
    "placeholders": 0,
    "files": [
+    "alerts.js",
     "app.js",
     "outbreak-radar.js",
     "spray-diary.js"
@@ -8439,8 +8432,16 @@
    ]
   },
   {
-   "key": "d8t3ge",
-   "text": "आंधी-तूफ़ान",
+   "key": "fs0e9r",
+   "text": "आंधी और तेज़ हवा",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1etrtap",
+   "text": "आंधी के साथ ओले गिरने का मौसम बन रहा है।",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
@@ -8559,6 +8560,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "n5uvvi",
+   "text": "आपका नुकसान",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -8802,6 +8811,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "b67nk7",
+   "text": "आपके खेत के अलर्ट के लिए अपना गाँव और फसल बताएं।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -9169,6 +9186,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "mstllj",
+   "text": "आलू छोटे रह जाते हैं और पैदावार घटती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -9662,6 +9687,22 @@
    ]
   },
   {
+   "key": "bmxklz",
+   "text": "इस मौसम में झुलसा रोग फैलता है। पत्तों और फलों पर काले-भूरे दाग बनते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1dkbfa7",
+   "text": "इस मौसम में झुलसा रोग फैलता है। पत्तों पर काले दाग बनते हैं और पत्ते गल जाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "10ub21z",
    "text": "इस रोग की आम दवाएँ इस फसल के सरकारी लेबल पर दर्ज नहीं मिलीं। पहले दो चरण करें और दवा के लिए नज़दीकी KVK या 1800-180-1551 से पूछें।",
    "placeholders": 0,
@@ -9675,6 +9716,22 @@
    "placeholders": 0,
    "files": [
     "agri-news.js"
+   ]
+  },
+  {
+   "key": "m5ov1u",
+   "text": "इस साल फल कम मिलेंगे।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "15f6r14",
+   "text": "इस हफ़्ते हवा में बहुत नमी है और मौसम ठंडा है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -10478,6 +10535,14 @@
    ]
   },
   {
+   "key": "d6y4f2",
+   "text": "ऊपर के पत्ते और आँखें सूख जाती हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1p8sznp",
    "text": "ऊपर से पानी न दें; ज़िनेब 75 WP 2 g/लीटर (600–800 g/एकड़)।",
    "placeholders": 0,
@@ -10579,6 +10644,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "rmvx18",
+   "text": "एक दिन में करीब {0} मिमी बारिश हो सकती है।",
+   "placeholders": 1,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -11011,22 +11084,6 @@
    ]
   },
   {
-   "key": "ncre5k",
-   "text": "ओलावृष्टि के साथ आंधी",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
-   ]
-  },
-  {
-   "key": "1f9q1fn",
-   "text": "ओलावृष्टि से नुकसान हो तो 72 घंटे में फसल बीमा (PMFBY) हेल्पलाइन 14447 पर सूचना दें।",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
-   ]
-  },
-  {
    "key": "1k0ztrn",
    "text": "ओलावृष्टि से बचाव की जाली पर अनुदान।",
    "placeholders": 0,
@@ -11048,6 +11105,22 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "1nsio6v",
+   "text": "ओले गिरने का खतरा",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1hq3w3v",
+   "text": "ओलों से पत्ते फटते हैं और फूल, फल व बालियाँ टूट जाती हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -11171,6 +11244,14 @@
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "uqs16k",
+   "text": "कटाई देर से होगी और चारा कम मिलेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -11383,6 +11464,14 @@
    ]
   },
   {
+   "key": "1jwtky7",
+   "text": "कंद खेत में ही सड़ सकते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "nupo9j",
    "text": "कंद सड़न",
    "placeholders": 0,
@@ -11501,6 +11590,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1gmhibh",
+   "text": "कपास कम निकलेगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "9e3ywf",
+   "text": "कपास का रंग खराब होगा और भाव कम मिलेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -11948,6 +12053,7 @@
    "text": "कल",
    "placeholders": 0,
    "files": [
+    "alerts.js",
     "outbreak-radar.js",
     "spray-diary.js"
    ]
@@ -11982,6 +12088,22 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "1anmic3",
+   "text": "कलियाँ और पंखुड़ियाँ ठंड से जल जाती हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1l6yw5d",
+   "text": "कलियाँ देर से खिलती हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -12784,6 +12906,14 @@
    ]
   },
   {
+   "key": "ysqcf9",
+   "text": "कुछ ही दिनों में पूरा खेत सूख सकता है। आलू छोटे रहेंगे और सड़ेंगे।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "hzulqh",
    "text": "कुटकी",
    "placeholders": 0,
@@ -13485,14 +13615,6 @@
    ]
   },
   {
-   "key": "12rlklg",
-   "text": "केला, गन्ना, पपीता व सब्ज़ी की बेलों को सहारा दें; छिड़काव टालें; पकी फसल व भूसा सुरक्षित करें।",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
-   ]
-  },
-  {
    "key": "1hkebok",
    "text": "केला: सिगाटोका पर्ण धब्बा",
    "placeholders": 0,
@@ -14114,6 +14236,14 @@
    ]
   },
   {
+   "key": "1a6ocvm",
+   "text": "क्या करें",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "125byp5",
    "text": "क्या करें: {3}",
    "placeholders": 1,
@@ -14191,6 +14321,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "6pprpt",
+   "text": "क्यों",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -15099,6 +15237,14 @@
    ]
   },
   {
+   "key": "14gx7uy",
+   "text": "खुली कपास भीग जाती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1se616i",
    "text": "खुली परागित — बीज खुद रख सकते हैं, लागत कम।",
    "placeholders": 0,
@@ -15254,6 +15400,14 @@
    ]
   },
   {
+   "key": "to96cy",
+   "text": "खेत में पानी भरता है और जड़ को हवा नहीं मिलती।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1cdsw3g",
    "text": "खेत में फैलाव कैसा है?",
    "placeholders": 0,
@@ -15287,8 +15441,8 @@
    ]
   },
   {
-   "key": "vofxfk",
-   "text": "खेत से पानी निकलने की नालियाँ साफ करें; खाद व दवा का छिड़काव टालें (बह जाएगा); पकी फसल जल्दी काटकर सुरक्षित जगह रखें; मंडी ले जाने वाली उपज ढककर रखें।",
+   "key": "1sl7r0b",
+   "text": "खेत से पानी निकलने की नाली आज ही साफ करें। खाद और दवा अभी न डालें, बह जाएगी।",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
@@ -15563,6 +15717,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1gss0qg",
+   "text": "गन्ने का वज़न और रस घटता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -15910,6 +16072,22 @@
    ]
   },
   {
+   "key": "13fzbo7",
+   "text": "गर्मी से दाना जल्दी पक जाता है और पूरा नहीं भरता।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "th49b3",
+   "text": "गर्मी से फूल झड़ते हैं और पत्ते मुरझाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "8jgp28",
    "text": "गर्मी-बरसात में माला व सजावट; सूखे फूल भी बिकते हैं।",
    "placeholders": 0,
@@ -16023,6 +16201,14 @@
    ]
   },
   {
+   "key": "1en0w6r",
+   "text": "गाँव और फसल चुनें",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "ehmbi6",
    "text": "गाँव के किसानों को भेजें",
    "placeholders": 0,
@@ -16052,6 +16238,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "q1tsw3",
+   "text": "गिरे पौधे का फल नहीं बिकेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -16580,14 +16774,6 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "i1m7ai",
-   "text": "गेहूँ में दाना भराव पर गर्मी:",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
    ]
   },
   {
@@ -17225,6 +17411,14 @@
    "placeholders": 0,
    "files": [
     "agri-news.js"
+   ]
+  },
+  {
+   "key": "iuh1i4",
+   "text": "घना कोहरा",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -18227,6 +18421,14 @@
    ]
   },
   {
+   "key": "cklef0",
+   "text": "चारा धीरे बढ़ता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1pfw9qb",
    "text": "चालू मोबाइल नंबर",
    "placeholders": 0,
@@ -18854,6 +19056,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1301nw9",
+   "text": "छोटे पौधे मर सकते हैं और फल कम आएंगे।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -20855,6 +21065,14 @@
    ]
   },
   {
+   "key": "1gf8le8",
+   "text": "ज़्यादा पानी में छोटे पौधे डूबते हैं और बड़ी फसल गिर जाती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "xicwc0",
    "text": "ज़्यादा मात्रा पशुओं के चारे को नुकसानदायक बना सकती है। बिना जांच न डालें।",
    "placeholders": 0,
@@ -21007,6 +21225,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1khvuam",
+   "text": "झुलसा रोग का खतरा",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1kim4pj",
+   "text": "झुलसा लग गया तो कुछ ही दिनों में पूरा खेत खराब हो सकता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -21498,6 +21732,14 @@
    "placeholders": 0,
    "files": [
     "variety-finder.js"
+   ]
+  },
+  {
+   "key": "fu65qs",
+   "text": "ठंड और नमी में सरसों पर माहू कीड़ा और सफेद रतुआ रोग बढ़ते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -22768,6 +23010,14 @@
    ]
   },
   {
+   "key": "10s9wdn",
+   "text": "तुड़ाई घटेगी और पौधे मर सकते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "3l4919",
    "text": "तुरंत असर; बढ़वार के अहम चरणों में कमी पूरी करना। ड्रिप वाली फसलों में फर्टिगेशन।",
    "placeholders": 0,
@@ -22808,6 +23058,14 @@
    ]
   },
   {
+   "key": "1567jd0",
+   "text": "तेज़ गर्मी और लू",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1w75el9",
    "text": "तेज़ हरी बढ़वार, कल्ले/शाखाएं, पत्तियों का हरापन व दाने में प्रोटीन।",
    "placeholders": 0,
@@ -22824,19 +23082,35 @@
    ]
   },
   {
-   "key": "kvj1cw",
-   "text": "तेज़ हवा",
+   "key": "1unu9yq",
+   "text": "तेज हवा टेस्ट",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
+   "key": "fmtgui",
+   "text": "तेज़ हवा से खड़ी फसल ज़मीन पर गिर जाती है।",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
    ]
   },
   {
-   "key": "1unu9yq",
-   "text": "तेज हवा टेस्ट",
+   "key": "10iqdkf",
+   "text": "तेज़ हवा से पौधा टूट जाता है या जड़ से गिर जाता है।",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "luhyvo",
+   "text": "तेज़ हवा से पौधे टूटते हैं और फूल झड़ते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -23079,6 +23353,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1kbtci",
+   "text": "थोड़ी देर में ही बड़ा नुकसान हो सकता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -23539,11 +23821,35 @@
    ]
   },
   {
+   "key": "1jm6190",
+   "text": "दाना कम भरेगा और कटाई मुश्किल होगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1kpa050",
+   "text": "दाना काला पड़ सकता है या अंकुरित हो सकता है। भाव कम मिलेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "ya7tu4",
    "text": "दाना किस्म",
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "1fm7p3f",
+   "text": "दाना पतला और हल्का रहेगा। पैदावार घटेगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -23561,6 +23867,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1huamce",
+   "text": "दाने कम बनेंगे और उनका रंग खराब होगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "son3j0",
+   "text": "दाने कम बनेंगे और पैदावार घटेगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -23638,6 +23960,14 @@
    ]
   },
   {
+   "key": "1yuyc9j",
+   "text": "दिन का तापमान {0}°C तक जा सकता है।",
+   "placeholders": 1,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "sy1tj4",
    "text": "दिन की तेज धूप में छिड़काव कदापि न करें। सुबह 07:00 से 10:00 बजे के मध्य सिलिकॉन स्प्रेडर के साथ स्प्रे करें। 7 दिन बाद क्लिनिक में फॉलो-अप दें।",
    "placeholders": 0,
@@ -23676,6 +24006,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "105c4gc",
+   "text": "दिन में भी धूप कम रहेगी। सबसे ज़्यादा तापमान {0}°C रहेगा।",
+   "placeholders": 1,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -24366,6 +24704,14 @@
    ]
   },
   {
+   "key": "1lgy9xu",
+   "text": "धान की छोटी पौध पीली पड़ती है और बढ़ती नहीं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1gzso3l",
    "text": "धान की जगह कम पानी वाली फसल लेने पर प्रति एकड़ प्रोत्साहन।",
    "placeholders": 0,
@@ -24790,6 +25136,22 @@
    ]
   },
   {
+   "key": "2bgwmc",
+   "text": "धूप और गर्मी कम मिलने से पौधा बढ़ना रोक देता है। फूल झड़ते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1j1kact",
+   "text": "धूप कम मिलने से फूल झड़ते हैं। नमी से फफूंद लग सकती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1b6yc6s",
    "text": "धूप तेज़ हो तो दोपहर में छिड़काव न करें।",
    "placeholders": 0,
@@ -24899,6 +25261,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "291i0o",
+   "text": "नई कोंपलें और छोटे पौधे ठंड से जल जाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -25140,6 +25510,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1ue8v4r",
+   "text": "नमी से पत्तों और फूलों पर फफूंद लग सकती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -26324,6 +26702,38 @@
    ]
   },
   {
+   "key": "7ehw0k",
+   "text": "पकी फसल काटकर सूखी जगह रखें। कटी फसल तिरपाल से ढकें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "bcsgow",
+   "text": "पकी फसल जल्दी काटकर ढकें। नुकसान हो तो 72 घंटे के अंदर फसल बीमा नंबर 14447 पर बताएं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "17rbgro",
+   "text": "पकी फसल पर बारिश",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "18igogn",
+   "text": "पकी फसल भीगकर गिर जाती है। दाने में नमी भर जाती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "qhnqi2",
    "text": "पक्का बिल लें जिसमें किस्म, लॉट नंबर और मात्रा लिखी हो — शिकायत/बीमा में काम आता है।",
    "placeholders": 0,
@@ -26988,6 +27398,78 @@
    ]
   },
   {
+   "key": "9egf16",
+   "text": "पत्ते और बेल ठंड से जल जाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1966w50",
+   "text": "पत्ते झुलसते हैं और छोटे फल झड़ते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1ew89cp",
+   "text": "पत्ते देर तक गीले रहते हैं। उन पर बैंगनी धब्बे का रोग लग सकता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1kqnqg1",
+   "text": "पत्ते देर तक गीले रहते हैं। गीले पत्तों पर झुलसा रोग जल्दी लगता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1neys3a",
+   "text": "पत्ते देर तक गीले रहते हैं। ठंड और नमी में रतुआ रोग लग सकता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "ik9e68",
+   "text": "पत्ते पीले पड़ते हैं और नई कोंपल नहीं निकलती।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "53usna",
+   "text": "पत्ते सूखेंगे और गाँठ छोटी रहेगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "cmh4zv",
+   "text": "पत्ते, फूल और छोटे फल ठंड से जल जाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1gai8ii",
+   "text": "पत्तों के अंदर का पानी जम जाता है। पत्ते काले पड़कर सूख जाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "vm4j0t",
    "text": "पथरीली, ढलान व कम पानी वाली ज़मीन पर अच्छी आय।",
    "placeholders": 0,
@@ -27633,6 +28115,14 @@
    ]
   },
   {
+   "key": "s0ia68",
+   "text": "पानी रुकने से फूल और टिंडे झड़ते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "bfjtr7",
    "text": "पायरिथायोबैक-सोडियम 10 EC",
    "placeholders": 0,
@@ -27658,8 +28148,8 @@
    ]
   },
   {
-   "key": "i5g11k",
-   "text": "पाला गिरने की आशंका:",
+   "key": "ydvt6n",
+   "text": "पाला गिरने का खतरा",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
@@ -27671,6 +28161,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1cdb80b",
+   "text": "पाला, कोहरा या तेज़ बारिश आने से पहले आपके फ़ोन पर बताएं?",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "10wal0c",
+   "text": "पाला, कोहरा, झुलसा, लू, भारी बारिश, आंधी-ओले",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -28758,6 +29264,14 @@
    ]
   },
   {
+   "key": "et6nn7",
+   "text": "पैदावार घट सकती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1ryoyz9",
    "text": "पैशन फ्रूट (कृष्णफल)",
    "placeholders": 0,
@@ -29052,6 +29566,14 @@
    ]
   },
   {
+   "key": "1upxkct",
+   "text": "पौधा कमज़ोर होगा और पैदावार घट सकती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "pav53l",
    "text": "पौधे",
    "placeholders": 0,
@@ -29091,6 +29613,30 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "17c6qcp",
+   "text": "पौधे गल सकते हैं और दाना कम मिलेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1branfi",
+   "text": "पौधे पीले पड़ेंगे और पैदावार घट सकती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1u3bhcd",
+   "text": "पौधे मर सकते हैं और दोबारा बोना पड़ सकता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -30514,6 +31060,22 @@
    ]
   },
   {
+   "key": "1bf1xlu",
+   "text": "फल कम और दागी होंगे। भाव कम मिलेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1ojq01g",
+   "text": "फल कम लगेंगे और तुड़ाई घटेगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1ytj2ua",
    "text": "फल के निचले सिरे की सड़न पर कैल्शियम नाइट्रेट 0.5% छिड़काव; बोरॉन 0.1% फूल पर; जिंक सल्फेट 10 kg/एकड़।",
    "placeholders": 0,
@@ -30551,6 +31113,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "hf6yx",
+   "text": "फल छोटे रहेंगे और देर से आएंगे।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -30658,6 +31228,14 @@
    ]
   },
   {
+   "key": "93t7ab",
+   "text": "फल सड़ जाते हैं और मंडी में नहीं बिकते।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1n6e66i",
    "text": "फल सड़न (एन्थ्रेक्नोज़)",
    "placeholders": 0,
@@ -30671,6 +31249,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "pu8k1d",
+   "text": "फलियाँ और दाने कम बनेंगे। तेल भी कम निकलेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "wuzozc",
+   "text": "फलियाँ कम बनेंगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -30869,11 +31463,27 @@
    ]
   },
   {
+   "key": "1amblll",
+   "text": "फसल देर से तैयार होगी और कम निकलेगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "isw8ve",
    "text": "फसल नुकसान सहायता",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "17bewal",
+   "text": "फसल पर असर",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -31054,6 +31664,38 @@
    ]
   },
   {
+   "key": "1qm10dh",
+   "text": "फूल और कच्ची फलियाँ ठंड से मर जाती हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "o5ud7c",
+   "text": "फूल और कच्चे फल झड़ जाते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "rv8n8m",
+   "text": "फूल कम मिलेंगे और भाव घटेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "ubkejz",
+   "text": "फूल कम मिलेंगे।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "y9f1vr",
    "text": "फूल के बाद तना सड़न",
    "placeholders": 0,
@@ -31084,6 +31726,14 @@
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "16znffr",
+   "text": "फूल झड़ते हैं और जड़ में पानी भरने से पौधा मुरझाता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -32168,8 +32818,8 @@
    ]
   },
   {
-   "key": "1yusvw6",
-   "text": "बहुत ठंडी रात:",
+   "key": "1eds14f",
+   "text": "बहुत ठंड का खतरा",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
@@ -32181,14 +32831,6 @@
    "placeholders": 0,
    "files": [
     "app.js"
-   ]
-  },
-  {
-   "key": "1r4obuv",
-   "text": "बहुत भारी वर्षा:",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
    ]
   },
   {
@@ -32399,6 +33041,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1sri7aa",
+   "text": "बादल गरजने और बिजली गिरने का मौसम बन रहा है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -34808,16 +35458,8 @@
    ]
   },
   {
-   "key": "tapidd",
-   "text": "भारी ओलावृष्टि के साथ आंधी",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
-   ]
-  },
-  {
-   "key": "8pngzv",
-   "text": "भारी वर्षा:",
+   "key": "19php8h",
+   "text": "भारी बारिश",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
@@ -36116,6 +36758,14 @@
    ]
   },
   {
+   "key": "x7t4ah",
+   "text": "मिट्टी जल्दी सूखती है और पौधा मुरझाता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "14eam59",
    "text": "मिट्टी जांच की P व K सिफारिश के अनुसार; बाकी नाइट्रोजन यूरिया से पूरी करें।",
    "placeholders": 0,
@@ -36169,6 +36819,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "133gv8c",
+   "text": "मिट्टी में पानी रुकता है और जड़-कंद को हवा नहीं मिलती।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -38074,8 +38732,8 @@
    ]
   },
   {
-   "key": "1cd6rja",
-   "text": "मौसम: Open-Meteo पूर्वानुमान (अगले 5 दिन), IMD चेतावनी सीमा के अनुसार • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।",
+   "key": "el8c1h",
+   "text": "मौसम: आपके ज़िले की सरकारी चेतावनी (NDMA/मौसम विभाग) और Open-Meteo का अगले 5 दिन का अनुमान • झुलसा: नमी और ठंड के घंटों की गिनती (CPRI मॉडल) • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।",
    "placeholders": 0,
    "files": [
     "alerts.js"
@@ -38705,6 +39363,14 @@
    ]
   },
   {
+   "key": "sv39b3",
+   "text": "रतुआ लगने पर दाना पतला रहता है और पैदावार घटती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "3gc288",
    "text": "रद्द करें",
    "placeholders": 0,
@@ -39208,6 +39874,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "oy52bg",
+   "text": "रात और सुबह करीब {0} घंटे घना कोहरा रह सकता है।",
+   "placeholders": 1,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "d5e0ve",
+   "text": "रात का तापमान {0}°C तक गिर सकता है।",
+   "placeholders": 1,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -39735,6 +40417,14 @@
    ]
   },
   {
+   "key": "9jvzaz",
+   "text": "रोज़ सुबह नीचे के पत्ते देखें। काले या भूरे दाग दिखें तो तुरंत फोटो जाँचें या KVK से पूछें। अभी सिंचाई कम करें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "nd111p",
    "text": "रोज़ स्केल / माहू",
    "placeholders": 0,
@@ -40093,6 +40783,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "eugrlf",
+   "text": "रोपाई में देर होगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -40947,22 +41645,6 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
-   ]
-  },
-  {
-   "key": "1e7bdeu",
-   "text": "लू / अधिक गर्मी:",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
-   ]
-  },
-  {
-   "key": "5j6cer",
-   "text": "लू, पाला, भारी वर्षा, आंधी-ओले",
-   "placeholders": 0,
-   "files": [
-    "alerts.js"
    ]
   },
   {
@@ -42038,16 +42720,24 @@
    ]
   },
   {
-   "key": "1skcg9r",
-   "text": "शाम को हल्की सिंचाई करें (नमी से पाला कम लगता है); खेत की मेड़ पर रात में धुआँ करें; नर्सरी व छोटे पौधों को पुआल/पॉलीथीन से ढकें। घुलनशील सल्फर 0.1% का छिड़काव बचाव में सहायक।",
+   "key": "1w2xh2r",
+   "text": "शाम को हल्की सिंचाई करें। छोटे पौधों को पुआल से ढकें।",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
    ]
   },
   {
-   "key": "1jhtq6i",
-   "text": "शाम को हल्की सिंचाई करें, खेत में नमी बनाए रखें, मल्चिंग करें। दोपहर (11–4 बजे) में छिड़काव व खाद न डालें। पशुओं को छाया व पानी दें।",
+   "key": "1ird9zm",
+   "text": "शाम को हल्की सिंचाई करें। दोपहर में छिड़काव न करें और खाद न डालें। पशुओं को छाया और पानी दें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1m8e6u",
+   "text": "शाम को हल्की सिंचाई करें। नर्सरी और छोटे पौधों को ढकें।",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
@@ -43082,6 +43772,70 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "15lg1sa",
+   "text": "सरकारी चेतावनी",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "81idxa",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में आंधी आ सकती है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1xcmioo",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में ओले गिर सकते हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "gm7cgp",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में घना कोहरा रहेगा।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "140h9w9",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में पाला गिर सकता है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "yiyko9",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में बहुत ठंड रहेगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "vmtsvy",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में भारी बारिश होगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1lg9wnj",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में लू चलेगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -44474,6 +45228,14 @@
    ]
   },
   {
+   "key": "nqi4ku",
+   "text": "सुबह खेत देखें। पत्ते पर दाग दिखे तो उसकी फोटो इस ऐप में जाँचें। कोहरे में छिड़काव न करें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "tkbhjz",
    "text": "सुबह हाथ से पकड़ें; नीम तेल 5 ml/लीटर।",
    "placeholders": 0,
@@ -44632,6 +45394,14 @@
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1x6aehr",
+   "text": "सेटिंग खोलें",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -45647,14 +46417,6 @@
    ]
   },
   {
-   "key": "1wsf5q9",
-   "text": "हल्की सिंचाई करें (तेज़ हवा में नहीं); पोटैशियम नाइट्रेट (13-0-45) 1% या 0-52-34 का छिड़काव दाना भराव में मदद करता है।",
-   "placeholders": 0,
-   "files": [
-    "alerts-rules.js"
-   ]
-  },
-  {
    "key": "11mubwt",
    "text": "हल्की, सफेद-भूरी रेत; गोला नहीं बनता।",
    "placeholders": 0,
@@ -45685,6 +46447,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "19m3mop",
+   "text": "हवा {0} किमी प्रति घंटा तक चल सकती है।",
+   "placeholders": 1,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
