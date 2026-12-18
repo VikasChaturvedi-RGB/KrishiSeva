@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-18T08:25:41.797Z",
- "count": 5811,
+ "generatedAt": "2026-12-18T08:33:08.677Z",
+ "count": 5826,
  "strings": [
   {
    "key": "ftarqz",
@@ -1154,6 +1154,22 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "yackmv",
+   "text": "°C तक",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "py3ag",
+   "text": "°C तक, दिन",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -6548,6 +6564,22 @@
    ]
   },
   {
+   "key": "ohczqg",
+   "text": "अगले 5 दिन आपकी फसल पर मौसम का कोई बड़ा खतरा नहीं दिखता।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "2pzwz4",
+   "text": "अगले 5 दिन: रात",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "palnxk",
    "text": "अगले सीजन मोजेक-प्रतिरोधी किस्म बोएं (जैसे मूँग IPM 02-3, सोयाबीन JS 20-34)।",
    "placeholders": 0,
@@ -8620,6 +8652,14 @@
    ]
   },
   {
+   "key": "1h1mbjz",
+   "text": "आपकी चुनी हुई फसलों पर इसका बड़ा असर नहीं दिखता।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "1e47dbi",
    "text": "आपकी पिछली जाँचें",
    "placeholders": 0,
@@ -8638,6 +8678,14 @@
   {
    "key": "7fi7nl",
    "text": "आपकी फसल की नई सरकारी किस्में",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "1dvm7yc",
+   "text": "आपकी फसल के लिए मौसम चेतावनी नीचे देखें।",
    "placeholders": 0,
    "files": [
     "alerts.js"
@@ -8822,6 +8870,14 @@
    ]
   },
   {
+   "key": "epip6o",
+   "text": "आपके खेत का मौसम जाँचा जा रहा है...",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "1caawpx",
    "text": "आपके खेत का स्थान *",
    "placeholders": 0,
@@ -8859,6 +8915,14 @@
    "placeholders": 0,
    "files": [
     "outbreak-radar.js"
+   ]
+  },
+  {
+   "key": "4dz8lr",
+   "text": "आपके ज़िले में अभी कोई सरकारी मौसम चेतावनी नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -19793,6 +19857,14 @@
    ]
   },
   {
+   "key": "1od0uh2",
+   "text": "जाँचा गया",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "1sfa9x8",
    "text": "जानकारी जल्द जुड़ेगी — KVK से संपर्क करें।",
    "placeholders": 0,
@@ -24447,6 +24519,14 @@
    ]
   },
   {
+   "key": "5utxwa",
+   "text": "दोबारा जाँचें",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "xj5uhh",
    "text": "दोबारा फोटो लें",
    "placeholders": 0,
@@ -25317,6 +25397,14 @@
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1icpe5p",
+   "text": "नई चेतावनी आते ही यहाँ दिखेगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -38739,6 +38827,22 @@
    ]
   },
   {
+   "key": "ar40wa",
+   "text": "मौसम का अनुमान अभी नहीं मिला।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "57kyra",
+   "text": "मौसम की जानकारी अभी नहीं मिली। इंटरनेट देखकर दोबारा जाँचें।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "12drw05",
    "text": "मौसम चेतावनी",
    "placeholders": 0,
@@ -43833,6 +43937,22 @@
   {
    "key": "15lg1sa",
    "text": "सरकारी चेतावनी",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "1m1p6mq",
+   "text": "सरकारी चेतावनी अभी नहीं मिल पाई।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
+   "key": "130nanh",
+   "text": "सरकारी चेतावनी खत्म हुई",
    "placeholders": 0,
    "files": [
     "alerts.js"

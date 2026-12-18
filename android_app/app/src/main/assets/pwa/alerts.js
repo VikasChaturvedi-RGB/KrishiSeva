@@ -23,6 +23,7 @@
   var SEEN_KEY = 'mridak_alerts_seen_v1';
   var NOTIFIED_KEY = 'mridak_alerts_notified_v1';
   var CACHE_KEY = 'mridak_alerts_cache_v2'; // v2: weather alerts carry cause, effect and loss
+  var CHECK_KEY = 'mridak_weather_check_v1'; // what the last weather check found, for the status box
   var TOLD_KEY = 'mridak_weather_told_v1';   // weather dangers already shown on the phone or read here
   var GEO_KEY = 'mridak_weather_geo_v2';
   var NEWS_API = 'https://mandi-api-black.vercel.app/api/news';
@@ -72,7 +73,9 @@
       return Promise.all([g && g.lat ? getJson(R.forecastUrl(g.lat, g.lon)) : null, getJson(R.WARNINGS_URL)]);
     }).then(function (x) {
       if (!x[0] && !x[1]) return null; // offline: keep the last known weather alerts
-      return R.build({ crops: pr.allCrops, district: pr.district, stateEn: pr.stateEn }, x[0], x[1] && x[1].warnings, Date.now());
+      var farm = { crops: pr.allCrops, district: pr.district, stateEn: pr.stateEn }, w = x[1] && x[1].warnings, now = Date.now();
+      writeJson(CHECK_KEY, { at: now, farm: farmKey(pr), forecast: R.outlook(x[0], now), gotWarnings: !!w, official: R.official(farm, w, now) });
+      return R.build(farm, x[0], w, now);
     }).catch(function () { return null; });
   }
 
@@ -153,10 +156,9 @@
         return a.date < b.date ? 1 : -1;
       });
       state.list = all;
-      paint();
       notifyNew().then(saveSwContext);
       return all;
-    }).then(function (x) { state.loading = null; return x; }, function () { state.loading = null; return state.list; });
+    }).then(function (x) { state.loading = null; paint(); return x; }, function () { state.loading = null; paint(); return state.list; }); // paint after loading ends, or the status box would stay on "checking"
     return state.loading;
   }
 
@@ -274,6 +276,32 @@
       row('cause', 'fa-cloud', L.cause, R.fill(it.causeHi, it.causeNum)) + row('effect', 'fa-leaf', L.effect, it.effectHi) +
       row('loss', 'fa-indian-rupee-sign', L.loss, it.lossHi) + row('act', 'fa-check', L.act, it.actHi) + '</div></article>';
   }
+  function clock(ms) { return new Date(ms).toLocaleTimeString(window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }); }
+  // "No alert" must never look like "not working": say what was checked, for where, and when
+  function statusBox(pr) {
+    if (!pr.farmSet || !prefs().weather) return '';
+    var c = readJson(CHECK_KEY, null), n = enabledList().filter(function (it) { return it.type === 'weather'; }).length;
+    if (c && c.farm !== farmKey(pr)) c = null;
+    var p = function (s, cls) { return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(s) + '</p>'; };
+    var head = '<div class="al-status-top"><b data-no-i18n><i class="fa-solid fa-location-dot"></i> ' + esc(pr.district || T(pr.stateHi || pr.stateEn)) + '</b>' + (c ? '<span><span>जाँचा गया</span> <span data-no-i18n>' + esc(clock(c.at)) + '</span></span>' : '') + '</div>';
+    var body = '';
+    if (!c) body = p(state.loading ? 'आपके खेत का मौसम जाँचा जा रहा है...' : 'मौसम की जानकारी अभी नहीं मिली। इंटरनेट देखकर दोबारा जाँचें।');
+    else {
+      if (n) body += p('आपकी फसल के लिए मौसम चेतावनी नीचे देखें।');
+      else if (c.official.live.length) body += c.official.live.map(function (o) { return p(o.textHi); }).join('') + p('आपकी चुनी हुई फसलों पर इसका बड़ा असर नहीं दिखता।');
+      else if (c.forecast) body += p('अगले 5 दिन आपकी फसल पर मौसम का कोई बड़ा खतरा नहीं दिखता।');
+      else body += p('आपके ज़िले में अभी कोई सरकारी मौसम चेतावनी नहीं है।');
+      if (c.forecast) body += p('अगले 5 दिन: रात ' + c.forecast.min + '°C तक, दिन ' + c.forecast.max + '°C तक', 'al-mute');
+      else body += p('मौसम का अनुमान अभी नहीं मिला।', 'al-mute');
+      if (!n && !c.official.live.length) body += c.official.ended.map(function (o) {
+        return '<p class="al-mute"><span>' + esc(o.titleHi) + '</span>: <span>सरकारी चेतावनी खत्म हुई</span> <span data-no-i18n>' + esc(clock(o.to)) + '</span>. <span>नई चेतावनी आते ही यहाँ दिखेगी।</span></p>';
+      }).join('');
+      if (!c.gotWarnings) body += p('सरकारी चेतावनी अभी नहीं मिल पाई।', 'al-mute');
+    }
+    return '<section class="al-status' + (n ? ' warn' : '') + '">' + head + body +
+      '<button type="button" class="al-link" onclick="KrishiAlerts.check()"><i class="fa-solid fa-rotate"></i> <span>दोबारा जाँचें</span></button></section>';
+  }
+  function check() { var p = refresh(true); paint(); p.then(paint); }
   function card(it, seen) {
     if (it.causeHi) return weatherCard(it, seen);
     var t = TYPE[it.type];
@@ -297,6 +325,7 @@
     root.innerHTML =
       (farm.farmSet ? '' : '<div class="al-ask"><p>आपके खेत के अलर्ट के लिए अपना गाँव और फसल बताएं।</p><button type="button" class="btn btn-primary btn-block" onclick="KrishiGuest.editFarm()"><i class="fa-solid fa-location-dot"></i> गाँव और फसल चुनें</button></div>') +
       (farm.farmSet && perm === 'default' ? '<div class="al-ask"><p>पाला, कोहरा या तेज़ बारिश आने से पहले आपके फ़ोन पर बताएं?</p><button type="button" class="btn btn-primary btn-block" onclick="KrishiAlerts.askPermission()"><i class="fa-solid fa-bell"></i> फ़ोन पर सूचना पाएं</button></div>' : '') +
+      statusBox(farm) +
       '<div class="al-filters" role="tablist">' + [{ id: 'all', label: 'सभी' }].concat(TYPES).map(function (t) {
         var n = t.id === 'all' ? enabledList().length : enabledList().filter(function (it) { return it.type === t.id; }).length;
         return '<button type="button" class="al-chip' + (state.filter === t.id ? ' active' : '') + '" onclick="KrishiAlerts.filter(\'' + t.id + '\')">' + esc(t.label) + ' <b>' + n + '</b></button>';
@@ -316,7 +345,7 @@
 
   function render() {
     paint();
-    refresh().then(function () { markAllSeen(); });
+    refresh().then(function () { markAllSeen(); paint(); });
     track('alerts_viewed', {});
   }
   function open() { if (typeof switchView === 'function') switchView('viewAlerts'); }
@@ -324,7 +353,7 @@
   // Notification tap → ./#alerts
   function fromHash() { if (location.hash === '#alerts') { setTimeout(open, 600); } }
 
-  window.KrishiAlerts = { refresh: refresh, render: render, open: open, setPref: setPref, askPermission: askPermission, onPermission: onPermission, filter: function (f) { state.filter = f; paint(); }, list: function () { return state.list; } };
+  window.KrishiAlerts = { refresh: refresh, check: check, render: render, open: open, setPref: setPref, askPermission: askPermission, onPermission: onPermission, filter: function (f) { state.filter = f; paint(); }, list: function () { return state.list; } };
 
   function init() {
     var cache = readJson(CACHE_KEY, null);

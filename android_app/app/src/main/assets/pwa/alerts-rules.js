@@ -301,6 +301,33 @@
     return out.sort(function (a, b) { return a.sev !== b.sev ? (a.sev === 'high' ? -1 : 1) : a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
   }
 
+  // For the status line on the Alerts screen: every official warning for the district, also
+  // one that does not hurt the chosen crops, and those that ended in the last 12 hours
+  function official(farm, warnings, now) {
+    var live = {}, ended = {};
+    (farm.district && farm.stateEn ? warnings || [] : []).forEach(function (w) {
+      var to = Date.parse(w.to);
+      if (!(to > now - 12 * 3600000) || Date.parse(w.from) > now + 2 * 86400000 || !(w.d || []).some(function (p) { return samePlace(p, farm); })) return;
+      (w.kinds || []).forEach(function (k) {
+        var kind = OFFICIAL[k], into = to > now ? live : ended;
+        if (kind) into[kind] = Math.max(into[kind] || 0, to);
+      });
+    });
+    var list = function (o) { return Object.keys(o).map(function (k) { return { kind: k, titleHi: KINDS[k].title, textHi: KINDS[k].official, to: o[k] }; }); };
+    Object.keys(live).forEach(function (k) { delete ended[k]; });
+    return { live: list(live), ended: list(ended) };
+  }
+  // Coldest night and warmest day of the next 5 days, or null
+  function outlook(forecast, now) {
+    var d = forecast && forecast.daily, today = indiaDay(now), last = addDays(today, 4), lo = [], hi = [];
+    ((d && d.time) || []).forEach(function (day, i) {
+      if (day < today || day > last) return;
+      if (typeof d.temperature_2m_min[i] === 'number') lo.push(d.temperature_2m_min[i]);
+      if (typeof d.temperature_2m_max[i] === 'number') hi.push(d.temperature_2m_max[i]);
+    });
+    return lo.length && hi.length ? { min: Math.round(Math.min.apply(null, lo)), max: Math.round(Math.max.apply(null, hi)) } : null;
+  }
+
   // First day (today or later) that ends a 7-day window wet and cool enough for late blight
   function blightDay(hourly, today) {
     var t = (hourly && hourly.time) || [], rh = (hourly && hourly.relative_humidity_2m) || [], tc = (hourly && hourly.temperature_2m) || [];
@@ -364,7 +391,7 @@
   }
 
   root.MridakAlertRules = {
-    build: build, notification: notification, toTell: toTell, background: background, texts: texts, forecastUrl: forecastUrl,
+    build: build, official: official, outlook: outlook, notification: notification, toTell: toTell, background: background, texts: texts, forecastUrl: forecastUrl,
     fmtDay: fmtDay, fill: fill, LABEL: LABEL, WARNINGS_URL: 'https://mandi-api-black.vercel.app/api/warnings', placeKey: placeKey, samePlace: samePlace
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.MridakAlertRules;

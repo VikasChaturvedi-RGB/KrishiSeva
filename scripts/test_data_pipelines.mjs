@@ -152,6 +152,18 @@ t('official warnings reach only farmers of that district', () => {
   assert.deepEqual(kindsOf('Thunderstorms with Hail'), ['hail']);
 });
 
+t('the status box knows warnings that miss the crops, and ones that just ended', () => {
+  const w = [parseCap(CAP('Very Dense Fog', '2 districts of Uttar Pradesh', [133, 180]), '1')];
+  const farm = up(['SUGARCANE'], 'Budaun');
+  assert.equal(Rules.build(farm, null, w, NOW).length, 0);
+  assert.deepEqual(Rules.official(farm, w, NOW).live.map((x) => x.kind), ['fog']);
+  const later = Date.parse(w[0].to) + 3600000;
+  assert.deepEqual([Rules.official(farm, w, later).live.length, Rules.official(farm, w, later).ended.length], [0, 1]);
+  assert.equal(Rules.official(farm, w, later + 12 * 3600000).ended.length, 0);
+  assert.equal(Rules.official(up(['WHEAT'], 'Varanasi'), w, NOW).live.length, 0);
+  assert.deepEqual(Rules.outlook(forecast(), NOW), { min: 11, max: 24 });
+});
+
 t('two districts of one state are never taken for each other', () => {
   const seen = {};
   for (const [name, state] of Object.values(LGD)) { const k = state + '|' + Rules.placeKey(name); assert.ok(!seen[k] || seen[k] === name, `${seen[k]} = ${name}`); seen[k] = name; }

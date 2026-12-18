@@ -1,5 +1,6 @@
 // ============================================================================
-// GET /api/warnings — official weather warnings in force now, by district.
+// GET /api/warnings — official weather warnings by district: in force, or ended
+// in the last 12 hours (clients check `to`).
 // Source: NDMA SACHET (IMD + state disaster authorities). The same answer goes to
 // everyone; the phone picks its own district, so no farmer's place reaches us.
 // Cached at the edge for 15 minutes. No keys, no database.
@@ -44,7 +45,7 @@ export default async function handler(req, res) {
     }));
     failed += todo.length;
     if (total && failed === total && !caps.size) throw new Error('no warning file could be read');
-    const warnings = [...caps.values()].filter((w) => w && Date.parse(w.to) > now);
+    const warnings = [...caps.values()].filter((w) => w && Date.parse(w.to) > now - 12 * 3600000); // recently ended ones let the app say so
     // A partial answer is kept only briefly, so the missing files are tried again soon
     res.setHeader('Cache-Control', failed ? 'public, max-age=60, s-maxage=120' : 'public, max-age=300, s-maxage=900, stale-while-revalidate=1800');
     return res.status(200).json({ source: 'NDMA SACHET', generatedAt: new Date(now).toISOString(), partial: failed > 0, warnings });
