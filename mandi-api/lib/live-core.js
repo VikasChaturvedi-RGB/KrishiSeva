@@ -3,9 +3,8 @@
 // One message per district channel, carrying only public facts: the official warning
 // or the outbreak. Which crops it hurts is worked out on the phone.
 // ============================================================================
-import { createRequire } from 'node:module';
 import { publicClusters } from './outbreak-core.js';
-const Rules = createRequire(import.meta.url)('./alerts-rules.cjs'); // copied from web_simulator by npm run build
+import Rules from './alerts-rules.cjs'; // copied from web_simulator by npm run build; a plain import, so Vercel packs it
 
 const HOUR = 3600000, DAY = 24 * HOUR;
 export const isTopic = (s) => typeof s === 'string' && /^d1_[a-z]{3,40}_[a-z]{1,40}$/.test(s);
