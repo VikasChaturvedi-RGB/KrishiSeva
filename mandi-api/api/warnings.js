@@ -5,6 +5,7 @@
 // everyone; the phone picks its own district, so no farmer's place reaches us.
 // Cached at the edge for 5 minutes. No keys, no database.
 // ============================================================================
+import { waitUntil } from '@vercel/functions';
 import { readWarnings } from '../lib/warnings-feed.js';
 
 export default async function handler(req, res) {
@@ -20,6 +21,9 @@ export default async function handler(req, res) {
     const now = Date.now();
     const { warnings: all, failed } = await readWarnings(now, 22000);
     const warnings = all.filter((w) => Date.parse(w.to) > now - 12 * 3600000); // recently ended ones let the app say so
+    // Someone is using the app: also look for live alerts to push, after this answer has gone out.
+    // The 10-minute GitHub schedule does the same, but can start late. Cached, and never sends twice.
+    waitUntil(fetch('https://mandi-api-black.vercel.app/api/live', { signal: AbortSignal.timeout(25000) }).then((r) => r.text()).catch(() => {}));
     // A partial answer is kept only briefly, so the missing files are tried again soon
     res.setHeader('Cache-Control', failed ? 'public, max-age=60, s-maxage=120' : 'public, max-age=300, s-maxage=300, stale-while-revalidate=300');
     return res.status(200).json({ source: 'NDMA SACHET', generatedAt: new Date(now).toISOString(), partial: failed > 0, warnings });
