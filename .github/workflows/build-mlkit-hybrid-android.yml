@@ -124,6 +124,12 @@ jobs:
             echo "- **Play Store Bundle**: \`krishi-sahayak-mlkit-playstore.aab\` (R8 Minified + Resource Shrunk)"
             echo "- **Keystore SHA-256 Fingerprint (for \`.well-known/assetlinks.json\`)**: \`${SHA256_FP}\`"
           } >> "$GITHUB_STEP_SUMMARY"
+          # What installed apps read to decide whether they must update (AppUpdate.kt).
+          # "min" never exceeds this build, or the newest app would lock itself.
+          VERSION=$((100 + GITHUB_RUN_NUMBER))
+          MIN=$(tr -dc '0-9' < android_app/min-version.txt); MIN=${MIN:-0}
+          if [ "$MIN" -gt "$VERSION" ]; then MIN=$VERSION; fi
+          echo "{\"version\": $VERSION, \"min\": $MIN}" | tee dist_android/app-version.json
           ls -lh dist_android/
 
       - name: Create or Update GitHub Release with Direct APK Download
@@ -143,6 +149,7 @@ jobs:
             dist_android/krishi-sahayak-mlkit-release.apk
             dist_android/krishi-sahayak-mlkit-playstore.aab
             dist_android/assetlinks.json
+            dist_android/app-version.json
             dist_android/proguard-mapping.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

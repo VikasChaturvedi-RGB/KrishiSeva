@@ -24,6 +24,14 @@ const FEEDS = [
   { url: 'https://www.krishakjagat.org/feed/', source: 'कृषक जगत', lang: 'hi' },
   { url: 'https://agrinews.in/feed', source: 'Agri News', lang: 'en' }
 ];
+// Android apps built before 19 Dec 2026 cannot be made to update, but they show this list and
+// turn headlines about schemes into alerts. Newer apps and the website hide it ("app-update").
+const OLD_APP_NOTICE = {
+  id: 'app-update-2026-12', cat: 'company', lang: 'hi', source: 'मृदक (Mridak)', ts: Date.parse('2026-12-18T12:00:00+05:30'),
+  title: 'ज़रूरी: मृदक ऐप अपडेट करें — फ़ोन पर मौसम अलर्ट और योजना की जानकारी पाने के लिए',
+  summary: 'आपका ऐप पुराना है। यहाँ दबाकर नया ऐप डाउनलोड करें और "अपडेट" दबाएं। अगर फ़ोन नया ऐप लगाने से मना करे, तो पुराना ऐप हटाकर लगाएं; तब अपना खेत दोबारा भरना होगा।',
+  url: 'https://github.com/VikasChaturvedi-RGB/KrishiSeva/releases/latest/download/krishi-sahayak-mlkit-release.apk'
+};
 const KEEP_DAYS = 45;
 const REFRESH_MS = 2 * 3600 * 1000;
 const MAX_RETURN = 240;
@@ -160,7 +168,7 @@ export default async function handler(req, res) {
     const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
     const counts = items.reduce((c, i) => ((c[i.cat] = (c[i.cat] || 0) + 1), c), {});
     res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=21600');
-    return res.status(200).json({ updatedAt: new Date().toISOString(), counts, items });
+    return res.status(200).json({ updatedAt: new Date().toISOString(), counts, items: [OLD_APP_NOTICE, ...items] });
   } catch (e) {
     console.error('news', e);
     res.setHeader('Cache-Control', 'public, s-maxage=120');

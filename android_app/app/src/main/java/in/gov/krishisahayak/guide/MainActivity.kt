@@ -44,6 +44,7 @@ import com.google.androidbrowserhelper.trusted.TwaLauncher
 import `in`.gov.krishisahayak.guide.alerts.CropAlerts
 import `in`.gov.krishisahayak.guide.bridge.KrishiJsBridge
 import `in`.gov.krishisahayak.guide.mlkit.OnDeviceTranslatorManager
+import kotlin.concurrent.thread
 
 // Our own pages: only these stay inside the app, get the JavaScript bridge, camera,
 // microphone and location. Exact names only: a substring test let "k.com" in.
@@ -74,6 +75,31 @@ class MainActivity : ComponentActivity() {
 
     private fun runInPage(call: String) {
         webViewRef?.evaluateJavascript("window.KrishiAlerts && $call", null)
+    }
+
+    private var updateCheckedAt = 0L
+    @Volatile private var updateRequired = false
+
+    /** Runs when our page has loaded and when the farmer comes back to the app */
+    private fun checkForUpdate() {
+        if (updateRequired) { // the page may have been loaded again
+            webViewRef?.evaluateJavascript(AppUpdate.SHOW_SCREEN, null)
+            return
+        }
+        val now = System.currentTimeMillis()
+        if (now - updateCheckedAt < 60 * 60 * 1000L) return
+        updateCheckedAt = now
+        thread {
+            if (AppUpdate.required(applicationContext)) {
+                updateRequired = true
+                runOnUiThread { webViewRef?.evaluateJavascript(AppUpdate.SHOW_SCREEN, null) }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (webViewRef?.progress == 100) checkForUpdate()
     }
 
     private fun askNotificationPermission() = runOnUiThread {
@@ -123,6 +149,7 @@ class MainActivity : ComponentActivity() {
                     KrishiFarmerB2CScreen(
                         jsBridge = jsBridge,
                         startPage = startPage,
+                        onPageLoaded = ::checkForUpdate,
                         onWebViewCreated = { webViewRef = it }
                     )
                 }
@@ -151,6 +178,7 @@ class MainActivity : ComponentActivity() {
 fun KrishiFarmerB2CScreen(
     jsBridge: KrishiJsBridge,
     startPage: String,
+    onPageLoaded: () -> Unit,
     onWebViewCreated: (WebView) -> Unit
 ) {
     val context = LocalContext.current
@@ -281,6 +309,10 @@ fun KrishiFarmerB2CScreen(
                         }
 
                         return false
+                    }
+
+                    override fun onPageFinished(view: WebView?, url: String?) {
+                        if (isAppHost(Uri.parse(url ?: "").host)) onPageLoaded()
                     }
 
                     override fun onRenderProcessGone(

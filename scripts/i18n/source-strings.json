@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-18T07:48:45.653Z",
- "count": 5804,
+ "generatedAt": "2026-12-18T08:24:33.837Z",
+ "count": 5811,
  "strings": [
   {
    "key": "ftarqz",
@@ -112,6 +112,14 @@
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "15kn39n",
+   "text": "\"इंस्टॉल\" या \"अपडेट\" दबाएं।",
+   "placeholders": 0,
+   "files": [
+    "app-update.js"
    ]
   },
   {
@@ -8515,6 +8523,14 @@
    ]
   },
   {
+   "key": "2yh26q",
+   "text": "आपका खेत और डायरी सुरक्षित रहेंगे। पुराना ऐप न हटाएं।",
+   "placeholders": 0,
+   "files": [
+    "app-update.js"
+   ]
+  },
+  {
    "key": "1hfp62z",
    "text": "आपका चुना हुआ राज्य",
    "placeholders": 0,
@@ -10519,6 +10535,14 @@
    ]
   },
   {
+   "key": "1n7gl1r",
+   "text": "ऊपर का हरा बटन दबाएं।",
+   "placeholders": 0,
+   "files": [
+    "app-update.js"
+   ]
+  },
+  {
    "key": "33rtdk",
    "text": "ऊपर की नई पत्तियाँ",
    "placeholders": 0,
@@ -10916,6 +10940,14 @@
    "placeholders": 0,
    "files": [
     "variety-finder.js"
+   ]
+  },
+  {
+   "key": "yqm6wh",
+   "text": "ऐप अपडेट करें",
+   "placeholders": 0,
+   "files": [
+    "app-update.js"
    ]
   },
   {
@@ -11987,6 +12019,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "18sld9g",
+   "text": "करीब 60 MB। हो सके तो वाई-फ़ाई से करें।",
+   "placeholders": 0,
+   "files": [
+    "app-update.js"
    ]
   },
   {
@@ -21845,6 +21885,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "17mjjki",
+   "text": "डाउनलोड पूरा होने पर फ़ाइल खोलें।",
+   "placeholders": 0,
+   "files": [
+    "app-update.js"
    ]
   },
   {
@@ -38868,6 +38916,14 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "x1is5m",
+   "text": "यह ऐप पुराना हो गया है। नए ऐप में आपके खेत के मौसम अलर्ट सीधे फ़ोन पर आएंगे।",
+   "placeholders": 0,
+   "files": [
+    "app-update.js"
    ]
   },
   {

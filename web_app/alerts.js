@@ -89,6 +89,7 @@
       var place = new RegExp('(' + [pr.stateEn, pr.stateHi].filter(Boolean).map(function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'i');
       var otherState = /(Andhra|Arunachal|Assam|Bihar|Chhattisgarh|Goa|Gujarat|Haryana|Himachal|Jharkhand|Karnataka|Kerala|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal|बिहार|राजस्थान|मध्य प्रदेश|उत्तर प्रदेश|महाराष्ट्र|गुजरात|हरियाणा|पंजाब|छत्तीसगढ़|झारखंड|ओडिशा|कर्नाटक|तमिलनाडु|तेलंगाना|आंध्र|केरल|असम|उत्तराखंड|हिमाचल)/i;
       return (d.items || []).filter(function (it) {
+        if (/^app-update/.test(it.id)) return false; // a notice for old Android apps only
         var t = (it.title || '') + ' ' + (it.summary || '');
         if (!SCHEME_RE.test(it.title || '')) return false; // the headline must be about a scheme
         var m = t.match(otherState);
