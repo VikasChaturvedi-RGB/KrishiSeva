@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { normaliseRecord, isoFromAgmarkDate, median } from './lib/agmarknet.mjs';
 import { groupByStateAndCrop, stateSlug } from './refresh_mandi_prices.mjs';
 import { parseCap, kindsOf } from '../mandi-api/lib/warnings-core.js';
+import { planWarnings, planOutbreaks, isTopic, isNight } from '../mandi-api/lib/live-core.js';
 import LGD from '../mandi-api/lib/lgd-districts.js';
 import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mjs';
 
@@ -192,6 +193,71 @@ t('the phone rings once per danger, not every day, and not at night', () => {
   assert.equal(Rules.background({ ...ctx, told: one.told }, worse, null, NOW + 86400000).notes.length, 1);
   assert.equal(Rules.background(ctx, f, null, Date.parse('2026-12-18T23:00:00+05:30')).notes.length, 0);
   assert.equal(Rules.background({ ...ctx, on: false }, f, null, NOW).notes.length, 0);
+});
+
+// --- live alerts (push)
+const HR = 3600000;
+const warn = (kinds, d, sev = 'medium', to = NOW + 10 * HR) => ({ id: 'x', kinds, sev, from: new Date(NOW - HR).toISOString(), to: new Date(to).toISOString(), d });
+const AZ = [['Azamgarh', 'Uttar Pradesh']];
+
+t('every official district name gives a channel Google accepts, and the phone finds the same one', () => {
+  const bad = Object.values(LGD).filter((p) => !isTopic(Rules.topic(p[0], p[1])));
+  assert.deepEqual(bad, []);
+  assert.equal(Rules.topic('Faizabad', 'Uttar Pradesh'), Rules.topic('Ayodhya', 'Uttar Pradesh'));
+  assert.notEqual(Rules.topic('Bilaspur', 'Chhattisgarh'), Rules.topic('Bilaspur', 'Himachal Pradesh'));
+  assert.equal(Rules.topic('', 'Bihar'), '');
+  assert.equal(fs.readFileSync(path.join(root, 'mandi-api/lib/alerts-rules.cjs'), 'utf8'), fs.readFileSync(path.join(root, 'web_simulator/alerts-rules.js'), 'utf8'));
+});
+
+t('a new warning is pushed once, only to its districts; worse or fresh ones go out again', () => {
+  const one = planWarnings([warn(['fog'], [...AZ, ['Mau', 'Uttar Pradesh']])], {}, NOW);
+  assert.deepEqual(one.messages.map((m) => m.topic).sort(), [Rules.topic('Azamgarh', 'Uttar Pradesh'), Rules.topic('Mau', 'Uttar Pradesh')].sort());
+  assert.equal(planWarnings([warn(['fog'], AZ)], one.sent, NOW + HR).messages.length, 0);
+  assert.equal(planWarnings([warn(['fog'], AZ, 'high')], one.sent, NOW + HR).messages.length, 0); // fog grade is for roads
+  const frost = planWarnings([warn(['frost'], AZ)], one.sent, NOW);
+  assert.equal(frost.messages.length, 1);
+  assert.equal(planWarnings([warn(['frost'], AZ, 'high')], frost.sent, NOW + HR).messages.length, 1);
+  const hail = planWarnings([warn(['hail'], AZ)], {}, NOW);
+  assert.equal(planWarnings([warn(['hail'], AZ, 'medium', NOW + 30 * HR)], hail.sent, NOW + 24 * HR).messages.length, 1);
+  assert.equal(planWarnings([warn(['fog'], AZ, 'high', NOW - 1)], {}, NOW).messages.length, 0); // ended
+  assert.equal(isNight(Date.parse('2026-12-18T23:00:00+05:30')), true);
+  assert.equal(isNight(NOW), false);
+});
+
+t('a full load of warnings stays inside the size Google allows', () => {
+  const all = ['frost', 'coldday', 'coldwave', 'fog', 'hail', 'storm', 'rain', 'heat'].map((k) => ({ ...warn([k], [['Dadra and Nagar Haveli', 'Dadra and Nagar Haveli and Daman and Diu']], 'high'), id: '1234567890123456789012' }));
+  const m = planWarnings(all, {}, NOW).messages[0];
+  assert.ok(Buffer.byteLength(JSON.stringify(m.data)) < 2048, String(Buffer.byteLength(JSON.stringify(m.data))));
+});
+
+t('the phone turns a live warning into its own crop message, once, and stays quiet otherwise', () => {
+  const msg = planWarnings([warn(['fog'], AZ)], {}, NOW).messages[0].data;
+  const ctx = { on: true, outbreak: true, ...up(['WHEAT'], 'Azamgarh'), names: { WHEAT: 'गेहूं' }, tr: {}, locale: 'hi-IN', told: {} };
+  const r = Rules.live(ctx, msg, NOW);
+  assert.equal(r.notes.length, 1);
+  assert.match(r.notes[0].title, /^गेहूं: /);
+  assert.equal(Rules.live({ ...ctx, told: r.told }, msg, NOW + HR).notes.length, 0);
+  const cane = { ...ctx, crops: ['SUGARCANE'] };
+  assert.equal(Rules.live(cane, msg, NOW).notes.length, 0);
+  assert.deepEqual(Rules.live(cane, msg, NOW, true).notes.map((n) => n.silent), [true]); // a browser must show something
+  assert.equal(Rules.live({ ...ctx, district: 'Varanasi' }, msg, NOW, true).notes.length, 0);
+  assert.equal(Rules.live({ ...ctx, on: false }, msg, NOW).notes.length, 0);
+  assert.equal(Rules.live(ctx, msg, Date.parse('2026-12-18T23:00:00+05:30')).notes.length, 0);
+});
+
+t('an outbreak is pushed at 3 farmers on 2 networks, to that crop only', () => {
+  const docs = (r) => [{ state: 'Uttar Pradesh', c: { k: { district: 'Azamgarh', crop: 'POTATO', problem: 'X-late-blight', nameEn: 'Late blight', category: 'DISEASE', n: r.length, sev: {}, r, first: NOW, last: NOW } } }];
+  assert.equal(planOutbreaks(docs(['a.1', 'a.2', 'a.3']), {}, NOW).messages.length, 0); // one network
+  assert.equal(planOutbreaks(docs(['a.1', 'b.2']), {}, NOW).messages.length, 0);
+  const p = planOutbreaks(docs(['a.1', 'a.2', 'b.3']), {}, NOW);
+  assert.equal(p.messages.length, 1);
+  assert.equal(planOutbreaks(docs(['a.1', 'a.2', 'b.3', 'c.4']), p.sent, NOW + HR).messages.length, 0);
+  const ctx = { on: true, outbreak: true, ...up(['POTATO'], 'Azamgarh'), names: { POTATO: 'आलू' }, tr: {}, told: {} };
+  const r = Rules.live(ctx, p.messages[0].data, NOW);
+  assert.match(r.notes[0].title, /^आलू: .*रोग फैल रहा है/);
+  assert.equal(Rules.live({ ...ctx, told: r.told }, p.messages[0].data, NOW).notes.length, 0);
+  assert.equal(Rules.live({ ...ctx, crops: ['WHEAT'] }, p.messages[0].data, NOW).notes.length, 0);
+  assert.equal(Rules.live({ ...ctx, outbreak: false }, p.messages[0].data, NOW).notes.length, 0);
 });
 
 console.log(`\n🎉 ${passed} data-pipeline tests passed`);

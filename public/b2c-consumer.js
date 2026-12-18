@@ -23,12 +23,10 @@ const B2C_CROPS = [
 
 window.KrishiB2C = {
   selectedCrops: JSON.parse(localStorage.getItem('krishi_b2c_crops') || '[]'),
-  alertsEnabled: JSON.parse(localStorage.getItem('krishi_b2c_alerts') || '{"weather":true,"mandi":true,"outbreak":true}'),
 
   init() {
     this.renderCropChipsInOnboarding();
     this.updatePersonalizedDailyBrief();
-    this.syncAlertCheckboxes();
 
     // Show quick crop picker ONLY after customer is logged in (never over top of the Mobile+DOB login gate)
     const isLoggedIn = window.KrishiGoogleCloud && typeof window.KrishiGoogleCloud.isCustomerLoggedIn === 'function'
@@ -231,23 +229,6 @@ window.KrishiB2C = {
   },
 
   // Firebase Cloud Messaging (FCM Free) Web Push Notification Opt-In
-  async toggleSmartPushAlerts(type, checkboxEl) {
-    this.alertsEnabled[type] = Boolean(checkboxEl?.checked);
-    localStorage.setItem('krishi_b2c_alerts', JSON.stringify(this.alertsEnabled));
-    if (checkboxEl?.checked && 'Notification' in window && Notification.permission === 'default') {
-      try {
-        await Notification.requestPermission();
-      } catch (e) {}
-    }
-  },
-
-  syncAlertCheckboxes() {
-    ['weather', 'mandi', 'outbreak'].forEach(k => {
-      const el = document.getElementById(`alertToggle_${k}`);
-      if (el) el.checked = Boolean(this.alertsEnabled[k]);
-    });
-  },
-
   // DPDP Act 2023 Consumer Data Portability & Right to Erasure
   exportMyFarmData() {
     const pick = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } };
@@ -291,11 +272,12 @@ window.KrishiB2C = {
       ? 'Delete all saved farm profile, scan history, and diary entries from this device?'
       : 'क्या आप इस फोन से अपना सहेजा गया खेत विवरण, जांच इतिहास और डायरी डेटा हटाना चाहते हैं?');
     if (!ok) return;
+    const left = window.KrishiAlerts ? window.KrishiAlerts.leaveLive() : Promise.resolve(); // reads its record before it is erased
     // Everything this app ever saved here, not a fixed list: new features must not be forgotten
     Object.keys(localStorage).filter(k => /^(krishi_|mridak_|agriscan_)/.test(k)).forEach(k => localStorage.removeItem(k));
     try { sessionStorage.clear(); } catch (e) {}
     if (window.caches) caches.delete('mridak-alerts-ctx').catch(() => {});
-    window.location.reload();
+    Promise.race([left, new Promise((done) => setTimeout(done, 4000))]).then(() => window.location.reload());
   }
 };
 

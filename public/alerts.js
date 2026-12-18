@@ -236,11 +236,42 @@
       });
     }).catch(function () {});
   }
+  // Live alerts in the browser: join the channel of the farmer's district (the Android app does this itself)
+  var LIVE_KEY = 'mridak_live_v1', LIVE_API = 'https://mandi-api-black.vercel.app/api/live', SDK = 'https://www.gstatic.com/firebasejs/10.14.1/', joining = null;
+  function liveTopic() { var pr = profile(), p = prefs(); return pr.farmSet && (p.weather || p.outbreak) ? window.MridakAlertRules.topic(pr.district, pr.stateEn) : ''; }
+  function postLive(body) {
+    return fetch(LIVE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw new Error('live ' + r.status); });
+  }
+  function joinLive() {
+    if (bridge() || joining || !('PushManager' in window)) return joining || Promise.resolve();
+    var cur = readJson(LIVE_KEY, {}), want = permission() === 'granted' ? liveTopic() : '';
+    if (want === (cur.topic || '') && (!want || Date.now() - cur.at < 7 * 86400000)) return Promise.resolve();
+    joining = (want ? Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-messaging.js'), navigator.serviceWorker.ready]).then(function (x) {
+      var cfg = window.KrishiAuth.webConfig(), app = x[0].getApps().filter(function (a) { return a.name === 'live'; })[0] || x[0].initializeApp(cfg, 'live');
+      return x[1].getToken(x[1].getMessaging(app), { serviceWorkerRegistration: x[2] });
+    }) : Promise.resolve(cur.token)).then(function (token) {
+      return postLive({ token: token, topic: want, old: cur.topic && cur.topic !== want ? cur.topic : '' }).then(function () {
+        writeJson(LIVE_KEY, want ? { token: token, topic: want, at: Date.now() } : {});
+        paint();
+      });
+    }).catch(function () {}).then(function () { // offline or refused: tried again next time; the twice-a-day check goes on
+      joining = null;
+    });
+    return joining;
+  }
+  // "Delete my data": leave the channel before the phone forgets which one it was
+  function leaveLive() {
+    var b = bridge(), cur = readJson(LIVE_KEY, {});
+    if (b) { try { b.saveAlertContext('{"on":false,"topic":""}'); } catch (e) {} }
+    return cur.topic ? postLive({ token: cur.token, topic: '', old: cur.topic }).catch(function () {}) : Promise.resolve();
+  }
+  function isLive() { var b = bridge(); if (b) return typeof b.liveAlertsOn === 'function' && b.liveAlertsOn(); var t = readJson(LIVE_KEY, {}).topic; return !!t && t === liveTopic(); }
   // What the background check needs to work on its own: farm, crops, words. Stays on the phone.
-  function saveSwContext() {
+  function saveSwContext() { return writeContext().then(joinLive); }
+  function writeContext() {
     var geo = readJson(GEO_KEY, null), pr = profile(), hasGeo = geo && geo.lat;
     var ctx = Object.assign(noteCtx(), { on: !!(pr.farmSet && prefs().weather), lat: hasGeo ? +geo.lat.toFixed(2) : null, lon: hasGeo ? +geo.lon.toFixed(2) : null,
-      district: pr.district, stateEn: pr.stateEn, crops: pr.allCrops });
+      district: pr.district, stateEn: pr.stateEn, crops: pr.allCrops, outbreak: !!(pr.farmSet && prefs().outbreak), topic: permission() === 'granted' ? liveTopic() : '' });
     return readTold().then(function (told) {
       ctx.told = told;
       var b = bridge();
@@ -336,7 +367,7 @@
         return '<label class="al-toggle"><span><i class="fa-solid ' + t.icon + '"></i><span><b>' + esc(t.label) + '</b><small>' + esc(t.sub) + '</small></span></span>' +
           '<input type="checkbox"' + (p[t.id] ? ' checked' : '') + ' onchange="KrishiAlerts.setPref(\'' + t.id + '\', this.checked)"></label>';
       }).join('') +
-      (perm === 'granted' ? '<p class="al-perm ok"><i class="fa-solid fa-circle-check"></i> फ़ोन पर सूचना चालू है।</p>'
+      (perm === 'granted' ? '<p class="al-perm ok"><i class="fa-solid fa-circle-check"></i> <span>फ़ोन पर सूचना चालू है।</span>' + (isLive() ? ' <span>नई सरकारी चेतावनी जारी होने पर जल्दी सूचना आएगी।</span>' : '') + '</p>'
         : perm === 'denied' ? '<p class="al-perm"><i class="fa-solid fa-bell-slash"></i> फ़ोन की सेटिंग में इस ऐप/वेबसाइट की सूचनाएं बंद हैं — वहाँ से चालू करें।</p>' +
           (bridge() ? '<button type="button" class="btn btn-secondary btn-block" onclick="AndroidBridge.openAlertSettings()"><i class="fa-solid fa-gear"></i> सेटिंग खोलें</button>' : '') : '') +
       '<p class="al-note">मौसम: आपके ज़िले की सरकारी चेतावनी (NDMA/मौसम विभाग) और Open-Meteo का अगले 5 दिन का अनुमान • झुलसा: नमी और ठंड के घंटों की गिनती (CPRI मॉडल) • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।</p>' +
@@ -353,7 +384,7 @@
   // Notification tap → ./#alerts
   function fromHash() { if (location.hash === '#alerts') { setTimeout(open, 600); } }
 
-  window.KrishiAlerts = { refresh: refresh, check: check, render: render, open: open, setPref: setPref, askPermission: askPermission, onPermission: onPermission, filter: function (f) { state.filter = f; paint(); }, list: function () { return state.list; } };
+  window.KrishiAlerts = { leaveLive: leaveLive, refresh: refresh, check: check, render: render, open: open, setPref: setPref, askPermission: askPermission, onPermission: onPermission, filter: function (f) { state.filter = f; paint(); }, list: function () { return state.list; } };
 
   function init() {
     var cache = readJson(CACHE_KEY, null);

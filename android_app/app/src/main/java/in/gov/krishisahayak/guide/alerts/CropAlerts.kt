@@ -15,10 +15,15 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
+import com.google.firebase.FirebaseApp
+import com.google.firebase.messaging.FirebaseMessaging
 import `in`.gov.krishisahayak.guide.MainActivity
 import `in`.gov.krishisahayak.guide.R
 import kotlinx.coroutines.Dispatchers
@@ -36,7 +41,8 @@ import kotlin.coroutines.resume
  * Crop alerts with the app closed. The page hands over the farmer's place, crops and words
  * (saveAlertContext); they stay on this phone. Every few hours [CropAlertWorker] reads the
  * forecast and the official warnings and runs the same alerts-rules.js the page uses, so
- * the notification says exactly what the Alerts screen says.
+ * the notification says exactly what the Alerts screen says. New official warnings do not wait for
+ * that: the server sends them at once to the channel of the farmer's district (onLive).
  */
 object CropAlerts {
     const val EXTRA_OPEN_ALERTS = "open_alerts"
@@ -49,6 +55,7 @@ object CropAlerts {
     fun save(context: Context, json: String) {
         val ctx = try { JSONObject(json) } catch (_: Exception) { return }
         prefs(context).edit().putString("ctx", json).apply()
+        joinChannel(context, ctx.optString("topic"))
         val work = WorkManager.getInstance(context)
         if (!ctx.optBoolean("on")) {
             work.cancelUniqueWork(WORK)
@@ -59,6 +66,35 @@ object CropAlerts {
             .setInitialDelay(1, TimeUnit.HOURS) // the farmer is looking at the app right now
             .build()
         work.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, request)
+    }
+
+    /** Listens to the channel of the farmer's district; "" leaves it. Tried again at every save until Google confirms */
+    private fun joinChannel(context: Context, topic: String) {
+        val joined = prefs(context).getString("topic", "") ?: ""
+        if (topic == joined || FirebaseApp.getApps(context).isEmpty()) return
+        try {
+            val messaging = FirebaseMessaging.getInstance()
+            if (joined.isNotEmpty()) messaging.unsubscribeFromTopic(joined)
+            if (topic.isEmpty()) {
+                prefs(context).edit().remove("topic").apply()
+            } else {
+                messaging.subscribeToTopic(topic).addOnSuccessListener { prefs(context).edit().putString("topic", topic).apply() }
+            }
+        } catch (_: Exception) {
+            // phone without Google services: the 6-hourly check still works
+        }
+    }
+
+    fun isLive(context: Context): Boolean {
+        val joined = prefs(context).getString("topic", "") ?: ""
+        val wanted = try { JSONObject(prefs(context).getString("ctx", null) ?: "{}").optString("topic") } catch (_: Exception) { "" }
+        return joined.isNotEmpty() && joined == wanted
+    }
+
+    /** A live message: one after another, so two at once never tell the same danger twice */
+    fun onLive(context: Context, message: String) {
+        val request = OneTimeWorkRequestBuilder<CropAlertWorker>().setInputData(workDataOf(CropAlertWorker.LIVE to message)).build()
+        WorkManager.getInstance(context).enqueueUniqueWork("$WORK-live", ExistingWorkPolicy.APPEND_OR_REPLACE, request)
     }
 
     /** The saved farm, with the dangers already told here and those read in the app */
@@ -109,9 +145,16 @@ class CropAlertWorker(context: Context, params: WorkerParameters) : CoroutineWor
     override suspend fun doWork(): Result {
         val context = applicationContext
         val ctx = CropAlerts.load(context) ?: return Result.success()
-        if (!ctx.optBoolean("on") || !NotificationManagerCompat.from(context).areNotificationsEnabled()) return Result.success()
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return Result.success()
+        val live = inputData.getString(LIVE)
+        if (live == null && !ctx.optBoolean("on")) return Result.success()
         return try {
             val rules = context.assets.open("pwa/alerts-rules.js").bufferedReader().use { it.readText() }
+            if (live != null) {
+                // read and written again as JSON: only data reaches the script
+                runRules(rules, "MridakAlertRules.live($ctx, ${JSONObject(live)}, Date.now())")?.let { tell(it) }
+                return Result.success()
+            }
             val urls = JSONObject(
                 runRules(rules, "{w: MridakAlertRules.WARNINGS_URL, f: ${if (ctx.isNull("lat")) "''" else "MridakAlertRules.forecastUrl(${ctx.getDouble("lat")}, ${ctx.getDouble("lon")})"}}")
                     ?: return Result.retry()
@@ -122,17 +165,25 @@ class CropAlertWorker(context: Context, params: WorkerParameters) : CoroutineWor
                 rules,
                 "MridakAlertRules.background($ctx, ${forecast ?: "null"}, ${warnings?.optJSONArray("warnings") ?: "null"}, Date.now())"
             ) ?: return Result.retry()
-            val out = JSONObject(answer)
-            val notes = out.getJSONArray("notes")
-            for (i in 0 until notes.length()) {
-                val n = notes.getJSONObject(i)
-                CropAlerts.show(context, n.getString("id"), n.getString("title"), n.getString("body"))
-            }
-            CropAlerts.saveTold(context, out.getJSONObject("told"))
+            tell(answer)
             Result.success()
         } catch (_: Exception) {
             Result.success() // tried again at the next turn
         }
+    }
+
+    private fun tell(answer: String) {
+        val out = JSONObject(answer)
+        val notes = out.getJSONArray("notes")
+        for (i in 0 until notes.length()) {
+            val n = notes.getJSONObject(i)
+            CropAlerts.show(applicationContext, n.getString("id"), n.getString("title"), n.getString("body"))
+        }
+        CropAlerts.saveTold(applicationContext, out.getJSONObject("told"))
+    }
+
+    companion object {
+        const val LIVE = "live"
     }
 
     /** Re-reads the answer as JSON, so only data (never code) from the network reaches the script */

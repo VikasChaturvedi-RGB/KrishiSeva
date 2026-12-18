@@ -748,25 +748,9 @@
                 <i class="fa-solid fa-floppy-disk"></i> <span id="authBtnText">खेत विवरण सुरक्षित करें</span>
               </button>
 
-              <!-- B2C Smart Free Alerts (Firebase Cloud Messaging) & DPDP Privacy Controls -->
-              <div class="dpdp-box" style="margin-top:14px; text-align:left;">
-                <div class="dpdp-title">
-                  <i class="fa-solid fa-bell text-green"></i>
-                  <span data-translatable="true">निःशुल्क स्मार्ट अलर्ट (FCM Push Notifications)</span>
-                </div>
-                <label class="consent-row">
-                  <input type="checkbox" id="alertToggle_weather" checked onchange="window.KrishiB2C.toggleSmartPushAlerts('weather', this)">
-                  <span data-translatable="true">अचानक बारिश, पाला एवं स्प्रे मौसम चेतावनी</span>
-                </label>
-                <label class="consent-row">
-                  <input type="checkbox" id="alertToggle_mandi" checked onchange="window.KrishiB2C.toggleSmartPushAlerts('mandi', this)">
-                  <span data-translatable="true">मेरी फसल का मंडी भाव व MSP उछाल अलर्ट</span>
-                </label>
-                <label class="consent-row">
-                  <input type="checkbox" id="alertToggle_outbreak" checked onchange="window.KrishiB2C.toggleSmartPushAlerts('outbreak', this)">
-                  <span data-translatable="true">आपके ज़िले में कीट/रोग प्रकोप चेतावनी</span>
-                </label>
-              </div>
+              <button type="button" class="btn btn-outline btn-block" style="margin-top:14px;" onclick="KrishiAlerts.open()">
+                <i class="fa-solid fa-bell"></i> <span data-translatable="true">कौन-से अलर्ट चाहिए</span>
+              </button>
 
               <div class="dpdp-box" style="margin-top:10px; text-align:left; background:#f8fafc;">
                 <div class="dpdp-title">

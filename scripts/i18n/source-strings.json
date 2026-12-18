@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-18T10:32:25.958Z",
- "count": 5826,
+ "generatedAt": "2026-12-18T10:48:08.493Z",
+ "count": 5827,
  "strings": [
   {
    "key": "ftarqz",
@@ -696,6 +696,14 @@
    "placeholders": 1,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "m3deiw",
+   "text": "{0} किसानों की फोटो जाँच में यही समस्या मिली",
+   "placeholders": 1,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -6730,14 +6738,6 @@
    ]
   },
   {
-   "key": "743zrv",
-   "text": "अचानक बारिश, पाला एवं स्प्रे मौसम चेतावनी",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "1597fbx",
    "text": "अचूक पुष्टीसाठी २ प्रश्न",
    "placeholders": 0,
@@ -8408,6 +8408,14 @@
    ]
   },
   {
+   "key": "3oddhy",
+   "text": "आज ही अपना खेत देखें। लक्षण दिखें तो ऐप में फोटो से जाँच करें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1o966re",
    "text": "आदर्श जलवायु व पूर्ण सिंचाई; हैप्पी सीडर से पराली प्रबंधन करें।",
    "placeholders": 0,
@@ -8926,11 +8934,19 @@
    ]
   },
   {
-   "key": "aux33i",
-   "text": "आपके ज़िले में कीट/रोग प्रकोप चेतावनी",
+   "key": "y17xvu",
+   "text": "आपके ज़िले में इस फसल में कीट फैल रहा है",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "fw0x7a",
+   "text": "आपके ज़िले में इस फसल में रोग फैल रहा है",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -13751,8 +13767,8 @@
    ]
   },
   {
-   "key": "7g3ixp",
-   "text": "केवल अचानक बारिश/पाला और क्षेत्रीय रोग चेतावनी के लिए, जिसे आप कभी भी बंद कर सकते हैं।",
+   "key": "1tauztv",
+   "text": "केवल अचानक बारिश/पाला और क्षेत्रीय रोग चेतावनी के लिए, जिसे आप कभी भी बंद कर सकते हैं। सूचना चालू करने पर आपका फ़ोन Google की मुफ़्त सेवा (Firebase Cloud Messaging) में केवल अपने ज़िले के चैनल से जुड़ता है। आपका नाम, मोबाइल नंबर और फसलें नहीं भेजी जातीं; कौन-सी चेतावनी आपकी फसल के लिए है, यह आपके फ़ोन पर ही तय होता है।",
    "placeholders": 0,
    "files": [
     "privacy.html"
@@ -14328,7 +14344,8 @@
    "text": "कौन-से अलर्ट चाहिए",
    "placeholders": 0,
    "files": [
-    "alerts.js"
+    "alerts.js",
+    "index.html"
    ]
   },
   {
@@ -25481,6 +25498,14 @@
    ]
   },
   {
+   "key": "6w4dri",
+   "text": "नई सरकारी चेतावनी जारी होने पर जल्दी सूचना आएगी।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
+   ]
+  },
+  {
    "key": "1wb55as",
    "text": "नई सुविधा चाहिए",
    "placeholders": 0,
@@ -26354,14 +26379,6 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
-   ]
-  },
-  {
-   "key": "43r17l",
-   "text": "निःशुल्क स्मार्ट अलर्ट (FCM Push Notifications)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -38078,14 +38095,6 @@
   {
    "key": "1wxk84i",
    "text": "मेरी डायरी में जोड़ें",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "xe6cvh",
-   "text": "मेरी फसल का मंडी भाव व MSP उछाल अलर्ट",
    "placeholders": 0,
    "files": [
     "index.html"

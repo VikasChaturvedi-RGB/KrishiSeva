@@ -351,7 +351,7 @@
       [K.title, K.act, K.official].forEach(function (s) { if (s) out[s] = 1; });
       K.hurts.forEach(function (h) { out[h[1]] = 1; out[h[2]] = 1; });
     });
-    [CAUSE, LABEL].forEach(function (o) { Object.keys(o).forEach(function (k) { out[o[k]] = 1; }); });
+    [CAUSE, LABEL, OUTBREAK].forEach(function (o) { Object.keys(o).forEach(function (k) { out[o[k]] = 1; }); });
     return Object.keys(out);
   }
   // ctx = { names: {CODE: name}, tr: {hindi: translated}, locale }
@@ -370,11 +370,16 @@
   // What to put on the phone now: dangers of today and the next two days, once per danger
   // in 3 days (a 5-day cold spell is one message, not five) unless it turned serious.
   // told = { 'wx-frost0:medium': ms }. Returns { show: [alerts], told }.
-  function toTell(alerts, told, now, limit) {
+  // live = a new official warning: a second hailstorm tomorrow is news again, a fifth foggy day is not
+  function toTell(alerts, told, now, limit, live) {
     var soon = addDays(indiaDay(now), 2), next = {}, show = [];
     Object.keys(told || {}).forEach(function (k) { if (now - told[k] < 3 * 86400000) next[k] = told[k]; });
+    var heard = function (a, sev) {
+      var at = next[a.key + ':' + sev];
+      return at && (!live || !/^(storm|hail|rain)$/.test(a.kind) || now - at < 20 * 3600000);
+    };
     alerts.forEach(function (a) {
-      if (a.date > soon || next[a.key + ':high'] || (a.sev !== 'high' && next[a.key + ':medium'])) return;
+      if (a.date > soon || heard(a, 'high') || (a.sev !== 'high' && heard(a, 'medium'))) return;
       if (show.length >= (limit || 2)) return;
       show.push(a);
       next[a.key + ':' + a.sev] = now;
@@ -390,7 +395,37 @@
     return { notes: r.show.map(function (a) { return notification(a, ctx); }), told: r.told };
   }
 
+  // ------------------------------------------------------------ live alerts (push)
+  // Every phone of a district listens to one channel. The server (mandi-api/lib/live-core.js uses
+  // this same function) sends a new warning there; crops are matched here, on the phone.
+  function topic(district, stateEn) {
+    var d = placeKey(district), s = stateKey(stateEn);
+    return d && s ? 'd1_' + s + '_' + d : '';
+  }
+  var OUTBREAK = { DISEASE: 'आपके ज़िले में इस फसल में रोग फैल रहा है', PEST: 'आपके ज़िले में इस फसल में कीट फैल रहा है',
+    seen: '{0} किसानों की फोटो जाँच में यही समस्या मिली', act: 'आज ही अपना खेत देखें। लक्षण दिखें तो ऐप में फोटो से जाँच करें।' };
+  // msg = { t: 'wx', w: '[warnings]' } or { t: 'ob', c: '{crop, name, category, farmers, id}' }.
+  // must = the browser insists on showing something: then the plain official sentence, without sound
+  function live(ctx, msg, now, must) {
+    var none = { notes: [], told: (ctx && ctx.told) || {} }, tr = function (s) { return (ctx.tr && ctx.tr[s]) || s; }, hour = new Date(now + 19800000).getUTCHours(), quiet = hour < 6 || hour >= 21;
+    if (!ctx || !msg) return none;
+    if (msg.t === 'ob') {
+      var c = JSON.parse(msg.c), key = 'ob-' + c.id + ':high';
+      if (!ctx.outbreak || quiet || (ctx.crops || []).indexOf(c.crop) < 0 || now - (none.told[key] || 0) < 7 * 86400000) return none;
+      var told = Object.assign({}, none.told), name = (ctx.names && ctx.names[c.crop]) || '';
+      told[key] = now;
+      return { told: told, notes: [{ id: 'ob-' + c.id, title: (name ? name + ': ' : '') + tr(OUTBREAK[c.category] || OUTBREAK.DISEASE),
+        body: (c.name ? c.name + '\n' : '') + fill(tr(OUTBREAK.seen), c.farmers) + '\n' + tr(LABEL.act) + ': ' + tr(OUTBREAK.act) }] };
+    }
+    if (msg.t !== 'wx' || !ctx.on) return none;
+    var w = JSON.parse(msg.w), r = quiet ? { show: [], told: none.told } : toTell(build(ctx, null, w, now), ctx.told, now, 2, true);
+    var notes = r.show.map(function (a) { return notification(a, ctx); });
+    if (!notes.length && must) official(ctx, w, now).live.slice(0, 1).forEach(function (o) { notes.push({ id: 'official-' + o.kind, title: tr(o.titleHi), body: tr(o.textHi), silent: true }); });
+    return { notes: notes, told: r.told };
+  }
+
   root.MridakAlertRules = {
+    topic: topic, live: live,
     build: build, official: official, outlook: outlook, notification: notification, toTell: toTell, background: background, texts: texts, forecastUrl: forecastUrl,
     fmtDay: fmtDay, fill: fill, LABEL: LABEL, WARNINGS_URL: 'https://mandi-api-black.vercel.app/api/warnings', placeKey: placeKey, samePlace: samePlace
   };

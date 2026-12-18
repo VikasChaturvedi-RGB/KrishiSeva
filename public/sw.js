@@ -1,7 +1,7 @@
 // Krishi Sahayak - Offline-First Google-First PWA Service Worker
 // CACHE_NAME is re-stamped by scripts/build_pwa.mjs with a content hash on every
 // build, so installed apps pick up new code and the monthly datasets automatically.
-const CACHE_NAME = 'mridak-krishi-sahayak-pwa-bdf08e58e1';
+const CACHE_NAME = 'mridak-krishi-sahayak-pwa-cb8767fb2f';
 importScripts('./alerts-rules.js');
 
 const STATIC_ASSETS = [
@@ -181,6 +181,24 @@ self.addEventListener('notificationclick', (event) => {
 
 // Android Chrome (installed app): check crop weather about twice a day even when
 // the app is closed. The page stores location, crops and choices in a small cache entry.
+// Live alert: the server found a new official warning or outbreak for this district
+self.addEventListener('push', (event) => {
+  event.waitUntil((async () => {
+    const msg = event.data && event.data.json().data;
+    const cache = await caches.open('mridak-alerts-ctx');
+    const url = self.registration.scope + 'alerts-ctx';
+    const res = await cache.match(url);
+    if (!msg || !res) return;
+    const ctx = await res.json();
+    const out = self.MridakAlertRules.live(ctx, msg, Date.now(), true);
+    for (const n of out.notes) {
+      await self.registration.showNotification(n.title, { body: n.body, tag: n.id, silent: !!n.silent, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: self.registration.scope + '#alerts' } });
+    }
+    ctx.told = out.told;
+    await cache.put(url, new Response(JSON.stringify(ctx), { headers: { 'Content-Type': 'application/json' } }));
+  })().catch(() => {}));
+});
+
 self.addEventListener('periodicsync', (event) => {
   if (event.tag !== 'mridak-alerts') return;
   event.waitUntil((async () => {

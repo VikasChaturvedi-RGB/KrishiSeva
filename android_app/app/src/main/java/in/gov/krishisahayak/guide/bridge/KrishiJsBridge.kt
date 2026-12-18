@@ -99,6 +99,10 @@ class KrishiJsBridge(
 
     // ---- Crop alerts on the phone (see alerts/CropAlerts.kt) ----
 
+    /** True when this phone listens to its district's channel */
+    @JavascriptInterface
+    fun liveAlertsOn(): Boolean = CropAlerts.isLive(context)
+
     /** Farm, crops and words for the background check; kept on this phone only */
     @JavascriptInterface
     fun saveAlertContext(json: String) {

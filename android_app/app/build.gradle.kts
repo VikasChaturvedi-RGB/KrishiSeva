@@ -28,6 +28,9 @@ android {
             "PWA_HOST_URL",
             "\"https://mridak.com/index.html\""
         )
+        // Live alerts: the Android app in Firebase project kris-seva (public identifiers, see MridakApp.kt)
+        buildConfigField("String", "FCM_APP_ID", "\"1:1072901452961:android:4a645acb8f347554262ce0\"")
+        buildConfigField("String", "FCM_API_KEY", "\"AIzaSyBpoxOedOuoJhVlAYALYmKVQOFp4uJ-4Ag\"")
         vectorDrawables {
             useSupportLibrary = true
         }

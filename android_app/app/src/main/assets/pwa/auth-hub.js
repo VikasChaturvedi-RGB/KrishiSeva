@@ -790,7 +790,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.KrishiAuth = {
-    warmUp: warmUp,
+    warmUp: warmUp, webConfig: cfg,
     show: show, mpinLogin: mpinLogin, forgetDevice: forgetDevice, forgotMpin: forgotMpin,
     google: function () { oauth('google'); }, apple: function () { oauth('apple'); },
     startEmail: startEmail, sendEmailCode: sendEmailCode, verifyEmailCode: verifyEmailCode,

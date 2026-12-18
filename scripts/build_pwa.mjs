@@ -97,6 +97,9 @@ sw = sw.replace(/const CACHE_NAME = '[^']*';/, `const CACHE_NAME = '${cacheName}
 fs.writeFileSync(swPath, sw);
 console.log(`✓ sw.js CACHE_NAME = ${cacheName} (${assetList.length} precached assets)`);
 
+// The live-alert server names district channels with the same rules as the phones
+fs.copyFileSync(path.join(src, 'alerts-rules.js'), path.join(root, 'mandi-api/lib/alerts-rules.cjs'));
+
 // 3. Mirror outputs
 const targets = ['public', 'web_app', 'dist', 'android_app/app/src/main/assets/pwa'];
 for (const t of targets) {

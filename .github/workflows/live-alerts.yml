@@ -1,0 +1,22 @@
+name: Live alerts
+
+# Asks the server every 10 minutes to look for new official warnings and push them to the
+# districts they concern (mandi-api/api/live.js). GitHub may start a run some minutes late.
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: live-alerts
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'VikasChaturvedi-RGB/KrishiSeva'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: curl -sS --fail-with-body --max-time 60 --retry 2 --retry-delay 30 --retry-all-errors -A Mridak-Live https://mandi-api-black.vercel.app/api/live
