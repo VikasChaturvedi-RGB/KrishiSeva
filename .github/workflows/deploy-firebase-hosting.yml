@@ -1,13 +1,13 @@
-name: Deploy mridak.com (Firebase Hosting + Firestore rules)
+name: Deploy mridak.com (Firebase Hosting)
 
-# Builds the PWA and deploys ONLY Firebase Hosting and the Firestore security
-# rules for project kris-seva — no Cloud Run / other GCP services.
+# Builds the PWA and deploys ONLY Firebase Hosting for project kris-seva.
+# Database rules are not deployed here: that needs an extra Google Cloud role. After changing
+# firestore.rules run: npx firebase-tools deploy --only firestore:rules --project kris-seva
 #
 # One-time setup (repo → Settings → Secrets and variables → Actions):
 #   FIREBASE_SERVICE_ACCOUNT  = full JSON of a service-account key from
 #     Firebase console → Project settings → Service accounts → "Generate new private key"
-#   (If a deploy fails with a permission error, give that service account the
-#    "Firebase Hosting Admin" and "Firebase Rules Admin" roles in IAM.)
+#   (A warning that it cannot check whether the Hosting API is enabled is harmless.)
 # Without the secret the job builds, explains what's missing, and exits green.
 on:
   push:
@@ -63,16 +63,16 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Deploy Hosting + Firestore rules
+      - name: Deploy Hosting
         if: steps.creds.outputs.ok == 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           key="$RUNNER_TEMP/firebase-sa.json"
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$key"
+          trap 'rm -f "$key"' EXIT   # also when the deploy fails
           export GOOGLE_APPLICATION_CREDENTIALS="$key"
-          npx -y firebase-tools@latest deploy --only hosting,firestore:rules --project "$PROJECT_ID" --non-interactive
-          rm -f "$key"
+          npx -y firebase-tools@latest deploy --only hosting --project "$PROJECT_ID" --non-interactive
 
       - name: Verify the live site serves this build
         if: steps.creds.outputs.ok == 'true'
