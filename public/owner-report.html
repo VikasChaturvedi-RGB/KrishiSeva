@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Owner report</title>
+  <style>
+    :root { --ink: #14261b; --muted: #55675c; --line: #d5e0d8; --green: #14532d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f7f4; color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 24px; margin: 0; } h2 { font-size: 18px; margin: 32px 0 8px; }
+    p { margin: 6px 0; } .muted { color: var(--muted); font-size: 14px; }
+    button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 18px; border-radius: 8px; border: 1px solid var(--green); background: var(--green); color: #fff; cursor: pointer; }
+    button.plain { background: none; color: var(--green); }
+    button:disabled { opacity: .6; } :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    [hidden] { display: none !important; }
+    .scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; }
+    th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    th { font-size: 13px; color: var(--muted); vertical-align: bottom; } th:first-child, td:first-child { text-align: left; }
+    tbody tr:last-child td { border-bottom: 0; } tr.total td { font-weight: 700; background: #eaf3ec; }
+    #msg { color: #9a3412; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Mridak users</h1>
+  <p class="muted">Private. Opens only with the owner's Google account.</p>
+  <div class="bar">
+    <button id="in" type="button">Sign in with Google</button>
+    <button id="again" type="button" class="plain" hidden>Refresh</button>
+    <button id="out" type="button" class="plain" hidden>Sign out</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <div id="report" hidden>
+    <h2>By state</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Users by state"><table id="states"></table></div>
+    <h2>By sign-up month</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Users by sign-up month"><table id="months"></table></div>
+    <p class="muted" id="foot"></p>
+    <p class="muted">Active means the farmer signed in, opened the app while logged in, or changed their profile. A new sign-up counts as active that day. People who use the app without an account are not counted.</p>
+    <p class="muted">Before 19 December 2026, opening the app while already logged in was not recorded, so older activity is understated.</p>
+  </div>
+</main>
+<script type="module">
+  // Google sign-in works on Firebase's own address; mridak.com is not on its list
+  if (/(^|\.)mridak\.com$/.test(location.hostname)) location.replace('https://kris-seva.firebaseapp.com/owner-report');
+  const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  const API = 'https://mandi-api-black.vercel.app/api/report';
+  const $ = (id) => document.getElementById(id);
+  const say = (t) => { $('msg').textContent = t || ''; };
+  const COLS = [['registered', 'Registered'], ['active7', 'Active, last 7 days'], ['active30', 'Active, last 30 days'], ['inactive30', 'Not active, last 30 days'], ['active6m', 'Active, last 6 months'], ['inactive6m', 'Not active, last 6 months']];
+  const monthName = (m) => new Date(m + '-15T00:00:00Z').toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  function table(el, first, rows, total) {
+    el.replaceChildren();
+    const head = el.createTHead().insertRow();
+    [first, ...COLS.map((c) => c[1])].forEach((t) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = t; head.append(th); });
+    const body = el.createTBody();
+    const line = (name, r, cls) => { const tr = body.insertRow(); if (cls) tr.className = cls; [name, ...COLS.map((c) => r[c[0]])].forEach((v) => { tr.insertCell().textContent = v; }); };
+    line('All', total, 'total');
+    rows.forEach(([name, r]) => line(name, r));
+  }
+  function paint(d) {
+    table($('states'), 'State', d.states.map((s) => [s.state, s]), d.total);
+    table($('months'), 'Signed up in', d.months.map((m) => [monthName(m.month), m]), d.total);
+    const x = d.excluded;
+    $('foot').textContent = 'As of ' + new Date(d.generatedAt).toLocaleString('en-IN') + '. Left out: your own account (' + x.owner + '), test accounts (' + x.test + '), guest sessions without an account (' + x.guest + ').';
+    $('report').hidden = false;
+  }
+
+  let user = null;
+  async function load() {
+    say('Loading…'); $('again').disabled = true;
+    try {
+      const r = await fetch(API, { headers: { Authorization: 'Bearer ' + await user.getIdToken() }, cache: 'no-store' });
+      if (!user) return;
+      if (r.ok) { paint(await r.json()); say(''); }
+      else {
+        $('report').hidden = true;
+        say(r.status === 403 ? 'This account cannot open the report, or the sign-in is more than 12 hours old. Sign out and sign in again with the owner’s Google account.'
+          : r.status === 401 ? 'The sign-in has expired. Sign out and sign in again.' : 'The report could not be loaded. Try again in a minute.');
+      }
+    } catch { say('The report could not be loaded. Check the internet connection and try again.'); }
+    $('again').disabled = false;
+  }
+
+  try {
+    const [{ initializeApp }, A] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js')]);
+    const cfg = await (await fetch('/__/firebase/init.json')).json();
+    cfg.authDomain = 'kris-seva.firebaseapp.com';
+    // A named app with session-only storage: closing the tab signs out, and no farmer login is touched
+    const auth = A.initializeAuth(initializeApp(cfg, 'owner-report'), { persistence: A.browserSessionPersistence, popupRedirectResolver: A.browserPopupRedirectResolver });
+    A.onAuthStateChanged(auth, (u) => {
+      user = u;
+      $('in').hidden = !!u; $('out').hidden = $('again').hidden = !u;
+      if (u) load(); else { $('report').hidden = true; $('states').replaceChildren(); $('months').replaceChildren(); }
+    });
+    $('in').onclick = async () => {
+      say('');
+      const p = new A.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+      try { await A.signInWithPopup(auth, p); } catch (e) {
+        if (/popup-closed|cancelled-popup/.test(e.code)) return;
+        say(e.code === 'auth/operation-not-allowed' ? 'Google sign-in is not switched on yet in Firebase (Authentication → Sign-in method → Google).'
+          : e.code === 'auth/popup-blocked' ? 'The browser blocked the Google window. Allow pop-ups for this page and try again.' : 'Sign-in did not work (' + e.code + ').');
+      }
+    };
+    $('again').onclick = load;
+    $('out').onclick = () => { say(''); A.signOut(auth); };
+  } catch { $('in').disabled = true; say('Sign-in could not be loaded. Check the internet connection and reload the page.'); }
+</script>
+</body>
+</html>

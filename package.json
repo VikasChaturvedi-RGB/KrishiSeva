@@ -10,6 +10,6 @@
     "refresh:data": "node scripts/refresh_crop_variety_almanac.mjs",
     "refresh:mandi": "node scripts/refresh_mandi_prices.mjs",
     "research:varieties": "node scripts/research_variety_updates.mjs",
-    "test:data": "node scripts/test_data_pipelines.mjs"
+    "test:data": "node scripts/test_data_pipelines.mjs && node scripts/test_owner_report.mjs"
   }
 }

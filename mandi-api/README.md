@@ -35,3 +35,10 @@ Environment variables (Vercel → Settings → Environment Variables, Production
 
 Firestore collections `authMpin`, `authIds`, `authPasskeys`, `authEmailOtps` are written only by this
 function (admin SDK); `firestore.rules` denies all client access to them.
+
+## Owner's user report — `GET /api/report`
+
+Page: https://kris-seva.firebaseapp.com/owner-report. Registered, active and not active users by state and by
+sign-up month; totals only, no names, numbers or emails. It opens only with a Google sign-in (last 12 hours) whose
+verified email equals the `OWNER_EMAIL` env variable. MPIN and passkey sessions are always refused. The Google
+provider must be switched on in Firebase → Authentication → Sign-in method.

@@ -1145,7 +1145,7 @@ window.KrishiGoogleCloud = {
     try {
       const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(this.firebaseConfig.apiKey)}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(refreshToken)}`
       });
       if (res.ok) {
