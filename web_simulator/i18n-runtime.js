@@ -215,9 +215,10 @@
 
   function loadPack(lang) {
     if (packs[lang]) return Promise.resolve(packs[lang]);
+    // no-cache: ask the site whether the file changed, else new translations show up an hour late
     var p = (location.protocol === 'file:' || typeof fetch !== 'function')
       ? loadViaScript(lang)
-      : fetch('i18n/' + lang + '.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      : fetch('i18n/' + lang + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .catch(function () { return loadViaScript(lang); });
     return p.then(function (pk) { packs[lang] = pk; return pk; });
   }

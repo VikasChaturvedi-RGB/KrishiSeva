@@ -91,6 +91,9 @@ for (const rel of assetList.sort()) {
   if (!fs.existsSync(full)) throw new Error(`sw.js precaches missing file: ${rel}`);
   hash.update(rel).update(fs.readFileSync(full));
 }
+// Language packs are not precached, but a new one must also refresh pages that are already open
+const packDir = path.join(src, 'i18n');
+for (const f of fs.readdirSync(packDir).filter((f) => f.endsWith('.js')).sort()) hash.update(f).update(fs.readFileSync(path.join(packDir, f)));
 const stamp = hash.digest('hex').slice(0, 10);
 const cacheName = `mridak-krishi-sahayak-pwa-${stamp}`;
 sw = sw.replace(/const CACHE_NAME = '[^']*';/, `const CACHE_NAME = '${cacheName}';`);
