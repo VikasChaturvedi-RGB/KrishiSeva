@@ -745,8 +745,8 @@
   function applyCapabilities() {
     var web = isWebOrigin && !isWebView;
     var toggle = function (id, on) { var el = $(id); if (el) el.classList.toggle('hidden', !on); };
-    // Every method stays visible; ones not switched on yet are greyed out with a label
-    var enable = function (id, on) { var el = $(id); if (el) { el.classList.remove('hidden'); el.disabled = !on; el.classList.toggle('is-off', !on); } };
+    // Only methods that work here are shown
+    var enable = function (id, on) { var el = $(id); if (el) { el.classList.toggle('hidden', !on); el.disabled = !on; } };
     enable('authGoogleBtn', web && providerOk.google);
     enable('authAppleBtn', web && providerOk.apple);
     enable('authPasskeyBtn', passkeysAvailable());

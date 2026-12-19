@@ -183,7 +183,7 @@
      "name": "क्या मृदक इस्तेमाल करने के लिए खाता बनाना ज़रूरी है?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "नहीं। बिना लॉगिन पूरा ऐप चलता है। खाता वैकल्पिक है — इससे जांच इतिहास और खेत की जानकारी का बैकअप दूसरे फ़ोन पर भी मिलता है।"
+      "text": "नहीं। बिना लॉगिन पूरा ऐप चलता है। खाता वैकल्पिक है — इससे खेत की जानकारी, जाँच के नतीजे (बिना फोटो), खर्च का हिसाब और मृदा कार्ड दूसरे फ़ोन पर भी मिल जाते हैं।"
      }
     },
     {
@@ -405,10 +405,10 @@
                   <div id="authAltMethods">
                     <div class="location-or-divider"><span>या इनसे लॉगिन करें</span></div>
                     <div class="auth-method-grid">
-                      <button type="button" id="authGoogleBtn" class="btn auth-method-btn" onclick="KrishiAuth.google()"><i class="fa-brands fa-google" style="color:#4285f4"></i> <span>Google</span><small class="auth-soon">जल्द</small></button>
-                      <button type="button" id="authAppleBtn" class="btn auth-method-btn" onclick="KrishiAuth.apple()"><i class="fa-brands fa-apple"></i> <span>Apple</span><small class="auth-soon">जल्द</small></button>
-                      <button type="button" id="authEmailBtn" class="btn auth-method-btn" onclick="KrishiAuth.startEmail()"><i class="fa-solid fa-envelope" style="color:#b45309"></i> <span>ईमेल</span><small class="auth-soon">जल्द</small></button>
-                      <button type="button" id="authPasskeyBtn" class="btn auth-method-btn" onclick="KrishiAuth.passkeyLogin()"><i class="fa-solid fa-fingerprint" style="color:var(--ds-brand)"></i> <span>पासकी</span><small class="auth-soon">उपलब्ध नहीं</small></button>
+                      <button type="button" id="authGoogleBtn" class="btn auth-method-btn" onclick="KrishiAuth.google()"><i class="fa-brands fa-google" style="color:#4285f4"></i> <span>Google</span></button>
+                      <button type="button" id="authAppleBtn" class="btn auth-method-btn" onclick="KrishiAuth.apple()"><i class="fa-brands fa-apple"></i> <span>Apple</span></button>
+                      <button type="button" id="authEmailBtn" class="btn auth-method-btn" onclick="KrishiAuth.startEmail()"><i class="fa-solid fa-envelope" style="color:#b45309"></i> <span>ईमेल</span></button>
+                      <button type="button" id="authPasskeyBtn" class="btn auth-method-btn" onclick="KrishiAuth.passkeyLogin()"><i class="fa-solid fa-fingerprint" style="color:var(--ds-brand)"></i> <span>पासकी</span></button>
                     </div>
                   </div>
                   <button type="button" class="auth-switch-link auth-legacy-link" onclick="KrishiAuth.useLegacyLogin()">पुराना खाता? मोबाइल नंबर + जन्मतिथि से लॉगिन</button>
@@ -693,7 +693,7 @@
 
               <div class="form-group mb-2" style="text-align:left;">
                 <label style="font-size:var(--t-xs); font-weight:700; color:#1e293b;">किसान का नाम (वैकल्पिक):</label>
-                <input type="text" id="nameInput" class="form-control" value="रामेश्वर पाटीदार" placeholder="किसान मित्र">
+                <input type="text" id="nameInput" class="form-control" value="" placeholder="किसान मित्र">
               </div>
 
               <div class="form-group mb-2" style="text-align:left;">
@@ -768,6 +768,10 @@
                     <i class="fa-solid fa-trash-can"></i> <span data-translatable="true">डेटा हटाएं</span>
                   </button>
                 </div>
+                <div id="cloudAccountBox" class="cloud-account-box" hidden>
+                  <p id="cloudBackupLine"></p>
+                  <button type="button" id="cloudDeleteBtn" class="btn btn-link" onclick="KrishiBackup.deleteAccount()">खाता हमेशा के लिए हटाएं</button>
+                </div>
                 <div style="margin-top:10px; text-align:center;">
                   <a href="privacy.html" style="font-size:var(--t-xs); font-weight:700; color:var(--ds-brand); text-decoration:underline;">
                     <i class="fa-solid fa-file-shield"></i> <span data-translatable="true">गोपनीयता नीति एवं डेटा सुरक्षा (Privacy Policy)</span>
@@ -834,7 +838,7 @@
                 </div>
                 <h3 class="hm-h">आपकी फसलों में इन पर नज़र रखें</h3>
                 <div class="hm-watch" id="homeWatch" tabindex="0" aria-label="आपकी फसलों के रोग व कीट"></div>
-                <button type="button" class="hm-line" id="homeOutbreak" onclick="openEcosystemView('viewMitra')" hidden></button>
+                <button type="button" class="hm-line" id="homeOutbreak" onclick="switchView('viewAlerts')" hidden></button>
                 <div class="recent-diagnoses-box">
                 <div class="section-title-row">
                   <h5 id="homeRecentTitle">आपकी पिछली जाँचें</h5>
@@ -864,7 +868,7 @@
                 </div>
                 <div id="homeForYou" class="home-for-you"></div>
                 <button type="button" class="hm-line" onclick="openFertilizerCalculator()"><i class="fa-solid fa-calculator"></i><span>खाद की बोरियाँ गिनें<small>DAP, यूरिया, पोटाश — आपके रकबे के लिए</small></span><i class="fa-solid fa-chevron-right"></i></button>
-                <button type="button" class="hm-line" onclick="KrishiSprayDiary.open()"><i class="fa-solid fa-book-open"></i><span>छिड़काव डायरी में लिखें<small>दोबारा छिड़काव और कटाई की याद</small></span><i class="fa-solid fa-chevron-right"></i></button>
+                <button type="button" class="hm-line" onclick="KrishiSprayDiary.open()"><i class="fa-solid fa-book-open"></i><span>मेरी डायरी में लिखें<small>दोबारा छिड़काव और कटाई की याद</small></span><i class="fa-solid fa-chevron-right"></i></button>
               </div>
 
               <!-- sell: the number first (mandi-daily.js data) -->
@@ -902,20 +906,10 @@
 
               <h3 class="home-section-title">सभी सुविधाएं</h3>
               <div class="home-quick-grid home-tools-grid">
-                <button type="button" class="quick-tile" onclick="openEcosystemView('viewMandi')">
-                  <span class="tile-icon mandi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></span>
-                  <span class="tile-title" id="homeTileMandi">मंडी भाव</span>
-                  <span class="tile-sub" id="homeTileMandiSub">आज के भाव</span>
-                </button>
                 <button type="button" class="quick-tile" onclick="openEcosystemView('viewCalendar')">
                   <span class="tile-icon cal-icon"><i class="fa-solid fa-calendar-check"></i></span>
                   <span class="tile-title" id="homeTileCal">खाद व मौसम</span>
                   <span class="tile-sub" id="homeTileCalSub">बोरी गणक • स्प्रे समय</span>
-                </button>
-                <button type="button" class="quick-tile" onclick="openEcosystemView('viewSchemes')">
-                  <span class="tile-icon scheme-icon"><i class="fa-solid fa-landmark-dome"></i></span>
-                  <span class="tile-title" id="homeTileSchemes">सरकारी योजना</span>
-                  <span class="tile-sub" id="homeTileSchemesSub">PM-KISAN • बीमा</span>
                 </button>
                 <button type="button" class="quick-tile" onclick="switchView('viewCropFit')">
                   <span class="tile-icon crop-icon"><i class="fa-solid fa-wheat-awn"></i></span>
@@ -927,6 +921,21 @@
                   <span class="tile-title" id="homeTileSoil">मेरी मिट्टी</span>
                   <span class="tile-sub" id="homeTileSoilSub">प्रकार व कमियाँ</span>
                 </button>
+                <button type="button" class="quick-tile" onclick="KrishiSoilCard.open()">
+                  <span class="tile-icon soil-icon"><i class="fa-solid fa-id-card"></i></span>
+                  <span class="tile-title">मृदा कार्ड</span>
+                  <span class="tile-sub">जाँच के अंक लिखें</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="switchView('viewDiary')">
+                  <span class="tile-icon clinic-icon"><i class="fa-solid fa-book-open"></i></span>
+                  <span class="tile-title">मेरी डायरी</span>
+                  <span class="tile-sub">छिड़काव • खर्च</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="KrishiFarmTech.open('m')">
+                  <span class="tile-icon crop-icon"><i class="fa-solid fa-tractor"></i></span>
+                  <span class="tile-title">खेती की तकनीक</span>
+                  <span class="tile-sub">मशीन • सिंचाई • छिड़काव</span>
+                </button>
                 <button type="button" class="quick-tile" onclick="switchView('viewAgriNews')">
                   <span class="tile-icon news-icon"><i class="fa-solid fa-newspaper"></i></span>
                   <span class="tile-title">कृषि समाचार</span>
@@ -936,16 +945,6 @@
                   <span class="tile-icon fert-icon"><i class="fa-solid fa-flask-vial"></i></span>
                   <span class="tile-title">खाद ज्ञान</span>
                   <span class="tile-sub">जैव • नैनो • सूक्ष्म पोषक</span>
-                </button>
-                <button type="button" class="quick-tile" onclick="switchNav('viewClinic', null)">
-                  <span class="tile-icon clinic-icon"><i class="fa-solid fa-mortar-pestle"></i></span>
-                  <span class="tile-title" id="homeTileClinic">घरेलू नुस्खे</span>
-                  <span class="tile-sub" id="homeTileClinicSub">जीवामृत • खाद परख</span>
-                </button>
-                <button type="button" class="quick-tile" onclick="openEcosystemView('viewMitra')">
-                  <span class="tile-icon mitra-icon"><i class="fa-solid fa-microphone"></i></span>
-                  <span class="tile-title" id="homeTileMitra">बोलकर पूछें</span>
-                  <span class="tile-sub" id="homeTileMitraSub">ई-मित्र • रोग अलर्ट</span>
                 </button>
                 <button type="button" class="quick-tile" onclick="openEcosystemView('viewStateMatrix')">
                   <span class="tile-icon state-icon"><i class="fa-solid fa-map-location-dot"></i></span>
@@ -964,7 +963,7 @@
                 </button>
               </div>
 
-              <div id="guestSaveCard" class="guest-save-card"><i class="fa-solid fa-cloud-arrow-up"></i><div><strong>फ़ोन बदले तो भी जानकारी न खोए</strong><p>मुफ़्त खाते में जाँच इतिहास और खेत की जानकारी सुरक्षित रहती है। खाता ज़रूरी नहीं है।</p><div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="KrishiGuest.signUp()">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div></div>
+              <div id="guestSaveCard" class="guest-save-card"><i class="fa-solid fa-cloud-arrow-up"></i><div><strong>फ़ोन बदले तो भी जानकारी न खोए</strong><p>मुफ़्त खाते में खेत की जानकारी, जाँच के नतीजे, खर्च और मृदा कार्ड सुरक्षित रहते हैं। खाता ज़रूरी नहीं है।</p><div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="KrishiGuest.signUp()">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div></div>
               <script>/* hide at once for signed-in farmers or after "अभी नहीं" (guest-mode.js wires the buttons) */
                 try { var _s = JSON.parse(localStorage.getItem('mridak_customer_session_v1') || 'null'); if ((_s && _s.authenticated && _s.user) || localStorage.getItem('mridak_guest_save_card_dismissed')) document.getElementById('guestSaveCard').remove(); } catch (e) {}
               </script>
@@ -1240,59 +1239,6 @@
           </section>
 
           <!-- ================================================================ -->
-          <!-- Screen 5: Follow-up Questionnaire (55% - 84% Band) -->
-          <!-- ================================================================ -->
-          <section id="viewQuestionnaire" class="screen-view">
-            <div class="questionnaire-card">
-              <div class="view-sub-header">
-                <button class="btn-back-pill" onclick="navigateToHome()">
-                  <i class="fa-solid fa-house"></i> <span id="qHomeBtnText">होम</span>
-                </button>
-                <button class="btn-retake-pill" onclick="retakePhotoFromInnerScreen()">
-                  <i class="fa-solid fa-camera-rotate"></i> <span id="qRetakeBtnText">दोबारा फोटो लें</span>
-                </button>
-              </div>
-
-              <div class="q-header">
-                <div class="confidence-pill-amber">
-                  <i class="fa-solid fa-triangle-exclamation"></i>
-                  <span id="qConfidenceText">प्रारंभिक सटीकता: <strong>72% (अनिश्चित)</strong></span>
-                </div>
-                <h3 class="q-title" id="qHeadingText">सटीक पुष्टि के लिए 2 प्रश्न</h3>
-                <p class="q-sub" id="qSubText">खेत की स्थिति देखकर सही विकल्प चुनें:</p>
-              </div>
-
-              <div class="question-block">
-                <p class="q-num" id="q1Text">प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?</p>
-                <label class="q-opt-label selected">
-                  <input type="radio" name="q1" value="TOP_YOUNG" checked>
-                  <span id="q1Opt1">पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)</span>
-                </label>
-                <label class="q-opt-label">
-                  <input type="radio" name="q1" value="BOTTOM_OLD">
-                  <span id="q1Opt2">पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)</span>
-                </label>
-              </div>
-
-              <div class="question-block">
-                <p class="q-num" id="q2Text">प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?</p>
-                <label class="q-opt-label selected">
-                  <input type="radio" name="q2" value="NO_POWDER" checked>
-                  <span id="q2Opt1">नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)</span>
-                </label>
-                <label class="q-opt-label">
-                  <input type="radio" name="q2" value="YES_POWDER">
-                  <span id="q2Opt2">हाँ, भूरा-लाल पाउडर जैसा उभर रहा है</span>
-                </label>
-              </div>
-
-              <button class="btn btn-primary btn-block" onclick="submitQuestionnaire()">
-                <i class="fa-solid fa-circle-check"></i> <span id="btnSubmitQ">जवाब जमा करें एवं पर्चा देखें</span>
-              </button>
-            </div>
-          </section>
-
-          <!-- ================================================================ -->
           <!-- Screen 6: 3-Step Nutrition-First Prescription Output -->
           <!-- ================================================================ -->
           <section id="viewRecommendation" class="screen-view">
@@ -1331,7 +1277,7 @@
                     <i class="fa-brands fa-whatsapp"></i> <span data-translatable="true">साथी किसान को भेजें</span>
                   </button>
                 </div>
-                <div class="b2c-feedback-row" style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,0.12); padding:6px 10px; border-radius:10px;">
+                <div class="b2c-feedback-row" id="rxHelpfulRow" style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,0.12); padding:6px 10px; border-radius:10px;">
                   <small style="font-size:var(--t-xs);" data-translatable="true">क्या यह सलाह उपयोगी रही?</small>
                   <div style="display:flex; gap:6px;">
                     <button type="button" class="acc-pill-btn" onclick="window.KrishiB2C.recordHelpfulFeedback('rx', true, this)">👍 <span data-translatable="true">हाँ</span></button>
@@ -1358,14 +1304,7 @@
                 </div>
               </div>
 
-              <!-- State Ban Dynamic Filter Toggle -->
-              <div class="state-filter-box">
-                <span class="state-filter-label"><i class="fa-solid fa-location-dot"></i> <span id="stateRegLabel">राज्य के नियम:</span></span>
-                <div class="state-buttons" id="rxStateBanButtons">
-                  <button class="btn-state active" id="rxActiveStateBtn" onclick="switchStateBan('CURRENT_STATE', this)">आपका राज्य</button>
-                  <button class="btn-state" onclick="switchStateBan('Punjab', this)">पंजाब बासमती प्रतिबंध जांच</button>
-                </div>
-              </div>
+              <p id="rxStateNote" class="rx-state-note" hidden><i class="fa-solid fa-ban"></i> <span>पंजाब में बासमती पर कुछ कीटनाशक हर साल कुछ समय के लिए बंद रहते हैं। छिड़काव से पहले ज़िला कृषि कार्यालय या 1800-180-1551 से पूछें।</span></p>
 
               <!-- 3-Step Nutrition-First Prescriptions List -->
               <div class="prescription-steps">
@@ -1433,59 +1372,6 @@
             </div>
           </section>
 
-          <!-- ================================================================ -->
-          <!-- Screen 7: Human Agronomist Escalation & SLA Tracking (<55%) -->
-          <!-- ================================================================ -->
-          <section id="viewEscalation" class="screen-view">
-            <div class="escalation-card">
-              <div class="view-sub-header">
-                <button class="btn-back-pill" onclick="navigateToHome()">
-                  <i class="fa-solid fa-house"></i> <span id="escHomeBtnText">होम</span>
-                </button>
-                <button class="btn-retake-pill" onclick="retakePhotoFromInnerScreen()">
-                  <i class="fa-solid fa-camera-rotate"></i> <span id="escRetakeBtnText">दोबारा फोटो लें</span>
-                </button>
-              </div>
-
-              <div class="esc-header">
-                <div class="esc-badge-red">
-                  <i class="fa-solid fa-user-doctor"></i>
-                  <span id="escBadgeText">KVK कृषि वैज्ञानिक को भेजा गया</span>
-                </div>
-                <h3 class="esc-title" id="escHeadingText">विशेषज्ञ परामर्श जारी है</h3>
-                <p class="esc-sub" id="escSubText">सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।</p>
-              </div>
-
-              <div class="sla-timer-card">
-                <div class="sla-icon"><i class="fa-solid fa-stopwatch"></i></div>
-                <div class="sla-details">
-                  <span class="sla-label" id="slaLabelText">SLA गारंटी समय सीमा:</span>
-                  <strong class="sla-clock" id="slaClock">110 मिनट शेष (2-Hour SLA)</strong>
-                </div>
-              </div>
-
-              <div class="agronomist-profile-card">
-                <div class="ag-avatar">
-                  <i class="fa-solid fa-user-tie"></i>
-                </div>
-                <div class="ag-info">
-                  <h4 id="escScientistName">डॉ. राजेश कुमार त्रिपाठी</h4>
-                  <p id="escKvkLocation">वरिष्ठ कृषि वैज्ञानिक (क्षेत्रीय ICAR-KVK केंद्र)</p>
-                  <span class="badge-specialist">पादप रोग एवं पोषण विशेषज्ञ</span>
-                </div>
-              </div>
-
-              <div class="esc-actions">
-                <button class="btn btn-outline btn-block" onclick="openEcosystemView('viewMitra', null)">
-                  <i class="fa-solid fa-comments"></i> <span id="escChatBtn">ई-मित्र वैज्ञानिक सहायक खोलें</span>
-                </button>
-                <a href="tel:18001801551" class="btn btn-primary btn-block" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px;">
-                  <i class="fa-solid fa-phone"></i> <span id="escCallBtn">निःशुल्क कॉल करें (1800-180-1551)</span>
-                </a>
-              </div>
-            </div>
-          </section>
-
                     <!-- ================================================================ -->
           <!-- Screen 8: 100% Free Self-Reliant Farming, Input Purity & Farmer Protection Hub -->
           <!-- ================================================================ -->
@@ -1512,7 +1398,7 @@
                 </div>
               </div>
 
-              <!-- 5 Non-Commercial Guidance Tabs -->
+              <!-- 4 Non-Commercial Guidance Tabs -->
               <div class="clinic-sub-tabs" style="overflow-x:auto; flex-wrap:nowrap;">
                 <button class="clinic-tab-btn active" id="btnTabDiy" onclick="window.switchGuidanceTab('diy', this)">
                   <span id="btnClinicTabProductsText">🌿 घरेलू जैविक नुस्खे</span>
@@ -1522,9 +1408,6 @@
                 </button>
                 <button class="clinic-tab-btn" id="btnTabClimate" onclick="window.switchGuidanceTab('climate', this)">
                   <span id="tabClimateRescueText">⛈️ मौसम आपदा बचाव</span>
-                </button>
-                <button class="clinic-tab-btn" id="btnTabDiary" onclick="window.switchGuidanceTab('diary', this)">
-                  <span id="btnClinicTabKhataText">📒 निजी खर्च व बचत डायरी</span>
                 </button>
                 <button class="clinic-tab-btn" id="btnTabHelpline" onclick="window.switchGuidanceTab('helpline', this)">
                   <span id="btnClinicTabConsultText">📞 निःशुल्क वैज्ञानिक</span>
@@ -1546,18 +1429,40 @@
                 <div id="climateRescueList" class="clinic-product-list"></div>
               </div>
 
-              <!-- PANE 4: Farmer's Private Season Cost & Savings Self-Diary -->
-              <div id="guidePaneDiary" class="clinic-tab-pane hidden">
+              <!-- PANE 5: 100% Free Public Extension Helplines -->
+              <div id="guidePaneHelpline" class="clinic-tab-pane hidden">
+                <div id="freeHelplinesList" class="clinic-product-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================ -->
+          <!-- Screen: मेरी डायरी — sprays & fertiliser (spray-diary.js), costs (guidance-modules.js) -->
+          <!-- ================================================================ -->
+          <section id="viewDiary" class="screen-view">
+            <div class="ecosystem-screen-card">
+              <div class="view-sub-header">
+                <button class="btn-back-pill" onclick="navigateToHome()">
+                  <i class="fa-solid fa-house"></i> <span>होम</span>
+                </button>
+                <span class="sub-header-title">मेरी डायरी</span>
+              </div>
+              <div class="clinic-sub-tabs diary-tabs" role="tablist">
+                <button type="button" class="clinic-tab-btn active" role="tab" data-diary="spray" onclick="openDiaryTab('spray')">छिड़काव व खाद</button>
+                <button type="button" class="clinic-tab-btn" role="tab" data-diary="cost" onclick="openDiaryTab('cost')">खर्च व बचत</button>
+              </div>
+              <div class="eco-section-card" id="sprayDiaryRoot"><!-- spray-diary.js --></div>
+              <div id="costDiaryPane" hidden>
                 <div class="khata-header-card">
-                  <span class="khata-badge"><i class="fa-solid fa-lock"></i> केवल आपके फोन पर सुरक्षित (कोई दुकान उधारी नहीं)</span>
+                  <span class="khata-badge"><i class="fa-solid fa-lock"></i> आपके फ़ोन पर; खाता हो तो बैकअप भी</span>
                   <div class="khata-metrics-grid" style="grid-template-columns:1fr 1fr; margin-top:10px;">
                     <div class="khata-metric-box">
-                      <span class="lbl" data-translatable="true">कुल खेती लागत (Season Cost)</span>
-                      <strong class="text-blue" id="diaryTotalSpent">₹ 7,045</strong>
+                      <span class="lbl" data-translatable="true">कुल खर्च</span>
+                      <strong class="text-blue" id="diaryTotalSpent">₹ 0</strong>
                     </div>
                     <div class="khata-metric-box">
-                      <span class="lbl" data-translatable="true">देसी उपाय से बचत (Money Saved)</span>
-                      <strong class="text-green" id="diaryTotalSaved">₹ 2,200</strong>
+                      <span class="lbl" data-translatable="true">कुल बचत</span>
+                      <strong class="text-green" id="diaryTotalSaved">₹ 0</strong>
                     </div>
                   </div>
                 </div>
@@ -1566,13 +1471,13 @@
                   <h6 style="margin-bottom:8px;" data-translatable="true">+ नया खर्च या बचत लिखें</h6>
                   <div class="form-row-2" style="margin-bottom:8px;">
                     <select id="diaryEntryType" class="form-select">
-                      <option value="EXPENSE">खेती खर्च (Expense)</option>
-                      <option value="SAVING">बचत (Saved via Guidance)</option>
+                      <option value="EXPENSE">खेती का खर्च</option>
+                      <option value="SAVING">बचत</option>
                     </select>
                     <input type="number" id="diaryEntryAmount" class="form-control" placeholder="राशि ₹ (उदा. 850)">
                   </div>
                   <div class="form-row-2" style="margin-bottom:8px;">
-                    <input type="text" id="diaryEntryCategory" class="form-control" value="खाद / निंदाई / सिंचाई" placeholder="मद (Category)">
+                    <input type="text" id="diaryEntryCategory" class="form-control" placeholder="किस काम का (जैसे खाद, निंदाई)">
                     <input type="text" id="diaryEntryNote" class="form-control" placeholder="विवरण (वैकल्पिक)">
                   </div>
                   <button type="button" class="btn btn-primary btn-block" onclick="window.addPrivateDiaryEntry()">
@@ -1582,16 +1487,11 @@
 
                 <div id="privateDiaryEntriesList" class="khata-orders-list" style="margin-top:10px;"></div>
               </div>
-
-              <!-- PANE 5: 100% Free Public Extension Helplines -->
-              <div id="guidePaneHelpline" class="clinic-tab-pane hidden">
-                <div id="freeHelplinesList" class="clinic-product-list"></div>
-              </div>
             </div>
           </section>
 
           <!-- ================================================================ -->
-          <!-- Screen 9: Soil Health Passport & Farm Profile -->
+          <!-- Screen 9: the farmer's own soil card (soil-card.js) -->
           <!-- ================================================================ -->
           <section id="viewFarm" class="screen-view">
             <div class="farm-screen-card">
@@ -1599,45 +1499,10 @@
                 <button class="btn-back-pill" onclick="navigateToHome()">
                   <i class="fa-solid fa-house"></i> <span id="farmHomeBtnText">होम</span>
                 </button>
+                <span class="sub-header-title" id="farmPassportTitle">मेरा मृदा कार्ड</span>
               </div>
 
-              <div class="farm-top-header">
-                <i class="fa-solid fa-earth-asia text-green"></i>
-                <h3 id="farmPassportTitle">मृदा स्वास्थ्य कार्ड (Soil Health Passport)</h3>
-              </div>
-
-              <div class="soil-radar-grid">
-                <div class="soil-metric-pill alert-deficiency">
-                  <span class="soil-label" id="soilLabelZn">जिंक (Zn - जस्ता)</span>
-                  <strong class="soil-val" id="soilValZn">0.51 ppm</strong>
-                  <span class="soil-status text-red" id="soilStatusZn"><i class="fa-solid fa-circle-down"></i> सूक्ष्म कमी (&lt;0.60)</span>
-                </div>
-
-                <div class="soil-metric-pill alert-ok">
-                  <span class="soil-label" id="soilLabelPh">पीएच मान (pH Level)</span>
-                  <strong class="soil-val" id="soilValPh">7.3</strong>
-                  <span class="soil-status text-green" id="soilStatusPh"><i class="fa-solid fa-circle-check"></i> सामान्य (Neutral)</span>
-                </div>
-
-                <div class="soil-metric-pill alert-ok">
-                  <span class="soil-label" id="soilLabelN">नाइट्रोजन (N)</span>
-                  <strong class="soil-val" id="soilValN">215 kg/ha</strong>
-                  <span class="soil-status text-amber" id="soilStatusN">मध्यम (Medium)</span>
-                </div>
-
-                <div class="soil-metric-pill alert-ok">
-                  <span class="soil-label" id="soilLabelK">पोटाश (K)</span>
-                  <strong class="soil-val" id="soilValK">265 kg/ha</strong>
-                  <span class="soil-status text-green" id="soilStatusK">पर्याप्त (Adequate)</span>
-                </div>
-              </div>
-
-              <div class="farm-details-card">
-                <h5 id="farmParcelHeading">खेत का विवरण (Linked Farm Parcel)</h5>
-                <p id="farmParcelMeta">क्षेत्र: <strong>उत्तर प्रदेश एवं बिहार</strong> | रकबा: <strong>3.5 एकड़</strong></p>
-                <p id="soilTypeDesc">मिट्टी का प्रकार: <strong>गंगा-यमुना जलोढ़ दोमट मिट्टी (Gangetic Alluvial Loam)</strong></p>
-                <p id="irrigationDesc">सिंचाई साधन: <strong>निःशुल्क कृषि नलकूप (ट्यूबवेल) + नहर</strong></p>
-              </div>
+              <div id="soilCardRoot"><!-- soil-card.js --></div>
             </div>
           </section>
 
@@ -1714,10 +1579,10 @@
               <!-- Section A: Hyperlocal Spray Suitability Window -->
               <div class="eco-section-card" id="sprayWeatherCard">
                 <div class="eco-card-header">
-                  <span class="eco-badge-green" id="sprayStatusPill"><i class="fa-solid fa-spray-can-sparkles"></i> छिड़काव के लिए उत्तम समय (Score: 92/100)</span>
+                  <span class="eco-badge-green" id="sprayStatusPill"><i class="fa-solid fa-spray-can-sparkles"></i> मौसम लोड हो रहा है...</span>
                 </div>
                 <p class="eco-desc-text" id="sprayReasonText">
-                  हवा की गति (9.5 km/h &lt; 12 km/h) और वर्षा संभावना कम है। पत्तियों के रंध्र खुले हैं, पर्णीय पोषण (ZnSO4) 95% अवशोषित होगा।
+                  छिड़काव का सही समय मौसम देखकर बताया जाएगा।
                 </p>
                 <div class="spray-slots-grid" id="hourlySpraySlotsGrid">
                   <!-- Populated dynamically from /v1/weather/spray-advisory -->
@@ -1725,12 +1590,10 @@
               </div>
 
               <!-- Section B: Soil-Health Linked NPK & Micronutrient Bag Calculator -->
-              <div class="eco-section-card" id="sprayDiaryRoot"><!-- spray-diary.js --></div>
-
               <div class="eco-section-card">
                 <div class="eco-card-header">
                   <h5><i class="fa-solid fa-calculator text-green"></i> <span id="npkSectionTitleText">संतुलित खाद (NPK + जिंक) बोरी गणक</span></h5>
-                  <span class="badge-soil-linked" id="soilLinkedBadge">मृदा कार्ड लिंक</span>
+                  <button type="button" class="badge-soil-linked" id="soilLinkedBadge" onclick="KrishiSoilCard.open()">मृदा कार्ड जोड़ें</button>
                 </div>
 
                 <div class="npk-controls-row">
@@ -1757,7 +1620,6 @@
                 </div>
 
                 <div class="npk-cost-footer" id="npkCostSummary">
-                  मृदा कार्ड आधारित संतुलित मात्रा • जैव-उर्वरक (ZSB / राइजोबियम) के प्रयोग से रासायनिक खाद की आवश्यकता <strong class="text-green">25–30% कम</strong> होती है
                 </div>
               </div>
 
@@ -1788,20 +1650,11 @@
                 </button>
               </div>
 
-              <!-- Financial Eligibility Summary Hero -->
+              <!-- Official terms, the same for every farmer (no computed amounts) -->
               <div class="schemes-summary-hero" id="schemesSummaryHero">
-                <div class="scheme-stat-box">
-                  <span class="stat-lbl" id="kccStatLbl">KCC 4% ऋण पात्रता</span>
-                  <strong class="stat-val" id="kccLimitVal">₹94,325</strong>
-                </div>
-                <div class="scheme-stat-box">
-                  <span class="stat-lbl" id="pmfbyStatLbl">PMFBY फसल बीमा कवर</span>
-                  <strong class="stat-val" id="pmfbyCoverVal">₹85,750</strong>
-                </div>
-                <div class="scheme-stat-box">
-                  <span class="stat-lbl" id="pmKisanStatLbl">PM-KISAN + सब्सिडी</span>
-                  <strong class="stat-val text-green" id="subsidyPotVal">₹6,000/वर्ष</strong>
-                </div>
+                <div class="scheme-stat-box"><span class="stat-lbl">PM-KISAN, हर साल</span><strong class="stat-val" data-no-i18n>₹6,000</strong></div>
+                <div class="scheme-stat-box"><span class="stat-lbl">KCC ब्याज, समय पर चुकाने पर</span><strong class="stat-val" data-no-i18n>4%</strong></div>
+                <div class="scheme-stat-box"><span class="stat-lbl">बीमा प्रीमियम, खरीफ / रबी</span><strong class="stat-val" data-no-i18n>2% / 1.5%</strong></div>
               </div>
 
               <!-- Fast 72-Hour PMFBY Crop Loss Intimation Card — hidden for now (owner request); remove style to bring back -->
@@ -1825,16 +1678,6 @@
                 </div>
               </div>
 
-              <!-- Submitted Claims & Scheme Applications Tracker -->
-              <div class="eco-section-card" id="submittedClaimsBox">
-                <div class="eco-card-header">
-                  <h5 id="submittedAppsTitle"><i class="fa-solid fa-clipboard-check text-green"></i> <span id="submittedAppsTitleText">आपके आवेदन (आपकी सहेजी पावती)</span></h5>
-                </div>
-                <div id="submittedApplicationsList">
-                  <!-- Populated dynamically -->
-                </div>
-              </div>
-
               <!-- All Eligible Central & State Schemes List -->
               <div id="schemesListContainer" class="ecosystem-list-container">
                 <!-- Populated dynamically from /v1/schemes/eligibility -->
@@ -1851,7 +1694,7 @@
                 <button class="btn-back-pill" onclick="navigateToHome()">
                   <i class="fa-solid fa-house"></i> <span id="mitraHomeBtnText">होम</span>
                 </button>
-                <span class="sub-header-title" id="mitraScreenTitle">किसान ई-मित्र AI एवं रोग रडार</span>
+                <span class="sub-header-title" id="mitraScreenTitle">किसान ई-मित्र</span>
                 <button class="btn-help-pill" onclick="speakLastMitraAnswer()" title="उत्तर सुनें">
                   <i class="fa-solid fa-volume-high"></i>
                 </button>
@@ -1895,22 +1738,10 @@
                 <!-- AI Answer Output Bubble -->
                 <div id="mitraAnswerBox" class="mitra-answer-bubble">
                   <div class="mitra-ans-tag" id="mitraAnsTag"><i class="fa-solid fa-sparkles"></i> <span id="mitraAnsTagText">किसान ई-मित्र उत्तर:</span></div>
-                  <p id="mitraAnswerText">
+                  <div id="mitraAnswerText">
                     नमस्ते किसान मित्र! ऊपर दिए गए बटन दबाएं या माइक बोलकर अपने राज्य की मंडी भाव, खाद मात्रा, स्प्रे मौसम व सरकारी योजनाओं की सटीक जानकारी पाएं।
-                  </p>
-                </div>
-              </div>
-
-              <!-- 15km Community Pest & Disease Outbreak Radar -->
-              <div class="eco-section-card">
-                <div class="eco-card-header">
-                  <h5 id="outbreakRadarHeading"><i class="fa-solid fa-tower-broadcast text-red"></i> <span id="outbreakRadarHeadingText">किसान-रिपोर्ट रोग एवं कीट रडार</span></h5>
-                  <button class="btn-report-outbreak" id="btnReportOutbreak" onclick="reportNewVillageOutbreak()">
-                    + फोटो से जाँचें व रिपोर्ट करें
-                  </button>
-                </div>
-                <div id="outbreakRadarList" class="ecosystem-list-container">
-                  <!-- outbreak-radar.js: farmer photo-check clusters from /api/outbreaks -->
+                  </div>
+                  <button type="button" id="mitraMoreBtn" class="acc-pill-btn" onclick="KrishiMitra.more()" hidden><i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI से और पूछें</span></button>
                 </div>
               </div>
             </div>
@@ -1925,37 +1756,17 @@
                 <button class="btn-back-pill" onclick="navigateToHome()">
                   <i class="fa-solid fa-house"></i> <span id="stateMatrixHomeBtnText">होम</span>
                 </button>
-                <span class="sub-header-title" id="stateMatrixScreenTitle">राज्य-वार कृषि समस्या व तकनीकी समाधान</span>
-                <button class="btn-help-pill" onclick="speakStateChallengeSummary()" title="राज्य समाधान सुनें">
+                <span class="sub-header-title" id="stateMatrixScreenTitle">राज्य गाइड</span>
+                <button class="btn-help-pill" onclick="KrishiStateGuide.speak()" title="राज्य समाधान सुनें">
                   <i class="fa-solid fa-volume-high"></i>
                 </button>
               </div>
 
-              <!-- 8 Indian State Agro-Zone Selector Bar -->
-              <div class="crop-bar" id="stateMatrixSelectorBar">
-                <button class="crop-chip active" onclick="selectStateChallenge('MP', this)">मध्य प्रदेश (MP)</button>
-                <button class="crop-chip" onclick="selectStateChallenge('PB_HR', this)">पंजाब/हरियाणा (PB/HR)</button>
-                <button class="crop-chip" onclick="selectStateChallenge('MH', this)">महाराष्ट्र (MH)</button>
-                <button class="crop-chip" onclick="selectStateChallenge('UP_BR', this)">उ.प्र./बिहार (UP/BR)</button>
-                <button class="crop-chip" onclick="selectStateChallenge('SOUTH', this)">आंध्र/तेलंगाना/कर्नाटक</button>
-                <button class="crop-chip" onclick="selectStateChallenge('GJ_RJ', this)">गुजरात/राजस्थान</button>
-                <button class="crop-chip" onclick="selectStateChallenge('EAST', this)">बंगाल/ओडिशा/असम</button>
-                <button class="crop-chip" onclick="selectStateChallenge('HILLS', this)">केरल/हिमाचल</button>
-              </div>
+              <label class="sg-pick"><span>राज्य चुनें</span><select id="stateGuideSelect" class="eco-select" onchange="KrishiStateGuide.pick(this.value)"></select></label>
 
               <!-- State Challenge & Tech Solution Dynamic Card Container -->
               <div id="stateChallengeDetailBox">
-                <!-- Populated dynamically from /v1/states/challenges -->
-              </div>
-
-              <!-- CHC Machinery & Drone Bookings Section Hidden (Zero-Selling / Non-Commercial Mode) -->
-              <div class="eco-section-card hidden" id="chcBookingsSectionCard" aria-hidden="true">
-                <div class="eco-card-header">
-                  <h5 id="chcBookingsHeading"><i class="fa-solid fa-helicopter text-green"></i> <span id="chcBookingsHeadingText">आपकी बुक की गई मशीनरी / ड्रोन सेवाएं (आपकी बुकिंग सूची)</span></h5>
-                </div>
-                <div id="chcBookingsListContainer">
-                  <!-- Hidden in non-commercial mode -->
-                </div>
+                <!-- state-guide.js -->
               </div>
             </div>
           </section>
@@ -2009,8 +1820,8 @@
                   <strong class="text-green" id="historyActiveCropsCount">0</strong>
                 </div>
                 <div class="h-metric-pill">
-                  <span class="lbl" id="historyAvgAccLbl">औसत सटीकता (Avg Acc)</span>
-                  <strong class="text-blue" id="historyAvgAccuracy">94.2%</strong>
+                  <span class="lbl" id="historyAvgAccLbl">AI का औसत भरोसा</span>
+                  <strong class="text-blue" id="historyAvgAccuracy">—</strong>
                 </div>
               </div>
 
@@ -2131,6 +1942,13 @@
                 <span class="sub-header-title">अलर्ट</span>
               </div>
               <div id="alertsRoot" class="alerts-root"></div>
+              <div class="eco-section-card" id="outbreakCard">
+                <div class="eco-card-header">
+                  <h5><i class="fa-solid fa-tower-broadcast text-red"></i> <span>किसानों की रिपोर्ट: रोग व कीट</span></h5>
+                  <button class="btn-report-outbreak" onclick="reportNewVillageOutbreak()">फोटो से जाँचें</button>
+                </div>
+                <div id="outbreakRadarList" class="ecosystem-list-container"><!-- outbreak-radar.js --></div>
+              </div>
             </div>
           </section>
 
@@ -2198,7 +2016,10 @@
   <script src="locales22.js"></script>
   <script src="i18n-runtime.js"></script>
   <script src="guidance-modules.js"></script>
+  <script src="soil-card.js"></script>
+  <script src="file-save.js"></script>
   <script src="google-cloud-client.js"></script>
+  <script src="farm-backup.js"></script>
   <script src="crop-catalog-data.js"></script>
   <script src="crop-text-hi.js"></script>
   <script src="crop-catalog.js"></script>
@@ -2224,6 +2045,8 @@
   <script src="alerts.js"></script>
   <script src="home-modes.js"></script>
   <script src="farm-tech.js"></script>
+  <script src="mitra.js"></script>
+  <script src="state-guide.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

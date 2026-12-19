@@ -19,8 +19,8 @@ const ALLOWED_ORIGINS = [
   'https://mridak.com', 'https://www.mridak.com', 'https://kris-seva.web.app', 'https://kris-seva.firebaseapp.com',
   'https://appassets.androidplatform.net', 'http://localhost:4173', 'http://localhost:5000'
 ];
-const TYPES = ['feedback', 'question', 'feature', 'problem'];
-const PER_HOUR = 6;
+const TYPES = ['feedback', 'question', 'feature', 'problem', 'helpful']; // helpful = 👍/👎 under an advice
+const PER_HOUR = 6, VOTES_PER_HOUR = 20;
 
 let ready = null;
 function admin() {
@@ -82,13 +82,14 @@ export default async function handler(req, res) {
     const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     const ipKey = crypto.createHmac('sha256', secret).update('fb-ip:' + ip).digest('hex').slice(0, 32);
     const hour = Math.floor(Date.now() / 3600000);
-    const rateRef = a.db.collection('feedbackRate').doc(`${ipKey}_${hour}`);
+    const vote = v.doc.type === 'helpful', limit = vote ? VOTES_PER_HOUR : PER_HOUR; // votes never use up the farmer's messages
+    const rateRef = a.db.collection('feedbackRate').doc(`${ipKey}_${vote ? 'v_' : ''}${hour}`);
     const count = await a.db.runTransaction(async (t) => {
       const n = ((await t.get(rateRef)).data() || {}).n || 0;
-      if (n < PER_HOUR) t.set(rateRef, { n: n + 1, expiresAt: (hour + 2) * 3600000 });
+      if (n < limit) t.set(rateRef, { n: n + 1, expiresAt: (hour + 2) * 3600000 });
       return n;
     });
-    if (count >= PER_HOUR) return res.status(429).json({ error: 'TOO_MANY' });
+    if (count >= limit) return res.status(429).json({ error: 'TOO_MANY' });
 
     // Optional: who sent it (signed-in farmers)
     let uid = null;

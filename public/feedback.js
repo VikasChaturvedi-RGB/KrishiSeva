@@ -54,6 +54,13 @@
     });
   }
 
+  // 👍/👎 under an advice: which crop and problem, nothing about the farmer
+  function vote(where, good, about) {
+    var c = context();
+    var item = { type: 'helpful', message: (good ? 'yes' : 'no') + ' | ' + where + ' | ' + String(about).slice(0, 160), rating: good ? 5 : 1, lang: c.lang, state: c.state, district: c.district, crop: (window.currentCrop || c.crop), screen: where, appVersion: 'pwa' };
+    post(item).catch(function (e) { if (e.status) return; var q = readQueue(); q.push(item); writeQueue(q); });
+  }
+
   function message(text, ok) {
     var el = $('fbMsg');
     if (!el) return;
@@ -169,5 +176,5 @@
   window.addEventListener('online', function () { flush(); });
   if (document.readyState !== 'loading') setTimeout(flush, 4000); else document.addEventListener('DOMContentLoaded', function () { setTimeout(flush, 4000); });
 
-  window.KrishiFeedback = { render: render, open: open, flush: flush };
+  window.KrishiFeedback = { render: render, open: open, flush: flush, vote: vote };
 })();

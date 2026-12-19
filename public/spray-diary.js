@@ -96,7 +96,7 @@
       var t = reminderText(r), e = r.entry;
       return {
         id: 'diary-' + e.id + '-' + r.kind + '-' + r.date, type: 'diary', sev: r.kind === 'repeat' && r.days <= 0 ? 'high' : 'medium',
-        date: today(), crops: e.crop ? [e.crop] : [], titleHi: t.title, bodyHi: t.body, view: 'viewCalendar'
+        date: today(), crops: e.crop ? [e.crop] : [], titleHi: t.title, bodyHi: t.body, view: 'viewDiary'
       };
     });
   }
@@ -245,8 +245,9 @@
 
   function open(prefill) {
     state.prefill = prefill || null; state.editing = null; state.formOpen = !!prefill;
-    if (typeof switchView === 'function') switchView('viewCalendar');
-    setTimeout(function () { render(); var c = $('sprayDiaryRoot'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+    openDiaryTab('spray');
+    render();
+    if (prefill) scrollToForm();
   }
 
   // Result screen: "write in diary" with crop + problem filled in

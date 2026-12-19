@@ -1267,8 +1267,6 @@ window.hydrate22Localizations = function() {
         clinic: pack.selfReliant || existing.clinic,
         quickShop: pack.tileClinicTitle || existing.quickShop,
         quickShopSub: pack.tileClinicSub || existing.quickShopSub,
-        quickCall: pack.tileKvkTitle || existing.quickCall,
-        quickCallSub: pack.tileKvkSub || existing.quickCallSub,
         clinicTitleText: pack.guideTitle || existing.clinicTitleText,
         gradKitBadge: pack.rxNoSellBadge || existing.gradKitBadge,
         gradKitTitle: pack.rxDiyCtaTitle || existing.gradKitTitle,

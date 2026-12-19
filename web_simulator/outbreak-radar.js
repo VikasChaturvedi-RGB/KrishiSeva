@@ -97,19 +97,13 @@
     '</div>';
   }
 
-  // The old region 'seasonal risk' samples are fixed per region and ignore the month (soybean rust in
-  // December), so they are no longer shown — only real farmer reports and the empty/error states.
-  function seasonalHtml() { return ''; }
-
   function renderRadar() {
     var el = $('outbreakRadarList');
     if (!el) return Promise.resolve();
     var f = farmer();
-    var seasonal = null;
-    try { var ctx = window.getFarmerContext ? window.getFarmerContext() : null; seasonal = ctx && ctx.region && ctx.region.offlineOutbreak; } catch (e) {}
     var how = '<p class="ob-how"><i class="fa-solid fa-circle-info"></i> ' + esc(T('यह रडार किसानों की फोटो जाँच से बनता है: जब आपके ज़िले के 2 या अधिक किसानों की फोटो में एक ही रोग/कीट मिलता है, तो वह यहाँ दिखता है (पिछले 14 दिन)। नाम, फ़ोन या फोटो साझा नहीं होते।')) + '</p>';
     if (!f.stateEn || /&/.test(f.stateEn)) {
-      el.innerHTML = '<div class="ob-empty">' + esc(T('अपना राज्य और ज़िला चुनें, ताकि आपके क्षेत्र का रडार दिखे।')) + ' <button type="button" class="al-link" onclick="KrishiGuest && KrishiGuest.editFarm()">' + esc(T('मेरा खेत चुनें')) + '</button></div>' + seasonalHtml(seasonal) + how;
+      el.innerHTML = '<div class="ob-empty">' + esc(T('अपना राज्य और ज़िला चुनें, ताकि आपके क्षेत्र का रडार दिखे।')) + ' <button type="button" class="al-link" onclick="KrishiGuest && KrishiGuest.editFarm()">' + esc(T('मेरा खेत चुनें')) + '</button></div>' + how;
       return Promise.resolve();
     }
     el.innerHTML = '<div class="ob-empty">' + esc(T('क्षेत्र की रिपोर्ट जाँची जा रही है...')) + '</div>';
@@ -118,20 +112,8 @@
       var head = data === null
         ? '<div class="ob-empty"><i class="fa-solid fa-wifi"></i> ' + esc(T('किसान रिपोर्ट अभी नहीं मिल सकीं — इंटरनेट जाँचें, थोड़ी देर में फिर देखें।')) + '</div>'
         : list.length ? '' : '<div class="ob-empty ok"><i class="fa-solid fa-circle-check"></i> ' + esc(T('पिछले 14 दिन में आपके राज्य में किसी रोग/कीट की एक से अधिक किसान रिपोर्ट नहीं।')) + '</div>';
-      el.innerHTML = head + list.map(cardHtml).join('') + (list.some(function (c) { return c.mine; }) ? '' : seasonalHtml(seasonal)) + how;
+      el.innerHTML = head + list.map(cardHtml).join('') + how;
       track('outbreak_radar_viewed', { clusters: list.length, own_district: list.filter(function (c) { return c.mine; }).length });
-    });
-  }
-
-  // Home tile one-liner
-  function paintHomeTile() {
-    var sub = $('homeTileMitraSub');
-    if (!sub) return;
-    var f = farmer();
-    load(f.stateEn).then(function (data) {
-      var top = relevant(data, f)[0];
-      if (!top) return;
-      sub.textContent = (top.mine ? '' : top.district + ': ') + titleOf(top).replace(/\s*\(.*$/, '') + ' (' + top.farmers + ' ' + T('किसान') + ')';
     });
   }
 
@@ -145,7 +127,7 @@
           id: 'ob-' + slug(c.district) + '-' + c.crop + '-' + c.problem + '-' + (c.level === 'ALERT' ? 'a' : 'w'),
           type: 'outbreak', sev: c.mine && c.level === 'ALERT' ? 'high' : 'medium', date: c.lastSeen.slice(0, 10), crops: [c.crop],
           titleHi: (c.mine ? T('आपके ज़िले में') + ' ' : c.district + ': ') + titleOf(c),
-          bodyHi: c.farmers + ' ' + T('किसानों ने फोटो जाँच में पाया') + ' • ' + advice(c), view: 'viewMitra'
+          bodyHi: c.farmers + ' ' + T('किसानों ने फोटो जाँच में पाया') + ' • ' + advice(c), view: 'viewAlerts'
         };
       });
     });
@@ -159,10 +141,10 @@
     if (!el) { el = document.createElement('div'); el.id = 'rxOutbreakNote'; el.className = 'rx-outbreak-note'; anchor.insertAdjacentElement('afterend', el); }
     if (!result || !result.outbreakCounted) { el.hidden = true; return; }
     el.hidden = false;
-    el.innerHTML = '<i class="fa-solid fa-tower-broadcast"></i> <span>' + esc(T('यह जाँच आपके ज़िले के रोग-कीट रडार में गिनी गई (बिना नाम, फ़ोन या फोटो), ताकि पास के किसान समय पर सावधान हों।')) + '</span> <button type="button" class="al-link" onclick="switchView(\'viewMitra\')">' + esc(T('रडार देखें')) + '</button>';
+    el.innerHTML = '<i class="fa-solid fa-tower-broadcast"></i> <span>' + esc(T('यह जाँच आपके ज़िले के रोग-कीट रडार में गिनी गई (बिना नाम, फ़ोन या फोटो), ताकि पास के किसान समय पर सावधान हों।')) + '</span> <button type="button" class="al-link" onclick="switchView(\'viewAlerts\')">' + esc(T('रडार देखें')) + '</button>';
     try { var c = readJson(CACHE_KEY, {}); var f = farmer(); if (c[f.stateEn]) { c[f.stateEn].at = 0; writeJson(CACHE_KEY, c); } } catch (e) {}
   }
 
-  window.KrishiOutbreaks = { load: load, renderRadar: renderRadar, paintHomeTile: paintHomeTile, alertItems: alertItems, noteOnResult: noteOnResult, _relevant: relevant };
-  document.addEventListener('krishi:i18n', function () { if (document.querySelector('#viewMitra.active')) renderRadar(); });
+  window.KrishiOutbreaks = { load: load, renderRadar: renderRadar, alertItems: alertItems, noteOnResult: noteOnResult, _relevant: relevant };
+  document.addEventListener('krishi:i18n', function () { if (document.querySelector('#viewAlerts.active')) renderRadar(); });
 })();

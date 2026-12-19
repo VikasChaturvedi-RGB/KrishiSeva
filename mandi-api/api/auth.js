@@ -12,11 +12,13 @@
 //   mpin-login                  → mobile number or email + MPIN (5 wrong tries → 15 min lock)
 //   passkey-reg-options / passkey-reg-verify     → add a passkey (needs Firebase ID token)
 //   passkey-login-options / passkey-login-verify → sign in with a passkey
+//   backup-sync                 → store and return the farmer's expenses, scans, soil card (needs Firebase ID token)
+//   account-delete              → erase the account and everything stored for it (needs Firebase ID token)
 //
 // Env: FIREBASE_SERVICE_ACCOUNT (JSON key), AUTH_SECRET (random, ≥32 chars),
 //      BREVO_API_KEY or RESEND_API_KEY, EMAIL_FROM ("Mridak <otp@mridak.com>").
 // Data lives in admin-only Firestore collections (client rules deny them):
-//   authMpin/{uid}, authIds/{hmac(id)}, authPasskeys/{credentialId}, authEmailOtps/{hmac(email)}
+//   authMpin/{uid}, authIds/{hmac(id)}, authPasskeys/{credentialId}, authEmailOtps/{hmac(email)}, farmBackup/{uid}
 // ============================================================================
 import crypto from 'node:crypto';
 import { initializeApp, cert, getApps } from 'firebase-admin/app';
@@ -26,6 +28,7 @@ import {
   generateRegistrationOptions, verifyRegistrationResponse,
   generateAuthenticationOptions, verifyAuthenticationResponse
 } from '@simplewebauthn/server';
+import { mergeBackup } from '../lib/backup-core.js';
 
 const ALLOWED_ORIGINS = [
   'https://mridak.com', 'https://www.mridak.com', 'https://kris-seva.web.app', 'https://kris-seva.firebaseapp.com',
@@ -37,6 +40,7 @@ const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_MAX_TRIES = 5;
 const OTP_RESEND_MS = 30 * 1000;
 const OTP_PER_HOUR = 5;
+const BACKUP_PER_HOUR = 40; // per farmer
 
 // ---------- setup ----------
 let adminReady = null;
@@ -101,11 +105,11 @@ function idKey(input) {
   const m = normMobile(s); if (!isMobile(m)) fail(400, 'BAD_ID'); return 'm:' + hmac('mobile:' + m);
 }
 
-async function requireUser(req, a) {
+async function requireUser(req, a, strict = false) { // strict: also refuses tokens of a deleted or revoked account
   const h = req.headers.authorization || '';
   const tok = h.startsWith('Bearer ') ? h.slice(7) : '';
   if (!tok) fail(401, 'NO_ID_TOKEN');
-  try { return await a.auth.verifyIdToken(tok); } catch { fail(401, 'BAD_ID_TOKEN'); }
+  try { return await a.auth.verifyIdToken(tok, strict); } catch { fail(401, 'BAD_ID_TOKEN'); }
 }
 
 const scryptHash = (pin, salt) => new Promise((res, rej) =>
@@ -348,6 +352,43 @@ const actions = {
     if (!v.verified) fail(401, 'PASSKEY_INVALID');
     await snap.ref.update({ counter: v.authenticationInfo.newCounter, lastUsedAt: Date.now() });
     return { customToken: await customToken(a, pk.uid, 'PASSKEY') };
+  },
+
+  async 'backup-sync'(req, a) {
+    const u = await requireUser(req, a, true);
+    const hour = Math.floor(Date.now() / 3600000);
+    const ref = a.db.collection('farmBackup').doc(u.uid), rate = a.db.collection('authRate').doc(`bk_${u.uid}_${hour}`);
+    const data = await a.db.runTransaction(async (t) => {
+      const [cur, r] = await Promise.all([t.get(ref), t.get(rate)]);
+      const n = (r.data() || {}).n || 0;
+      if (n >= BACKUP_PER_HOUR) fail(429, 'TOO_MANY_REQUESTS');
+      const merged = mergeBackup(cur.data(), req.body.data);
+      t.set(rate, { n: n + 1, expiresAt: (hour + 2) * 3600000 });
+      t.set(ref, { ...merged, updatedAt: Date.now() });
+      return merged;
+    });
+    return { ok: true, data };
+  },
+
+  // Cannot be undone. The sign-in itself goes last, so a failed run can simply be repeated.
+  async 'account-delete'(req, a) {
+    const u = await requireUser(req, a, true);
+    if (req.body.confirm !== 'DELETE') fail(400, 'NOT_CONFIRMED');
+    const uid = u.uid, db = a.db;
+    const mpin = (await db.collection('authMpin').doc(uid).get()).data() || {};
+    const keys = await db.collection('authPasskeys').where('uid', '==', uid).get();
+    // Messages the farmer sent us stay, but nobody can tell any more who sent them
+    const notes = await db.collection('feedback').where('uid', '==', uid).limit(400).get();
+    if (!notes.empty) { const nb = db.batch(); notes.docs.forEach((d) => nb.update(d.ref, { uid: null, contact: null })); await nb.commit(); }
+    await db.recursiveDelete(db.collection('farmers').doc(uid));
+    const batch = db.batch();
+    batch.delete(db.collection('farmBackup').doc(uid));
+    (mpin.ids || []).forEach((k) => batch.delete(db.collection('authIds').doc(k)));
+    keys.docs.forEach((d) => batch.delete(d.ref));
+    batch.delete(db.collection('authMpin').doc(uid));
+    await batch.commit();
+    try { await a.auth.deleteUser(uid); } catch (e) { if (e.code !== 'auth/user-not-found') throw e; }
+    return { deleted: true };
   }
 };
 
@@ -372,7 +413,8 @@ export default async function handler(req, res) {
     const a = admin();
     if (name !== 'status' && (!a || secret().length < 32)) fail(503, 'AUTH_NOT_CONFIGURED');
     req.body = req.body && typeof req.body === 'object' ? req.body : {};
-    if (name !== 'status') await ipLimit(a, req, name);
+    // Backups have their own limit per farmer: many farmers share one mobile-network IP
+    if (name !== 'status' && name !== 'backup-sync') await ipLimit(a, req, name);
     return res.status(200).json(await fn(req, a));
   } catch (e) {
     if (e instanceof HttpError) return res.status(e.status).json({ error: e.code, ...(e.extra || {}) });

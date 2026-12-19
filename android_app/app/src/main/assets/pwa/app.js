@@ -44,19 +44,15 @@ const API_BASE = (typeof window !== 'undefined' && window.location && window.loc
 let currentLanguage = 'hi';
 let currentCrop = 'SOYBEAN';
 let currentAcreage = 2.0;
-let isOtpSent = false;
 let authToken = 'google-free-anon-session';
-let currentUser = { name: 'रामेश्वर पाटीदार', mobileNumber: 'निःशुल्क किसान प्रोफाइल', location: 'मध्य प्रदेश • 3.5 एकड़', crop: 'SOYBEAN' };
+let currentUser = { name: 'किसान मित्र', mobileNumber: 'निःशुल्क किसान प्रोफाइल', location: 'मध्य प्रदेश • 3.5 एकड़', crop: 'SOYBEAN' };
 let pendingProtectedView = null;
 let currentDiagnosisData = null;
 let isSpeaking = false;
-let slaInterval = null;
-let slaMinutes = 110;
 
 // Hardware Camera & Video Recording State
 let liveCameraStream = null;
 let currentFacingMode = 'environment'; // 'environment' (rear) or 'user' (front)
-let isTorchActive = false;
 let mediaRecorder = null;
 let recordedVideoChunks = [];
 let isRecordingVideo = false;
@@ -67,7 +63,6 @@ let liveFrameAnalysisInterval = null;
 // PWA & Network Simulation State
 let deferredInstallPrompt = null;
 let isSimulatedOffline = false;
-let offlineQueue = [];
 
 // ==========================================
 // Regional Languages Dictionary (10 Indian Languages: hi, en, pa, mr, te, ta, gu, bn, kn, ml)
@@ -78,8 +73,6 @@ const localizations = {
     "appName": "मृदक (Mridak)",
     "home": "होम",
     "cropDoctor": "फसल जांच",
-    "rxChart": "पोषण पर्चा",
-    "soilFarm": "मृदा कार्ड",
     "clinic": "क्लिनिक",
     "mandi": "मंडी भाव",
     "calendar": "खाद/मौसम",
@@ -87,38 +80,12 @@ const localizations = {
     "mitra": "ई-मित्र AI",
     "history": "जांच इतिहास",
     "welcomeFarmer": "शुभ दिन,",
-    "farmerName": "रामेश्वर पाटीदार",
-    "locationAcreage": "ग्राम धरमपुरी, धार (म.प्र.) • 3.5 एकड़",
     "activeCrop": "सोयाबीन (JS 20-34)",
-    "weatherTitle": "स्थानीय मौसम व कीट-रोग चेतावनी",
-    "weatherAlert": "छिड़काव हेतु उत्तम समय ( सुबह 6:30-9:30 ) →",
-    "weatherDesc": "नमी: 76% | हवा: 9.5 km/h • स्प्रे स्कोर: 92/100",
-    "heroCardTitle": "फसल रोग एवं पोषण जांच",
-    "heroCardDesc": "पौधे की पत्ती का लाइव फोटो लें या 360° वीडियो बनाएं — सटीक 3-चरणीय पोषण उपचार पाएं।",
-    "btnHeroScan": "फोटो खींचें",
-    "btnHeroVideo": "वीडियो बनाएं",
-    "btnHeroGallery": "गैलरी",
-    "homeMitraTitle": "बोलकर पूछें: किसान ई-मित्र AI",
-    "homeMitraSub": "मंडी भाव, खाद मात्रा, स्प्रे समय या सरकारी योजना पूछें",
-    "homeStateMatrixTitle": "राज्य-वार कृषि चुनौती एवं तकनीकी समाधान (8 राज्य)",
-    "homeStateMatrixSub": "म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की समस्याओं का AI + ड्रोन/CHC समाधान",
     "tileMandiTitle": "मंडी भाव (e-NAM)",
     "tileMandiSub": "सोयाबीन ₹5,120/क्विं (+MSP)",
-    "tileCalTitle": "खाद गणक व मौसम",
-    "tileCalSub": "NPK बोरी व स्प्रे विंडो",
-    "tileSchemesTitle": "सरकारी योजना व बीमा",
-    "tileSchemesSub": "PM-KISAN • 72h बीमा दावा",
-    "tileMitraTitle": "किसान ई-मित्र रडार",
     "tileMitraSub": "उज्जैन: 38 खेतों में अलर्ट",
-    "quickSoil": "मृदा कार्ड",
-    "quickSoilSub": "जिंक की कमी (0.45 ppm)",
-    "quickRx": "सक्रिय पर्चा",
-    "quickRxSub": "जिंक सल्फेट 21%",
     "quickShop": "अधिकृत कृषि स्नातक",
     "quickShopSub": "प्रमाणित बीज, समाधान व बही-खाता",
-    "quickCall": "KVK वैज्ञानिक",
-    "quickCallSub": "2-घंटे SLA विशेषज्ञ",
-    "recentTitle": "हालिया फसल जांच इतिहास",
     "viewAll": "सभी देखें (View All)",
     "newScan": "+ नई जांच",
     "camTitle": "पत्ती की जाँच",
@@ -133,8 +100,6 @@ const localizations = {
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
-    "liveAnalysis": "लाइव विश्लेषण",
-    "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
     "stage1Title": "1. फोटो पढ़ना",
     "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
     "stage2Title": "2. रंग व धब्बे मापना",
@@ -143,25 +108,12 @@ const localizations = {
     "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
     "stage4Title": "4. संभावित कारण व सलाह",
     "stage4Desc": "संभावित कारण व बचाव के कदम।",
-    "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
-    "qConfidence": "प्रारंभिक सटीकता:",
-    "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
-    "qSub": "खेत की स्थिति देखकर सही विकल्प चुनें:",
-    "q1Text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
-    "q1Opt1": "पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)",
-    "q1Opt2": "पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)",
-    "q2Text": "प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?",
-    "q2Opt1": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
-    "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
-    "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "",
     "zincDef": "सोयाबीन: जिंक (जस्ता) की कमी",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "सलाह सुनें (Voice)",
     "pdfBtn": "पर्चा डाउनलोड (PDF)",
     "farmAreaLabel": "खेत का क्षेत्रफल (Farm Area):",
-    "stateRegLabel": "किसान राज्य (State Regulations):",
     "step1Badge": "चरण 1: सूक्ष्म पोषक तत्व पर्णीय छिड़काव (Foliar Mineral)",
     "step1Title": "जिंक सल्फेट (ZnSO4 21% हेप्टाहाइड्रेट) + बुझा हुआ चूना",
     "step1Foliar": "जिंक सल्फेट 500 ग्राम + 250 ग्राम बुझा हुआ चूना (या 1 किग्रा यूरिया) प्रति 200 लीटर पानी प्रति एकड़ छिड़कें।",
@@ -171,70 +123,18 @@ const localizations = {
     "step3Badge": "चरण 3: रासायनिक कीटनाशक हस्तक्षेप (Chemical)",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "यह एक शुद्ध सूक्ष्म पोषक तत्व विकार है। अनावश्यक कीटनाशक रसायनों के प्रयोग से बचें।",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
     "gradKitOrderBtn": "डॉक्टर किट ऑर्डर करें (Rx-to-Cart)",
     "retakeOther": "अन्य पौधे की जांच करें (Retake)",
     "orderBtn": "अधिकृत कृषि स्नातक क्लिनिक खोलें",
-    "escBadge": "KVK कृषि वैज्ञानिक को भेजा गया",
-    "escHeading": "विशेषज्ञ परामर्श जारी है",
-    "escSub": "सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।",
-    "slaLabel": "SLA गारंटी समय सीमा:",
-    "escChatBtn": "वैज्ञानिक से चैट करें",
-    "escCallBtn": "सीधे संपर्क करें",
     "clinicTitleText": "अधिकृत कृषि स्नातक क्लिनिक",
-    "gradVerifiedSeal": "अधिकृत B.Sc. (Agri)",
-    "tabProducts": "प्रमाणित बीज व भंडार",
-    "tabRx": "Agri-Rx बिलिंग",
-    "tabKhata": "बही-खाता (Pay Later)",
-    "tabConsult": "परामर्श व ड्रोन ऑडिट",
-    "catAll": "सभी उत्पाद (All)",
     "catSeed": "🌾 प्रमाणित बीज",
     "catMicro": "🧪 कस्टम सूक्ष्म पोषक",
     "catKit": "🩺 डॉक्टर क्योर किट",
     "catBioFert": "🦠 बायो-कल्चर (ZSB)",
     "catBioPest": "🛡️ बायो-फंगीसाइड",
-    "rxEmblem": "अधिकृत डिजिटल पर्चा (Agri-Rx)",
-    "rxSearchPlaceholder": "किसान मोबाइल (e.g. 9876543210) या पर्चा ID खोजें...",
-    "thProdName": "प्रमाणित उत्पाद / किट",
-    "thProdQty": "मात्रा",
-    "thProdUsage": "अनुमोदित प्रयोग विधि",
-    "thProdPrice": "राशि",
-    "drNotesTitle": "अधिकृत कृषि स्नातक परामर्श निर्देश:",
-    "rxBillingTotalLabel": "कुल बिल राशि (Net Amount):",
-    "payModeHarvestTitle": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
-    "payModeHarvestSub": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
-    "payModeUpiTitle": "तत्काल UPI / कैश ऑन डिलीवरी (COD)",
-    "payModeUpiSub": "5% तुरंत नकद छूट (Instant Discount)",
-    "btnDispenseText": "GST चालान जारी करें एवं डिस्पैच करें",
-    "khataBadge": "डिजिटल किसान बही-खाता",
-    "khataLimitLabel": "कुल स्वीकृत क्रेडिट",
-    "khataDueLabel": "वर्तमान देय राशि (Outstanding)",
-    "khataSettledLabel": "जमा की गई राशि (Settled)",
-    "khataRecentTitle": "हालिया आदेश एवं क्रेडिट प्रविष्टियां",
-    "khataRecordPayText": "भुगतान दर्ज करें",
-    "consultCardTitle": "विशेषज्ञ कृषि स्नातक से सीधा परामर्श",
-    "consultCardSub": "व्हाट्सएप HD वीडियो कॉल, खेत पर जाकर क्रॉप ऑडिट अथवा किसान ड्रोन स्प्रे सर्विलांस बुक करें।",
-    "consultTypeLabel": "परामर्श का प्रकार (Consultation Type):",
-    "consultCropLabel": "फसल का नाम (Crop):",
-    "consultAcreLabel": "रकबा (Acreage):",
-    "consultSlotLabel": "तारीख एवं समय स्लॉट (Date & Time):",
-    "consultDescLabel": "समस्या या लक्षण (Problem Description):",
-    "consultFeeSummaryLabel": "परामर्श शुल्क (Doctor Fee):",
-    "btnBookConsultText": "अपॉइंटमेंट / ऑडिट स्लॉट बुक करें",
-    "recentBookingsTitle": "आपकी हालिया परामर्श बुकिंग्स",
-    "soilPassportTitle": "मृदा स्वास्थ्य कार्ड (Soil Health Passport)",
-    "soilLabelZn": "जिंक (Zn - जस्ता)",
-    "soilStatusZn": "अत्यधिक कमी (<0.60)",
-    "soilLabelPh": "पीएच मान (pH Level)",
-    "soilStatusPh": "सामान्य (Neutral)",
-    "soilLabelN": "नाइट्रोजन (N)",
-    "soilStatusN": "मध्यम (Medium)",
-    "soilLabelK": "पोटाश (K)",
-    "soilStatusK": "पर्याप्त (High)",
-    "farmParcelHeading": "खेत का विवरण (Linked Farm Parcel)",
     "mandiScreenTitle": "लाइव मंडी भाव (e-NAM)",
     "mandiCropAll": "सभी फसलें (All)",
     "mandiQtyLabel": "बेचने हेतु उपज मात्रा (Lot Size):",
@@ -252,21 +152,14 @@ const localizations = {
     "mandiPerQtl": "क्विं",
     "mandiToday": "आज",
     "calScreenTitle": "खाद व मौसम",
-    "sprayStatusOptimal": "छिड़काव के लिए उत्तम समय",
-    "simWeatherBtnText": "बारिश टेस्ट",
     "npkSectionTitle": "संतुलित खाद (NPK + जिंक) बोरी गणक",
-    "soilLinkedBadge": "मृदा कार्ड लिंक",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "बुवाई से कटाई वैज्ञानिक फसल कैलेंडर",
     "schemesScreenTitle": "सरकारी योजनाएं",
-    "kccStatLbl": "KCC 4% ऋण पात्रता",
-    "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
-    "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
     "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
     "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
-    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "किसान ई-मित्र AI एवं रोग रडार",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -274,12 +167,8 @@ const localizations = {
     "mitraPrompt2": "आज स्प्रे करें या नहीं?",
     "mitraPrompt3": "3 एकड़ खाद मात्रा?",
     "mitraPrompt4": "सरकारी योजना व बीमा?",
-    "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "फसल जांच एवं पर्चा इतिहास",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -290,18 +179,11 @@ const localizations = {
     "loginTitle": "किसान मोबाइल लॉगिन",
     "loginSubtitle": "बिना पासवर्ड केवल 10 अंकों का मोबाइल नंबर डालें",
     "namePlaceholder": "किसान का पूरा नाम (Full Name)",
-    "otpLabel": "6-अंकों का OTP कोड",
-    "dpdpTitle": "DPDP Act 2023 स्पष्ट सहमति",
-    "consent1": "फसल रोग निदान एवं पोषण परामर्श",
-    "consent2": "स्थान एवं मौसम डेटा एकीकरण",
-    "consent3": "मृदा परीक्षण कार्ड (Soil Card) लिंक",
     "authBtnGetOtp": "OTP प्राप्त करें",
     "authBtnVerify": "लॉगिन सत्यापित करें",
-    "authBannerTitle": "लॉगिन आवश्यक है (Login Required)",
     "authBannerDesc": "फसल डॉक्टर, पोषण पर्चा, मृदा कार्ड व क्लिनिक प्रो का उपयोग करने के लिए कृपया पहले लॉगिन करें।",
     "logout": "लॉगआउट",
     "offlineBanner": "ऑफ़लाइन मोड - स्कैन स्थानीय रूप से कतारबद्ध होंगे",
-    "pwaCardTitle": "मृदक (Mridak.com)",
     "pwaCardSub": "ऑफ़लाइन खेत में बिना इंटरनेट काम करता है",
     "pwaCardBtn": "इंस्टॉल",
     "langModalTitle": "अपनी भाषा चुनें / Select Language",
@@ -312,8 +194,6 @@ const localizations = {
     "appName": "Mridak — Krishi Sahayak",
     "home": "Home",
     "cropDoctor": "Crop Doctor",
-    "rxChart": "Nutrition Rx",
-    "soilFarm": "Soil Card",
     "clinic": "Agri Clinic",
     "mandi": "Mandi Bhav",
     "calendar": "Fertilizer & Weather",
@@ -321,38 +201,12 @@ const localizations = {
     "mitra": "e-Mitra AI",
     "history": "Scan History",
     "welcomeFarmer": "Good day,",
-    "farmerName": "Rameshwar Patidar",
-    "locationAcreage": "Village Dharampuri, Dhar (MP) • 3.5 Acres",
     "activeCrop": "Soybean (JS 20-34)",
-    "weatherTitle": "Hyperlocal Weather & Crop Advisory",
-    "weatherAlert": "Ideal Spray Window (6:30-9:30 AM) →",
-    "weatherDesc": "Humidity: 76% | Wind: 9.5 km/h • Spray Score: 92/100",
-    "heroCardTitle": "Crop Disease & Nutrition Scan",
-    "heroCardDesc": "Take plant leaf photo or 360° video — receive precision 3-step nutrition remedy.",
-    "btnHeroScan": "Take Photo",
-    "btnHeroVideo": "Record Video",
-    "btnHeroGallery": "Gallery",
-    "homeMitraTitle": "Ask by Voice: Kisan e-Mitra AI",
-    "homeMitraSub": "Ask Mandi prices, fertilizer dose, spray time or government schemes",
-    "homeStateMatrixTitle": "State-Wise Agricultural Challenges & Tech Hub (8 States)",
-    "homeStateMatrixSub": "MP, Punjab, Maharashtra, UP, South & East challenges resolved via AI + Drone/CHC",
     "tileMandiTitle": "Mandi Bhav (e-NAM)",
     "tileMandiSub": "Soybean ₹5,120/Qtl (+MSP)",
-    "tileCalTitle": "Fertilizer Calc & Weather",
-    "tileCalSub": "NPK Bags & Spray Window",
-    "tileSchemesTitle": "Govt Schemes & PMFBY",
-    "tileSchemesSub": "PM-KISAN • 72h Fast Claim",
-    "tileMitraTitle": "Kisan e-Mitra Radar",
     "tileMitraSub": "Ujjain: 38 Farms Alert",
-    "quickSoil": "Soil Card",
-    "quickSoilSub": "Zinc Deficit (0.45 ppm)",
-    "quickRx": "Active Rx",
-    "quickRxSub": "Zinc Sulphate 21%",
     "quickShop": "Licensed Agri Graduate",
     "quickShopSub": "Certified Seeds, Kits & Ledger",
-    "quickCall": "KVK Agronomist",
-    "quickCallSub": "2-Hour SLA Specialist",
-    "recentTitle": "Recent Crop Diagnoses History",
     "viewAll": "View All",
     "newScan": "+ New Scan",
     "camTitle": "Plant Leaf Health Scanner",
@@ -367,8 +221,6 @@ const localizations = {
     "blurLabel": "Sharpness:",
     "captureCaption": "Capture leaf photo or record video for diagnosis & nutrition advice",
     "mediaReadyBadge": "📸 Photo Captured Successfully (1920x1080)",
-    "liveAnalysis": "Live Analysis",
-    "analyzingTitle": "Plant Physiological & Spectral Analysis in Progress...",
     "stage1Title": "1. Reading the photo",
     "stage1Desc": "Opening your photo/video.",
     "stage2Title": "2. Measuring colour and spots",
@@ -377,25 +229,12 @@ const localizations = {
     "stage3Desc": "The photo is sent to the AI over the internet.",
     "stage4Title": "4. Likely cause & advice",
     "stage4Desc": "Likely cause and what to do.",
-    "telemetryLog": "Telemetry Stream Log",
-    "qConfidence": "Preliminary Accuracy:",
-    "qHeading": "2 Follow-up Questions for Precision",
-    "qSub": "Examine field conditions and select matching options:",
-    "q1Text": "Question 1: On which part of the plant is chlorosis/yellowing mostly concentrated?",
-    "q1Opt1": "On top new leaves / young canopy (Top/Young)",
-    "q1Opt2": "On bottom older leaves / lower canopy (Bottom/Old)",
-    "q2Text": "Question 2: Is there any fungal powder, rust pustules or webbing on the underside?",
-    "q2Opt1": "No, leaf surface is clean (pure color loss / chlorosis)",
-    "q2Opt2": "Yes, reddish-brown pustules or powder visible",
-    "qSubmitBtn": "Submit Answers & Generate Prescription",
     "rxHighConf": "High Accuracy Confirmed",
-    "cibrcVerified": "",
     "zincDef": "Soybean: Zinc Deficiency",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "Listen Voice Advisory",
     "pdfBtn": "Download Rx (PDF)",
     "farmAreaLabel": "Farm Area (Acreage):",
-    "stateRegLabel": "State Regulations:",
     "step1Badge": "Step 1: Foliar Mineral Correction (Mineral Foliar)",
     "step1Title": "Zinc Sulphate (ZnSO4 21% Heptahydrate) + Slaked Lime",
     "step1Foliar": "Foliar spray Zinc Sulphate 21% @ 500g + 250g Slaked Lime (or 1 kg Urea) in 200L water per acre.",
@@ -405,70 +244,18 @@ const localizations = {
     "step3Badge": "Step 3: Chemical (only if needed)",
     "step3Title": "No Chemical Pesticide Required (Zero Chemical)",
     "step3Chem": "Pure physiological micronutrient disorder. Avoid unnecessary chemical pesticide sprays.",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) Authorized Clinical Solution",
     "gradKitTitle": "🌿 Curative Doctor Kit Available for this Condition",
     "gradKitDesc": "Chelated nutrition + bio-protectant + approved molecules (1-click prescription delivery / Pay-After-Harvest credit)",
     "gradKitOrderBtn": "Order Doctor Kit (Rx-to-Cart)",
     "retakeOther": "Scan Another Plant (Retake)",
     "orderBtn": "Open Licensed Agri-Graduate Clinic",
-    "escBadge": "Escalated to KVK Agronomist",
-    "escHeading": "Agronomist Consultation in Progress",
-    "escSub": "Confidence below threshold; case transferred to senior plant pathologist.",
-    "slaLabel": "SLA Guaranteed Response:",
-    "escChatBtn": "Chat with Scientist",
-    "escCallBtn": "Call Hotline Directly",
     "clinicTitleText": "Licensed Agriculture Graduate Clinic",
-    "gradVerifiedSeal": "Authorized B.Sc. (Agri)",
-    "tabProducts": "Certified Seeds & Store",
-    "tabRx": "Agri-Rx Billing",
-    "tabKhata": "Bahi-Khata (Pay Later)",
-    "tabConsult": "Consult & Drone Audit",
-    "catAll": "All Products (All)",
     "catSeed": "🌾 Certified Seed",
     "catMicro": "🧪 Custom Micronutrient",
     "catKit": "🩺 Doctor Curative Kit",
     "catBioFert": "🦠 Bio-Fertilizer (ZSB)",
     "catBioPest": "🛡️ Bio-Pesticide",
-    "rxEmblem": "Official Digital Prescription (Agri-Rx)",
-    "rxSearchPlaceholder": "Search farmer mobile (e.g. 9876543210) or Rx ID...",
-    "thProdName": "Certified Product / Kit",
-    "thProdQty": "Quantity",
-    "thProdUsage": "Approved Dosage & Directions",
-    "thProdPrice": "Amount",
-    "drNotesTitle": "Licensed Agronomist Clinical Instructions:",
-    "rxBillingTotalLabel": "Net Invoice Amount:",
-    "payModeHarvestTitle": "Pay-After-Harvest Credit",
-    "payModeHarvestSub": "₹0 payment during sowing • Due after APMC Mandi sale",
-    "payModeUpiTitle": "Instant UPI / Cash on Delivery (COD)",
-    "payModeUpiSub": "5% Instant Cash Discount",
-    "btnDispenseText": "Issue GST Invoice & Dispatch Order",
-    "khataBadge": "Digital Farmer Credit Ledger",
-    "khataLimitLabel": "Approved Credit Limit",
-    "khataDueLabel": "Current Outstanding Due",
-    "khataSettledLabel": "Total Settled Amount",
-    "khataRecentTitle": "Recent Orders & Credit Entries",
-    "khataRecordPayText": "Record Payment",
-    "consultCardTitle": "Direct Consultation with Agri Graduate",
-    "consultCardSub": "Book WhatsApp HD video consultation, in-person field audit or Kisan drone spray surveillance.",
-    "consultTypeLabel": "Consultation Type:",
-    "consultCropLabel": "Crop Name:",
-    "consultAcreLabel": "Acreage:",
-    "consultSlotLabel": "Preferred Date & Time:",
-    "consultDescLabel": "Problem Description & Symptoms:",
-    "consultFeeSummaryLabel": "Consultation Fee:",
-    "btnBookConsultText": "Book Appointment / Audit Slot",
-    "recentBookingsTitle": "Your Recent Consultation Bookings",
-    "soilPassportTitle": "Soil Health Passport & Farm Profile",
-    "soilLabelZn": "Zinc (Zn)",
-    "soilStatusZn": "Critical Deficit (<0.60)",
-    "soilLabelPh": "Soil pH",
-    "soilStatusPh": "Optimal (Neutral)",
-    "soilLabelN": "Nitrogen (N)",
-    "soilStatusN": "Medium",
-    "soilLabelK": "Potash (K)",
-    "soilStatusK": "High / Adequate",
-    "farmParcelHeading": "Linked Farm Parcel Details",
     "mandiScreenTitle": "Live Mandi Bhav (e-NAM)",
     "mandiCropAll": "All Crops",
     "mandiQtyLabel": "Harvest Lot Size to Sell:",
@@ -486,21 +273,14 @@ const localizations = {
     "mandiPerQtl": "Qtl",
     "mandiToday": "Today",
     "calScreenTitle": "Fertilizer & weather",
-    "sprayStatusOptimal": "Optimal Spray Window",
-    "simWeatherBtnText": "Rain Test",
     "npkSectionTitle": "Balanced Fertilizer (NPK + Zinc) Calculator",
-    "soilLinkedBadge": "Soil Card Linked",
     "npkAcreLabel": "Acreage:",
     "cropCalTitle": "Sowing to Harvest Scientific Crop Calendar",
     "schemesScreenTitle": "Government schemes",
-    "kccStatLbl": "KCC 4% Credit Eligibility",
-    "pmfbyStatLbl": "PMFBY Crop Insurance Cover",
-    "pmKisanStatLbl": "PM-KISAN + Subsidies",
     "pmfbyBadge72h": "PMFBY: report loss within 72 hours",
     "pmfbyBadgeAi": "AI Report Attached",
     "pmfbyClaimDesc": "If heavy rain, hail or disease destroys your crop, report it within 72 hours: helpline 14447, the PMFBY app or your bank. Keep photos of the damage.",
     "btnSubmitClaimText": "How to claim within 72 hours",
-    "submittedAppsTitle": "Your applications",
     "mitraScreenTitle": "Kisan e-Mitra AI & Outbreak Radar",
     "mitraBotHeading": "Kisan e-Mitra (Bhashini Voice AI)",
     "mitraBotSub": "Ask any farming question in your own voice in Hindi or English",
@@ -508,12 +288,8 @@ const localizations = {
     "mitraPrompt2": "Safe to spray today?",
     "mitraPrompt3": "3 Acre Fertilizer Dose?",
     "mitraPrompt4": "Govt Schemes & PMFBY?",
-    "mitraQueryPlaceholder": "Type here or press mic to speak...",
     "mitraAnsTag": "Kisan e-Mitra Response:",
-    "outbreakRadarHeading": "Farmer-reported Outbreak Radar",
-    "btnReportOutbreak": "+ Check by photo & report",
     "stateMatrixScreenTitle": "State-Wise Agro Challenges & Tech Interventions",
-    "chcBookingsHeading": "Your Booked Machinery / Drone Services",
     "historyScreenTitle": "Crop Diagnoses & Rx History",
     "historySearchPlaceholder": "Search by crop or disease name (e.g., Soybean, Banana, Paddy)...",
     "historyCropAll": "All Crops",
@@ -524,18 +300,11 @@ const localizations = {
     "loginTitle": "Farmer Mobile Login",
     "loginSubtitle": "Enter 10-digit mobile number without password",
     "namePlaceholder": "Farmer Full Name",
-    "otpLabel": "6-Digit OTP Code",
-    "dpdpTitle": "DPDP Act 2023 Explicit Consent",
-    "consent1": "Crop disease diagnosis & nutrition guidance",
-    "consent2": "Hyperlocal weather and location integration",
-    "consent3": "Soil health card data linkage",
     "authBtnGetOtp": "Get OTP",
     "authBtnVerify": "Verify & Login",
-    "authBannerTitle": "Login Required",
     "authBannerDesc": "Please log in first to access Crop Doctor, Nutrition Rx, Soil Card and Agri-Clinic.",
     "logout": "Logout",
     "offlineBanner": "Offline Mode - Scans will queue locally",
-    "pwaCardTitle": "Mridak (mridak.com)",
     "pwaCardSub": "Works completely offline in farm without internet",
     "pwaCardBtn": "Install",
     "langModalTitle": "Select Language / अपनी भाषा चुनें",
@@ -546,8 +315,6 @@ const localizations = {
     "appName": "ਕ੍ਰਿਸ਼ੀ ਸਵਾਸਥ ਸਹਾਇਕ",
     "home": "ਮੁੱਖ ਪੰਨਾ",
     "cropDoctor": "ਫ਼ਸਲ ਜਾਂਚ",
-    "rxChart": "ਖੁਰਾਕ ਪਰਚਾ",
-    "soilFarm": "ਮਿੱਟੀ ਕਾਰਡ",
     "clinic": "ਖੇਤੀ ਕਲੀਨਿਕ",
     "mandi": "ਮੰਡੀ ਭਾਅ",
     "calendar": "ਖਾਦ ਤੇ ਮੌਸਮ",
@@ -555,38 +322,12 @@ const localizations = {
     "mitra": "ਈ-ਮਿੱਤਰ AI",
     "history": "ਜਾਂਚ ਇਤਿਹਾਸ",
     "welcomeFarmer": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ,",
-    "farmerName": "ਰਾਮੇਸ਼ਵਰ ਪਾਟੀਦਾਰ",
-    "locationAcreage": "ਧਰਮਪੁਰੀ, ਧਾਰ (ਮ.ਪ੍ਰ.) • 3.5 ਏਕੜ",
     "activeCrop": "ਸੋਇਆਬੀਨ (JS 20-34)",
-    "weatherTitle": "ਸਥਾਨਕ ਮੌਸਮ ਅਤੇ ਬਿਮਾਰੀ ਚੇਤਾਵਨੀ",
-    "weatherAlert": "ਸਪਰੇਅ ਲਈ ਵਧੀਆ ਸਮਾਂ ( ਸਵੇਰੇ 6:30-9:30 ) →",
-    "weatherDesc": "नमी: 76% | हवा: 9.5 km/h • स्प्रे स्कोर: 92/100",
-    "heroCardTitle": "ਫ਼ਸਲ ਰੋਗ ਅਤੇ ਪੋਸ਼ਣ ਜਾਂਚ",
-    "heroCardDesc": "ਪੌਦੇ ਦੀ ਫੋਟੋ ਲਓ ਜਾਂ ਵੀਡੀਓ ਅੱਪਲੋਡ ਕਰੋ — ਸਹੀ 3-ਪੜਾਵੀ ਖੁਰਾਕ ਪਰਚਾ ਪ੍ਰਾਪਤ ਕਰੋ।",
-    "btnHeroScan": "ਫੋਟੋ ਲਓ",
-    "btnHeroVideo": "ਵੀਡੀਓ ਬਣਾਓ",
-    "btnHeroGallery": "ਗੈਲਰੀ",
-    "homeMitraTitle": "ਬੋਲ ਕੇ ਪੁੱਛੋ: ਕਿਸਾਨ ਈ-ਮਿੱਤਰ AI",
-    "homeMitraSub": "ਮੰਡੀ ਭਾਅ, ਖਾਦ ਮਾਤਰਾ, ਸਪਰੇਅ ਸਮਾਂ ਜਾਂ ਸਕੀਮਾਂ ਪੁੱਛੋ",
-    "homeStateMatrixTitle": "ਰਾਜ-ਵਾਰ ਖੇਤੀ ਚੁਣੌਤੀਆਂ ਅਤੇ ਤਕਨੀਕੀ ਹੱਲ (8 ਰਾਜ)",
-    "homeStateMatrixSub": "ਪੰਜਾਬ, ਐਮ.ਪੀ., ਮਹਾਰਾਸ਼ਟਰ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਦਾ AI + ਡਰੋਨ/CHC ਹੱਲ",
     "tileMandiTitle": "ਮੰਡੀ ਭਾਅ (e-NAM)",
     "tileMandiSub": "ਸੋਇਆਬੀਨ ₹5,120/ਕੁਇੰਟਲ (+MSP)",
-    "tileCalTitle": "ਖਾਦ ਕੈਲਕੁਲੇਟਰ ਤੇ ਮੌਸਮ",
-    "tileCalSub": "NPK ਬੋਰੀਆਂ ਤੇ ਸਪਰੇਅ ਸਮਾਂ",
-    "tileSchemesTitle": "ਸਰਕਾਰੀ ਸਕੀਮਾਂ ਤੇ ਬੀਮਾ",
-    "tileSchemesSub": "PM-KISAN • 72 ਘੰਟੇ ਬੀਮਾ ਦਾਅਵਾ",
-    "tileMitraTitle": "ਕਿਸਾਨ ਈ-ਮਿੱਤਰ ਰਡਾਰ",
     "tileMitraSub": "ਉਜੈਨ: 38 ਖੇਤਾਂ ਵਿੱਚ ਚੇਤਾਵਨੀ",
-    "quickSoil": "ਮਿੱਟੀ ਕਾਰਡ",
-    "quickSoilSub": "ਜ਼ਿੰਕ ਦੀ ਘਾਟ (0.45 ppm)",
-    "quickRx": "ਐਕਟਿਵ ਪਰਚਾ",
-    "quickRxSub": "ਜ਼ਿੰਕ ਸਲਫੇਟ 21%",
     "quickShop": "ਖੇਤੀ ਕਲੀਨਿਕ",
     "quickShopSub": "ਸਰਟੀਫਾਈਡ ਬੀਜ ਤੇ ਵਹੀ-ਖਾਤਾ",
-    "quickCall": "KVK ਵਿਗਿਆਨੀ",
-    "quickCallSub": "2-ਘੰਟੇ SLA ਮਾਹਿਰ",
-    "recentTitle": "ਹਾਲੀਆ ਫ਼ਸਲ ਜਾਂਚ ਇਤਿਹਾਸ",
     "viewAll": "ਸਾਰੇ ਵੇਖੋ (View All)",
     "newScan": "+ ਨਵੀਂ ਜਾਂਚ",
     "camTitle": "ਫ਼ਸਲ ਦੇ ਪੱਤੇ ਦੀ ਜਾਂਚ",
@@ -601,8 +342,6 @@ const localizations = {
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
     "mediaReadyBadge": "📸 ਫੋਟੋ ਸਫਲਤਾਪੂਰਵਕ ਕੈਪਚਰ ਹੋਈ (1920x1080)",
-    "liveAnalysis": "ਲਾਈਵ ਵਿਸ਼ਲੇਸ਼ਣ",
-    "analyzingTitle": "ਪੌਦਿਆਂ ਦੇ ਸਰੀਰਕ ਅਤੇ ਸਪੈਕਟ੍ਰਲ ਵਿਸ਼ਲੇਸ਼ਣ ਜਾਰੀ ਹੈ...",
     "stage1Title": "1. फोटो पढ़ना",
     "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
     "stage2Title": "2. रंग व धब्बे मापना",
@@ -611,25 +350,12 @@ const localizations = {
     "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
     "stage4Title": "4. संभावित कारण व सलाह",
     "stage4Desc": "संभावित कारण व बचाव के कदम।",
-    "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
-    "qConfidence": "प्रारंभिक सटीकता:",
-    "qHeading": "ਸਟੀਕ ਪੁਸ਼ਟੀ ਲਈ 2 ਸਵਾਲ",
-    "qSub": "ਖੇਤ ਦੀ ਹਾਲਤ ਵੇਖ ਕੇ ਸਹੀ ਚੋਣ ਕਰੋ:",
-    "q1Text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
-    "q1Opt1": "पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)",
-    "q1Opt2": "पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)",
-    "q2Text": "प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?",
-    "q2Opt1": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
-    "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
-    "qSubmitBtn": "ਜਵਾਬ ਜਮ੍ਹਾਂ ਕਰੋ ਤੇ ਪਰਚਾ ਵੇਖੋ",
     "rxHighConf": "ਉੱਚ ਸ਼ੁੱਧਤਾ ਪੁਸ਼ਟੀ",
-    "cibrcVerified": "",
     "zincDef": "ਸੋਇਆਬੀਨ: ਜ਼ਿੰਕ ਦੀ ਘਾਟ",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "ਸਲਾਹ ਸੁਣੋ (Voice)",
     "pdfBtn": "ਪਰਚਾ ਡਾਊਨਲੋਡ (PDF)",
     "farmAreaLabel": "ਖੇਤ ਦਾ ਰਕਬਾ (ਏਕੜ):",
-    "stateRegLabel": "ਰਾਜ ਨਿਯਮ:",
     "step1Badge": "ਪੜਾਅ 1: ਸੂਖਮ ਪੋਸ਼ਕ ਤੱਤ ਸਪਰੇਅ",
     "step1Title": "ਜ਼ਿੰਕ ਸਲਫੇਟ 21% + ਬੁਝਿਆ ਚੂਨਾ",
     "step1Foliar": "ਪ੍ਰਤੀ ਏਕੜ 200 ਲੀਟਰ ਪਾਣੀ ਵਿੱਚ 500 ਗ੍ਰਾਮ ਜ਼ਿੰਕ ਸਲਫੇਟ 21% + 250 ਗ੍ਰਾਮ ਚੂਨਾ ਛਿੜਕੋ।",
@@ -639,70 +365,18 @@ const localizations = {
     "step3Badge": "ਪੜਾਅ 3: ਰਸਾਇਣਕ ਕੀਟਨਾਸ਼ਕ ਲੋੜ ਨਹੀਂ",
     "step3Title": "ਕੋਈ ਰਸਾਇਣਕ ਕੀਟਨਾਸ਼ਕ ਦੀ ਲੋੜ ਨਹੀਂ (ਜ਼ੀਰੋ ਕੈਮੀਕਲ)",
     "step3Chem": "ਇਹ ਸ਼ੁੱਧ ਪੋਸ਼ਕ ਤੱਤਾਂ ਦਾ ਵਿਗਾੜ ਹੈ। ਬੇਲੋੜੀ ਰਸਾਇਣਕ ਸਪਰੇਅ ਤੋਂ ਬਚੋ।",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) ਅਧਿਕਾਰਤ ਕਲੀਨਿਕਲ ਹੱਲ",
     "gradKitTitle": "🌿 ਇਸ ਰੋਗ ਲਈ ਤਿਆਰ ਡਾਕਟਰ ਕਿੱਟ ਉਪਲਬਧ",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
     "gradKitOrderBtn": "ਡਾਕਟਰ ਕਿੱਟ ਆਰਡਰ ਕਰੋ (Rx-to-Cart)",
     "retakeOther": "ਹੋਰ ਪੌਦੇ ਦੀ ਜਾਂਚ ਕਰੋ",
     "orderBtn": "ਖੇਤੀ ਗ੍ਰੈਜੂਏਟ ਕਲੀਨਿਕ ਖੋਲ੍ਹੋ",
-    "escBadge": "KVK कृषि वैज्ञानिक को भेजा गया",
-    "escHeading": "विशेषज्ञ परामर्श जारी है",
-    "escSub": "सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।",
-    "slaLabel": "SLA गारंटी समय सीमा:",
-    "escChatBtn": "वैज्ञानिक से चैट करें",
-    "escCallBtn": "सीधे संपर्क करें",
     "clinicTitleText": "ਅਧਿਕਾਰਤ ਖੇਤੀ ਗ੍ਰੈਜੂਏਟ ਕਲੀਨਿਕ",
-    "gradVerifiedSeal": "ਅਧਿਕਾਰਤ B.Sc. (Agri)",
-    "tabProducts": "ਪ੍ਰਮਾਣਿਤ ਬੀਜ ਤੇ ਸਟੋਰ",
-    "tabRx": "Agri-Rx ਬਿਲਿੰਗ",
-    "tabKhata": "ਵਹੀ-ਖਾਤਾ (Pay Later)",
-    "tabConsult": "ਸਲਾਹ ਤੇ ਡਰੋਨ ਆਡਿਟ",
-    "catAll": "ਸਾਰੇ ਉਤਪਾਦ (All)",
     "catSeed": "🌾 ਪ੍ਰਮਾਣਿਤ ਬੀਜ",
     "catMicro": "🧪 ਸੂਖਮ ਪੋਸ਼ਕ ਤੱਤ",
     "catKit": "🩺 ਡਾਕਟਰ ਕਿੱਟ",
     "catBioFert": "🦠 ਬਾਇਓ ਖਾਦ (ZSB)",
     "catBioPest": "🛡️ ਬਾਇਓ ਕੀਟਨਾਸ਼ਕ",
-    "rxEmblem": "अधिकृत डिजिटल पर्चा (Agri-Rx)",
-    "rxSearchPlaceholder": "किसान मोबाइल (e.g. 9876543210) या पर्चा ID खोजें...",
-    "thProdName": "प्रमाणित उत्पाद / किट",
-    "thProdQty": "मात्रा",
-    "thProdUsage": "अनुमोदित प्रयोग विधि",
-    "thProdPrice": "राशि",
-    "drNotesTitle": "अधिकृत कृषि स्नातक परामर्श निर्देश:",
-    "rxBillingTotalLabel": "कुल बिल राशि (Net Amount):",
-    "payModeHarvestTitle": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
-    "payModeHarvestSub": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
-    "payModeUpiTitle": "तत्काल UPI / कैश ऑन डिलीवरी (COD)",
-    "payModeUpiSub": "5% तुरंत नकद छूट (Instant Discount)",
-    "btnDispenseText": "GST चालान जारी करें एवं डिस्पैच करें",
-    "khataBadge": "डिजिटल किसान बही-खाता",
-    "khataLimitLabel": "कुल स्वीकृत क्रेडिट",
-    "khataDueLabel": "वर्तमान देय राशि (Outstanding)",
-    "khataSettledLabel": "जमा की गई राशि (Settled)",
-    "khataRecentTitle": "हालिया आदेश एवं क्रेडिट प्रविष्टियां",
-    "khataRecordPayText": "भुगतान दर्ज करें",
-    "consultCardTitle": "विशेषज्ञ कृषि स्नातक से सीधा परामर्श",
-    "consultCardSub": "व्हाट्सएप HD वीडियो कॉल, खेत पर जाकर क्रॉप ऑडिट अथवा किसान ड्रोन स्प्रे सर्विलांस बुक करें।",
-    "consultTypeLabel": "परामर्श का प्रकार (Consultation Type):",
-    "consultCropLabel": "फसल का नाम (Crop):",
-    "consultAcreLabel": "रकबा (Acreage):",
-    "consultSlotLabel": "तारीख एवं समय स्लॉट (Date & Time):",
-    "consultDescLabel": "समस्या या लक्षण (Problem Description):",
-    "consultFeeSummaryLabel": "परामर्श शुल्क (Doctor Fee):",
-    "btnBookConsultText": "अपॉइंटमेंट / ऑडिट स्लॉट बुक करें",
-    "recentBookingsTitle": "आपकी हालिया परामर्श बुकिंग्स",
-    "soilPassportTitle": "मृदा स्वास्थ्य कार्ड (Soil Health Passport)",
-    "soilLabelZn": "जिंक (Zn - जस्ता)",
-    "soilStatusZn": "अत्यधिक कमी (<0.60)",
-    "soilLabelPh": "पीएच मान (pH Level)",
-    "soilStatusPh": "सामान्य (Neutral)",
-    "soilLabelN": "नाइट्रोजन (N)",
-    "soilStatusN": "मध्यम (Medium)",
-    "soilLabelK": "पोटाश (K)",
-    "soilStatusK": "पर्याप्त (High)",
-    "farmParcelHeading": "खेत का विवरण (Linked Farm Parcel)",
     "mandiScreenTitle": "ਲਾਈਵ ਮੰਡੀ ਭਾਅ (e-NAM)",
     "mandiCropAll": "ਸਾਰੀਆਂ ਫ਼ਸਲਾਂ (All)",
     "mandiQtyLabel": "ਵੇਚਣ ਲਈ ਮਾਤਰਾ (ਲਾਟ ਸਾਈਜ਼):",
@@ -720,21 +394,14 @@ const localizations = {
     "mandiPerQtl": "ਕੁਇੰਟਲ",
     "mandiToday": "ਅੱਜ",
     "calScreenTitle": "ਸਪਰੇਅ ਮੌਸਮ, ਖਾਦ ਕੈਲਕੁਲੇਟਰ ਤੇ ਕੈਲੰਡਰ",
-    "sprayStatusOptimal": "ਸਪਰੇਅ ਲਈ ਉੱਤਮ ਸਮਾਂ",
-    "simWeatherBtnText": "ਮੀਂਹ ਟੈਸਟ",
     "npkSectionTitle": "ਸੰਤੁਲਿਤ ਖਾਦ (NPK + ਜ਼ਿੰਕ) ਬੋਰੀ ਗਣਕ",
-    "soilLinkedBadge": "ਮਿੱਟੀ ਕਾਰਡ ਲਿੰਕ",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "ਬਿਜਾਈ ਤੋਂ ਕਟਾਈ ਵਿਗਿਆਨਕ ਕੈਲੰਡਰ",
     "schemesScreenTitle": "ਸਰਕਾਰੀ ਸਕੀਮਾਂ, KCC ਤੇ ਫ਼ਸਲ ਬੀਮਾ",
-    "kccStatLbl": "KCC 4% ਕਰਜ਼ਾ ਯੋਗਤਾ",
-    "pmfbyStatLbl": "PMFBY ਫ਼ਸਲ ਬੀਮਾ ਕਵਰ",
-    "pmKisanStatLbl": "PM-KISAN + ਸਬਸਿਡੀ",
     "pmfbyBadge72h": "PMFBY: 72 ਘੰਟਿਆਂ ਵਿੱਚ ਸੂਚਨਾ",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
     "btnSubmitClaimText": "72 ਘੰਟਿਆਂ ਵਿੱਚ ਦਾਅਵਾ ਕਿਵੇਂ ਕਰੀਏ",
-    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "ਕਿਸਾਨ ਈ-ਮਿੱਤਰ AI ਅਤੇ ਰੋਗ ਰਡਾਰ",
     "mitraBotHeading": "ਕਿਸਾਨ ਈ-ਮਿੱਤਰ (Bhashini Voice AI)",
     "mitraBotSub": "ਆਪਣੀ ਆਵਾਜ਼ ਵਿੱਚ ਖੇਤੀ ਦਾ ਕੋਈ ਵੀ ਸਵਾਲ ਪੁੱਛੋ",
@@ -742,12 +409,8 @@ const localizations = {
     "mitraPrompt2": "ਅੱਜ ਸਪਰੇਅ ਕਰੀਏ ਜਾਂ ਨਹੀਂ?",
     "mitraPrompt3": "3 ਏਕੜ ਖਾਦ ਮਾਤਰਾ?",
     "mitraPrompt4": "ਸਰਕਾਰੀ ਸਕੀਮਾਂ ਤੇ ਬੀਮਾ?",
-    "mitraQueryPlaceholder": "ਇੱਥੇ ਲਿਖੋ ਜਾਂ ਮਾਈਕ ਦਬਾ ਕੇ ਬੋਲੋ...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "ਰਾਜ-ਵਾਰ ਖੇਤੀ ਸਮੱਸਿਆ ਤੇ ਤਕਨੀਕੀ ਹੱਲ",
-    "chcBookingsHeading": "ਤੁਹਾਡੀਆਂ ਬੁੱਕ ਕੀਤੀਆਂ ਮਸ਼ੀਨਰੀ / ਡਰੋਨ ਸੇਵਾਵਾਂ",
     "historyScreenTitle": "ਫ਼ਸਲ ਜਾਂਚ ਤੇ ਪਰਚਾ ਇਤਿਹਾਸ",
     "historySearchPlaceholder": "ਫ਼ਸਲ ਜਾਂ ਬਿਮਾਰੀ ਦਾ ਨਾਂ ਖੋਜੋ...",
     "historyCropAll": "ਸਾਰੇ (All)",
@@ -758,18 +421,11 @@ const localizations = {
     "loginTitle": "ਕਿਸਾਨ ਮੋਬਾਈਲ ਲੌਗਇਨ",
     "loginSubtitle": "ਬਿਨਾਂ ਪਾਸਵਰਡ ਸਿਰਫ਼ 10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਦਰਜ ਕਰੋ",
     "namePlaceholder": "ਕਿਸਾਨ ਦਾ ਪੂਰਾ ਨਾਂ",
-    "otpLabel": "6-ਅੰਕਾਂ ਦਾ OTP ਕੋਡ",
-    "dpdpTitle": "DPDP ਐਕਟ 2023 ਸਪਸ਼ਟ ਸਹਿਮਤੀ",
-    "consent1": "फसल रोग निदान एवं पोषण परामर्श",
-    "consent2": "स्थान एवं मौसम डेटा एकीकरण",
-    "consent3": "मृदा परीक्षण कार्ड (Soil Card) लिंक",
     "authBtnGetOtp": "OTP ਪ੍ਰਾਪਤ ਕਰੋ",
     "authBtnVerify": "ਲੌਗਇਨ ਤਸਦੀਕ ਕਰੋ",
-    "authBannerTitle": "लॉगिन आवश्यक है (Login Required)",
     "authBannerDesc": "फसल डॉक्टर, पोषण पर्चा, मृदा कार्ड व क्लिनिक प्रो का उपयोग करने के लिए कृपया पहले लॉगिन करें।",
     "logout": "ਲਾਗਆਉਟ",
     "offlineBanner": "ਆਫ਼ਲਾਈਨ ਮੋਡ - ਸਕੈਨ ਲੋਕਲ ਸਟੋਰ ਹੋਣਗੇ",
-    "pwaCardTitle": "मृदक (Mridak.com)",
     "pwaCardSub": "ऑफ़लाइन खेत में बिना इंटरनेट काम करता है",
     "pwaCardBtn": "इंस्टॉल",
     "langModalTitle": "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ / Select Language",
@@ -780,8 +436,6 @@ const localizations = {
     "appName": "कृषी स्वास्थ्य सहाय्यक",
     "home": "होम",
     "cropDoctor": "पीक तपासणी",
-    "rxChart": "पोषण सल्ला",
-    "soilFarm": "मृदा आरोग्य",
     "clinic": "अॅग्री क्लिनिक",
     "mandi": "मंडी भाव",
     "calendar": "खते व हवामान",
@@ -789,38 +443,12 @@ const localizations = {
     "mitra": "ई-मित्र AI",
     "history": "तपासणी इतिहास",
     "welcomeFarmer": "शुभ दिन,",
-    "farmerName": "रामेश्वर पाटीदार",
-    "locationAcreage": "गाव धरमपुरी, धार (म.प्र.) • ३.५ एकर",
     "activeCrop": "सोयाबीन (JS 20-34)",
-    "weatherTitle": "स्थानिक हवामान व रोग अंदाज",
-    "weatherAlert": "फवारणीसाठी उत्तम वेळ ( सकाळी ६:३०-९:३० ) →",
-    "weatherDesc": "नमी: 76% | हवा: 9.5 km/h • स्प्रे स्कोर: 92/100",
-    "heroCardTitle": "पीक रोग व पोषण तपासणी",
-    "heroCardDesc": "पानाचा फोटो काढा किंवा व्हिडिओ अपलोड करा — अचूक ३-टप्प्यांचा पोषण सल्ला मिळवा.",
-    "btnHeroScan": "फोटो काढा",
-    "btnHeroVideo": "व्हिडिओ बनवा",
-    "btnHeroGallery": "गॅलरी",
-    "homeMitraTitle": "बोलून विचारा: किसान ई-मित्र AI",
-    "homeMitraSub": "मंडी भाव, खत प्रमाण, फवारणी वेळ किंवा सरकारी योजना विचारा",
-    "homeStateMatrixTitle": "राज्यनिहाय शेती आव्हाने व तांत्रिक उपाय (८ राज्ये)",
-    "homeStateMatrixSub": "महाराष्ट्र, म.प्र., पंजाब मधील समस्यांवर AI + ड्रोन/CHC द्वारे उपाय",
     "tileMandiTitle": "मंडी भाव (e-NAM)",
     "tileMandiSub": "सोयाबीन ₹५,१२०/क्विंटल (+MSP)",
-    "tileCalTitle": "खत गणक व हवामान",
-    "tileCalSub": "NPK गोणी व फवारणी वेळ",
-    "tileSchemesTitle": "सरकारी योजना व विमा",
-    "tileSchemesSub": "PM-KISAN • ७२ तास विमा दावा",
-    "tileMitraTitle": "किसान ई-मित्र रडार",
     "tileMitraSub": "उज्जैन: ३८ शेतांमध्ये अलर्ट",
-    "quickSoil": "मृदा कार्ड",
-    "quickSoilSub": "झिंकची कमतरता (०.४५ ppm)",
-    "quickRx": "सक्रिय प्रिस्क्रिप्शन",
-    "quickRxSub": "झिंक सल्फेट २१%",
     "quickShop": "कृषी क्लिनिक",
     "quickShopSub": "प्रमाणित बियाणे व बही-खाते",
-    "quickCall": "KVK शास्त्रज्ञ",
-    "quickCallSub": "२-तास SLA तज्ज्ञ",
-    "recentTitle": "नुकतीच झालेली पीक तपासणी",
     "viewAll": "सर्व पहा (View All)",
     "newScan": "+ नवीन तपासणी",
     "camTitle": "पीक पानांची तपासणी",
@@ -835,8 +463,6 @@ const localizations = {
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
     "mediaReadyBadge": "📸 फोटो यशस्वीरीत्या कॅप्चर झाला (1920x1080)",
-    "liveAnalysis": "थेट विश्लेषण",
-    "analyzingTitle": "वनस्पतींच्या शारीरिक व स्पेक्ट्रल विश्लेषणाचे काम सुरू आहे...",
     "stage1Title": "1. फोटो पढ़ना",
     "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
     "stage2Title": "2. रंग व धब्बे मापना",
@@ -845,25 +471,12 @@ const localizations = {
     "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
     "stage4Title": "4. संभावित कारण व सलाह",
     "stage4Desc": "संभावित कारण व बचाव के कदम।",
-    "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
-    "qConfidence": "प्रारंभिक सटीकता:",
-    "qHeading": "अचूक पुष्टीसाठी २ प्रश्न",
-    "qSub": "शेतातील परिस्थिती पाहून योग्य पर्याय निवडा:",
-    "q1Text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
-    "q1Opt1": "पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)",
-    "q1Opt2": "पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)",
-    "q2Text": "प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?",
-    "q2Opt1": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
-    "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
-    "qSubmitBtn": "उत्तर सबमिट करा व प्रिस्क्रिप्शन पहा",
     "rxHighConf": "उच्च अचूकता पुष्टी",
-    "cibrcVerified": "",
     "zincDef": "सोयाबीन: जस्त (झिंक) ची कमतरता",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "सल्ला ऐका (Voice)",
     "pdfBtn": "प्रिस्क्रिप्शन डाऊनलोड (PDF)",
     "farmAreaLabel": "शेताचे क्षेत्रफळ (एकर):",
-    "stateRegLabel": "राज्य नियम:",
     "step1Badge": "टप्पा १: सूक्ष्म अन्नद्रव्य फवारणी",
     "step1Title": "झिंक सल्फेट २१% + चुना",
     "step1Foliar": "प्रति एकर २०० लिटर पाण्यात ५०० ग्रॅम झिंक सल्फेट २१% + २५० ग्रॅम चुना फवारा.",
@@ -873,70 +486,18 @@ const localizations = {
     "step3Badge": "टप्पा ३: रासायनिक कीटकनाशकाची गरज नाही",
     "step3Title": "रासायनिक कीटकनाशकाची आवश्यकता नाही (शून्य रासायनिक)",
     "step3Chem": "हा शुद्ध सूक्ष्म अन्नद्रव्यांचा विकार आहे. अनावश्यक रासायनिक फवारणी टाळा.",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लिनिकल उपाय",
     "gradKitTitle": "🌿 या रोगासाठी डॉक्टर क्युअर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
     "gradKitOrderBtn": "डॉक्टर किट ऑर्डर करा (Rx-to-Cart)",
     "retakeOther": "दुसऱ्या रोपाची तपासणी करा",
     "orderBtn": "अधिकृत कृषी पदवीधर क्लिनिक उघडा",
-    "escBadge": "KVK कृषि वैज्ञानिक को भेजा गया",
-    "escHeading": "विशेषज्ञ परामर्श जारी है",
-    "escSub": "सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।",
-    "slaLabel": "SLA गारंटी समय सीमा:",
-    "escChatBtn": "वैज्ञानिक से चैट करें",
-    "escCallBtn": "सीधे संपर्क करें",
     "clinicTitleText": "अधिकृत कृषी पदवीधर क्लिनिक",
-    "gradVerifiedSeal": "अधिकृत B.Sc. (Agri)",
-    "tabProducts": "प्रमाणित बियाणे व भांडार",
-    "tabRx": "Agri-Rx बिलिंग",
-    "tabKhata": "बही-खाते (Pay Later)",
-    "tabConsult": "सल्ला व ड्रोन ऑडिट",
-    "catAll": "सर्व उत्पादने (All)",
     "catSeed": "🌾 प्रमाणित बियाणे",
     "catMicro": "🧪 सूक्ष्म अन्नद्रव्ये",
     "catKit": "🩺 डॉक्टर क्युअर किट",
     "catBioFert": "🦠 बायो खत (ZSB)",
     "catBioPest": "🛡️ बायो बुरशीनाशक",
-    "rxEmblem": "अधिकृत डिजिटल पर्चा (Agri-Rx)",
-    "rxSearchPlaceholder": "किसान मोबाइल (e.g. 9876543210) या पर्चा ID खोजें...",
-    "thProdName": "प्रमाणित उत्पाद / किट",
-    "thProdQty": "मात्रा",
-    "thProdUsage": "अनुमोदित प्रयोग विधि",
-    "thProdPrice": "राशि",
-    "drNotesTitle": "अधिकृत कृषि स्नातक परामर्श निर्देश:",
-    "rxBillingTotalLabel": "कुल बिल राशि (Net Amount):",
-    "payModeHarvestTitle": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
-    "payModeHarvestSub": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
-    "payModeUpiTitle": "तत्काल UPI / कैश ऑन डिलीवरी (COD)",
-    "payModeUpiSub": "5% तुरंत नकद छूट (Instant Discount)",
-    "btnDispenseText": "GST चालान जारी करें एवं डिस्पैच करें",
-    "khataBadge": "डिजिटल किसान बही-खाता",
-    "khataLimitLabel": "कुल स्वीकृत क्रेडिट",
-    "khataDueLabel": "वर्तमान देय राशि (Outstanding)",
-    "khataSettledLabel": "जमा की गई राशि (Settled)",
-    "khataRecentTitle": "हालिया आदेश एवं क्रेडिट प्रविष्टियां",
-    "khataRecordPayText": "भुगतान दर्ज करें",
-    "consultCardTitle": "विशेषज्ञ कृषि स्नातक से सीधा परामर्श",
-    "consultCardSub": "व्हाट्सएप HD वीडियो कॉल, खेत पर जाकर क्रॉप ऑडिट अथवा किसान ड्रोन स्प्रे सर्विलांस बुक करें।",
-    "consultTypeLabel": "परामर्श का प्रकार (Consultation Type):",
-    "consultCropLabel": "फसल का नाम (Crop):",
-    "consultAcreLabel": "रकबा (Acreage):",
-    "consultSlotLabel": "तारीख एवं समय स्लॉट (Date & Time):",
-    "consultDescLabel": "समस्या या लक्षण (Problem Description):",
-    "consultFeeSummaryLabel": "परामर्श शुल्क (Doctor Fee):",
-    "btnBookConsultText": "अपॉइंटमेंट / ऑडिट स्लॉट बुक करें",
-    "recentBookingsTitle": "आपकी हालिया परामर्श बुकिंग्स",
-    "soilPassportTitle": "मृदा स्वास्थ्य कार्ड (Soil Health Passport)",
-    "soilLabelZn": "जिंक (Zn - जस्ता)",
-    "soilStatusZn": "अत्यधिक कमी (<0.60)",
-    "soilLabelPh": "पीएच मान (pH Level)",
-    "soilStatusPh": "सामान्य (Neutral)",
-    "soilLabelN": "नाइट्रोजन (N)",
-    "soilStatusN": "मध्यम (Medium)",
-    "soilLabelK": "पोटाश (K)",
-    "soilStatusK": "पर्याप्त (High)",
-    "farmParcelHeading": "खेत का विवरण (Linked Farm Parcel)",
     "mandiScreenTitle": "थेट बाजार भाव (e-NAM)",
     "mandiCropAll": "सर्व पिके (All)",
     "mandiQtyLabel": "विक्रीसाठी पीक प्रमाण (Lot Size):",
@@ -954,21 +515,14 @@ const localizations = {
     "mandiPerQtl": "क्विंटल",
     "mandiToday": "आज",
     "calScreenTitle": "फवारणी हवामान, खत गणक व दिनदर्शिका",
-    "sprayStatusOptimal": "फवारणीसाठी उत्तम वेळ",
-    "simWeatherBtnText": "पाऊस चाचणी",
     "npkSectionTitle": "संतुलित खत (NPK + झिंक) गोणी गणक",
-    "soilLinkedBadge": "मृदा कार्ड लिंक",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "पेरणी ते कापणी वैज्ञानिक दिनदर्शिका",
     "schemesScreenTitle": "सरकारी योजना, KCC व पीक विमा",
-    "kccStatLbl": "KCC ४% कर्ज पात्रता",
-    "pmfbyStatLbl": "PMFBY पीक विमा संरक्षण",
-    "pmKisanStatLbl": "PM-KISAN + सबसिडी",
     "pmfbyBadge72h": "PMFBY: ७२ तासांत नुकसानीची सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
     "btnSubmitClaimText": "७२ तासांत दावा कसा करावा",
-    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "किसान ई-मित्र AI व रोग रडार",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "आपल्या आवाजात शेतीचा कोणताही प्रश्न विचारा",
@@ -976,12 +530,8 @@ const localizations = {
     "mitraPrompt2": "आज फवारणी करावी का?",
     "mitraPrompt3": "३ एकर खत प्रमाण?",
     "mitraPrompt4": "सरकारी योजना व विमा?",
-    "mitraQueryPlaceholder": "येथे लिहा किंवा माइक दाबून बोला...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्यनिहाय कृषी समस्या व तांत्रिक उपाय",
-    "chcBookingsHeading": "आपल्या बुक केलेल्या यंत्रसामग्री / ड्रोन सेवा",
     "historyScreenTitle": "पीक तपासणी व सल्ला इतिहास",
     "historySearchPlaceholder": "पीक किंवा रोगाचे नाव शोधा...",
     "historyCropAll": "सर्व (All)",
@@ -992,18 +542,11 @@ const localizations = {
     "loginTitle": "शेतकरी मोबाइल लॉगिन",
     "loginSubtitle": "पासवर्ड शिवाय फक्त १० अंकी मोबाइल नंबर टाका",
     "namePlaceholder": "शेतकऱ्याचे पूर्ण नाव",
-    "otpLabel": "६ अंकी OTP कोड",
-    "dpdpTitle": "DPDP कायदा २०२३ स्पष्ट संमती",
-    "consent1": "फसल रोग निदान एवं पोषण परामर्श",
-    "consent2": "स्थान एवं मौसम डेटा एकीकरण",
-    "consent3": "मृदा परीक्षण कार्ड (Soil Card) लिंक",
     "authBtnGetOtp": "OTP मिळवा",
     "authBtnVerify": "लॉगिन सत्यापित करा",
-    "authBannerTitle": "लॉगिन आवश्यक है (Login Required)",
     "authBannerDesc": "फसल डॉक्टर, पोषण पर्चा, मृदा कार्ड व क्लिनिक प्रो का उपयोग करने के लिए कृपया पहले लॉगिन करें।",
     "logout": "लॉगआउट",
     "offlineBanner": "ऑफलाइन मोड - स्कॅन स्थानिक पातळीवर सेव्ह होतील",
-    "pwaCardTitle": "मृदक (Mridak.com)",
     "pwaCardSub": "ऑफ़लाइन खेत में बिना इंटरनेट काम करता है",
     "pwaCardBtn": "इंस्टॉल",
     "langModalTitle": "आपली भाषा निवडा / Select Language",
@@ -1014,8 +557,6 @@ const localizations = {
     "appName": "కృషి స్వాస్థ్య సహాయక్",
     "home": "హోమ్",
     "cropDoctor": "పంట పరీక్ష",
-    "rxChart": "పోషణ చార్ట్",
-    "soilFarm": "నేల కార్డు",
     "clinic": "అగ్రి క్లినిక్",
     "mandi": "మండీ ధరలు",
     "calendar": "ఎరువులు & వాతావరణం",
@@ -1023,38 +564,12 @@ const localizations = {
     "mitra": "ఈ-మిత్ర AI",
     "history": "చరిత్ర",
     "welcomeFarmer": "శుభోదయం,",
-    "farmerName": "రామేశ్వర్ పాటిదార్",
-    "locationAcreage": "ధరంపురి, ధార్ (మ.ప్ర.) • 3.5 ఎకరాలు",
     "activeCrop": "సోయాబీన్ (JS 20-34)",
-    "weatherTitle": "వాతావరణం & వ్యాధి హెచ్చరిక",
-    "weatherAlert": "స్ప్రే చేయడానికి ఉత్తమ సమయం (ఉదయం 6:30-9:30) →",
-    "weatherDesc": "नमी: 76% | हवा: 9.5 km/h • स्प्रे स्कोर: 92/100",
-    "heroCardTitle": "పంట వ్యాధి & పోషక పరీక్ష",
-    "heroCardDesc": "ఆకు ఫోటో తీయండి లేదా వీడియో అప్‌లోడ్ చేయండి — 3-దశల పోషక చికిత్స పొందండి.",
-    "btnHeroScan": "ఫోటో తీయండి",
-    "btnHeroVideo": "వీడియో తీయండి",
-    "btnHeroGallery": "గ్యాలరీ",
-    "homeMitraTitle": "మాట్లాడి అడగండి: కిసాన్ ఈ-మిత్ర AI",
-    "homeMitraSub": "మండీ ధరలు, ఎరువుల మోతాదు, స్ప్రే సమయం అడగండి",
-    "homeStateMatrixTitle": "రాష్ట్రాల వారీగా వ్యవసాయ సవాళ్లు & సాంకేతిక పరిష్కారాలు",
-    "homeStateMatrixSub": "म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की समस्याओं का AI + ड्रोन/CHC समाधान",
     "tileMandiTitle": "మండీ ధరలు (e-NAM)",
     "tileMandiSub": "సోయాబీన్ ₹5,120/క్వింటాల్ (+MSP)",
-    "tileCalTitle": "ఎరువుల కాలిక్యులేటర్ & వాతావరణం",
-    "tileCalSub": "NPK बोरी व स्प्रे विंडो",
-    "tileSchemesTitle": "ప్రభుత్వ పథకాలు & బీమా",
-    "tileSchemesSub": "PM-KISAN • 72h बीमा दावा",
-    "tileMitraTitle": "किसान ई-मित्र रडार",
     "tileMitraSub": "उज्जैन: 38 खेतों में अलर्ट",
-    "quickSoil": "నేల కార్డు",
-    "quickSoilSub": "జింక్ లోపం (0.45 ppm)",
-    "quickRx": "పోషణ చార్ట్",
-    "quickRxSub": "जिंक सल्फेट 21%",
     "quickShop": "అగ్రి క్లినిక్",
     "quickShopSub": "प्रमाणित बीज, समाधान व बही-खाता",
-    "quickCall": "KVK శాస్త్రవేత్త",
-    "quickCallSub": "2-घंटे SLA विशेषज्ञ",
-    "recentTitle": "ఇటీవలి పంట నిర్ధారణ చరిత్ర",
     "viewAll": "అన్నీ చూడండి (View All)",
     "newScan": "+ కొత్త పరీక్ష",
     "camTitle": "పంట ఆకు పరీక్ష",
@@ -1069,8 +584,6 @@ const localizations = {
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
-    "liveAnalysis": "लाइव विश्लेषण",
-    "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
     "stage1Title": "1. फोटो पढ़ना",
     "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
     "stage2Title": "2. रंग व धब्बे मापना",
@@ -1079,25 +592,12 @@ const localizations = {
     "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
     "stage4Title": "4. संभावित कारण व सलाह",
     "stage4Desc": "संभावित कारण व बचाव के कदम।",
-    "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
-    "qConfidence": "प्रारंभिक सटीकता:",
-    "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
-    "qSub": "खेत की स्थिति देखकर सही विकल्प चुनें:",
-    "q1Text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
-    "q1Opt1": "पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)",
-    "q1Opt2": "पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)",
-    "q2Text": "प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?",
-    "q2Opt1": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
-    "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
-    "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "",
     "zincDef": "సోయాబీన్: జింక్ లోపం",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "సలహా వినండి (Voice)",
     "pdfBtn": "ప్రిస్క్రిప్షన్ డౌన్‌లోడ్ (PDF)",
     "farmAreaLabel": "खेत का क्षेत्रफल (Farm Area):",
-    "stateRegLabel": "किसान राज्य (State Regulations):",
     "step1Badge": "దశ 1: పోషక పిచికారీ",
     "step1Title": "जिंक सल्फेट (ZnSO4 21% हेप्टाहाइड्रेट) + बुझा हुआ चूना",
     "step1Foliar": "ఎకరానికి 200 లీటర్ల నీటిలో 500 గ్రాముల జింక్ సల్ఫేట్ 21% పిచికారీ చేయండి.",
@@ -1107,70 +607,18 @@ const localizations = {
     "step3Badge": "దశ 3: రసాయన పురుగుమందు అవసరం లేదు",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "ఇది స్వచ్ఛమైన సూక్ష్మ పోషక లోపం. రసాయన పురుగుమందు వాడకండి.",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
     "gradKitOrderBtn": "डॉक्टर किट ऑर्डर करें (Rx-to-Cart)",
     "retakeOther": "अन्य पौधे की जांच करें (Retake)",
     "orderBtn": "अधिकृत कृषि स्नातक क्लिनिक खोलें",
-    "escBadge": "KVK कृषि वैज्ञानिक को भेजा गया",
-    "escHeading": "विशेषज्ञ परामर्श जारी है",
-    "escSub": "सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।",
-    "slaLabel": "SLA गारंटी समय सीमा:",
-    "escChatBtn": "वैज्ञानिक से चैट करें",
-    "escCallBtn": "सीधे संपर्क करें",
     "clinicTitleText": "अधिकृत कृषि स्नातक क्लिनिक",
-    "gradVerifiedSeal": "अधिकृत B.Sc. (Agri)",
-    "tabProducts": "प्रमाणित बीज व भंडार",
-    "tabRx": "Agri-Rx बिलिंग",
-    "tabKhata": "बही-खाता (Pay Later)",
-    "tabConsult": "परामर्श व ड्रोन ऑडिट",
-    "catAll": "सभी उत्पाद (All)",
     "catSeed": "🌾 प्रमाणित बीज",
     "catMicro": "🧪 कस्टम सूक्ष्म पोषक",
     "catKit": "🩺 डॉक्टर क्योर किट",
     "catBioFert": "🦠 बायो-कल्चर (ZSB)",
     "catBioPest": "🛡️ बायो-फंगीसाइड",
-    "rxEmblem": "अधिकृत डिजिटल पर्चा (Agri-Rx)",
-    "rxSearchPlaceholder": "किसान मोबाइल (e.g. 9876543210) या पर्चा ID खोजें...",
-    "thProdName": "प्रमाणित उत्पाद / किट",
-    "thProdQty": "मात्रा",
-    "thProdUsage": "अनुमोदित प्रयोग विधि",
-    "thProdPrice": "राशि",
-    "drNotesTitle": "अधिकृत कृषि स्नातक परामर्श निर्देश:",
-    "rxBillingTotalLabel": "कुल बिल राशि (Net Amount):",
-    "payModeHarvestTitle": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
-    "payModeHarvestSub": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
-    "payModeUpiTitle": "तत्काल UPI / कैश ऑन डिलीवरी (COD)",
-    "payModeUpiSub": "5% तुरंत नकद छूट (Instant Discount)",
-    "btnDispenseText": "GST चालान जारी करें एवं डिस्पैच करें",
-    "khataBadge": "डिजिटल किसान बही-खाता",
-    "khataLimitLabel": "कुल स्वीकृत क्रेडिट",
-    "khataDueLabel": "वर्तमान देय राशि (Outstanding)",
-    "khataSettledLabel": "जमा की गई राशि (Settled)",
-    "khataRecentTitle": "हालिया आदेश एवं क्रेडिट प्रविष्टियां",
-    "khataRecordPayText": "भुगतान दर्ज करें",
-    "consultCardTitle": "विशेषज्ञ कृषि स्नातक से सीधा परामर्श",
-    "consultCardSub": "व्हाट्सएप HD वीडियो कॉल, खेत पर जाकर क्रॉप ऑडिट अथवा किसान ड्रोन स्प्रे सर्विलांस बुक करें।",
-    "consultTypeLabel": "परामर्श का प्रकार (Consultation Type):",
-    "consultCropLabel": "फसल का नाम (Crop):",
-    "consultAcreLabel": "रकबा (Acreage):",
-    "consultSlotLabel": "तारीख एवं समय स्लॉट (Date & Time):",
-    "consultDescLabel": "समस्या या लक्षण (Problem Description):",
-    "consultFeeSummaryLabel": "परामर्श शुल्क (Doctor Fee):",
-    "btnBookConsultText": "अपॉइंटमेंट / ऑडिट स्लॉट बुक करें",
-    "recentBookingsTitle": "आपकी हालिया परामर्श बुकिंग्स",
-    "soilPassportTitle": "मृदा स्वास्थ्य कार्ड (Soil Health Passport)",
-    "soilLabelZn": "जिंक (Zn - जस्ता)",
-    "soilStatusZn": "अत्यधिक कमी (<0.60)",
-    "soilLabelPh": "पीएच मान (pH Level)",
-    "soilStatusPh": "सामान्य (Neutral)",
-    "soilLabelN": "नाइट्रोजन (N)",
-    "soilStatusN": "मध्यम (Medium)",
-    "soilLabelK": "पोटाश (K)",
-    "soilStatusK": "पर्याप्त (High)",
-    "farmParcelHeading": "खेत का विवरण (Linked Farm Parcel)",
     "mandiScreenTitle": "ప్రత్యక్ష మార్కెట్ ధరలు (e-NAM)",
     "mandiCropAll": "అన్ని పంటలు (All)",
     "mandiQtyLabel": "అమ్మకానికి పంట పరిమాణం:",
@@ -1188,21 +636,14 @@ const localizations = {
     "mandiPerQtl": "क्विं",
     "mandiToday": "आज",
     "calScreenTitle": "స్ప్రే వాతావరణం, ఎరువులు & క్యాలెండర్",
-    "sprayStatusOptimal": "छिड़काव के लिए उत्तम समय",
-    "simWeatherBtnText": "बारिश टेस्ट",
     "npkSectionTitle": "संतुलित खाद (NPK + जिंक) बोरी गणक",
-    "soilLinkedBadge": "मृदा कार्ड लिंक",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "बुवाई से कटाई वैज्ञानिक फसल कैलेंडर",
     "schemesScreenTitle": "ప్రభుత్వ పథకాలు & పంట బీమా",
-    "kccStatLbl": "KCC 4% ऋण पात्रता",
-    "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
-    "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
     "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
     "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
-    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "కిసాన్ ఈ-మిత్ర AI & రడార్",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1210,12 +651,8 @@ const localizations = {
     "mitraPrompt2": "आज स्प्रे करें या नहीं?",
     "mitraPrompt3": "3 एकड़ खाद मात्रा?",
     "mitraPrompt4": "सरकारी योजना व बीमा?",
-    "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "పంట పరీక్ష & ప్రిస్క్రిప్షన్ చరిత్ర",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -1226,18 +663,11 @@ const localizations = {
     "loginTitle": "రైతు మొబైల్ లాగిన్",
     "loginSubtitle": "बिना पासवर्ड केवल 10 अंकों का मोबाइल नंबर डालें",
     "namePlaceholder": "किसान का पूरा नाम (Full Name)",
-    "otpLabel": "6-अंकों का OTP कोड",
-    "dpdpTitle": "DPDP Act 2023 स्पष्ट सहमति",
-    "consent1": "फसल रोग निदान एवं पोषण परामर्श",
-    "consent2": "स्थान एवं मौसम डेटा एकीकरण",
-    "consent3": "मृदा परीक्षण कार्ड (Soil Card) लिंक",
     "authBtnGetOtp": "OTP प्राप्त करें",
     "authBtnVerify": "लॉगिन सत्यापित करें",
-    "authBannerTitle": "लॉगिन आवश्यक है (Login Required)",
     "authBannerDesc": "फसल डॉक्टर, पोषण पर्चा, मृदा कार्ड व क्लिनिक प्रो का उपयोग करने के लिए कृपया पहले लॉगिन करें।",
     "logout": "लॉगआउट",
     "offlineBanner": "ऑफ़लाइन मोड - स्कैन स्थानीय रूप से कतारबद्ध होंगे",
-    "pwaCardTitle": "मृदक (Mridak.com)",
     "pwaCardSub": "ऑफ़लाइन खेत में बिना इंटरनेट काम करता है",
     "pwaCardBtn": "इंस्टॉल",
     "langModalTitle": "अपनी भाषा चुनें / Select Language",
@@ -1248,8 +678,6 @@ const localizations = {
     "appName": "வேளாண் சுகாதார உதவியாளர்",
     "home": "முகப்பு",
     "cropDoctor": "பயிர் பரிசோதனை",
-    "rxChart": "ஊட்டச்சத்து சீட்டு",
-    "soilFarm": "மண் அட்டை",
     "clinic": "வேளாண் மையம்",
     "mandi": "மண்டி விலை",
     "calendar": "உரம் & வானிலை",
@@ -1257,38 +685,12 @@ const localizations = {
     "mitra": "இ-மித்ரா AI",
     "history": "ஆய்வு வரலாறு",
     "welcomeFarmer": "வணக்கம்,",
-    "farmerName": "ராமேஸ்வர் பாட்டிதார்",
-    "locationAcreage": "தர்மபுரி, தார் • 3.5 ஏக்கர்",
     "activeCrop": "சோயாபீன் (JS 20-34)",
-    "weatherTitle": "स्थानीय मौसम व कीट-रोग चेतावनी",
-    "weatherAlert": "தெளிக்க உகந்த நேரம் (காலை 6:30-9:30) →",
-    "weatherDesc": "नमी: 76% | हवा: 9.5 km/h • स्प्रे स्कोर: 92/100",
-    "heroCardTitle": "பயிர் நோய் மற்றும் ஊட்டச்சத்து சோதனை",
-    "heroCardDesc": "இலையின் புகைப்படம் எடுக்கவும் அல்லது வீடியோ பதிவேற்றவும் — 3-படி ஊட்டச்சத்து ஆலோசனை பெறவும்.",
-    "btnHeroScan": "படம் எடுக்கவும்",
-    "btnHeroVideo": "வீடியோ பதிவேற்றம்",
-    "btnHeroGallery": "கேலரி",
-    "homeMitraTitle": "பேசி கேட்கவும்: கிசான் இ-மித்ரா AI",
-    "homeMitraSub": "மண்டி விலை, உர அளவு, தெளிக்கும் நேரம் கேளுங்கள்",
-    "homeStateMatrixTitle": "राज्य-वार कृषि चुनौती एवं तकनीकी समाधान (8 राज्य)",
-    "homeStateMatrixSub": "म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की समस्याओं का AI + ड्रोन/CHC समाधान",
     "tileMandiTitle": "மண்டி விலை (e-NAM)",
     "tileMandiSub": "சோயாபீன் ₹5,120/குவிண்டால் (+MSP)",
-    "tileCalTitle": "உர கால்குலேட்டர் & வானிலை",
-    "tileCalSub": "NPK बोरी व स्प्रे विंडो",
-    "tileSchemesTitle": "அரசு திட்டங்கள் & காப்பீடு",
-    "tileSchemesSub": "PM-KISAN • 72h बीमा दावा",
-    "tileMitraTitle": "किसान ई-मित्र रडार",
     "tileMitraSub": "उज्जैन: 38 खेतों में अलर्ट",
-    "quickSoil": "மண் அட்டை",
-    "quickSoilSub": "ஜிங்க் குறைபாடு (0.45 ppm)",
-    "quickRx": "செயலில் உள்ள சீட்டு",
-    "quickRxSub": "जिंक सल्फेट 21%",
     "quickShop": "வேளாண் மையம்",
     "quickShopSub": "प्रमाणित बीज, समाधान व बही-खाता",
-    "quickCall": "KVK விஞ்ஞானி",
-    "quickCallSub": "2-घंटे SLA विशेषज्ञ",
-    "recentTitle": "சமீபத்திய பயிர் ஆய்வு வரலாறு",
     "viewAll": "அனைத்தும் பார்க்க (View All)",
     "newScan": "+ புதிய ஆய்வு",
     "camTitle": "பயிர் இலை பரிசோதனை",
@@ -1303,8 +705,6 @@ const localizations = {
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
-    "liveAnalysis": "लाइव विश्लेषण",
-    "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
     "stage1Title": "1. फोटो पढ़ना",
     "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
     "stage2Title": "2. रंग व धब्बे मापना",
@@ -1313,25 +713,12 @@ const localizations = {
     "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
     "stage4Title": "4. संभावित कारण व सलाह",
     "stage4Desc": "संभावित कारण व बचाव के कदम।",
-    "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
-    "qConfidence": "प्रारंभिक सटीकता:",
-    "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
-    "qSub": "खेत की स्थिति देखकर सही विकल्प चुनें:",
-    "q1Text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
-    "q1Opt1": "पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)",
-    "q1Opt2": "पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)",
-    "q2Text": "प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?",
-    "q2Opt1": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
-    "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
-    "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "",
     "zincDef": "சோயாபீன்: துத்தநாக (ஜிங்க்) குறைபாடு",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "ஆலோசனை கேட்கவும் (Voice)",
     "pdfBtn": "சீட்டு பதிவிறக்கம் (PDF)",
     "farmAreaLabel": "खेत का क्षेत्रफल (Farm Area):",
-    "stateRegLabel": "किसान राज्य (State Regulations):",
     "step1Badge": "படி 1: இலைவழி நுண்ணூட்டச்சத்து தெளிப்பு",
     "step1Title": "जिंक सल्फेट (ZnSO4 21% हेप्टाहाइड्रेट) + बुझा हुआ चूना",
     "step1Foliar": "ஏக்கருக்கு 200 லிட்டர் நீரில் 500 கிராம் ஜிங்க் சல்பேட் 21% தெளிக்கவும்.",
@@ -1341,70 +728,18 @@ const localizations = {
     "step3Badge": "படி 3: இரசாயன பூச்சிக்கொல்லி தேவையில்லை",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "இரசாயன பூச்சிக்கொல்லி தேவையில்லை (பூஜ்ஜியம் கெமிக்கல்).",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
     "gradKitOrderBtn": "डॉक्टर किट ऑर्डर करें (Rx-to-Cart)",
     "retakeOther": "अन्य पौधे की जांच करें (Retake)",
     "orderBtn": "अधिकृत कृषि स्नातक क्लिनिक खोलें",
-    "escBadge": "KVK कृषि वैज्ञानिक को भेजा गया",
-    "escHeading": "विशेषज्ञ परामर्श जारी है",
-    "escSub": "सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।",
-    "slaLabel": "SLA गारंटी समय सीमा:",
-    "escChatBtn": "वैज्ञानिक से चैट करें",
-    "escCallBtn": "सीधे संपर्क करें",
     "clinicTitleText": "अधिकृत कृषि स्नातक क्लिनिक",
-    "gradVerifiedSeal": "अधिकृत B.Sc. (Agri)",
-    "tabProducts": "प्रमाणित बीज व भंडार",
-    "tabRx": "Agri-Rx बिलिंग",
-    "tabKhata": "बही-खाता (Pay Later)",
-    "tabConsult": "परामर्श व ड्रोन ऑडिट",
-    "catAll": "सभी उत्पाद (All)",
     "catSeed": "🌾 प्रमाणित बीज",
     "catMicro": "🧪 कस्टम सूक्ष्म पोषक",
     "catKit": "🩺 डॉक्टर क्योर किट",
     "catBioFert": "🦠 बायो-कल्चर (ZSB)",
     "catBioPest": "🛡️ बायो-फंगीसाइड",
-    "rxEmblem": "अधिकृत डिजिटल पर्चा (Agri-Rx)",
-    "rxSearchPlaceholder": "किसान मोबाइल (e.g. 9876543210) या पर्चा ID खोजें...",
-    "thProdName": "प्रमाणित उत्पाद / किट",
-    "thProdQty": "मात्रा",
-    "thProdUsage": "अनुमोदित प्रयोग विधि",
-    "thProdPrice": "राशि",
-    "drNotesTitle": "अधिकृत कृषि स्नातक परामर्श निर्देश:",
-    "rxBillingTotalLabel": "कुल बिल राशि (Net Amount):",
-    "payModeHarvestTitle": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
-    "payModeHarvestSub": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
-    "payModeUpiTitle": "तत्काल UPI / कैश ऑन डिलीवरी (COD)",
-    "payModeUpiSub": "5% तुरंत नकद छूट (Instant Discount)",
-    "btnDispenseText": "GST चालान जारी करें एवं डिस्पैच करें",
-    "khataBadge": "डिजिटल किसान बही-खाता",
-    "khataLimitLabel": "कुल स्वीकृत क्रेडिट",
-    "khataDueLabel": "वर्तमान देय राशि (Outstanding)",
-    "khataSettledLabel": "जमा की गई राशि (Settled)",
-    "khataRecentTitle": "हालिया आदेश एवं क्रेडिट प्रविष्टियां",
-    "khataRecordPayText": "भुगतान दर्ज करें",
-    "consultCardTitle": "विशेषज्ञ कृषि स्नातक से सीधा परामर्श",
-    "consultCardSub": "व्हाट्सएप HD वीडियो कॉल, खेत पर जाकर क्रॉप ऑडिट अथवा किसान ड्रोन स्प्रे सर्विलांस बुक करें।",
-    "consultTypeLabel": "परामर्श का प्रकार (Consultation Type):",
-    "consultCropLabel": "फसल का नाम (Crop):",
-    "consultAcreLabel": "रकबा (Acreage):",
-    "consultSlotLabel": "तारीख एवं समय स्लॉट (Date & Time):",
-    "consultDescLabel": "समस्या या लक्षण (Problem Description):",
-    "consultFeeSummaryLabel": "परामर्श शुल्क (Doctor Fee):",
-    "btnBookConsultText": "अपॉइंटमेंट / ऑडिट स्लॉट बुक करें",
-    "recentBookingsTitle": "आपकी हालिया परामर्श बुकिंग्स",
-    "soilPassportTitle": "मृदा स्वास्थ्य कार्ड (Soil Health Passport)",
-    "soilLabelZn": "जिंक (Zn - जस्ता)",
-    "soilStatusZn": "अत्यधिक कमी (<0.60)",
-    "soilLabelPh": "पीएच मान (pH Level)",
-    "soilStatusPh": "सामान्य (Neutral)",
-    "soilLabelN": "नाइट्रोजन (N)",
-    "soilStatusN": "मध्यम (Medium)",
-    "soilLabelK": "पोटाश (K)",
-    "soilStatusK": "पर्याप्त (High)",
-    "farmParcelHeading": "खेत का विवरण (Linked Farm Parcel)",
     "mandiScreenTitle": "நேரலை சந்தை விலை (e-NAM)",
     "mandiCropAll": "அனைத்து பயிர்கள் (All)",
     "mandiQtyLabel": "விற்பனை அளவு:",
@@ -1422,21 +757,14 @@ const localizations = {
     "mandiPerQtl": "क्विं",
     "mandiToday": "आज",
     "calScreenTitle": "தெளிப்பு வானிலை, உர கணக்கீடு & காலண்டர்",
-    "sprayStatusOptimal": "छिड़काव के लिए उत्तम समय",
-    "simWeatherBtnText": "बारिश टेस्ट",
     "npkSectionTitle": "संतुलित खाद (NPK + जिंक) बोरी गणक",
-    "soilLinkedBadge": "मृदा कार्ड लिंक",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "बुवाई से कटाई वैज्ञानिक फसल कैलेंडर",
     "schemesScreenTitle": "அரசு திட்டங்கள் & பயிர் காப்பீடு",
-    "kccStatLbl": "KCC 4% ऋण पात्रता",
-    "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
-    "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
     "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
     "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
-    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "கிசான் இ-மித்ரா AI & ரேடார்",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1444,12 +772,8 @@ const localizations = {
     "mitraPrompt2": "आज स्प्रे करें या नहीं?",
     "mitraPrompt3": "3 एकड़ खाद मात्रा?",
     "mitraPrompt4": "सरकारी योजना व बीमा?",
-    "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "பயிர் ஆய்வு & மருந்துச்சீட்டு வரலாறு",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -1460,18 +784,11 @@ const localizations = {
     "loginTitle": "விவசாயி மொபைல் உள்நுழைவு",
     "loginSubtitle": "बिना पासवर्ड केवल 10 अंकों का मोबाइल नंबर डालें",
     "namePlaceholder": "किसान का पूरा नाम (Full Name)",
-    "otpLabel": "6-अंकों का OTP कोड",
-    "dpdpTitle": "DPDP Act 2023 स्पष्ट सहमति",
-    "consent1": "फसल रोग निदान एवं पोषण परामर्श",
-    "consent2": "स्थान एवं मौसम डेटा एकीकरण",
-    "consent3": "मृदा परीक्षण कार्ड (Soil Card) लिंक",
     "authBtnGetOtp": "OTP प्राप्त करें",
     "authBtnVerify": "लॉगिन सत्यापित करें",
-    "authBannerTitle": "लॉगिन आवश्यक है (Login Required)",
     "authBannerDesc": "फसल डॉक्टर, पोषण पर्चा, मृदा कार्ड व क्लिनिक प्रो का उपयोग करने के लिए कृपया पहले लॉगिन करें।",
     "logout": "लॉगआउट",
     "offlineBanner": "ऑफ़लाइन मोड - स्कैन स्थानीय रूप से कतारबद्ध होंगे",
-    "pwaCardTitle": "मृदक (Mridak.com)",
     "pwaCardSub": "ऑफ़लाइन खेत में बिना इंटरनेट काम करता है",
     "pwaCardBtn": "इंस्टॉल",
     "langModalTitle": "अपनी भाषा चुनें / Select Language",
@@ -1482,8 +799,6 @@ const localizations = {
     "appName": "કૃષિ સ્વાસ્થ્ય સહાયક",
     "home": "હોમ",
     "cropDoctor": "પાક તપાસ",
-    "rxChart": "પોષણ પ્રિસ્ક્રિપ્શન",
-    "soilFarm": "જમીન કાર્ડ",
     "clinic": "એગ્રી ક્લિનિક",
     "mandi": "મંડી ભાવ",
     "calendar": "ખાતર અને હવામાન",
@@ -1491,38 +806,12 @@ const localizations = {
     "mitra": "ઈ-મિત્ર AI",
     "history": "તપાસ ઇતિહાસ",
     "welcomeFarmer": "શુભ દિવસ,",
-    "farmerName": "રામેશ્વર પાટીદાર",
-    "locationAcreage": "ગામ ધરમપુરી, ધાર (મ.પ્ર.) • ૩.૫ એકર",
     "activeCrop": "સોયાબીન (JS 20-34)",
-    "weatherTitle": "स्थानीय मौसम व कीट-रोग चेतावनी",
-    "weatherAlert": "છંટકાવ માટે ઉત્તમ સમય ( સવારે 6:30-9:30 ) →",
-    "weatherDesc": "नमी: 76% | हवा: 9.5 km/h • स्प्रे स्कोर: 92/100",
-    "heroCardTitle": "પાક રોગ અને પોષણ તપાસ",
-    "heroCardDesc": "પાંદડાનો ફોટો લો અથવા વિડિઓ અપલોડ કરો — સચોટ ૩-તબક્કાનું પોષણ માર્ગદર્શન મેળવો.",
-    "btnHeroScan": "ફોટો લો",
-    "btnHeroVideo": "વિડિઓ બનાવો",
-    "btnHeroGallery": "ગેલેરી",
-    "homeMitraTitle": "બોલીને પૂછો: કિસાન ઈ-મિત્ર AI",
-    "homeMitraSub": "મંડી ભાવ, ખાતર જથ્થો, છંટકાવ સમય અથવા યોજનાઓ પૂછો",
-    "homeStateMatrixTitle": "राज्य-वार कृषि चुनौती एवं तकनीकी समाधान (8 राज्य)",
-    "homeStateMatrixSub": "म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की समस्याओं का AI + ड्रोन/CHC समाधान",
     "tileMandiTitle": "મંડી ભાવ (e-NAM)",
     "tileMandiSub": "સોયાબીન ₹૫,૧૨૦/ક્વિન્ટલ (+MSP)",
-    "tileCalTitle": "ખાતર કેલ્ક્યુલેટર અને હવામાન",
-    "tileCalSub": "NPK बोरी व स्प्रे विंडो",
-    "tileSchemesTitle": "સરકારી યોજના અને વીમો",
-    "tileSchemesSub": "PM-KISAN • 72h बीमा दावा",
-    "tileMitraTitle": "किसान ई-मित्र रडार",
     "tileMitraSub": "उज्जैन: 38 खेतों में अलर्ट",
-    "quickSoil": "જમીન કાર્ડ",
-    "quickSoilSub": "ઝિંકની ઉણપ (૦.૪૫ ppm)",
-    "quickRx": "સક્રિય ચાર્ટ",
-    "quickRxSub": "जिंक सल्फेट 21%",
     "quickShop": "કૃષિ કેન્દ્ર",
     "quickShopSub": "प्रमाणित बीज, समाधान व बही-खाता",
-    "quickCall": "KVK વૈજ્ઞાનિક",
-    "quickCallSub": "2-घंटे SLA विशेषज्ञ",
-    "recentTitle": "તાજેતરની પાક તપાસ ઇતિહાસ",
     "viewAll": "બધું જુઓ (View All)",
     "newScan": "+ નવી તપાસ",
     "camTitle": "પાકના પાંદડાની તપાસ",
@@ -1537,8 +826,6 @@ const localizations = {
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
-    "liveAnalysis": "लाइव विश्लेषण",
-    "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
     "stage1Title": "1. फोटो पढ़ना",
     "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
     "stage2Title": "2. रंग व धब्बे मापना",
@@ -1547,25 +834,12 @@ const localizations = {
     "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
     "stage4Title": "4. संभावित कारण व सलाह",
     "stage4Desc": "संभावित कारण व बचाव के कदम।",
-    "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
-    "qConfidence": "प्रारंभिक सटीकता:",
-    "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
-    "qSub": "खेत की स्थिति देखकर सही विकल्प चुनें:",
-    "q1Text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
-    "q1Opt1": "पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)",
-    "q1Opt2": "पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)",
-    "q2Text": "प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?",
-    "q2Opt1": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
-    "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
-    "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "",
     "zincDef": "સોયાબીન: ઝિંકની ઉણપ",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "સલાહ સાંભળો (Voice)",
     "pdfBtn": "પ્રિસ્ક્રિપ્શન ડાઉનલોડ (PDF)",
     "farmAreaLabel": "खेत का क्षेत्रफल (Farm Area):",
-    "stateRegLabel": "किसान राज्य (State Regulations):",
     "step1Badge": "તબક્કો ૧: સૂક્ષ્મ પોષકતત્વ છંટકાવ",
     "step1Title": "जिंक सल्फेट (ZnSO4 21% हेप्टाहाइड्रेट) + बुझा हुआ चूना",
     "step1Foliar": "પ્રતિ એકર ૨૦૦ લિટર પાણીમાં ૫૦૦ ગ્રામ ઝિંક સલ્ફેટ ૨૧% છાંટો.",
@@ -1575,70 +849,18 @@ const localizations = {
     "step3Badge": "તબક્કો ૩: રાસાયણિક જંતુનાશકની જરૂર નથી",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "રાસાયણિક જંતુનાશકની જરૂર નથી (ઝીરો કેમિકલ).",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
     "gradKitOrderBtn": "डॉक्टर किट ऑर्डर करें (Rx-to-Cart)",
     "retakeOther": "अन्य पौधे की जांच करें (Retake)",
     "orderBtn": "अधिकृत कृषि स्नातक क्लिनिक खोलें",
-    "escBadge": "KVK कृषि वैज्ञानिक को भेजा गया",
-    "escHeading": "विशेषज्ञ परामर्श जारी है",
-    "escSub": "सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।",
-    "slaLabel": "SLA गारंटी समय सीमा:",
-    "escChatBtn": "वैज्ञानिक से चैट करें",
-    "escCallBtn": "सीधे संपर्क करें",
     "clinicTitleText": "अधिकृत कृषि स्नातक क्लिनिक",
-    "gradVerifiedSeal": "अधिकृत B.Sc. (Agri)",
-    "tabProducts": "प्रमाणित बीज व भंडार",
-    "tabRx": "Agri-Rx बिलिंग",
-    "tabKhata": "बही-खाता (Pay Later)",
-    "tabConsult": "परामर्श व ड्रोन ऑडिट",
-    "catAll": "सभी उत्पाद (All)",
     "catSeed": "🌾 प्रमाणित बीज",
     "catMicro": "🧪 कस्टम सूक्ष्म पोषक",
     "catKit": "🩺 डॉक्टर क्योर किट",
     "catBioFert": "🦠 बायो-कल्चर (ZSB)",
     "catBioPest": "🛡️ बायो-फंगीसाइड",
-    "rxEmblem": "अधिकृत डिजिटल पर्चा (Agri-Rx)",
-    "rxSearchPlaceholder": "किसान मोबाइल (e.g. 9876543210) या पर्चा ID खोजें...",
-    "thProdName": "प्रमाणित उत्पाद / किट",
-    "thProdQty": "मात्रा",
-    "thProdUsage": "अनुमोदित प्रयोग विधि",
-    "thProdPrice": "राशि",
-    "drNotesTitle": "अधिकृत कृषि स्नातक परामर्श निर्देश:",
-    "rxBillingTotalLabel": "कुल बिल राशि (Net Amount):",
-    "payModeHarvestTitle": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
-    "payModeHarvestSub": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
-    "payModeUpiTitle": "तत्काल UPI / कैश ऑन डिलीवरी (COD)",
-    "payModeUpiSub": "5% तुरंत नकद छूट (Instant Discount)",
-    "btnDispenseText": "GST चालान जारी करें एवं डिस्पैच करें",
-    "khataBadge": "डिजिटल किसान बही-खाता",
-    "khataLimitLabel": "कुल स्वीकृत क्रेडिट",
-    "khataDueLabel": "वर्तमान देय राशि (Outstanding)",
-    "khataSettledLabel": "जमा की गई राशि (Settled)",
-    "khataRecentTitle": "हालिया आदेश एवं क्रेडिट प्रविष्टियां",
-    "khataRecordPayText": "भुगतान दर्ज करें",
-    "consultCardTitle": "विशेषज्ञ कृषि स्नातक से सीधा परामर्श",
-    "consultCardSub": "व्हाट्सएप HD वीडियो कॉल, खेत पर जाकर क्रॉप ऑडिट अथवा किसान ड्रोन स्प्रे सर्विलांस बुक करें।",
-    "consultTypeLabel": "परामर्श का प्रकार (Consultation Type):",
-    "consultCropLabel": "फसल का नाम (Crop):",
-    "consultAcreLabel": "रकबा (Acreage):",
-    "consultSlotLabel": "तारीख एवं समय स्लॉट (Date & Time):",
-    "consultDescLabel": "समस्या या लक्षण (Problem Description):",
-    "consultFeeSummaryLabel": "परामर्श शुल्क (Doctor Fee):",
-    "btnBookConsultText": "अपॉइंटमेंट / ऑडिट स्लॉट बुक करें",
-    "recentBookingsTitle": "आपकी हालिया परामर्श बुकिंग्स",
-    "soilPassportTitle": "मृदा स्वास्थ्य कार्ड (Soil Health Passport)",
-    "soilLabelZn": "जिंक (Zn - जस्ता)",
-    "soilStatusZn": "अत्यधिक कमी (<0.60)",
-    "soilLabelPh": "पीएच मान (pH Level)",
-    "soilStatusPh": "सामान्य (Neutral)",
-    "soilLabelN": "नाइट्रोजन (N)",
-    "soilStatusN": "मध्यम (Medium)",
-    "soilLabelK": "पोटाश (K)",
-    "soilStatusK": "पर्याप्त (High)",
-    "farmParcelHeading": "खेत का विवरण (Linked Farm Parcel)",
     "mandiScreenTitle": "લાઈવ મંડી ભાવ (e-NAM)",
     "mandiCropAll": "બધા પાક (All)",
     "mandiQtyLabel": "વેચાણ માટે પાક જથ્થો:",
@@ -1656,21 +878,14 @@ const localizations = {
     "mandiPerQtl": "क्विं",
     "mandiToday": "आज",
     "calScreenTitle": "છંટકાવ હવામાન, ખાતર ગણક અને કેલેન્ડર",
-    "sprayStatusOptimal": "छिड़काव के लिए उत्तम समय",
-    "simWeatherBtnText": "बारिश टेस्ट",
     "npkSectionTitle": "संतुलित खाद (NPK + जिंक) बोरी गणक",
-    "soilLinkedBadge": "मृदा कार्ड लिंक",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "बुवाई से कटाई वैज्ञानिक फसल कैलेंडर",
     "schemesScreenTitle": "સરકારી યોજનાઓ અને પાક વીમો",
-    "kccStatLbl": "KCC 4% ऋण पात्रता",
-    "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
-    "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
     "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
     "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
-    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "કિસાન ઈ-મિત્ર AI અને રડાર",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1678,12 +893,8 @@ const localizations = {
     "mitraPrompt2": "आज स्प्रे करें या नहीं?",
     "mitraPrompt3": "3 एकड़ खाद मात्रा?",
     "mitraPrompt4": "सरकारी योजना व बीमा?",
-    "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "પાક તપાસ અને પ્રિસ્ક્રિપ્શન ઇતિહાસ",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -1694,18 +905,11 @@ const localizations = {
     "loginTitle": "ખેડૂત મોબાઇલ લૉગિન",
     "loginSubtitle": "बिना पासवर्ड केवल 10 अंकों का मोबाइल नंबर डालें",
     "namePlaceholder": "किसान का पूरा नाम (Full Name)",
-    "otpLabel": "6-अंकों का OTP कोड",
-    "dpdpTitle": "DPDP Act 2023 स्पष्ट सहमति",
-    "consent1": "फसल रोग निदान एवं पोषण परामर्श",
-    "consent2": "स्थान एवं मौसम डेटा एकीकरण",
-    "consent3": "मृदा परीक्षण कार्ड (Soil Card) लिंक",
     "authBtnGetOtp": "OTP प्राप्त करें",
     "authBtnVerify": "लॉगिन सत्यापित करें",
-    "authBannerTitle": "लॉगिन आवश्यक है (Login Required)",
     "authBannerDesc": "फसल डॉक्टर, पोषण पर्चा, मृदा कार्ड व क्लिनिक प्रो का उपयोग करने के लिए कृपया पहले लॉगिन करें।",
     "logout": "लॉगआउट",
     "offlineBanner": "ऑफ़लाइन मोड - स्कैन स्थानीय रूप से कतारबद्ध होंगे",
-    "pwaCardTitle": "मृदक (Mridak.com)",
     "pwaCardSub": "ऑफ़लाइन खेत में बिना इंटरनेट काम करता है",
     "pwaCardBtn": "इंस्टॉल",
     "langModalTitle": "अपनी भाषा चुनें / Select Language",
@@ -1716,8 +920,6 @@ const localizations = {
     "appName": "কৃষি স্বাস্থ্য সহায়ক",
     "home": "হোম",
     "cropDoctor": "ফসল পরীক্ষা",
-    "rxChart": "পুষ্টি প্রেসক্রিপশন",
-    "soilFarm": "মাটি কার্ড",
     "clinic": "এগ্রি ক্লিনিক",
     "mandi": "মান্ডি দর",
     "calendar": "সার ও আবহাওয়া",
@@ -1725,38 +927,12 @@ const localizations = {
     "mitra": "ই-মিত্র AI",
     "history": "পরীক্ষার ইতিহাস",
     "welcomeFarmer": "নমস্কার,",
-    "farmerName": "রামেশ্বর পাটিদার",
-    "locationAcreage": "গ্রাম ধরমপুরী, ধার (ম.প্র.) • ৩.৫ একর",
     "activeCrop": "সয়াবিন (JS 20-34)",
-    "weatherTitle": "स्थानीय मौसम व कीट-रोग चेतावनी",
-    "weatherAlert": "স্প্রে করার উপযুক্ত সময় ( সকাল ৬:৩০-৯:৩০ ) →",
-    "weatherDesc": "नमी: 76% | हवा: 9.5 km/h • स्प्रे स्कोर: 92/100",
-    "heroCardTitle": "ফসল রোগ ও পুষ্টি পরীক্ষা",
-    "heroCardDesc": "পাতার ছবি তুলুন বা ভিডিও আপলোড করুন — সঠিক ৩-ধাপের পুষ্টি প্রেসক্রিপশন পান।",
-    "btnHeroScan": "ছবি তুলুন",
-    "btnHeroVideo": "ভিডিও বানান",
-    "btnHeroGallery": "গ্যালারি",
-    "homeMitraTitle": "কথা বলে জানুন: কিষাণ ই-মিত্র AI",
-    "homeMitraSub": "মান্ডি দর, সারের পরিমাণ, স্প্রে সময় বা প্রকল্প জানুন",
-    "homeStateMatrixTitle": "राज्य-वार कृषि चुनौती एवं तकनीकी समाधान (8 राज्य)",
-    "homeStateMatrixSub": "म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की समस्याओं का AI + ड्रोन/CHC समाधान",
     "tileMandiTitle": "মান্ডি দর (e-NAM)",
     "tileMandiSub": "সয়াবিন ₹৫,১২০/কুইন্টাল (+MSP)",
-    "tileCalTitle": "সার ক্যালকুলেটর ও আবহাওয়া",
-    "tileCalSub": "NPK बोरी व स्प्रे विंडो",
-    "tileSchemesTitle": "সরকারি প্রকল্প ও বীমা",
-    "tileSchemesSub": "PM-KISAN • 72h बीमा दावा",
-    "tileMitraTitle": "किसान ई-मित्र रडार",
     "tileMitraSub": "उज्जैन: 38 खेतों में अलर्ट",
-    "quickSoil": "মাটি কার্ড",
-    "quickSoilSub": "জিঙ্কের ঘাটতি (০.৪৫ ppm)",
-    "quickRx": "সক্রিয় প্রেসক্রিপশন",
-    "quickRxSub": "जिंक सल्फेट 21%",
     "quickShop": "কৃষি কেন্দ্র",
     "quickShopSub": "प्रमाणित बीज, समाधान व बही-खाता",
-    "quickCall": "KVK বিজ্ঞানী",
-    "quickCallSub": "2-घंटे SLA विशेषज्ञ",
-    "recentTitle": "সাম্প্রতিক ফসল পরীক্ষা ইতিহাস",
     "viewAll": "সব দেখুন (View All)",
     "newScan": "+ নতুন পরীক্ষা",
     "camTitle": "ফসলের পাতা পরীক্ষা",
@@ -1771,8 +947,6 @@ const localizations = {
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
-    "liveAnalysis": "लाइव विश्लेषण",
-    "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
     "stage1Title": "1. फोटो पढ़ना",
     "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
     "stage2Title": "2. रंग व धब्बे मापना",
@@ -1781,25 +955,12 @@ const localizations = {
     "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
     "stage4Title": "4. संभावित कारण व सलाह",
     "stage4Desc": "संभावित कारण व बचाव के कदम।",
-    "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
-    "qConfidence": "प्रारंभिक सटीकता:",
-    "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
-    "qSub": "खेत की स्थिति देखकर सही विकल्प चुनें:",
-    "q1Text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
-    "q1Opt1": "पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)",
-    "q1Opt2": "पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)",
-    "q2Text": "प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?",
-    "q2Opt1": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
-    "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
-    "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "",
     "zincDef": "সয়াবিন: জিঙ্কের ঘাটতি",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "পরামর্শ শুনুন (Voice)",
     "pdfBtn": "প্রেসক্রিপশন ডাউনলোড (PDF)",
     "farmAreaLabel": "खेत का क्षेत्रफल (Farm Area):",
-    "stateRegLabel": "किसान राज्य (State Regulations):",
     "step1Badge": "ধাপ ১: অণুপুষ্টি স্প্রে",
     "step1Title": "जिंक सल्फेट (ZnSO4 21% हेप्टाहाइड्रेट) + बुझा हुआ चूना",
     "step1Foliar": "প্রতি একরে ২০০ লিটার জলে ৫০০ গ্রাম জিঙ্ক সালফেট ২১% স্প্রে করুন।",
@@ -1809,70 +970,18 @@ const localizations = {
     "step3Badge": "ধাপ ৩: রাসায়নিক কীটনাশক অপ্রয়োজনীয়",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "রাসায়নিক কীটনাশকের প্রয়োজন নেই (জিরো কেমিক্যাল)।",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
     "gradKitOrderBtn": "डॉक्टर किट ऑर्डर करें (Rx-to-Cart)",
     "retakeOther": "अन्य पौधे की जांच करें (Retake)",
     "orderBtn": "अधिकृत कृषि स्नातक क्लिनिक खोलें",
-    "escBadge": "KVK कृषि वैज्ञानिक को भेजा गया",
-    "escHeading": "विशेषज्ञ परामर्श जारी है",
-    "escSub": "सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।",
-    "slaLabel": "SLA गारंटी समय सीमा:",
-    "escChatBtn": "वैज्ञानिक से चैट करें",
-    "escCallBtn": "सीधे संपर्क करें",
     "clinicTitleText": "अधिकृत कृषि स्नातक क्लिनिक",
-    "gradVerifiedSeal": "अधिकृत B.Sc. (Agri)",
-    "tabProducts": "प्रमाणित बीज व भंडार",
-    "tabRx": "Agri-Rx बिलिंग",
-    "tabKhata": "बही-खाता (Pay Later)",
-    "tabConsult": "परामर्श व ड्रोन ऑडिट",
-    "catAll": "सभी उत्पाद (All)",
     "catSeed": "🌾 प्रमाणित बीज",
     "catMicro": "🧪 कस्टम सूक्ष्म पोषक",
     "catKit": "🩺 डॉक्टर क्योर किट",
     "catBioFert": "🦠 बायो-कल्चर (ZSB)",
     "catBioPest": "🛡️ बायो-फंगीसाइड",
-    "rxEmblem": "अधिकृत डिजिटल पर्चा (Agri-Rx)",
-    "rxSearchPlaceholder": "किसान मोबाइल (e.g. 9876543210) या पर्चा ID खोजें...",
-    "thProdName": "प्रमाणित उत्पाद / किट",
-    "thProdQty": "मात्रा",
-    "thProdUsage": "अनुमोदित प्रयोग विधि",
-    "thProdPrice": "राशि",
-    "drNotesTitle": "अधिकृत कृषि स्नातक परामर्श निर्देश:",
-    "rxBillingTotalLabel": "कुल बिल राशि (Net Amount):",
-    "payModeHarvestTitle": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
-    "payModeHarvestSub": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
-    "payModeUpiTitle": "तत्काल UPI / कैश ऑन डिलीवरी (COD)",
-    "payModeUpiSub": "5% तुरंत नकद छूट (Instant Discount)",
-    "btnDispenseText": "GST चालान जारी करें एवं डिस्पैच करें",
-    "khataBadge": "डिजिटल किसान बही-खाता",
-    "khataLimitLabel": "कुल स्वीकृत क्रेडिट",
-    "khataDueLabel": "वर्तमान देय राशि (Outstanding)",
-    "khataSettledLabel": "जमा की गई राशि (Settled)",
-    "khataRecentTitle": "हालिया आदेश एवं क्रेडिट प्रविष्टियां",
-    "khataRecordPayText": "भुगतान दर्ज करें",
-    "consultCardTitle": "विशेषज्ञ कृषि स्नातक से सीधा परामर्श",
-    "consultCardSub": "व्हाट्सएप HD वीडियो कॉल, खेत पर जाकर क्रॉप ऑडिट अथवा किसान ड्रोन स्प्रे सर्विलांस बुक करें।",
-    "consultTypeLabel": "परामर्श का प्रकार (Consultation Type):",
-    "consultCropLabel": "फसल का नाम (Crop):",
-    "consultAcreLabel": "रकबा (Acreage):",
-    "consultSlotLabel": "तारीख एवं समय स्लॉट (Date & Time):",
-    "consultDescLabel": "समस्या या लक्षण (Problem Description):",
-    "consultFeeSummaryLabel": "परामर्श शुल्क (Doctor Fee):",
-    "btnBookConsultText": "अपॉइंटमेंट / ऑडिट स्लॉट बुक करें",
-    "recentBookingsTitle": "आपकी हालिया परामर्श बुकिंग्स",
-    "soilPassportTitle": "मृदा स्वास्थ्य कार्ड (Soil Health Passport)",
-    "soilLabelZn": "जिंक (Zn - जस्ता)",
-    "soilStatusZn": "अत्यधिक कमी (<0.60)",
-    "soilLabelPh": "पीएच मान (pH Level)",
-    "soilStatusPh": "सामान्य (Neutral)",
-    "soilLabelN": "नाइट्रोजन (N)",
-    "soilStatusN": "मध्यम (Medium)",
-    "soilLabelK": "पोटाश (K)",
-    "soilStatusK": "पर्याप्त (High)",
-    "farmParcelHeading": "खेत का विवरण (Linked Farm Parcel)",
     "mandiScreenTitle": "লাইভ মান্ডি দর (e-NAM)",
     "mandiCropAll": "সব ফসল (All)",
     "mandiQtyLabel": "বিক্রির জন্য ফসলের পরিমাণ:",
@@ -1890,21 +999,14 @@ const localizations = {
     "mandiPerQtl": "क्विं",
     "mandiToday": "आज",
     "calScreenTitle": "স্প্রে আবহাওয়া, সার গণক ও ক্যালেন্ডার",
-    "sprayStatusOptimal": "छिड़काव के लिए उत्तम समय",
-    "simWeatherBtnText": "बारिश टेस्ट",
     "npkSectionTitle": "संतुलित खाद (NPK + जिंक) बोरी गणक",
-    "soilLinkedBadge": "मृदा कार्ड लिंक",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "बुवाई से कटाई वैज्ञानिक फसल कैलेंडर",
     "schemesScreenTitle": "সরকারি প্রকল্প ও ফসল বীমা",
-    "kccStatLbl": "KCC 4% ऋण पात्रता",
-    "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
-    "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
     "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
     "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
-    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "কিষাণ ই-মিত্র AI ও রাডার",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -1912,12 +1014,8 @@ const localizations = {
     "mitraPrompt2": "आज स्प्रे करें या नहीं?",
     "mitraPrompt3": "3 एकड़ खाद मात्रा?",
     "mitraPrompt4": "सरकारी योजना व बीमा?",
-    "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "ফসল পরীক্ষা ও প্রেসক্রিপশন ইতিহাস",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -1928,18 +1026,11 @@ const localizations = {
     "loginTitle": "কৃষক মোবাইল লগইন",
     "loginSubtitle": "बिना पासवर्ड केवल 10 अंकों का मोबाइल नंबर डालें",
     "namePlaceholder": "किसान का पूरा नाम (Full Name)",
-    "otpLabel": "6-अंकों का OTP कोड",
-    "dpdpTitle": "DPDP Act 2023 स्पष्ट सहमति",
-    "consent1": "फसल रोग निदान एवं पोषण परामर्श",
-    "consent2": "स्थान एवं मौसम डेटा एकीकरण",
-    "consent3": "मृदा परीक्षण कार्ड (Soil Card) लिंक",
     "authBtnGetOtp": "OTP प्राप्त करें",
     "authBtnVerify": "लॉगिन सत्यापित करें",
-    "authBannerTitle": "लॉगिन आवश्यक है (Login Required)",
     "authBannerDesc": "फसल डॉक्टर, पोषण पर्चा, मृदा कार्ड व क्लिनिक प्रो का उपयोग करने के लिए कृपया पहले लॉगिन करें।",
     "logout": "लॉगआउट",
     "offlineBanner": "ऑफ़लाइन मोड - स्कैन स्थानीय रूप से कतारबद्ध होंगे",
-    "pwaCardTitle": "मृदक (Mridak.com)",
     "pwaCardSub": "ऑफ़लाइन खेत में बिना इंटरनेट काम करता है",
     "pwaCardBtn": "इंस्टॉल",
     "langModalTitle": "अपनी भाषा चुनें / Select Language",
@@ -1950,8 +1041,6 @@ const localizations = {
     "appName": "ಕೃಷಿ ಸ್ವಾಸ್ಥ್ಯ ಸಹಾಯಕ",
     "home": "ಮುಖಪುಟ",
     "cropDoctor": "ಬೆಳೆ ಪರೀಕ್ಷೆ",
-    "rxChart": "ಪೋಷಕಾಂಶ ಚಾರ್ಟ್",
-    "soilFarm": "ಮಣ್ಣಿನ ಕಾರ್ಡ್",
     "clinic": "ಅಗ್ರೋ ಕ್ಲಿನಿಕ್",
     "mandi": "ಮಾರುಕಟ್ಟೆ ದರ",
     "calendar": "ಗೊಬ್ಬರ ಮತ್ತು ಹವಾಮಾನ",
@@ -1959,38 +1048,12 @@ const localizations = {
     "mitra": "ಇ-ಮಿತ್ರ AI",
     "history": "ತಪಾಸಣೆ ಇತಿಹಾಸ",
     "welcomeFarmer": "ನಮಸ್ಕಾರ,",
-    "farmerName": "ರಾಮೇಶ್ವರ್ ಪಾಟೀದಾರ್",
-    "locationAcreage": "ಧರಂಪುರಿ, ಧಾರ್ (ಮ.ಪ್ರ.) • 3.5 ಎಕರೆ",
     "activeCrop": "ಸೋಯಾಬೀನ್ (JS 20-34)",
-    "weatherTitle": "स्थानीय मौसम व कीट-रोग चेतावनी",
-    "weatherAlert": "ಸಿಂಪರಣೆಗೆ ಉತ್ತಮ ಸಮಯ ( ಬೆಳಿಗ್ಗೆ 6:30-9:30 ) →",
-    "weatherDesc": "नमी: 76% | हवा: 9.5 km/h • स्प्रे स्कोर: 92/100",
-    "heroCardTitle": "ಬೆಳೆ ರೋಗ & ಪೋಷಕಾಂಶ ಪರೀಕ್ಷೆ",
-    "heroCardDesc": "ಎಲೆಯ ಫೋಟೋ ಅಥವಾ ವೀಡಿಯೊ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ — 3-ಹಂತದ ಪೋಷಕಾಂಶ ಚಿಕಿತ್ಸೆ ಪಡೆಯಿರಿ.",
-    "btnHeroScan": "ಫೋಟೋ ತೆಗೆಯಿರಿ",
-    "btnHeroVideo": "ವೀಡಿಯೊ ಮಾಡಿ",
-    "btnHeroGallery": "ಗ್ಯಾಲರಿ",
-    "homeMitraTitle": "ಮಾತನಾಡಿ ಕೇಳಿ: ಕಿಸಾನ್ ಇ-ಮಿತ್ರ AI",
-    "homeMitraSub": "ಮಾರುಕಟ್ಟೆ ದರ, ಗೊಬ್ಬರದ ಪ್ರಮಾಣ, ಸಿಂಪರಣೆ ಸಮಯ ಕೇಳಿ",
-    "homeStateMatrixTitle": "राज्य-वार कृषि चुनौती एवं तकनीकी समाधान (8 राज्य)",
-    "homeStateMatrixSub": "म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की समस्याओं का AI + ड्रोन/CHC समाधान",
     "tileMandiTitle": "ಮಾರುಕಟ್ಟೆ ದರ (e-NAM)",
     "tileMandiSub": "ಸೋಯಾಬೀನ್ ₹5,120/ಕ್ವಿಂಟಾಲ್ (+MSP)",
-    "tileCalTitle": "ಗೊಬ್ಬರ ಕ್ಯಾಲ್ಕುಲೇಟರ್ & ಹವಾಮಾನ",
-    "tileCalSub": "NPK बोरी व स्प्रे विंडो",
-    "tileSchemesTitle": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು & ವಿಮೆ",
-    "tileSchemesSub": "PM-KISAN • 72h बीमा दावा",
-    "tileMitraTitle": "किसान ई-मित्र रडार",
     "tileMitraSub": "उज्जैन: 38 खेतों में अलर्ट",
-    "quickSoil": "ಮಣ್ಣಿನ ಕಾರ್ಡ್",
-    "quickSoilSub": "ಜಿಂಕ್ ಕೊರತೆ (0.45 ppm)",
-    "quickRx": "ಸಕ್ರಿಯ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್",
-    "quickRxSub": "जिंक सल्फेट 21%",
     "quickShop": "ಕೃಷಿ ಸೇವಾ ಕೇಂದ್ರ",
     "quickShopSub": "प्रमाणित बीज, समाधान व बही-खाता",
-    "quickCall": "KVK ವಿಜ್ಞಾನಿ",
-    "quickCallSub": "2-घंटे SLA विशेषज्ञ",
-    "recentTitle": "ಇತ್ತೀಚಿನ ಬೆಳೆ ತಪಾಸಣೆ ಇತಿಹಾಸ",
     "viewAll": "ಎಲ್ಲವನ್ನೂ ವೀಕ್ಷಿಸಿ (View All)",
     "newScan": "+ ಹೊಸ ತಪಾಸಣೆ",
     "camTitle": "ಬೆಳೆ ಎಲೆ ತಪಾಸಣೆ",
@@ -2005,8 +1068,6 @@ const localizations = {
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
-    "liveAnalysis": "लाइव विश्लेषण",
-    "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
     "stage1Title": "1. फोटो पढ़ना",
     "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
     "stage2Title": "2. रंग व धब्बे मापना",
@@ -2015,25 +1076,12 @@ const localizations = {
     "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
     "stage4Title": "4. संभावित कारण व सलाह",
     "stage4Desc": "संभावित कारण व बचाव के कदम।",
-    "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
-    "qConfidence": "प्रारंभिक सटीकता:",
-    "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
-    "qSub": "खेत की स्थिति देखकर सही विकल्प चुनें:",
-    "q1Text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
-    "q1Opt1": "पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)",
-    "q1Opt2": "पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)",
-    "q2Text": "प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?",
-    "q2Opt1": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
-    "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
-    "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "",
     "zincDef": "ಸೋಯಾಬೀನ್: ಸತುವಿನ (ಜಿಂಕ್) ಕೊರತೆ",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "ಸಲಹೆ ಆಲಿಸಿ (Voice)",
     "pdfBtn": "ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಡೌನ್‌ಲೋಡ್ (PDF)",
     "farmAreaLabel": "खेत का क्षेत्रफल (Farm Area):",
-    "stateRegLabel": "किसान राज्य (State Regulations):",
     "step1Badge": "ಹಂತ 1: ಸೂಕ್ಷ್ಮ ಪೋಷಕಾಂಶ ಸಿಂಪರಣೆ",
     "step1Title": "जिंक सल्फेट (ZnSO4 21% हेप्टाहाइड्रेट) + बुझा हुआ चूना",
     "step1Foliar": "ಪ್ರತಿ ಎಕರೆಗೆ 200 ಲೀಟರ್ ನೀರಿಗೆ 500 ಗ್ರಾಂ ಜಿಂಕ್ ಸಲ್ಫೇಟ್ 21% ಸಿಂಪಡಿಸಿ.",
@@ -2043,70 +1091,18 @@ const localizations = {
     "step3Badge": "ಹಂತ 3: ರಾಸಾಯನಿಕ ಕೀಟನಾಶಕ ಅಗತ್ಯವಿಲ್ಲ",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "ರಾಸಾಯನಿಕ ಕೀಟನಾಶಕಗಳ ಅಗತ್ಯವಿಲ್ಲ (ಶೂನ್ಯ ರಾಸಾಯನಿಕ).",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
     "gradKitOrderBtn": "डॉक्टर किट ऑर्डर करें (Rx-to-Cart)",
     "retakeOther": "अन्य पौधे की जांच करें (Retake)",
     "orderBtn": "अधिकृत कृषि स्नातक क्लिनिक खोलें",
-    "escBadge": "KVK कृषि वैज्ञानिक को भेजा गया",
-    "escHeading": "विशेषज्ञ परामर्श जारी है",
-    "escSub": "सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।",
-    "slaLabel": "SLA गारंटी समय सीमा:",
-    "escChatBtn": "वैज्ञानिक से चैट करें",
-    "escCallBtn": "सीधे संपर्क करें",
     "clinicTitleText": "अधिकृत कृषि स्नातक क्लिनिक",
-    "gradVerifiedSeal": "अधिकृत B.Sc. (Agri)",
-    "tabProducts": "प्रमाणित बीज व भंडार",
-    "tabRx": "Agri-Rx बिलिंग",
-    "tabKhata": "बही-खाता (Pay Later)",
-    "tabConsult": "परामर्श व ड्रोन ऑडिट",
-    "catAll": "सभी उत्पाद (All)",
     "catSeed": "🌾 प्रमाणित बीज",
     "catMicro": "🧪 कस्टम सूक्ष्म पोषक",
     "catKit": "🩺 डॉक्टर क्योर किट",
     "catBioFert": "🦠 बायो-कल्चर (ZSB)",
     "catBioPest": "🛡️ बायो-फंगीसाइड",
-    "rxEmblem": "अधिकृत डिजिटल पर्चा (Agri-Rx)",
-    "rxSearchPlaceholder": "किसान मोबाइल (e.g. 9876543210) या पर्चा ID खोजें...",
-    "thProdName": "प्रमाणित उत्पाद / किट",
-    "thProdQty": "मात्रा",
-    "thProdUsage": "अनुमोदित प्रयोग विधि",
-    "thProdPrice": "राशि",
-    "drNotesTitle": "अधिकृत कृषि स्नातक परामर्श निर्देश:",
-    "rxBillingTotalLabel": "कुल बिल राशि (Net Amount):",
-    "payModeHarvestTitle": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
-    "payModeHarvestSub": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
-    "payModeUpiTitle": "तत्काल UPI / कैश ऑन डिलीवरी (COD)",
-    "payModeUpiSub": "5% तुरंत नकद छूट (Instant Discount)",
-    "btnDispenseText": "GST चालान जारी करें एवं डिस्पैच करें",
-    "khataBadge": "डिजिटल किसान बही-खाता",
-    "khataLimitLabel": "कुल स्वीकृत क्रेडिट",
-    "khataDueLabel": "वर्तमान देय राशि (Outstanding)",
-    "khataSettledLabel": "जमा की गई राशि (Settled)",
-    "khataRecentTitle": "हालिया आदेश एवं क्रेडिट प्रविष्टियां",
-    "khataRecordPayText": "भुगतान दर्ज करें",
-    "consultCardTitle": "विशेषज्ञ कृषि स्नातक से सीधा परामर्श",
-    "consultCardSub": "व्हाट्सएप HD वीडियो कॉल, खेत पर जाकर क्रॉप ऑडिट अथवा किसान ड्रोन स्प्रे सर्विलांस बुक करें।",
-    "consultTypeLabel": "परामर्श का प्रकार (Consultation Type):",
-    "consultCropLabel": "फसल का नाम (Crop):",
-    "consultAcreLabel": "रकबा (Acreage):",
-    "consultSlotLabel": "तारीख एवं समय स्लॉट (Date & Time):",
-    "consultDescLabel": "समस्या या लक्षण (Problem Description):",
-    "consultFeeSummaryLabel": "परामर्श शुल्क (Doctor Fee):",
-    "btnBookConsultText": "अपॉइंटमेंट / ऑडिट स्लॉट बुक करें",
-    "recentBookingsTitle": "आपकी हालिया परामर्श बुकिंग्स",
-    "soilPassportTitle": "मृदा स्वास्थ्य कार्ड (Soil Health Passport)",
-    "soilLabelZn": "जिंक (Zn - जस्ता)",
-    "soilStatusZn": "अत्यधिक कमी (<0.60)",
-    "soilLabelPh": "पीएच मान (pH Level)",
-    "soilStatusPh": "सामान्य (Neutral)",
-    "soilLabelN": "नाइट्रोजन (N)",
-    "soilStatusN": "मध्यम (Medium)",
-    "soilLabelK": "पोटाश (K)",
-    "soilStatusK": "पर्याप्त (High)",
-    "farmParcelHeading": "खेत का विवरण (Linked Farm Parcel)",
     "mandiScreenTitle": "ಲೈವ್ ಮಾರುಕಟ್ಟೆ ದರ (e-NAM)",
     "mandiCropAll": "ಎಲ್ಲಾ ಬೆಳೆಗಳು (All)",
     "mandiQtyLabel": "ಮಾರಾಟದ ಬೆಳೆ ಪ್ರಮಾಣ:",
@@ -2124,21 +1120,14 @@ const localizations = {
     "mandiPerQtl": "क्विं",
     "mandiToday": "आज",
     "calScreenTitle": "ಸಿಂಪರಣೆ ಹವಾಮಾನ, ಗೊಬ್ಬರ ಗಣಕ & ಕ್ಯಾಲೆಂಡರ್",
-    "sprayStatusOptimal": "छिड़काव के लिए उत्तम समय",
-    "simWeatherBtnText": "बारिश टेस्ट",
     "npkSectionTitle": "संतुलित खाद (NPK + जिंक) बोरी गणक",
-    "soilLinkedBadge": "मृदा कार्ड लिंक",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "बुवाई से कटाई वैज्ञानिक फसल कैलेंडर",
     "schemesScreenTitle": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು & ಬೆಳೆ ವಿಮೆ",
-    "kccStatLbl": "KCC 4% ऋण पात्रता",
-    "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
-    "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
     "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
     "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
-    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "ಕಿಸಾನ್ ಇ-ಮಿತ್ರ AI & ರೇಡಾರ್",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -2146,12 +1135,8 @@ const localizations = {
     "mitraPrompt2": "आज स्प्रे करें या नहीं?",
     "mitraPrompt3": "3 एकड़ खाद मात्रा?",
     "mitraPrompt4": "सरकारी योजना व बीमा?",
-    "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "ಬೆಳೆ ತಪಾಸಣೆ ಮತ್ತು ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ಇತಿಹಾಸ",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -2162,18 +1147,11 @@ const localizations = {
     "loginTitle": "ರೈತರ ಮೊಬೈಲ್ ಲಾಗಿನ್",
     "loginSubtitle": "बिना पासवर्ड केवल 10 अंकों का मोबाइल नंबर डालें",
     "namePlaceholder": "किसान का पूरा नाम (Full Name)",
-    "otpLabel": "6-अंकों का OTP कोड",
-    "dpdpTitle": "DPDP Act 2023 स्पष्ट सहमति",
-    "consent1": "फसल रोग निदान एवं पोषण परामर्श",
-    "consent2": "स्थान एवं मौसम डेटा एकीकरण",
-    "consent3": "मृदा परीक्षण कार्ड (Soil Card) लिंक",
     "authBtnGetOtp": "OTP प्राप्त करें",
     "authBtnVerify": "लॉगिन सत्यापित करें",
-    "authBannerTitle": "लॉगिन आवश्यक है (Login Required)",
     "authBannerDesc": "फसल डॉक्टर, पोषण पर्चा, मृदा कार्ड व क्लिनिक प्रो का उपयोग करने के लिए कृपया पहले लॉगिन करें।",
     "logout": "लॉगआउट",
     "offlineBanner": "ऑफ़लाइन मोड - स्कैन स्थानीय रूप से कतारबद्ध होंगे",
-    "pwaCardTitle": "मृदक (Mridak.com)",
     "pwaCardSub": "ऑफ़लाइन खेत में बिना इंटरनेट काम करता है",
     "pwaCardBtn": "इंस्टॉल",
     "langModalTitle": "अपनी भाषा चुनें / Select Language",
@@ -2184,8 +1162,6 @@ const localizations = {
     "appName": "കൃഷി സ്വാസ്ഥ്യ സഹായക്",
     "home": "ഹോം",
     "cropDoctor": "വിള പരിശോധന",
-    "rxChart": "പോഷക കുറിപ്പ്",
-    "soilFarm": "മണ്ണ് കാർഡ്",
     "clinic": "അഗ്രി ക്ലിനിക്ക്",
     "mandi": "വിപണി വില",
     "calendar": "വളവും കാലാവസ്ഥയും",
@@ -2193,38 +1169,12 @@ const localizations = {
     "mitra": "ഇ-മിത്ര AI",
     "history": "പരിശോധനാ ചരിത്രം",
     "welcomeFarmer": "നമസ്കാരം,",
-    "farmerName": "രാമേശ്വർ പാട്ടീദാർ",
-    "locationAcreage": "ഗ്രാമം ധരംപുരി, ധാർ (എം.പി.) • 3.5 ഏക്കർ",
     "activeCrop": "സോയാബീൻ (JS 20-34)",
-    "weatherTitle": "स्थानीय मौसम व कीट-रोग चेतावनी",
-    "weatherAlert": "തളിക്കാൻ അനുകൂല സമയം ( രാവിലെ 6:30-9:30 ) →",
-    "weatherDesc": "नमी: 76% | हवा: 9.5 km/h • स्प्रे स्कोर: 92/100",
-    "heroCardTitle": "വിള രോഗ & പോഷക പരിശോധന",
-    "heroCardDesc": "ചെടിയുടെ ഇലയുടെ ഫോട്ടോ എടുക്കുക അല്ലെങ്കിൽ വീഡിയോ അപ്‌ലോഡ് ചെയ്യുക — 3-ഘട്ട പോഷക ചികിത്സ നേടുക.",
-    "btnHeroScan": "ഫോട്ടോ എടുക്കുക",
-    "btnHeroVideo": "വീഡിയോ എടുക്കുക",
-    "btnHeroGallery": "ഗാലറി",
-    "homeMitraTitle": "സംസാരിച്ചു ചോദിക്കൂ: കിസാൻ ഇ-മിത്ര AI",
-    "homeMitraSub": "വിപണി വില, വളത്തിന്റെ അളവ്, തളിക്കുന്ന സമയം ചോദിക്കൂ",
-    "homeStateMatrixTitle": "राज्य-वार कृषि चुनौती एवं तकनीकी समाधान (8 राज्य)",
-    "homeStateMatrixSub": "म.प्र., पंजाब, महाराष्ट्र, उ.प्र., दक्षिण व पूर्व की समस्याओं का AI + ड्रोन/CHC समाधान",
     "tileMandiTitle": "വിപണി വില (e-NAM)",
     "tileMandiSub": "സോയാബീൻ ₹5,120/ക്വിന്റൽ (+MSP)",
-    "tileCalTitle": "വള കാൽക്കുലേറ്ററും കാലാവസ്ഥയും",
-    "tileCalSub": "NPK बोरी व स्प्रे विंडो",
-    "tileSchemesTitle": "സർക്കാർ പദ്ധതികളും ഇൻഷുറൻസും",
-    "tileSchemesSub": "PM-KISAN • 72h बीमा दावा",
-    "tileMitraTitle": "किसान ई-मित्र रडार",
     "tileMitraSub": "उज्जैन: 38 खेतों में अलर्ट",
-    "quickSoil": "മണ്ണ് കാർഡ്",
-    "quickSoilSub": "സിങ്ക് കുറവ് (0.45 ppm)",
-    "quickRx": "സജീവ കുറിപ്പ്",
-    "quickRxSub": "जिंक सल्फेट 21%",
     "quickShop": "അഗ്രി ക്ലിനിക്ക്",
     "quickShopSub": "प्रमाणित बीज, समाधान व बही-खाता",
-    "quickCall": "KVK ശാസ്ത്രജ്ഞൻ",
-    "quickCallSub": "2-घंटे SLA विशेषज्ञ",
-    "recentTitle": "സമീപകാല വിള രോഗനിർണയ ചരിത്രം",
     "viewAll": "എല്ലാം കാണുക (View All)",
     "newScan": "+ പുതിയ പരിശോധന",
     "camTitle": "വിള ഇല പരിശോധന",
@@ -2239,8 +1189,6 @@ const localizations = {
     "blurLabel": "फोकस:",
     "captureCaption": "रोग एवं पोषण जांच के लिए फोटो खींचें या वीडियो लें",
     "mediaReadyBadge": "📸 फोटो कैप्चर सफल (1920x1080)",
-    "liveAnalysis": "लाइव विश्लेषण",
-    "analyzingTitle": "सिग्नल एवं शारीरिक लक्षण विश्लेषण प्रगति पर...",
     "stage1Title": "1. फोटो पढ़ना",
     "stage1Desc": "आपकी फोटो/वीडियो खोली जा रही है।",
     "stage2Title": "2. रंग व धब्बे मापना",
@@ -2249,25 +1197,12 @@ const localizations = {
     "stage3Desc": "फोटो इंटरनेट से AI को भेजी जाती है।",
     "stage4Title": "4. संभावित कारण व सलाह",
     "stage4Desc": "संभावित कारण व बचाव के कदम।",
-    "telemetryLog": "टेलीमेट्री स्ट्रीम (Telemetry Log)",
-    "qConfidence": "प्रारंभिक सटीकता:",
-    "qHeading": "सटीक पुष्टि के लिए 2 प्रश्न",
-    "qSub": "खेत की स्थिति देखकर सही विकल्प चुनें:",
-    "q1Text": "प्रश्न 1: पीलापन मुख्य रूप से किस हिस्से की पत्तियों पर दिख रहा है?",
-    "q1Opt1": "पौधे के ऊपरी भाग की नई पत्तियों पर (Top/Young)",
-    "q1Opt2": "पौधे के निचले भाग की पुरानी पत्तियों पर (Bottom/Old)",
-    "q2Text": "प्रश्न 2: क्या पत्तियों के पीछे कोई फफूंद (पाउडर/जाला) है?",
-    "q2Opt1": "नहीं, पत्ती की सतह साफ है (केवल रंग उड़ा है)",
-    "q2Opt2": "हाँ, भूरा-लाल पाउडर जैसा उभर रहा है",
-    "qSubmitBtn": "जवाब जमा करें एवं पर्चा देखें",
     "rxHighConf": "उच्च सटीकता पुष्टि",
-    "cibrcVerified": "",
     "zincDef": "സോയാബീൻ: സിങ്ക് കുറവ്",
     "zincScientific": "Zinc Deficiency (Interveinal Chlorosis) • JS 20-34",
     "voiceBtn": "ഉപദേശം കേൾക്കുക (Voice)",
     "pdfBtn": "കുറിപ്പ് ഡൗൺലോഡ് (PDF)",
     "farmAreaLabel": "खेत का क्षेत्रफल (Farm Area):",
-    "stateRegLabel": "किसान राज्य (State Regulations):",
     "step1Badge": "ഘട്ടം 1: സൂക്ഷ്മ മൂലക ഇല തളിക്കൽ",
     "step1Title": "जिंक सल्फेट (ZnSO4 21% हेप्टाहाइड्रेट) + बुझा हुआ चूना",
     "step1Foliar": "ഏക്കറിന് 200 ലിറ്റർ വെള്ളത്തിൽ 500 ഗ്രാം സിങ്ക് സൾഫേറ്റ് 21% തളിക്കുക.",
@@ -2277,70 +1212,18 @@ const localizations = {
     "step3Badge": "ഘട്ടം 3: രാസ കീടനാശിനി ആവശ്യമില്ല",
     "step3Title": "रासायनिक कीटनाशक की आवश्यकता नहीं (Zero Chemical)",
     "step3Chem": "രാസ കീടനാശിനികൾ ആവശ്യമില്ല (സീറോ കെമിക്കൽ).",
-    "step3Compliance": "",
     "gradKitBadge": "B.Sc. (Agri) अधिकृत क्लीनिकल समाधान",
     "gradKitTitle": "🌿 इस रोग/कमी हेतु तैयार डॉक्टर क्योर किट उपलब्ध",
     "gradKitDesc": "चिलेटेड पोषण + जैविक रक्षक + अनुमोदित अणु (डिजिटल पर्चा आधारित 1-क्लिक डिलीवरी / पे-आफ्टर-हार्वेस्ट क्रेडिट)",
     "gradKitOrderBtn": "डॉक्टर किट ऑर्डर करें (Rx-to-Cart)",
     "retakeOther": "अन्य पौधे की जांच करें (Retake)",
     "orderBtn": "अधिकृत कृषि स्नातक क्लिनिक खोलें",
-    "escBadge": "KVK कृषि वैज्ञानिक को भेजा गया",
-    "escHeading": "विशेषज्ञ परामर्श जारी है",
-    "escSub": "सटीकता 48% होने के कारण मामला वरिष्ठ पादप रोग विशेषज्ञ को स्थानांतरित किया गया है।",
-    "slaLabel": "SLA गारंटी समय सीमा:",
-    "escChatBtn": "वैज्ञानिक से चैट करें",
-    "escCallBtn": "सीधे संपर्क करें",
     "clinicTitleText": "अधिकृत कृषि स्नातक क्लिनिक",
-    "gradVerifiedSeal": "अधिकृत B.Sc. (Agri)",
-    "tabProducts": "प्रमाणित बीज व भंडार",
-    "tabRx": "Agri-Rx बिलिंग",
-    "tabKhata": "बही-खाता (Pay Later)",
-    "tabConsult": "परामर्श व ड्रोन ऑडिट",
-    "catAll": "सभी उत्पाद (All)",
     "catSeed": "🌾 प्रमाणित बीज",
     "catMicro": "🧪 कस्टम सूक्ष्म पोषक",
     "catKit": "🩺 डॉक्टर क्योर किट",
     "catBioFert": "🦠 बायो-कल्चर (ZSB)",
     "catBioPest": "🛡️ बायो-फंगीसाइड",
-    "rxEmblem": "अधिकृत डिजिटल पर्चा (Agri-Rx)",
-    "rxSearchPlaceholder": "किसान मोबाइल (e.g. 9876543210) या पर्चा ID खोजें...",
-    "thProdName": "प्रमाणित उत्पाद / किट",
-    "thProdQty": "मात्रा",
-    "thProdUsage": "अनुमोदित प्रयोग विधि",
-    "thProdPrice": "राशि",
-    "drNotesTitle": "अधिकृत कृषि स्नातक परामर्श निर्देश:",
-    "rxBillingTotalLabel": "कुल बिल राशि (Net Amount):",
-    "payModeHarvestTitle": "फसल कटाई बाद भुगतान (Pay-After-Harvest)",
-    "payModeHarvestSub": "बुवाई समय ₹0 भुगतान • सोयाबीन मंडी विक्रय उपरांत देय",
-    "payModeUpiTitle": "तत्काल UPI / कैश ऑन डिलीवरी (COD)",
-    "payModeUpiSub": "5% तुरंत नकद छूट (Instant Discount)",
-    "btnDispenseText": "GST चालान जारी करें एवं डिस्पैच करें",
-    "khataBadge": "डिजिटल किसान बही-खाता",
-    "khataLimitLabel": "कुल स्वीकृत क्रेडिट",
-    "khataDueLabel": "वर्तमान देय राशि (Outstanding)",
-    "khataSettledLabel": "जमा की गई राशि (Settled)",
-    "khataRecentTitle": "हालिया आदेश एवं क्रेडिट प्रविष्टियां",
-    "khataRecordPayText": "भुगतान दर्ज करें",
-    "consultCardTitle": "विशेषज्ञ कृषि स्नातक से सीधा परामर्श",
-    "consultCardSub": "व्हाट्सएप HD वीडियो कॉल, खेत पर जाकर क्रॉप ऑडिट अथवा किसान ड्रोन स्प्रे सर्विलांस बुक करें।",
-    "consultTypeLabel": "परामर्श का प्रकार (Consultation Type):",
-    "consultCropLabel": "फसल का नाम (Crop):",
-    "consultAcreLabel": "रकबा (Acreage):",
-    "consultSlotLabel": "तारीख एवं समय स्लॉट (Date & Time):",
-    "consultDescLabel": "समस्या या लक्षण (Problem Description):",
-    "consultFeeSummaryLabel": "परामर्श शुल्क (Doctor Fee):",
-    "btnBookConsultText": "अपॉइंटमेंट / ऑडिट स्लॉट बुक करें",
-    "recentBookingsTitle": "आपकी हालिया परामर्श बुकिंग्स",
-    "soilPassportTitle": "मृदा स्वास्थ्य कार्ड (Soil Health Passport)",
-    "soilLabelZn": "जिंक (Zn - जस्ता)",
-    "soilStatusZn": "अत्यधिक कमी (<0.60)",
-    "soilLabelPh": "पीएच मान (pH Level)",
-    "soilStatusPh": "सामान्य (Neutral)",
-    "soilLabelN": "नाइट्रोजन (N)",
-    "soilStatusN": "मध्यम (Medium)",
-    "soilLabelK": "पोटाश (K)",
-    "soilStatusK": "पर्याप्त (High)",
-    "farmParcelHeading": "खेत का विवरण (Linked Farm Parcel)",
     "mandiScreenTitle": "തത്സമയ വിപണി വില (e-NAM)",
     "mandiCropAll": "എല്ലാ വിളകളും (All)",
     "mandiQtyLabel": "വിൽക്കാനുള്ള വിളയുടെ അളവ്:",
@@ -2358,21 +1241,14 @@ const localizations = {
     "mandiPerQtl": "क्विं",
     "mandiToday": "आज",
     "calScreenTitle": "തളിക്കൽ കാലാവസ്ഥ, വളം കണക്കുകൂട്ടൽ & കലണ്ടർ",
-    "sprayStatusOptimal": "छिड़काव के लिए उत्तम समय",
-    "simWeatherBtnText": "बारिश टेस्ट",
     "npkSectionTitle": "संतुलित खाद (NPK + जिंक) बोरी गणक",
-    "soilLinkedBadge": "मृदा कार्ड लिंक",
     "npkAcreLabel": "रकबा:",
     "cropCalTitle": "बुवाई से कटाई वैज्ञानिक फसल कैलेंडर",
     "schemesScreenTitle": "സർക്കാർ പദ്ധതികളും വിള ഇൻഷുറൻസും",
-    "kccStatLbl": "KCC 4% ऋण पात्रता",
-    "pmfbyStatLbl": "PMFBY फसल बीमा कवर",
-    "pmKisanStatLbl": "PM-KISAN + सब्सिडी",
     "pmfbyBadge72h": "PMFBY: 72 घंटे में नुकसान की सूचना",
     "pmfbyBadgeAi": "AI रिपोर्ट संलग्न",
     "pmfbyClaimDesc": "अतिवृष्टि, ओलावृष्टि या महामारी रोग से फसल खराब होने पर 72 घंटे के भीतर किसान रक्षक हेल्पलाइन 14447, PMFBY ऐप या अपने बैंक को सूचना दें। नुकसान की फोटो साथ रखें।",
     "btnSubmitClaimText": "72 घंटे में दावा कैसे करें",
-    "submittedAppsTitle": "आपके आवेदन",
     "mitraScreenTitle": "കിസാൻ ഇ-മിത്ര AI & റഡാർ",
     "mitraBotHeading": "किसान ई-मित्र (Bhashini Voice AI)",
     "mitraBotSub": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
@@ -2380,12 +1256,8 @@ const localizations = {
     "mitraPrompt2": "आज स्प्रे करें या नहीं?",
     "mitraPrompt3": "3 एकड़ खाद मात्रा?",
     "mitraPrompt4": "सरकारी योजना व बीमा?",
-    "mitraQueryPlaceholder": "यहाँ लिखें या माइक दबाकर बोलें...",
     "mitraAnsTag": "किसान ई-मित्र उत्तर:",
-    "outbreakRadarHeading": "किसान-रिपोर्ट रोग एवं कीट रडार",
-    "btnReportOutbreak": "+ फोटो से जाँचें व रिपोर्ट करें",
     "stateMatrixScreenTitle": "राज्य-वार कृषि समस्या व तकनीकी समाधान",
-    "chcBookingsHeading": "आपकी बुक की गई मशीनरी / ड्रोन सेवाएं",
     "historyScreenTitle": "വിള പരിശോധന & കുറിപ്പ് ചരിത്രം",
     "historySearchPlaceholder": "फसल या रोग का नाम खोजें (उदा. सोयाबीन, केला, धान)...",
     "historyCropAll": "सभी (All)",
@@ -2396,18 +1268,11 @@ const localizations = {
     "loginTitle": "കർഷക മൊബൈൽ ലോഗിൻ",
     "loginSubtitle": "बिना पासवर्ड केवल 10 अंकों का मोबाइल नंबर डालें",
     "namePlaceholder": "किसान का पूरा नाम (Full Name)",
-    "otpLabel": "6-अंकों का OTP कोड",
-    "dpdpTitle": "DPDP Act 2023 स्पष्ट सहमति",
-    "consent1": "फसल रोग निदान एवं पोषण परामर्श",
-    "consent2": "स्थान एवं मौसम डेटा एकीकरण",
-    "consent3": "मृदा परीक्षण कार्ड (Soil Card) लिंक",
     "authBtnGetOtp": "OTP प्राप्त करें",
     "authBtnVerify": "लॉगिन सत्यापित करें",
-    "authBannerTitle": "लॉगिन आवश्यक है (Login Required)",
     "authBannerDesc": "फसल डॉक्टर, पोषण पर्चा, मृदा कार्ड व क्लिनिक प्रो का उपयोग करने के लिए कृपया पहले लॉगिन करें।",
     "logout": "लॉगआउट",
     "offlineBanner": "ऑफ़लाइन मोड - स्कैन स्थानीय रूप से कतारबद्ध होंगे",
-    "pwaCardTitle": "मृदक (Mridak.com)",
     "pwaCardSub": "ऑफ़लाइन खेत में बिना इंटरनेट काम करता है",
     "pwaCardBtn": "इंस्टॉल",
     "langModalTitle": "अपनी भाषा चुनें / Select Language",
@@ -2519,8 +1384,7 @@ function initPWA() {
 
     navigator.serviceWorker.addEventListener('message', (event) => {
       if (event.data?.type === 'SYNC_COMPLETE') {
-        alert('🌾 बैकग्राउंड सिंक पूर्ण: ऑफ़लाइन स्कैन सफलतापूर्वक बैकएंड पर अपलोड कर दिए गए!');
-        updateOfflineQueueCount(0);
+        syncOfflineDiagnoses();
       }
     });
   }
@@ -2660,14 +1524,6 @@ function triggerPwaInstallPrompt() {
   }
 }
 
-// ==========================================
-// 2. Offline & Network Simulation Handling
-// ==========================================
-function toggleNetworkSimulation() {
-  isSimulatedOffline = !isSimulatedOffline;
-  handleNetworkChange(!isSimulatedOffline);
-}
-
 function handleNetworkChange(isOnline) {
   const netBadge = document.getElementById('phoneNetworkStatus');
   const offlineBanner = document.getElementById('offlineNoticeBanner');
@@ -2694,58 +1550,6 @@ function handleNetworkChange(isOnline) {
   }
 }
 
-function simulateOfflineDiagnosticQueue() {
-  const offlineItem = {
-    id: 'offline-' + Date.now(),
-    crop: currentCrop,
-    timestamp: new Date().toISOString(),
-    gps: { lat: 22.7196, lng: 75.8577 },
-    provisionalConfidence: 0.94,
-    provisionalDiagnosis: 'DIS_ZINC_DEFICIENCY'
-  };
-  offlineQueue.push(offlineItem);
-  updateOfflineQueueCount(offlineQueue.length);
-  alert(`📦 ऑफ़लाइन निदान कतारबद्ध (#${offlineItem.id}): इंटरनेट कनेक्शन उपलब्ध होते ही स्वतः बैकएंड से सिंक होगा।`);
-}
-
-function updateOfflineQueueCount(count) {
-  const queueCounter = document.getElementById('offlineQueueCount');
-  if (queueCounter) {
-    queueCounter.innerText = `${count} Scans Pending`;
-  }
-}
-
-let isSyncingOfflineQueue = false;
-
-// Uploads diagnoses completed on-device while offline; keeps any that still fail
-async function syncOfflineDiagnoses() {
-  if (isSyncingOfflineQueue || !offlineQueue.length || !navigator.onLine || isSimulatedOffline) return;
-  isSyncingOfflineQueue = true;
-  const remaining = [];
-  let synced = 0;
-  for (const item of offlineQueue) {
-    if (!item.payload) continue; // legacy demo entries carry nothing to upload
-    try {
-      const res = await fetch(`${API_BASE}/diagnosis/diagnose/submit`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept-Language': currentLanguage },
-        body: JSON.stringify(item.payload)
-      });
-      const data = res.ok ? await res.json() : null;
-      if (data && data.diagnosisId) synced++;
-      else remaining.push(item);
-    } catch (e) {
-      remaining.push(item);
-    }
-  }
-  offlineQueue = remaining;
-  persistOfflineQueue();
-  updateOfflineQueueCount(offlineQueue.length);
-  isSyncingOfflineQueue = false;
-  logToConsole('PWA Auto-Sync: Offline Diagnoses Uploaded', { syncedItemsCount: synced, stillQueued: remaining.length });
-  if (synced && window.KrishiAnalytics) window.KrishiAnalytics.trackEvent('ai_diagnosis_offline_synced', { synced_count: synced, still_queued: remaining.length });
-}
-
 // ==========================================
 // 3. Application Lifecycle Initialization
 // ==========================================
@@ -2755,7 +1559,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initPWA();
   renderSampleJsonLog();
-  startSlaTimer();
 
   // A language saved before guest mode existed was picked by the farmer: keep it as their choice
   try {
@@ -2821,20 +1624,6 @@ function isUserLoggedIn() {
 // Login is optional (guest mode): no screen needs an account any more. Kept as a list so a
 // future account-only feature can be added here.
 const LOGIN_REQUIRED_VIEWS = [];
-const PROTECTED_VIEWS_BEFORE_GUEST_MODE = [
-  'viewHome',
-  'viewCamera',
-  'viewProcessing',
-  'viewRecommendation',
-  'viewFarm',
-  'viewClinic',
-  'viewMandi',
-  'viewCalendar',
-  'viewSchemes',
-  'viewMitra',
-  'viewStateMatrix',
-  'viewHistory'
-];
 
 function getProtectedViewName(viewId) {
   switch (viewId) {
@@ -2929,7 +1718,7 @@ function switchView(viewId, pushHistory = true) {
   syncHeaderForView(viewId);
   if (window.KrishiModes) window.KrishiModes.onView(viewId); // this screen's colour mode
   document.body.setAttribute('data-view', viewId); // lets CSS hide screen-specific chrome
-  if (viewId === 'viewRecommendation') markSampleScanResult();
+  if (viewId === 'viewRecommendation') { markSampleScanResult(); paintStateRuleNote(); if (window.KrishiB2C) window.KrishiB2C.resetHelpful(); }
 
   // Update top header Back & Home icons
   const phoneBackBtn = document.getElementById('phoneBackBtn');
@@ -2960,8 +1749,7 @@ function switchView(viewId, pushHistory = true) {
     const navRx = document.getElementById('navRx');
     if (navRx) navRx.classList.add('active');
   } else if (viewId === 'viewFarm') {
-    const navSoil = document.getElementById('navSoil');
-    if (navSoil) navSoil.classList.add('active');
+    if (window.KrishiSoilCard) window.KrishiSoilCard.render();
   } else if (viewId === 'viewClinic') {
     const navClinic = document.getElementById('navClinic');
     if (navClinic) navClinic.classList.add('active');
@@ -2976,7 +1764,6 @@ function switchView(viewId, pushHistory = true) {
     const navCalendar = document.getElementById('navCalendar');
     if (navCalendar) navCalendar.classList.add('active');
     loadSprayWeatherAndCalendar();
-    if (window.KrishiSprayDiary) window.KrishiSprayDiary.render();
   } else if (viewId === 'viewSchemes') {
     const navSchemes = document.getElementById('navSchemes');
     if (navSchemes) navSchemes.classList.add('active');
@@ -2984,24 +1771,38 @@ function switchView(viewId, pushHistory = true) {
   } else if (viewId === 'viewMitra') {
     const navMitra = document.getElementById('navMitra');
     if (navMitra) navMitra.classList.add('active');
-    loadOutbreakRadar();
+  } else if (viewId === 'viewDiary') {
+    openDiaryTab();
   } else if (viewId === 'viewStateMatrix') {
-    loadStateChallengeMatrix();
+    if (window.KrishiStateGuide) window.KrishiStateGuide.render();
   } else if (viewId === 'viewCropFit') {
     if (window.KrishiAreaIntel) window.KrishiAreaIntel.renderCropFit();
   } else if (viewId === 'viewSoilAtlas') {
     if (window.KrishiAreaIntel) window.KrishiAreaIntel.renderSoilAtlas();
   } else if (viewId === 'viewFertGuide') {
     if (window.KrishiFertGuide) window.KrishiFertGuide.render();
-    if (window.KrishiPersona) window.KrishiPersona.mountFert();  } else if (viewId === 'viewFeedback') {
+    if (window.KrishiPersona) window.KrishiPersona.mountFert();
+  } else if (viewId === 'viewFeedback') {
     if (window.KrishiFeedback) window.KrishiFeedback.render();
   } else if (viewId === 'viewFarmTech') {
     if (window.KrishiFarmTech) window.KrishiFarmTech.render();
   } else if (viewId === 'viewAlerts') {
     if (window.KrishiAlerts) window.KrishiAlerts.render();
+    if (window.KrishiOutbreaks) window.KrishiOutbreaks.renderRadar();
   } else if (viewId === 'viewAgriNews') {
     if (window.KrishiAgriNews) window.KrishiAgriNews.render();
   }
+}
+
+// मेरी डायरी: 'spray' (spray-diary.js) or 'cost' (guidance-modules.js)
+let diaryTab = 'spray';
+function openDiaryTab(tab) {
+  if (tab) diaryTab = tab;
+  if (!document.querySelector('#viewDiary.active')) return switchView('viewDiary');
+  document.querySelectorAll('#viewDiary [data-diary]').forEach((b) => { const on = b.dataset.diary === diaryTab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  document.getElementById('sprayDiaryRoot').hidden = diaryTab !== 'spray';
+  document.getElementById('costDiaryPane').hidden = diaryTab !== 'cost';
+  if (diaryTab === 'spray') { if (window.KrishiSprayDiary) window.KrishiSprayDiary.render(); } else if (window.renderSelfReliantGuidanceHub) window.renderSelfReliantGuidanceHub();
 }
 
 function switchNav(viewId, btnElement) {
@@ -3037,128 +1838,6 @@ function goBackOrHome() {
   } else {
     switchView('viewHome');
   }
-}
-
-// Persist Farmer Activity and Diagnostic Logs to SQLite Database
-async function recordFarmerDiagnosticActivity(customDetails = {}) {
-  if (!currentUser) return;
-
-  const payload = {
-    phoneNumber: currentUser.mobileNumber || '+919876543210',
-    farmerName: currentUser.name || 'रामेश्वर पाटीदार',
-    location: customDetails.location || currentUser.location || 'ग्राम धरमपुरी, धार (म.प्र.) [GPS: 22.7196° N, 75.8577° E]',
-    crop: customDetails.crop || currentUser.crop || 'सोयाबीन (Soybean JS 20-34)',
-    healthStatus: customDetails.healthStatus || currentUser.healthStatus || '94.2% Confidence - शारीरिक पोषण विकार (Nutritional Disorder Detected)',
-    deficiencies: customDetails.deficiencies || currentUser.deficiencies || '',
-    suggestions: customDetails.suggestions || currentUser.suggestions || 'चरण 1: जिंक सल्फेट 21% @ 500g + 250g चूना प्रति 200L पानी। चरण 2: 1kg ZSB जैव उर्वरक मृदा में। चरण 3: शून्य रासायनिक कीटनाशक।',
-    sessionId: 'sess-' + Date.now(),
-    user_agent: navigator.userAgent || 'AgriScan-MobileApp'
-  };
-
-  try {
-    const response = await fetch(`${API_BASE}/auth/farmer/login-activity`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const result = await response.json();
-    logToConsole('DATABASE_PERSISTENCE: Farmer Login & Activity Log Saved to SQLite', {
-      table: 'farmer_login_activity_logs',
-      phone: payload.phoneNumber,
-      crop: payload.crop,
-      health: payload.healthStatus,
-      deficiencies: payload.deficiencies,
-      dbRecordId: result.logId || result.id
-    });
-  } catch (err) {
-    console.warn('Backend activity sync offline/fallback:', err);
-    logToConsole('DATABASE_LOCAL_QUEUE: Activity Cached Offline', payload);
-  }
-}
-
-// Authentication & DPDP Submit
-async function handleAuthSubmit() {
-  const mobile = document.getElementById('mobileInput').value.trim();
-  const otpBox = document.getElementById('otpBox');
-  const authBtnText = document.getElementById('authBtnText');
-
-  if (!isOtpSent) {
-    if (mobile.length !== 10) {
-      alert('कृपया 10 अंकों का वैध मोबाइल नंबर दर्ज करें।');
-      return;
-    }
-    isOtpSent = true;
-    if (otpBox) otpBox.classList.remove('hidden');
-    if (authBtnText) authBtnText.innerText = 'सत्यापित करें एवं आगे बढ़ें (Verify OTP)';
-    logToConsole('POST /v1/auth/otp/send', { mobile: `+91${mobile}`, channel: 'SMS_AND_WHATSAPP' });
-  } else {
-    const otp = document.getElementById('otpInput').value.trim();
-    if (otp.length < 4) {
-      alert('कृपया मान्य 6-अंकों का OTP दर्ज करें।');
-      return;
-    }
-
-    const nameInput = document.getElementById('nameInput');
-    const inputName = nameInput ? nameInput.value.trim() : '';
-
-    // Authenticate & Establish Active Farmer Session
-    authToken = 'jwt-agr-session-' + Date.now();
-    currentUser = {
-      mobileNumber: `+91${mobile}`,
-      name: inputName || (mobile === '9876543210' ? 'रामेश्वर पाटीदार (Rameshwar Patidar)' : `किसान (+91-${mobile.slice(-4)})`),
-      location: 'ग्राम धरमपुरी, धार (म.प्र.) [GPS: 22.7196° N, 75.8577° E]',
-      crop: 'सोयाबीन (Soybean JS 20-34)',
-      healthStatus: '94.2% Confidence - शारीरिक पोषण विकार (Nutritional Disorder Detected)',
-      deficiencies: '',
-      suggestions: 'चरण 1: जिंक सल्फेट 21% @ 500g + 250g चूना प्रति 200L पानी। चरण 2: 1kg ZSB जैव उर्वरक मृदा में। चरण 3: शून्य रासायनिक कीटनाशक।'
-    };
-
-    // Update UI Farmer Profile Headers with real farmer name
-    const farmerNameEl = document.getElementById('homeFarmerName');
-    if (farmerNameEl) farmerNameEl.innerText = currentUser.name;
-    const phonePillEl = document.getElementById('homePhonePill');
-    if (phonePillEl) phonePillEl.innerHTML = `<i class="fa-solid fa-phone"></i> ${currentUser.mobileNumber} &bull; <span class="badge-verified"><i class="fa-solid fa-circle-check"></i> सत्यापित</span>`;
-
-    hideAuthRequiredNotice();
-
-    logToConsole('POST /v1/auth/otp/verify (Firebase Auth Verified)', {
-      mobile: `+91${mobile}`,
-      farmerName: currentUser.name,
-      otp,
-      dpdpConsentGiven: true,
-      jwtToken: authToken,
-      timestamp: new Date().toISOString()
-    });
-
-    // Record Login and Agricultural Profile Telemetry to SQLite Database
-    await recordFarmerDiagnosticActivity();
-
-    // Navigate to previous protected view if user was redirected, otherwise Home
-    if (pendingProtectedView) {
-      const destination = pendingProtectedView;
-      pendingProtectedView = null;
-      switchView(destination);
-    } else {
-      switchView('viewHome');
-    }
-  }
-}
-
-// Farmer Logout
-function logoutFarmer() {
-  authToken = null;
-  currentUser = null;
-  isOtpSent = false;
-  pendingProtectedView = null;
-
-  const otpBox = document.getElementById('otpBox');
-  if (otpBox) otpBox.classList.add('hidden');
-  const authBtnText = document.getElementById('authBtnText');
-  if (authBtnText) authBtnText.innerText = 'OTP प्राप्त करें';
-  
-  hideAuthRequiredNotice();
-  logToConsole('AUTH: Farmer Logged Out Successfully', { timestamp: new Date().toISOString() });
-  switchView('viewAuth');
 }
 
 // ==========================================
@@ -3221,10 +1900,6 @@ function selectPhoneLanguage(langCode, byUser) {
   });
 }
 
-function changeLanguage(langCode) {
-  selectPhoneLanguage(langCode);
-}
-
 function setText(id, text) {
   if (text === undefined || text === null) return;
   const el = document.getElementById(id);
@@ -3252,7 +1927,7 @@ function reRenderActiveScreen() {
   } else if (currentView === 'viewSchemes' || currentView === 'viewGovtSchemes') {
     if (lastSchemesPayload) renderGovernmentSchemes(lastSchemesPayload);
   } else if (currentView === 'viewStateMatrix') {
-    loadStateChallengeMatrix();
+    if (window.KrishiStateGuide) window.KrishiStateGuide.render();
   } else if (currentView === 'viewClinic' || currentView === 'viewAgriClinic') {
     loadClinicProducts(currentClinicProductCategory);
   } else if (currentView === 'viewSearchHistory') {
@@ -3293,26 +1968,15 @@ function applyLanguageStrings(langCode) {
   syncHeaderForView();
   setText('offlineBannerText', l.offlineBanner);
   setText('langSheetTitle', l.langModalTitle);
-  setText('pwaCardTitle', l.pwaCardTitle);
   setText('pwaCardSub', l.pwaCardSub);
   setText('pwaCardBtn', l.pwaCardBtn);
 
   // Bottom Navigation (6 Core Tabs)
-  setText('navLabelCalendar', l.calendar);
-  setText('navLabelMitra', l.mitra);
 
   // Screen 1: Auth & Consent View
   setText('authHeadingText', l.loginTitle);
   setText('authSubText', l.loginSubtitle);
   setPlaceholder('nameInput', l.namePlaceholder);
-  setText('otpLabel', l.otpLabel);
-  setText('dpdpTitleText', l.dpdpTitle);
-  setText('consent1Text', l.consent1);
-  setText('consent2Text', l.consent2);
-  setText('consent3Text', l.consent3);
-  setText('authBannerTitle', l.authBannerTitle);
-  setText('authBannerDesc', l.authBannerDesc);
-  setText('logoutBtnText', l.logout);
   const authBtnText = document.getElementById('authBtnText');
   if (authBtnText) {
     const isOtpStep = !document.getElementById('otpBox')?.classList.contains('hidden');
@@ -3321,13 +1985,8 @@ function applyLanguageStrings(langCode) {
 
   // Screen 2: Home Screen
   setText('homeGreetingSub', l.welcomeFarmer);
-  setText('homeFarmerName', l.farmerName);
   // Weather line is live data (weather-live.js) — re-render it in the new language
   if (window.KrishiWeather) window.KrishiWeather.render(window.KRISHI_LIVE_WEATHER || null);
-  setText('homeMitraTitle', l.homeMitraTitle);
-  setText('homeMitraSub', l.homeMitraSub);
-  setText('homeStateMatrixTitle', l.homeStateMatrixTitle);
-  setText('homeStateMatrixSub', l.homeStateMatrixSub);
   setText('homeViewAllHistoryBtn', l.viewAll);
   setText('homeNewScanBtn', l.newScan);
 
@@ -3336,8 +1995,6 @@ function applyLanguageStrings(langCode) {
   setText('camTitleText', l.camTitle);
   setText('tabLabelPhoto', l.tabPhoto);
   setText('tabLabelVideo', l.tabVideo);
-  setText('tabLabelUpload', l.tabUpload);
-  setText('tabLabelSamples', l.tabSamples);
   setText('reticleText', l.reticleOptimal);
   setText('btnUploadLabel', l.tabUpload);
   setText('btnVideoLabel', l.tabSamples);
@@ -3351,18 +2008,12 @@ function applyLanguageStrings(langCode) {
   setText('stage4Desc', l.stage4Desc);
 
   // Screen 5: Confirmation Questionnaire
-  setText('qHomeBtnText', l.home);
-  setText('qRetakeBtnText', l.retakeBtn);
-  setText('qHeadingText', l.qHeading);
-  setText('qSubText', l.qSub);
-  setText('btnSubmitQ', l.qSubmitBtn);
 
   // Screen 6: Prescription & Recommendation
   setText('rxHomeBtnText', l.home);
   setText('rxRetakeBtnText', l.retakeOther);
   setText('rxHighConfText', l.rxHighConf);
   setText('calcAreaLabel', l.farmAreaLabel);
-  setText('stateRegLabel', l.stateRegLabel);
   setText('step1Title', l.step1Title);
   setText('step2Title', l.step2Title);
   setText('step3Title', l.step3Title);
@@ -3380,31 +2031,11 @@ function applyLanguageStrings(langCode) {
     setText('step3ActionText', l.step3Chem);
   }
 
-  // Screen 7: Agronomist Escalation
-  setText('escHomeBtnText', l.home);
-  setText('escRetakeBtnText', l.retakeBtn);
-  setText('escBadgeText', l.escBadge);
-  setText('escHeadingText', l.escHeading);
-  setText('escSubText', l.escSub);
-  setText('slaLabelText', l.slaLabel);
-  setText('escChatBtn', l.escChatBtn);
-  setText('escCallBtn', l.escCallBtn);
-
   // Screen 8: Self-Reliant Farming & Input Purity Hub (Non-Commercial)
   setText('clinicHomeBtnText', l.home);
 
   // Screen 9: Soil Health Passport
   setText('farmHomeBtnText', l.home);
-  setText('farmPassportTitle', l.soilPassportTitle);
-  setText('soilLabelZn', l.soilLabelZn);
-  setText('soilStatusZn', l.soilStatusZn);
-  setText('soilLabelPh', l.soilLabelPh);
-  setText('soilStatusPh', l.soilStatusPh);
-  setText('soilLabelN', l.soilLabelN);
-  setText('soilStatusN', l.soilStatusN);
-  setText('soilLabelK', l.soilLabelK);
-  setText('soilStatusK', l.soilStatusK);
-  setText('farmParcelHeading', l.farmParcelHeading);
 
   // Screen 10: Mandi Bhav
   setText('mandiHomeBtnText', l.home);
@@ -3415,38 +2046,27 @@ function applyLanguageStrings(langCode) {
   // Screen 11: Weather, Calendar & NPK
   setText('calHomeBtnText', l.home);
   setText('calScreenTitle', l.calScreenTitle);
-  setText('simWeatherBtnText', l.simWeatherBtnText);
   setText('npkSectionTitleText', l.npkSectionTitle);
-  setText('soilLinkedBadge', l.soilLinkedBadge);
   setText('cropCalTitleText', l.cropCalTitle);
 
   // Screen 12: Govt Schemes & PMFBY
   setText('schemesHomeBtnText', l.home);
   setText('schemesScreenTitle', l.schemesScreenTitle);
-  setText('kccStatLbl', l.kccStatLbl);
-  setText('pmfbyStatLbl', l.pmfbyStatLbl);
-  setText('pmKisanStatLbl', l.pmKisanStatLbl);
   setText('pmfbyBadge72h', l.pmfbyBadge72h);
   setText('pmfbyBadgeAi', l.pmfbyBadgeAi);
   setText('pmfbyClaimDesc', l.pmfbyClaimDesc);
   setText('btnSubmitClaimText', l.btnSubmitClaimText);
-  setText('submittedAppsTitle', l.submittedAppsTitle);
 
   // Screen 13: Kisan e-Mitra AI & Radar
   setText('mitraHomeBtnText', l.home);
-  setText('mitraScreenTitle', l.mitraScreenTitle);
   setText('mitraChip1Text', l.mitraPrompt1);
   setText('mitraChip2Text', l.mitraPrompt2);
   setText('mitraChip3Text', l.mitraPrompt3);
   setText('mitraChip4Text', l.mitraPrompt4);
   setText('mitraAnsTagText', l.mitraAnsTag);
-  setText('outbreakRadarHeadingText', l.outbreakRadarHeading);
-  setText('btnReportOutbreak', l.btnReportOutbreak);
 
   // Screen 14: State Challenges Matrix
   setText('stateMatrixHomeBtnText', l.home);
-  setText('stateMatrixScreenTitle', l.stateMatrixScreenTitle);
-  setText('chcBookingsHeadingText', l.chcBookingsHeading);
 
   // Screen 15: Search & Diagnosis History
   setText('historyHomeBtnText', l.home);
@@ -3455,23 +2075,19 @@ function applyLanguageStrings(langCode) {
   setText('histChipAll', l.historyCropAll);
   setText('historyTotalScansLbl', l.historyTotalScansLbl);
   setText('historyActiveCropsLbl', l.historyActiveCropsLbl);
-  setText('historyAvgAccLbl', l.historyAvgAccLbl);
   setText('historyNewScanBtnText', l.historyNewScanBtnText);
 
   // Final Zero-Selling B2C 22-Language Overrides (applied last so legacy commercial labels never win)
   if (typeof gp === 'function') {
     setText('screenTitle', gp('appName'));
     syncHeaderForView();
-    setText('zeroSellPledgeText', gp('zeroSellPledge'));
     setText('headerListenBtnText', gp('listenBtn'));
     setText('floatingVoiceLabel', gp('speakAskBtn'));
     setText('tabClimateRescueText', gp('tabClimateRescue'));
     setText('btnClinicTabProductsText', gp('tabDiyBio'));
     setText('btnClinicTabRxText', gp('tabPurityTest'));
-    setText('btnClinicTabKhataText', gp('tabFarmDiary'));
     setText('btnClinicTabConsultText', gp('tabFreeHelpline'));
     setText('clinicScreenTitle', gp('guideTitle'));
-    setText('logoutBtnText', gp('profileBtn'));
     setText('authHeadingText', gp('profileScreenTitle'));
     setText('authSubText', gp('profileScreenSub'));
     setText('authBtnText', gp('saveProfileBtn'));
@@ -3860,12 +2476,6 @@ function triggerGalleryUpload() {
   if (galleryInput) galleryInput.click();
 }
 
-function triggerVideoRecord() {
-  switchCameraMode('video');
-  const videoInput = document.getElementById('mediaVideoInput');
-  if (videoInput) videoInput.click();
-}
-
 let currentUploadedFile = null;
 let currentUploadedFileName = null;
 let activeDiagnosisReport = null;
@@ -3873,6 +2483,7 @@ let activeDiagnosisReport = null;
 function handleMediaFileSelected(event, mode) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
+  stopLiveCameraStream(); // a camera still starting (or failing) must not replace the chosen photo
 
   currentUploadedFile = file;
   currentUploadedFileName = file.name;
@@ -3982,27 +2593,6 @@ function selectCrop(cropCode, element) {
   }
 }
 
-function toggleFlashlight() {
-  isTorchActive = !isTorchActive;
-  const flashBtn = document.getElementById('flashBtn');
-  if (flashBtn) {
-    if (isTorchActive) {
-      flashBtn.classList.add('active');
-      flashBtn.style.color = '#f59e0b';
-    } else {
-      flashBtn.classList.remove('active');
-      flashBtn.style.color = '#ffffff';
-    }
-  }
-
-  if (liveCameraStream) {
-    const track = liveCameraStream.getVideoTracks()[0];
-    if (track && track.getCapabilities && track.getCapabilities().torch) {
-      track.applyConstraints({ advanced: [{ torch: isTorchActive }] }).catch(() => {});
-    }
-  }
-}
-
 function flipCameraSimulation() {
   currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
   startLiveCameraStream(currentFacingMode);
@@ -4094,6 +2684,7 @@ async function startPhysiologicalAnalysis() {
   try { if (window.KrishiOutbreaks) window.KrishiOutbreaks.noteOnResult(result); } catch (e) {}
   try { if (window.KrishiSprayDiary) window.KrishiSprayDiary.offerFromResult(result); } catch (e) {}
   persistDiagnosisResult(result, activeDiagnosisReport);
+  if (queueScanForAi(result)) { const box = document.getElementById('rxEvidenceCard'); if (box) box.insertAdjacentHTML('afterbegin', '<p class="rx-ev-later"><i class="fa-solid fa-clock-rotate-left"></i> <span>फोटो फ़ोन में रखी है। इंटरनेट आते ही AI इसे अपने आप जाँचेगा और नतीजा इतिहास में बदल देगा।</span></p>'); }
   switchView('viewRecommendation');
 
   logToConsole('AI Diagnosis Completed', {
@@ -4342,47 +2933,64 @@ window.syncDefaultPrescriptionCard = function(ctx) {
   updateAcreage(ctx.areaAcres);
 };
 
-const OFFLINE_QUEUE_KEY = 'krishi_offline_diagnosis_queue_v1';
-
-function persistOfflineQueue() {
-  try { localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(offlineQueue.slice(-20))); } catch (e) {}
+// ---------------------------------------------------------------- photos taken without internet
+// The photo waits on the phone (at most 5, for 7 days). When internet is back the AI checks it and the
+// saved result is replaced.
+const OFFLINE_QUEUE_KEY = 'mridak_offline_scans_v2';
+let isSyncingScans = false;
+function readScanQueue() {
+  try { return JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || '[]').filter((x) => x && x.req && Date.now() - new Date(x.at) < 7 * 86400000); } catch (e) { return []; }
 }
-
-function restoreOfflineQueue() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY) || '[]');
-    if (Array.isArray(saved) && saved.length) {
-      offlineQueue = saved;
-      updateOfflineQueueCount(offlineQueue.length);
-    }
-  } catch (e) {}
-}
-
-function queueOfflineDiagnosis(result) {
-  if (!result || !result.serverPayload) return;
-  offlineQueue.push({
-    id: 'offline-' + Date.now(),
-    crop: currentCrop,
-    timestamp: result.createdAt,
-    provisionalDiagnosis: result.local.backendCode || result.local.code,
-    provisionalConfidence: result.local.confidence,
-    payload: result.serverPayload
-  });
-  offlineQueue = offlineQueue.slice(-20);
-  persistOfflineQueue();
-  updateOfflineQueueCount(offlineQueue.length);
-  // Ask the browser to wake us when connectivity returns (Background Sync API)
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.ready.then(reg => reg.sync && reg.sync.register('krishi-diagnosis-sync')).catch(() => {});
+function writeScanQueue(list) {
+  for (list = list.slice(-5); ; list = list.slice(1)) {
+    try { if (list.length) localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(list)); else localStorage.removeItem(OFFLINE_QUEUE_KEY); return list; } catch (e) { if (!list.length) return list; }
   }
 }
+function queueScanForAi(result) {
+  if (!result || !result.retry || !result.historyId) return false;
+  const item = { id: result.historyId, crop: result.crop, at: result.createdAt, req: result.retry.req, quality: result.retry.quality, tries: 0 };
+  const saved = writeScanQueue(readScanQueue().filter((x) => x.id !== item.id).concat(item)).some((x) => x.id === item.id);
+  if (saved && 'serviceWorker' in navigator) navigator.serviceWorker.ready.then((reg) => reg.sync && reg.sync.register('krishi-diagnosis-sync')).catch(() => {});
+  return saved;
+}
+async function syncOfflineDiagnoses() {
+  if (isSyncingScans || !navigator.onLine || isSimulatedOffline || !window.KrishiDiagnosisPipeline || !readScanQueue().length) return;
+  isSyncingScans = true;
+  let done = 0;
+  try {
+    for (const item of readScanQueue()) {
+      const entry = allDiagnosisHistory.find((h) => h.id === item.id);
+      const out = entry ? await window.KrishiDiagnosisPipeline.recheck(item) : { ok: false, gone: true }; // the farmer deleted the result
+      if (!out.ok && !out.gone) {
+        if (/^(OFFLINE|NETWORK|TIMEOUT|TOO_MANY)$/.test(out.reason)) break; // try again next time
+        item.tries = (item.tries || 0) + 1;
+        if (item.tries < 3) { writeScanQueue(readScanQueue().map((x) => (x.id === item.id ? item : x))); continue; }
+      }
+      writeScanQueue(readScanQueue().filter((x) => x.id !== item.id));
+      if (!out.ok) continue;
+      const report = buildReportFromResult(out.result);
+      Object.assign(entry, { diseaseTitle: report.diseaseTitle, scientificName: report.scientificName || '', confidence: report.confidence, accuracyPct: report.confidencePct,
+        symptoms: (out.result.local.seenHi || '').slice(0, 110), report: Object.assign({}, report, { _result: undefined, saved: true }) });
+      saveHistoryToPhone();
+      done++;
+      const open = window.lastDiagnosisResult;
+      if (open && open.historyId === item.id && document.querySelector('#viewRecommendation.active')) { window.lastDiagnosisResult = out.result; renderDynamicRecommendation(out.result); }
+    }
+  } finally { isSyncingScans = false; }
+  if (!done) return;
+  if (window.KrishiBackup) window.KrishiBackup.touch();
+  renderRecentDiagnosesList(); renderSearchHistoryScreen();
+  if (window.KrishiB2C) window.KrishiB2C.showToast('✅ ' + (window.KrishiI18n ? window.KrishiI18n.t('बिना इंटरनेट ली गई फोटो की AI जाँच हो गई। नतीजा इतिहास में देखें।') : 'बिना इंटरनेट ली गई फोटो की AI जाँच हो गई। नतीजा इतिहास में देखें।'));
+  if (window.KrishiAnalytics) window.KrishiAnalytics.trackEvent('ai_diagnosis_offline_synced', { synced_count: done });
+}
+window.addEventListener('online', () => setTimeout(syncOfflineDiagnoses, 1500));
 
 if (typeof navigator !== 'undefined' && navigator.serviceWorker) {
   navigator.serviceWorker.addEventListener('message', (event) => {
     if (event.data && event.data.type === 'KRISHI_SYNC_DIAGNOSES') syncOfflineDiagnoses();
   });
 }
-document.addEventListener('DOMContentLoaded', restoreOfflineQueue);
+document.addEventListener('DOMContentLoaded', () => { try { localStorage.removeItem('krishi_offline_diagnosis_queue_v1'); } catch (e) {} setTimeout(syncOfflineDiagnoses, 6000); });
 
 const CROP_LABEL_HI = {
   SOYBEAN: 'सोयाबीन', PADDY: 'धान', WHEAT: 'गेहूँ', COTTON: 'कपास', BANANA: 'केला', TOMATO: 'टमाटर', CHILLI: 'मिर्च',
@@ -4582,15 +3190,6 @@ function persistDiagnosisResult(result, report, isUpdate = false) {
     currentUser.healthStatus = report.confidence + ' - ' + report.diseaseTitle;
     currentUser.deficiencies = report.diseaseTitle;
     currentUser.suggestions = `${report.step1.action} | ${report.step2.action}`;
-    if (!isUpdate) {
-      recordFarmerDiagnosticActivity({
-        crop: report.crop,
-        healthStatus: report.confidence,
-        deficiencies: report.diseaseTitle,
-        suggestions: report.step1.action,
-        location: ctx.placeHi || ctx.stateLabelHi
-      });
-    }
   }
   const leafPreview = document.getElementById('leafPreviewImg');
   const id = result.historyId || `diag-${Date.now()}`;
@@ -4603,28 +3202,16 @@ function persistDiagnosisResult(result, report, isUpdate = false) {
     scientificName: report.scientificName || '',
     confidence: report.confidence,
     accuracyPct: report.confidencePct,
-    imageUrl: (leafPreview && leafPreview.src && !leafPreview.classList.contains('hidden')) ? leafPreview.src : '',
+    imageUrl: historyThumb(leafPreview),
     date: result.createdAt || new Date().toISOString(),
     symptoms: (L.seenHi || '').slice(0, 110),
     report: Object.assign({}, report, { _result: undefined, saved: true })
   };
   if (isUpdate && Array.isArray(allDiagnosisHistory)) {
     const idx = allDiagnosisHistory.findIndex(h => h.id === id);
-    if (idx >= 0) { allDiagnosisHistory[idx] = Object.assign(allDiagnosisHistory[idx], entry); renderRecentDiagnosesList(); return; }
+    if (idx >= 0) { allDiagnosisHistory[idx] = Object.assign(allDiagnosisHistory[idx], entry); saveHistoryToPhone(); if (window.KrishiBackup) window.KrishiBackup.touch(); renderRecentDiagnosesList(); return; }
   }
   saveDiagnosisToHistory(entry);
-}
-
-// Adaptive Questionnaire Submission
-async function submitQuestionnaire() {
-  logToConsole('POST /v1/diagnosis/diagnose/{id}/questionnaire/submit', {
-    questionnaireId: 'q-adaptive-091',
-    answers: [
-      { questionId: 'Q_LEAF_POSITION', selectedOptionKeys: ['TOP_YOUNG'] },
-      { questionId: 'Q_SPOT_TEXTURE', selectedOptionKeys: ['NO_POWDER'] }
-    ]
-  });
-  startPhysiologicalAnalysis();
 }
 
 // Acreage Slider Calculation
@@ -4665,48 +3252,12 @@ function updateAcreage(val) {
   }
 }
 
-// State Ban Filter Simulation
-function switchStateBan(stateName, btnElement) {
-  document.querySelectorAll('.state-buttons .btn-state').forEach(b => b.classList.remove('active'));
-  if (btnElement) btnElement.classList.add('active');
-
-  const ctx = typeof window.getFarmerContext === 'function'
-    ? window.getFarmerContext()
-    : { stateLabelHi: 'आपका राज्य', bannedChemHi: 'मोनोक्रोटोफॉस (सब्जियों पर), एंडोसल्फान' };
-
-  const step3Card = document.getElementById('step3Card');
-  const step3Title = document.getElementById('step3Title');
-  const step3ActionText = document.getElementById('step3ActionText');
-  const step3ComplianceTag = document.getElementById('step3ComplianceTag');
-
-  if (stateName === 'Punjab') {
-    if (step3Card) step3Card.style.borderColor = '#ef4444';
-    if (step3Title) {
-      step3Title.innerText = 'बासमती/सब्जी प्रतिबंधित अणु (पंजाब गजट द्वारा अवरुद्ध)';
-      step3Title.style.color = '#ef4444';
-    }
-    if (step3ActionText) {
-      step3ActionText.innerText = 'पंजाब गजट अधिसूचना के अंतर्गत ट्राईसाइक्लाजोल, क्लोरोपायरीफॉस व थायमेथॉक्सम सहित 10 रसायन प्रतिबंधित हैं। केवल जैविक व पोषण उपचार अपनाएं।';
-    }
-    if (step3ComplianceTag) {
-      step3ComplianceTag.className = 'compliance-status-tag red';
-      step3ComplianceTag.innerHTML = '<i class="fa-solid fa-ban text-red"></i> पंजाब राज्य प्रतिबंध नियम द्वारा अवरुद्ध';
-    }
-  } else {
-    if (step3Card) step3Card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-    const rep = activeDiagnosisReport || buildCropPrescriptionReport(currentCrop, currentAcreage);
-    if (step3Title) {
-      step3Title.innerText = rep.step3.title;
-      step3Title.style.color = '';
-    }
-    if (step3ActionText) {
-      step3ActionText.innerText = `${rep.step3.action} (${ctx.stateLabelHi} प्रतिबंधित रसायन ध्यान रखें: ${ctx.bannedChemHi})`;
-    }
-    if (step3ComplianceTag) {
-      step3ComplianceTag.className = 'compliance-status-tag';
-      step3ComplianceTag.innerHTML = '';
-    }
-  }
+// Punjab stops some insecticides on basmati every year: shown only to Punjab's paddy farmers
+function paintStateRuleNote() {
+  const el = document.getElementById('rxStateNote');
+  if (!el) return;
+  const ctx = window.getFarmerContext ? window.getFarmerContext() : {};
+  el.hidden = !(ctx.exactState === 'Punjab' && /^(PADDY|BASMATI)/.test(String(currentCrop || '')));
 }
 
 // Multilingual TTS Voice Assistant (Web Speech API)
@@ -4756,58 +3307,40 @@ function toggleAudioSpeech() {
   }
 }
 
-function downloadPrescriptionPdf() {
-  const diagnosisId = currentDiagnosisData?.diagnosisId || '1da85f64-5717-4562-b3fc-2c963f66af77';
-  window.open(`${API_BASE}/diagnosis/diagnose/${diagnosisId}/prescription/pdf`, '_blank');
-}
-
-function startSlaTimer() {
-  slaInterval = setInterval(() => {
-    if (slaMinutes > 0) {
-      slaMinutes--;
-      const clock = document.getElementById('slaClock');
-      if (clock) clock.innerText = `${slaMinutes} मिनट शेष (2-Hour SLA)`;
-    }
-  }, 60000);
-}
-
-// Microservices Console Controls
-function toggleDevConsoleModal() {
-  const modal = document.getElementById('devConsoleModal');
-  if (modal) {
-    modal.classList.toggle('hidden');
-    if (!modal.classList.contains('hidden')) {
-      loadDbStats();
-      inspectTable('users');
-    }
-  }
-}
-
-function switchConsoleTab(tabId, btnElement) {
-  document.querySelectorAll('.c-tab-content').forEach(c => c.classList.remove('active'));
-  document.querySelectorAll('.c-tab').forEach(t => t.classList.remove('active'));
-  if (btnElement) btnElement.classList.add('active');
-  const target = document.getElementById(tabId);
-  if (target) target.classList.add('active');
-
-  if (tabId === 'tabDatabase') {
-    loadDbStats();
-    inspectTable('users');
-  }
+// The slip is made on the phone from what is on the screen, in the farmer's language (file-save.js)
+async function downloadPrescriptionPdf() {
+  const txt = (id) => ((document.getElementById(id) || {}).innerText || '').trim();
+  const T = window.KrishiI18n ? window.KrishiI18n.t : (x) => x;
+  const title = txt('rxDiseaseTitle');
+  if (!title) return;
+  const ctx = window.getFarmerContext ? window.getFarmerContext() : {};
+  const place = currentLanguage === 'en' ? ctx.placeEn : ctx.placeHi;
+  const img = document.getElementById('leafPreviewImg');
+  const own = img && !img.classList.contains('hidden') && lastScanSource !== 'sample' && img.naturalWidth;
+  const day = new Date().toLocaleDateString(window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  const blocks = [
+    { t: 'h1', s: `${T('मृदक')} — ${T('फसल सलाह पर्चा')}` },
+    { t: 'small', s: [day, ctx.farmSet ? place : '', txt('acreageValue')].filter(Boolean).join(' • ') },
+    { t: 'line' }, { t: 'h2', s: title }, { t: 'small', s: [txt('rxScientificName'), txt('rxConfidencePill')].filter(Boolean).join(' • ') }
+  ];
+  if (own) blocks.push({ t: 'img', el: img });
+  [1, 2, 3].forEach((n) => {
+    const h = txt(`step${n}Title`), body = txt(`step${n}ActionText`), dose = txt(`step${n}Dose`);
+    if (h || body) blocks.push({ t: 'h2', s: h }, { t: 'p', s: body }, { t: 'small', s: dose ? `${T('खुराक')}: ${dose}` : '' });
+  });
+  blocks.push({ t: 'line' }, { t: 'small', s: T('यह फोटो से मिली सामान्य सलाह है, प्रयोगशाला की जाँच नहीं। दवा खरीदने से पहले नज़दीकी KVK या किसान कॉल सेंटर 1800-180-1551 से पूछें।') }, { t: 'small', s: 'mridak.com' });
+  try {
+    const how = window.KrishiFiles.save(`mridak-parcha-${new Date().toISOString().slice(0, 10)}.pdf`, 'application/pdf', window.KrishiFiles.makePdf(blocks));
+    if (how === 'unsupported') { scanToast(T('PDF के लिए ऐप अपडेट करें। अभी सलाह लिखकर भेज सकते हैं।')); window.KrishiB2C.shareGuidanceCard('rx'); }
+    else if (how === 'download') scanToast(T('पर्चा डाउनलोड हो गया।'));
+    if (window.KrishiAnalytics) window.KrishiAnalytics.trackEvent('prescription_pdf', { how });
+  } catch (e) { console.warn('[pdf]', e); scanToast(T('पर्चा नहीं बन सका। फिर कोशिश करें।')); }
 }
 
 function logToConsole(title, data) {
   const pre = document.getElementById('jsonLog');
   if (pre) {
     pre.innerText = `// ${new Date().toLocaleTimeString()} - ${title}\n` + JSON.stringify(data, null, 2);
-  }
-}
-
-function copyJsonPayload() {
-  const pre = document.getElementById('jsonLog');
-  if (pre) {
-    navigator.clipboard.writeText(pre.innerText);
-    alert('JSON Payload copied to clipboard!');
   }
 }
 
@@ -4826,165 +3359,6 @@ function renderSampleJsonLog() {
   });
 }
 
-function publishRuleset() {
-  fetch(`${API_BASE}/admin/rules/state-machine`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ status: 'PUBLISHED', reviewedBy: 'Chief Agronomist & CIBRC Lead' })
-  }).then(r => r.json()).then(res => {
-    alert('Governance State Machine: Ruleset published and propagated to all edge nodes!');
-  }).catch(() => {
-    alert('Governance State Machine: Ruleset published successfully!');
-  });
-}
-
-function lookupClinicFarmer() {
-  alert('कृषि सेवा केंद्र: रामेश्वर पाटीदार (पर्चा ID: RX-9902-ZN) का विवरण लोड किया गया!');
-}
-
-// ============================================================================
-// SQLite Production Database Explorer & Query Handlers
-// ============================================================================
-async function loadDbStats() {
-  try {
-    const res = await fetch(`${API_BASE}/admin/db/stats`);
-    const data = await res.json();
-    if (data.filePath) {
-      const parts = data.filePath.split('/');
-      const label = document.getElementById('dbFilePathLabel');
-      if (label) label.innerText = parts[parts.length - 1];
-    }
-    if (data.fileSizeBytes) {
-      const label = document.getElementById('dbSizeLabel');
-      if (label) label.innerText = `${Math.round(data.fileSizeBytes / 1024)} KB`;
-    }
-    if (data.activeTables) {
-      const label = document.getElementById('dbTablesCountLabel');
-      if (label) label.innerText = `${data.activeTables.length} Tables`;
-    }
-    if (data.walMode) {
-      const label = document.getElementById('dbWalLabel');
-      if (label) label.innerText = 'WAL (Active)';
-    }
-    logToConsole('SQLite DB Stats', data);
-  } catch (err) {
-    console.error('Error loading DB stats:', err);
-  }
-}
-
-async function inspectTable(tableName, btnElement) {
-  if (btnElement) {
-    document.querySelectorAll('.db-pill-list .pill-btn').forEach(b => b.classList.remove('active'));
-    btnElement.classList.add('active');
-  }
-
-  const query = `SELECT * FROM ${tableName} LIMIT 25;`;
-  const input = document.getElementById('customSqlInput');
-  if (input) input.value = query;
-  await runSqlQuery(query);
-}
-
-function setQuickSql(sql) {
-  const input = document.getElementById('customSqlInput');
-  if (input) input.value = sql;
-  runSqlQuery(sql);
-}
-
-async function executeCustomSql() {
-  const input = document.getElementById('customSqlInput');
-  if (!input) return;
-  const sql = input.value.trim();
-  if (!sql) return;
-  await runSqlQuery(sql);
-}
-
-async function runSqlQuery(sql) {
-  const thead = document.getElementById('dbResultThead');
-  const tbody = document.getElementById('dbResultTbody');
-  const countLabel = document.getElementById('dbQueryResultCount');
-
-  if (countLabel) countLabel.innerText = 'Executing query...';
-  if (thead) thead.innerHTML = '';
-  if (tbody) tbody.innerHTML = '<tr><td style="padding: 12px; color: #94a3b8;">Querying SQLite database...</td></tr>';
-
-  try {
-    const res = await fetch(`${API_BASE}/admin/db/query`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sql })
-    });
-    const data = await res.json();
-
-    if (!data.success) {
-      if (countLabel) {
-        countLabel.innerText = `Error: ${data.error}`;
-        countLabel.style.color = '#ef4444';
-      }
-      if (tbody) tbody.innerHTML = `<tr><td style="color:#ef4444; padding:10px;"><i class="fa-solid fa-triangle-exclamation"></i> ${data.error}</td></tr>`;
-      return;
-    }
-
-    if (countLabel) {
-      countLabel.style.color = '#94a3b8';
-      countLabel.innerText = `${data.rowCount} rows returned (${sql.length} chars)`;
-    }
-    renderDbResults(data.rows);
-    logToConsole(`SQL Query: ${sql}`, data);
-  } catch (err) {
-    if (countLabel) countLabel.innerText = 'Network error querying database';
-    if (tbody) tbody.innerHTML = `<tr><td style="color:#ef4444; padding:10px;">Failed to reach backend database gateway.</td></tr>`;
-  }
-}
-
-function renderDbResults(rows) {
-  const thead = document.getElementById('dbResultThead');
-  const tbody = document.getElementById('dbResultTbody');
-  if (!thead || !tbody) return;
-
-  if (!rows || rows.length === 0) {
-    thead.innerHTML = '<tr><th>Result</th></tr>';
-    tbody.innerHTML = '<tr><td style="padding: 12px; color: #94a3b8;">No records found matching query.</td></tr>';
-    return;
-  }
-
-  const columns = Object.keys(rows[0]);
-  let headerHtml = '<tr>';
-  columns.forEach(col => {
-    headerHtml += `<th>${col}</th>`;
-  });
-  headerHtml += '</tr>';
-  thead.innerHTML = headerHtml;
-
-  let bodyHtml = '';
-  rows.forEach(row => {
-    bodyHtml += '<tr>';
-    columns.forEach(col => {
-      let val = row[col];
-      if (typeof val === 'object' && val !== null) {
-        val = JSON.stringify(val);
-      } else if (val === null || val === undefined) {
-        val = '<span style="color:#64748b; font-style:italic;">NULL</span>';
-      }
-      bodyHtml += `<td title="${String(val).replace(/"/g, '&quot;')}">${val}</td>`;
-    });
-    bodyHtml += '</tr>';
-  });
-  tbody.innerHTML = bodyHtml;
-}
-
-async function reseedDatabase() {
-  if (!confirm('Are you sure you want to re-seed demo data in the SQLite database?')) return;
-  try {
-    const res = await fetch(`${API_BASE}/admin/db/reset-seed`, { method: 'POST' });
-    const data = await res.json();
-    alert('SQLite Database successfully re-seeded with demo records!');
-    loadDbStats();
-    inspectTable('users');
-  } catch (err) {
-    alert('Failed to re-seed database.');
-  }
-}
-
 // ============================================================================
 // 11. INDIAN FARMER ECOSYSTEM MODULES (Mandi, Weather/NPK, Schemes, e-Mitra)
 // ============================================================================
@@ -4993,12 +3367,6 @@ let currentMandiCropFilter = 'ALL';
 let mandiCropFilterTouched = false; // until the farmer taps a chip, open on their own crop
 let currentMandiLotQuintals = 25;
 let lastMandiPayload = null;
-let currentWeatherSimIndex = 0;
-const WEATHER_SIM_PRESETS = [
-  { windKmh: 9.5, rainProb: 12, tempC: 28.5, humidity: 64, labelHi: 'बारिश टेस्ट' },
-  { windKmh: 21.0, rainProb: 78, tempC: 26.0, humidity: 88, labelHi: 'तेज हवा टेस्ट' },
-  { windKmh: 23.5, rainProb: 20, tempC: 37.5, humidity: 34, labelHi: 'आदर्श मौसम' }
-];
 let lastSprayPayload = null;
 let lastCalendarPayload = null;
 let lastSchemesPayload = null;
@@ -5328,8 +3696,6 @@ function renderSprayAdvisory(data) {
   }
 }
 
-function cycleSprayWeatherSimulation() { /* removed: weather is always real now */ }
-
 function onNpkAcreInput(val) {
   const slider = document.getElementById('npkAcreSlider');
   if (slider) slider.dataset.userChanged = '1';
@@ -5357,10 +3723,43 @@ function ensureNpkCropOptions(ctx) {
   sel.value = mine.indexOf(keep) >= 0 && keep !== 'SOYBEAN' ? keep : (mine[0] || keep);
 }
 
+// Bags for a crop and area (used by the calculator and by ई-मित्र, so both always agree).
+// Without a soil card this is the general recommendation and zinc is only a condition, not a bag.
+// With the farmer's own card, N/P/K follow the soil-test rule (±25%) and zinc is added only when it is short.
+function fertiliserPlan(ag, acres, card) {
+  const SC = window.KrishiSoilCard;
+  const base = npkNumbers(ag.npkKgPerAcre);
+  const out = { npk: base, bags: [], lineHi: '', card: Boolean(card), adjusted: [], zincHi: '' };
+  if (base) {
+    const f = card && SC ? { n: SC.npkFactor('n', card), p: SC.npkFactor('p', card), k: SC.npkFactor('kk', card) } : { n: 1, p: 1, k: 1 };
+    const npk = { n: base.n * f.n, p: base.p * f.p, k: base.k * f.k };
+    [['n', 'नाइट्रोजन'], ['p', 'फॉस्फोरस'], ['k', 'पोटाश']].forEach(([k, hi]) => { if (f[k] !== 1) out.adjusted.push(`${hi} ${f[k] > 1 ? '25% ज़्यादा' : '25% कम'}`); });
+    // P from DAP (18-46-0), the rest of N from urea (46-0-0), K from MOP (0-0-60); per acre × acres
+    const dapKg = npk.p / 0.46;
+    const ureaKg = Math.max(0, npk.n - dapKg * 0.18) / 0.46;
+    const mopKg = npk.k / 0.6;
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const dapBags = r1((dapKg * acres) / 50), ureaBags = r1((ureaKg * acres) / 45), mopBags = r1((mopKg * acres) / 50);
+    out.bags.push({ code: 'DAP_50KG', nameHi: 'डी.ए.पी. (DAP 18-46-0) - 50 kg बोरी', bags: dapBags, timingHi: `बुवाई/रोपाई के समय (${Math.round(dapKg * acres)} kg)` });
+    out.bags.push({ code: 'UREA_45KG', nameHi: 'नीम लेपित यूरिया (46% N) - 45 kg बोरी', bags: ureaBags, timingHi: `${Math.round(ureaKg * acres)} kg — किस्तें नीचे दी गई योजना अनुसार` });
+    out.bags.push({ code: 'MOP_50KG', nameHi: 'म्यूरेट ऑफ पोटाश (MOP 0-0-60) - 50 kg बोरी', bags: mopBags, timingHi: `बुवाई/रोपाई के समय (${Math.round(mopKg * acres)} kg)` });
+    out.lineHi = `कुल ${acres} एकड़: DAP ${dapBags} बोरी, यूरिया ${ureaBags} बोरी, MOP ${mopBags} बोरी।`;
+  }
+  const zn = /जिंक सल्फेट\s*([\d.]+)(?:\s*[–-]\s*[\d.]+)?\s*kg/.exec(ag.mineralsHi || '');
+  const znLevel = card && SC ? SC.level('zn', card) : null;
+  if (znLevel === 'low') {
+    const per = zn ? Number(zn[1]) : 10;
+    out.bags.push({ code: 'ZINC_21', nameHi: 'जिंक सल्फेट 21%', totalKg: Math.round(per * acres), timingHi: `${per} kg/एकड़ — आपके मृदा कार्ड में जिंक कम है (${card.v.zn} ppm)` });
+    out.zincHi = `जिंक सल्फेट ${Math.round(per * acres)} kg, क्योंकि आपके मृदा कार्ड में जिंक कम है।`;
+  } else if (znLevel === 'ok') out.zincHi = 'आपके मृदा कार्ड में जिंक पर्याप्त है। जिंक सल्फेट की ज़रूरत नहीं।';
+  else if (zn) out.zincHi = `जिंक सल्फेट ${zn[1]} kg प्रति एकड़ तभी डालें जब मिट्टी की जाँच में जिंक कम निकले।`;
+  return out;
+}
+
 async function refreshCropCalendarAndNpk() {
   const ctx = typeof window.getFarmerContext === 'function'
     ? window.getFarmerContext()
-    : { state: 'Madhya Pradesh', crop: 'SOYBEAN', areaAcres: 2.0, soil: { n: 195, p: 22, k: 340, zn: 0.45, ph: 7.6 } };
+    : { state: 'Madhya Pradesh', crop: 'SOYBEAN', areaAcres: 2.0, soilCard: null };
   ensureNpkCropOptions(ctx);
   const cropSel = document.getElementById('npkCropSelect');
   const acreSlider = document.getElementById('npkAcreSlider');
@@ -5373,23 +3772,10 @@ async function refreshCropCalendarAndNpk() {
     crop = d && d.almanac && d.almanac.crops[cropKey];
   } catch (e) { crop = null; }
   const ag = (crop && crop.agronomy) || {};
-  const npk = npkNumbers(ag.npkKgPerAcre);
-  const bags = [];
-  let basalLine = '';
-  if (npk) {
-    // P from DAP (18-46-0), the rest of N from urea (46-0-0), K from MOP (0-0-60); per acre × acres
-    const dapKg = npk.p / 0.46;
-    const ureaKg = Math.max(0, npk.n - dapKg * 0.18) / 0.46;
-    const mopKg = npk.k / 0.6;
-    const r1 = (x) => Math.round(x * 10) / 10;
-    const dapBags = r1((dapKg * acres) / 50), ureaBags = r1((ureaKg * acres) / 45), mopBags = r1((mopKg * acres) / 50);
-    bags.push({ code: 'DAP_50KG', nameHi: 'डी.ए.पी. (DAP 18-46-0) - 50 kg बोरी', bags: dapBags, timingHi: `बुवाई/रोपाई के समय (${Math.round(dapKg * acres)} kg)` });
-    bags.push({ code: 'UREA_45KG', nameHi: 'नीम लेपित यूरिया (46% N) - 45 kg बोरी', bags: ureaBags, timingHi: `${Math.round(ureaKg * acres)} kg — किस्तें नीचे दी गई योजना अनुसार` });
-    bags.push({ code: 'MOP_50KG', nameHi: 'म्यूरेट ऑफ पोटाश (MOP 0-0-60) - 50 kg बोरी', bags: mopBags, timingHi: `बुवाई/रोपाई के समय (${Math.round(mopKg * acres)} kg)` });
-    basalLine = `कुल ${acres} एकड़: DAP ${dapBags} बोरी, यूरिया ${ureaBags} बोरी, MOP ${mopBags} बोरी (N:P:K ${ag.npkKgPerAcre} kg/एकड़ के अनुसार)।`;
-  }
-  const zn = /जिंक सल्फेट\s*([\d.]+)\s*kg/.exec(ag.mineralsHi || '');
-  if (zn) bags.push({ code: 'ZINC_21', nameHi: 'जिंक सल्फेट 21%', totalKg: Math.round(Number(zn[1]) * acres), timingHi: `${zn[1]} kg/एकड़ — मृदा कार्ड (Zn ${ctx.soil.zn} ppm) अनुसार` });
+  const plan = fertiliserPlan(ag, acres, ctx.soilCard);
+  const npk = plan.npk;
+  const bags = plan.bags;
+  const basalLine = plan.lineHi;
 
   const stages = [];
   if (crop) {
@@ -5403,7 +3789,7 @@ async function refreshCropCalendarAndNpk() {
   }
   if (!npk && ag.npkKgPerAcre) bags.push({ code: 'TEXT', nameHi: 'खाद की मात्रा', totalKg: null, textHi: ag.npkKgPerAcre, timingHi: 'बागवानी/बहुवर्षीय फसल — प्रति पौधा/वर्ष, नीचे की योजना देखें' });
   lastCalendarPayload = { crop: cropKey, acreage: acres, fertilizerCalculator: { commercialBagsRequired: bags } };
-  renderNpkAndCalendar({ acreage: acres, fertilizerCalculator: { commercialBagsRequired: bags }, cropCalendarStages: stages });
+  renderNpkAndCalendar({ acreage: acres, fertilizerCalculator: { commercialBagsRequired: bags, plan }, cropCalendarStages: stages });
 }
 
 function renderNpkAndCalendar(data) {
@@ -5427,7 +3813,13 @@ function renderNpkAndCalendar(data) {
       }).join('');
     }
     if (costSummary) {
-      costSummary.innerHTML = `मृदा कार्ड आधारित संतुलित मात्रा • जैव-उर्वरक (ZSB / राइजोबियम) के प्रयोग से रासायनिक खाद की आवश्यकता <strong class="text-green">25–30% कम</strong> होती है`;
+const pl = calc.plan || {};
+      const lines = [pl.card
+        ? (pl.adjusted.length ? `आपके मृदा कार्ड से: ${pl.adjusted.join(', ')}` : 'मात्रा आपके मृदा कार्ड से मिलाई गई है।')
+        : 'यह सामान्य सिफारिश है, आपके खेत की जाँच पर आधारित नहीं।', pl.zincHi, 'नीचे कैलेंडर में लिखी खाद इसी में शामिल है, अलग से न जोड़ें।'].filter(Boolean);
+      costSummary.innerHTML = lines.map((t) => `<div>${t}</div>`).join('');
+      const badge = document.getElementById('soilLinkedBadge');
+      if (badge) badge.textContent = pl.card ? 'मृदा कार्ड से जुड़ा' : 'मृदा कार्ड जोड़ें';
     }
   }
 
@@ -5500,49 +3892,23 @@ function flagshipFor(ctx) {
   return { code: 'STATE_DEPT', badge: 'राज्य योजना', titleHi: `${ctx.stateLabelHi || 'आपके राज्य'} — राज्य कृषि विभाग की योजनाएं`, descHi: 'राज्य की चालू योजना, अनुदान व आवेदन की सही जानकारी ज़िला कृषि कार्यालय, नज़दीकी CSC या किसान कॉल सेंटर 1800-180-1551 से लें।', annualBenefitInr: 0, actionLabelHi: 'आवेदन कहाँ करें' };
 }
 
-async function loadGovernmentSchemes() {
-  const ctx = typeof window.getFarmerContext === 'function'
-    ? window.getFarmerContext()
-    : { uid: 'anon', state: 'Madhya Pradesh', stateCode: 'MP', stateLabelHi: 'मध्य प्रदेश', hubDistrictEn: 'Ujjain', crop: 'SOYBEAN', cropLabelHi: 'सोयाबीन', areaAcres: 3.5, mobileNumber: '' };
-  const localAppsKey = `mridak_scheme_apps_${ctx.uid || 'anon'}`;
-  // Earlier versions saved made-up receipt numbers on the phone: nothing was ever filed, so remove them
-  try { localStorage.removeItem(localAppsKey); } catch (e) {}
-  const localApps = [];
-  try {
-    const qs = `state=${encodeURIComponent(ctx.state)}&district=${encodeURIComponent(ctx.hubDistrictEn)}&acreage=${ctx.areaAcres}&crop=${encodeURIComponent(ctx.crop)}&mobileNumber=${encodeURIComponent(ctx.mobileNumber || '')}`;
-    const res = await fetch(`${API_BASE}/schemes/eligibility?${qs}`);
-    if (!res.ok) throw new Error('Schemes API error');
-    const data = await res.json();
-    if (!data || !Array.isArray(data.schemes)) throw new Error('Invalid schemes payload');
-    if (localApps.length > 0) {
-      const seen = new Set((data.submittedApplications || []).map((a) => a.reference_no));
-      data.submittedApplications = [...localApps.filter((a) => !seen.has(a.reference_no)), ...(data.submittedApplications || [])];
-    }
-    lastSchemesPayload = data;
-    renderGovernmentSchemes(data);
-    updateJsonConsole(data);
-  } catch (err) {
-    const kccLim = Math.round(ctx.areaAcres * 28000 * 1.1);
-    const pmfbyCov = Math.round(ctx.areaAcres * 28000);
-    const stScheme = flagshipFor(ctx);
-    const fallbackData = {
-      summaryMetrics: {
-        kccEligibleCreditLimitInr: kccLim,
-        pmfbyCoverageInr: pmfbyCov,
-        totalDirectAnnualSupportInr: 6000 + stScheme.annualBenefitInr
-      },
-      submittedApplications: localApps,
-      schemes: [
-        stScheme,
-        { code: 'PM_KISAN', badge: 'DBT ₹6,000/वर्ष', titleHi: 'प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)', descHi: `${ctx.stateLabelHi} के भूमिधारक किसानों को ₹2,000 की 3 किस्तों में ₹6,000/वर्ष DBT सहायता।`, annualBenefitInr: 6000, actionLabelHi: 'आवेदन कहाँ करें' },
-        { code: 'KCC_4PCT_CREDIT', badge: '4% ब्याज ऋण', titleHi: 'किसान क्रेडिट कार्ड (KCC - 4% ब्याज अनुदान)', descHi: `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु अनुमानित KCC ऋण सीमा लगभग ₹${kccLim.toLocaleString('en-IN')} (अंतिम सीमा बैंक तय करता है)।`, annualBenefitInr: kccLim, actionLabelHi: 'आवेदन कहाँ करें' },
-        { code: 'PMFBY_CROP_INSURANCE', badge: '72h फसल बीमा', titleHi: 'प्रधानमंत्री फसल बीमा योजना (PMFBY)', descHi: `${ctx.areaAcres} एकड़ ${ctx.cropLabelHi} हेतु ₹${pmfbyCov.toLocaleString('en-IN')} बीमा सुरक्षा कवर।`, annualBenefitInr: pmfbyCov, actionLabelHi: '72 घंटे में दावा कैसे करें' },
-        { code: 'PM_KUSUM_SOLAR', badge: '60% सोलर पंप सब्सिडी', titleHi: 'पीएम-कुसुम सोलर पंप अनुदान (PM-KUSUM)', descHi: '3 HP से 5 HP सोलर पंप पर 60% सरकारी अनुदान (लगभग ₹1,45,000 छूट)।', annualBenefitInr: 145000, actionLabelHi: 'आवेदन कहाँ करें' }
-      ]
-    };
-    lastSchemesPayload = fallbackData;
-    renderGovernmentSchemes(fallbackData);
-  }
+// Central schemes: only what holds for every farmer. Loan limits and insurance cover are set by the
+// bank and the notified crop, so the app never works out a rupee figure for the farmer.
+const CENTRAL_SCHEMES = [
+  { code: 'PM_KISAN', badge: '₹6,000 हर साल', titleHi: 'प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)', descHi: 'भूमिधारक किसान परिवार को ₹2,000 की 3 किस्तें सीधे बैंक खाते में।', docsHi: 'आधार, खतौनी, बैंक पासबुक',
+    stepsHi: ['सरकारी वेबसाइट पर "New Farmer Registration" खोलें, या नज़दीकी CSC जाएं।', 'आधार से e-KYC पूरा करें। इसके बिना किस्त रुक जाती है।', 'किस्त की स्थिति वेबसाइट पर "Know Your Status" में देखें।'], url: 'https://pmkisan.gov.in', tel: '155261' },
+  { code: 'KCC_4PCT_CREDIT', badge: '4% ब्याज', titleHi: 'किसान क्रेडिट कार्ड (KCC)', descHi: 'खेती के खर्च के लिए बैंक ऋण। समय पर चुकाने पर ब्याज 4% पड़ता है। कितना ऋण मिलेगा, यह बैंक आपकी ज़मीन और फसल देखकर तय करता है।', docsHi: 'आधार, खतौनी, फोटो, बैंक पासबुक',
+    stepsHi: ['जिस बैंक में खाता है, वहाँ KCC का फ़ॉर्म माँगें। PM-KISAN वाले किसानों के लिए एक पन्ने का फ़ॉर्म है।', 'खतौनी और बोई फसल की जानकारी साथ लगाएं।', 'चुकाने की तारीख लिख लें। देर होने पर 4% की छूट नहीं मिलती।'], url: 'https://www.jansamarth.in', tel: '' },
+  { code: 'PMFBY_CROP_INSURANCE', badge: '2% / 1.5% प्रीमियम', titleHi: 'प्रधानमंत्री फसल बीमा योजना (PMFBY)', descHi: 'किसान का हिस्सा खरीफ में 2%, रबी में 1.5% और बागवानी व नकदी फसल में 5%। बीमा राशि ज़िले और फसल के हिसाब से तय होती है।', docsHi: 'आधार, खतौनी, बुवाई प्रमाण, बैंक पासबुक',
+    stepsHi: ['बुवाई के मौसम में बैंक, CSC या सरकारी वेबसाइट से बीमा करवाएं। आखिरी तारीख निकलने पर बीमा नहीं होता।', 'नुकसान होने पर 72 घंटे के भीतर 14447 पर बताएं और शिकायत नंबर लिख लें।', 'खेत की फोटो तारीख के साथ रखें।'], url: 'https://pmfby.gov.in', tel: '14447' },
+  { code: 'PM_KUSUM_SOLAR', badge: 'सोलर पंप अनुदान', titleHi: 'पीएम-कुसुम सोलर पंप (PM-KUSUM)', descHi: 'सोलर पंप पर केंद्र और राज्य का अनुदान। अनुदान का हिस्सा और पंप की कीमत हर राज्य में अलग है।', docsHi: 'आधार, खतौनी, बैंक पासबुक',
+    stepsHi: ['सरकारी वेबसाइट पर अपने राज्य की एजेंसी का लिंक खोलें।', 'नकली वेबसाइटों से बचें: पैसा केवल राज्य एजेंसी के बताए तरीके से दें।'], url: 'https://pmkusum.mnre.gov.in', tel: '' }
+];
+function loadGovernmentSchemes() {
+  const ctx = window.getFarmerContext();
+  const st = Object.assign({ docsHi: 'आधार, खतौनी, बैंक पासबुक', stepsHi: ['ज़िला कृषि कार्यालय या नज़दीकी CSC से पूछें कि योजना अभी चालू है या नहीं।', 'पात्रता और इस साल की राशि वहीं से पक्की करें।'], url: '', tel: '18001801551' }, flagshipFor(ctx));
+  lastSchemesPayload = { schemes: [st].concat(CENTRAL_SCHEMES) };
+  renderGovernmentSchemes(lastSchemesPayload);
 }
 
 function schemeKind(code, title) {
@@ -5555,222 +3921,41 @@ function schemeKind(code, title) {
 }
 
 function renderGovernmentSchemes(data) {
-  if (!data) return;
-  const kccEl = document.getElementById('kccLimitVal');
-  const pmfbyEl = document.getElementById('pmfbyCoverVal');
-  const subEl = document.getElementById('subsidyPotVal');
-  const submittedBox = document.getElementById('submittedApplicationsList');
   const listEl = document.getElementById('schemesListContainer');
-
-  const metrics = data.summaryMetrics || {};
-  if (kccEl && metrics.kccEligibleCreditLimitInr) {
-    kccEl.innerText = `₹${Number(metrics.kccEligibleCreditLimitInr).toLocaleString('en-IN')}`;
-  }
-  if (pmfbyEl && metrics.pmfbyCoverageInr) {
-    pmfbyEl.innerText = `₹${Number(metrics.pmfbyCoverageInr).toLocaleString('en-IN')}`;
-  }
-  if (subEl && metrics.totalDirectAnnualSupportInr) {
-    subEl.innerText = `₹${Number(metrics.totalDirectAnnualSupportInr).toLocaleString('en-IN')}/वर्ष`;
-  }
-
-  const claimsCard = document.getElementById('submittedClaimsBox');
-  if (claimsCard) claimsCard.style.display = (data.submittedApplications || []).length ? '' : 'none';
-  if (submittedBox && Array.isArray(data.submittedApplications)) {
-    submittedBox.innerHTML = data.submittedApplications.map(app => {
-      const sName = app.scheme_name || app.scheme_name_hi;
-      const refNo = app.reference_no || app.docket_number;
-      const benefit = app.estimated_benefit_inr ?? app.claim_amount_inr ?? 0;
-      return `
-        <div class="submitted-app-pill">
-          <div>
-            <strong>${sName}</strong>
-            <div style="font-size:var(--t-2xs); color:#475569;">पावती: <code>${refNo}</code> • लाभ: ₹${Number(benefit).toLocaleString('en-IN')}</div>
-          </div>
-          <span class="badge-status-valid">${app.status}</span>
-        </div>
-      `;
-    }).join('');
-  }
-
-  const schemesList = data.schemes || data.eligibleSchemes || [];
-  if (listEl && Array.isArray(schemesList)) {
-    listEl.innerHTML = schemesList.map(sc => {
-      const code = sc.code || sc.schemeCode;
-      const title = sc.titleHi || sc.schemeNameHi;
-      const badge = sc.badge || sc.benefitAmountLabel;
-      const desc = sc.descHi || sc.eligibilitySummaryHi;
-      const benefit = sc.annualBenefitInr ?? sc.estimatedBenefitInr ?? 6000;
-      const btnLbl = sc.actionLabelHi || 'आवेदन करें';
-      return `
+  if (!listEl || !data) return;
+  listEl.innerHTML = data.schemes.map((sc) => {
+    const k = schemeKind(sc.code, sc.titleHi);
+    return `
         <div class="scheme-card-item">
           <div class="scheme-title-row">
-            <div class="scheme-ico ${schemeKind(code, title).cls}" aria-hidden="true"><i class="fa-solid ${schemeKind(code, title).icon}"></i></div>
+            <div class="scheme-ico ${k.cls}" aria-hidden="true"><i class="fa-solid ${k.icon}"></i></div>
             <div>
-              <div class="scheme-name">${title}</div>
-              <span class="scheme-benefit-badge">${badge}</span>
+              <div class="scheme-name">${sc.titleHi}</div>
+              <span class="scheme-benefit-badge">${sc.badge}</span>
             </div>
           </div>
-          <p class="scheme-desc" data-translatable="true">${desc}</p>
-          <div class="scheme-footer-row">
-            <span class="scheme-docs"><i class="fa-regular fa-file-lines"></i> आधार, खसरा बी-1, बैंक पासबुक</span>
-            <button class="btn-scheme-apply" onclick="applyForScheme('${code}', '${title}', ${benefit})">
-              ${btnLbl}
-            </button>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
+          <p class="scheme-desc">${sc.descHi}</p>
+          <span class="scheme-docs"><i class="fa-regular fa-file-lines"></i> <span>${sc.docsHi}</span></span>
+          <details class="scheme-how">
+            <summary>आवेदन कैसे करें</summary>
+            <ol>${sc.stepsHi.map((x) => `<li>${x}</li>`).join('')}</ol>
+            ${sc.url ? `<a class="btn btn-primary" href="${sc.url}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span>सरकारी वेबसाइट</span></a>` : ''}
+            ${sc.tel ? `<a class="btn btn-secondary" href="tel:${sc.tel}"><i class="fa-solid fa-phone"></i> <span data-no-i18n>${sc.tel}</span></a>` : ''}
+          </details>
+        </div>`;
+  }).join('');
 }
 
-function saveLocalSchemeDocket(ctx, schemeName, estimatedBenefitInr) {
-  const refNo = `MRD-${new Date().getFullYear()}-${Math.floor(100000 + Math.random() * 900000)}`;
-  const key = `mridak_scheme_apps_${ctx.uid || 'anon'}`;
-  const arr = JSON.parse(localStorage.getItem(key) || '[]');
-  arr.unshift({
-    reference_no: refNo,
-    scheme_name: schemeName,
-    estimated_benefit_inr: estimatedBenefitInr,
-    status: 'SUBMITTED_SAVED'
-  });
-  localStorage.setItem(key, JSON.stringify(arr.slice(0, 20)));
-  return refNo;
-}
-
-async function submitInstantPmfbyClaim() {
-  const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { uid: 'anon', name: 'किसान मित्र', mobileNumber: '', state: 'Madhya Pradesh', stateLabelHi: 'आपके राज्य', hubDistrictHi: 'उज्जैन', crop: 'SOYBEAN', areaAcres: 3.5 };
-  const sel = document.getElementById('claimReasonSelect');
-  const claimReason = sel ? sel.value : 'अतिवृष्टि एवं जलभराव से फसल क्षति';
-  const estBenefit = lastSchemesPayload?.summaryMetrics?.pmfbyCoverageInr || Math.round(ctx.areaAcres * 28000);
-  try {
-    const res = await fetch(`${API_BASE}/schemes/claim`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        farmerName: ctx.name,
-        mobileNumber: ctx.mobileNumber,
-        state: ctx.state,
-        district: ctx.hubDistrictHi,
-        schemeCode: 'PMFBY_CROP_INSURANCE',
-        schemeName: 'प्रधानमंत्री फसल बीमा (72-घंटे फसल नुकसान दावा)',
-        applicationType: 'PMFBY_72H_CLAIM',
-        cropName: ctx.crop,
-        acreage: ctx.areaAcres,
-        claimReason,
-        diagnosisId: currentDiagnosisData?.diagnosisId || 'mridak-ai-scan',
-        estimatedBenefitInr: estBenefit
-      })
-    });
-    if (!res.ok) throw new Error('Claim offline');
-    if (!res.ok) throw new Error('Outbreak report rejected');
-    const data = await res.json();
-    if (data && data.messageHi) {
-      speakHindiText(data.messageHi);
-      alert(data.messageHi);
-      loadGovernmentSchemes();
-      updateJsonConsole(data);
-    }
-  } catch (err) {
-    // No claim service is connected: never pretend a claim was filed — the farmer must report within 72 hours themselves
-    const msg = 'ध्यान दें: मृदक से फसल बीमा दावा सीधे दर्ज नहीं होता। फसल नुकसान के 72 घंटे के भीतर स्वयं सूचना दें — किसान रक्षक हेल्पलाइन 14447 पर कॉल करें, या "Crop Insurance" (PMFBY) ऐप / pmfby.gov.in पर, या अपने बैंक/बीमा कंपनी/कृषि विभाग में। नुकसान की फोटो और बोवनी का प्रमाण साथ रखें।';
-    speakHindiText(msg);
-    alert(msg);
-  }
-}
-
-async function applyForScheme(schemeCode, schemeName, estimatedBenefitInr) {
-  if (/PMFBY/.test(String(schemeCode))) return submitInstantPmfbyClaim(); // same 72-hour / 14447 guidance everywhere
-  const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { uid: 'anon', name: 'किसान मित्र', mobileNumber: '', state: 'Madhya Pradesh', stateLabelHi: 'आपके राज्य', hubDistrictHi: 'उज्जैन', crop: 'SOYBEAN', areaAcres: 3.5 };
-  try {
-    const res = await fetch(`${API_BASE}/schemes/claim`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        farmerName: ctx.name,
-        mobileNumber: ctx.mobileNumber,
-        state: ctx.state,
-        district: ctx.hubDistrictHi,
-        schemeCode,
-        schemeName,
-        applicationType: 'SCHEME_ENROLLMENT',
-        cropName: ctx.crop,
-        acreage: ctx.areaAcres,
-        claimReason: 'ऑनलाइन पात्रता सत्यापन एवं अनुदान आवेदन',
-        estimatedBenefitInr
-      })
-    });
-    if (!res.ok) throw new Error('Scheme offline');
-    if (!res.ok) throw new Error('Outbreak report rejected');
-    const data = await res.json();
-    if (data && data.messageHi) {
-      speakHindiText(data.messageHi);
-      alert(data.messageHi);
-      loadGovernmentSchemes();
-      updateJsonConsole(data);
-    }
-  } catch (err) {
-    // No application service is connected: say so, and where to apply for real
-    const msg = `ध्यान दें: मृदक से "${schemeName}" का आवेदन सीधे जमा नहीं होता। आवेदन अपने बैंक, नज़दीकी CSC (जन सेवा केंद्र), कृषि विभाग कार्यालय या योजना के सरकारी पोर्टल पर करें। मदद के लिए किसान कॉल सेंटर 1800-180-1551।`;
-    speakHindiText(msg);
-    alert(msg);
-  }
+// The app files no claims: it only tells the farmer how (the claim card is hidden at the owner's request)
+function submitInstantPmfbyClaim() {
+  const msg = 'मृदक से बीमा दावा दर्ज नहीं होता। फसल नुकसान के 72 घंटे के भीतर खुद सूचना दें: हेल्पलाइन 14447, "Crop Insurance" ऐप, pmfby.gov.in, बैंक या CSC।';
+  speakHindiText(window.KrishiI18n ? window.KrishiI18n.t(msg) : msg);
+  alert(window.KrishiI18n ? window.KrishiI18n.t(msg) : msg);
 }
 
 function speakSchemesSummary() {
-  const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { stateLabelHi: 'आपके राज्य', areaAcres: 3.5 };
-  const kcc = lastSchemesPayload?.summaryMetrics?.kccEligibleCreditLimitInr || Math.round(ctx.areaAcres * 30800);
-  const pmfby = lastSchemesPayload?.summaryMetrics?.pmfbyCoverageInr || Math.round(ctx.areaAcres * 28000);
-  speakHindiText(`${ctx.stateLabelHi} में आपकी ${ctx.areaAcres} एकड़ भूमि पर किसान क्रेडिट कार्ड के तहत ${kcc.toLocaleString('en-IN')} रुपये तक का ऋण मिल सकता है और फसल बीमा कवर लगभग ${pmfby.toLocaleString('en-IN')} रुपये हो सकता है। यह केवल अनुमान है; सही राशि बैंक और बीमा कंपनी तय करती है।`);
-}
-
-// ----------------------------------------------------------------------------
-// MODULE 5: Voice "Kisan e-Mitra" AI & 15km Community Outbreak Radar
-// ----------------------------------------------------------------------------
-async function loadOutbreakRadar() {
-  // Real farmer reports (outbreak-radar.js); the seasonal risk card is shown only as a labelled fallback
-  if (window.KrishiOutbreaks) return window.KrishiOutbreaks.renderRadar();
-}
-
-function renderOutbreakRadar(alerts) {
-  const listEl = document.getElementById('outbreakRadarList');
-  if (!listEl) return;
-
-  listEl.innerHTML = alerts.map(a => {
-    const village = a.village || a.village_name_hi;
-    const dist = a.distance_km ?? a.radius_km ?? 8.5;
-    const stepHi = a.preventive_step_hi || a.preventive_action_hi;
-    const isMedium = a.severity === 'MODERATE_WATCH' || a.severity === 'MEDIUM';
-    if (a._seasonal) {
-      return `
-      <div class="outbreak-item-card medium">
-        <div class="outbreak-top-row">
-          <div>
-            <div class="outbreak-title">${a.disease_name_hi}</div>
-            <div class="outbreak-meta"><i class="fa-solid fa-location-dot"></i> ${a.district} क्षेत्र • मौसमी जोखिम (लाइव किसान रिपोर्ट अभी उपलब्ध नहीं)</div>
-          </div>
-          <span class="badge-72h">मौसमी निगरानी</span>
-        </div>
-        <div class="outbreak-advisory">
-          <strong><i class="fa-solid fa-shield-halved"></i> बचाव सलाह:</strong> ${stepHi} <br><small>अपने क्षेत्र की ताज़ा स्थिति हेतु नजदीकी KVK या 1800-180-1551 से पुष्टि करें।</small>
-        </div>
-      </div>
-    `;
-    }
-    return `
-      <div class="outbreak-item-card ${isMedium ? 'medium' : ''}">
-        <div class="outbreak-top-row">
-          <div>
-            <div class="outbreak-title">${a.disease_name_hi}</div>
-            <div class="outbreak-meta"><i class="fa-solid fa-location-dot"></i> ${village}, ${a.district} • <strong>${dist} km दूर</strong> • ${a.affected_farms_count} खेत प्रभावित</div>
-          </div>
-          <span class="badge-72h">${a.severity}</span>
-        </div>
-        <div class="outbreak-advisory">
-          <strong><i class="fa-solid fa-shield-halved"></i> KVK बचाव सलाह:</strong> ${stepHi}
-        </div>
-      </div>
-    `;
-  }).join('');
+  const T = window.KrishiI18n ? window.KrishiI18n.t : (x) => x;
+  speakHindiText(((lastSchemesPayload && lastSchemesPayload.schemes) || []).map((x) => `${T(x.titleHi)}। ${T(x.descHi)}`).join(' '));
 }
 
 // Reports come only from photo checks (a typed report can't be verified): open the camera
@@ -5781,193 +3966,12 @@ function reportNewVillageOutbreak() {
 
 async function askMitraQuestion(queryText) {
   const input = document.getElementById('mitraQueryInput');
-  if (input) {
-    input.value = queryText;
-    input.dataset.userEdited = '1';
-  }
+  if (input) { input.value = queryText; input.dataset.userEdited = '1'; }
   await submitMitraInput();
 }
-
-function diseaseCodeOf(entry) { const K = (window.KrishiLeafVision || {}).KNOWLEDGE || {}; return Object.keys(K).find((c) => K[c] === entry) || ''; }
-function cropAlmanac() { return window.KRISHI_DATA_CROP_ALMANAC || (window.KrishiAreaIntel && window.KrishiAreaIntel._almanac) || null; }
-function almanacCrop(code) { const a = cropAlmanac(); return (a && a.crops && a.crops[code]) || null; }
-// "धान में कितनी यूरिया?" → PADDY. Longest name first, whole words only ("चना" must not match inside "बनाना")
-function cropInQuestion(query) {
-  const a = cropAlmanac();
-  if (!a) return null;
-  const clean = (x) => String(x || '').toLowerCase().replace(/\u0901/g, '\u0902').replace(/\u093c/g, '');
-  const text = ' ' + clean(query).replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ') + ' ';
-  const names = [];
-  Object.keys(a.crops).forEach((code) => {
-    const c = a.crops[code];
-    [c.cropNameHi, c.cropNameEn].forEach((n) => clean(n).split(/[()\/,]+/).map((x) => x.trim()).forEach((x) => {
-      if (x.length < 2) return;
-      names.push([x, code]);
-      if (/ा$/.test(x)) names.push([x.slice(0, -1) + 'े', code]); // केला → केले का, चना → चने में
-      if (/o$/.test(x)) names.push([x + 'es', code]);
-    }));
-  });
-  names.sort((x, y) => y[0].length - x[0].length);
-  const hit = names.find(([n]) => text.includes(' ' + n + ' ') || text.includes(' ' + n + 's '));
-  return hit ? { code: hit[1], hi: a.crops[hit[1]].cropNameHi, en: a.crops[hit[1]].cropNameEn } : null;
-}
-
-function buildOfflineMitraReply(query, ctx) {
-  const q = String(query || '').toLowerCase();
-  const isEn = currentLanguage === 'en';
-  // A crop named in the question wins over the farmer's main crop
-  const asked = cropInQuestion(query);
-  if (asked && asked.code !== ctx.crop) ctx = Object.assign({}, ctx, { crop: asked.code, cropLabelHi: asked.hi, cropLabelEn: asked.en });
-  const OFFLINE_TAG_HI = '(ऑफ़लाइन सलाह) ';
-  const OFFLINE_TAG_EN = '(Offline guidance) ';
-
-  // 1. Disease / deficiency questions → answer from the same ICAR/CIB&RC knowledge
-  //    base the leaf-scan engine uses, never from the crop's default zinc card.
-  const diseaseHit = matchOfflineDiseaseQuery(q);
-  if (diseaseHit) {
-    const k = diseaseHit;
-    const spray = window.KrishiLeafVision.sprayStep ? window.KrishiLeafVision.sprayStep(k.code || diseaseCodeOf(k), ctx.crop, k.step3) : k.step3;
-    const steps = [k.step1, k.step2, spray].filter(s => s && s.actionHi && s.isRecommended !== false);
-    if (isEn) {
-      return `${OFFLINE_TAG_EN}${k.nameEn}: confirm the symptom first — ${k.seenHi} Then follow the 3 steps shown in Hindi below, or scan a leaf photo for a crop-specific plan. Free expert help: Kisan Call Centre 1800-180-1551.\n\n` +
-        steps.map(s => `• ${s.titleHi} — ${s.actionHi}`).join('\n');
-    }
-    return `${OFFLINE_TAG_HI}${k.nameHi}\nपहचान: ${k.seenHi}\n\n` +
-      steps.map(s => `• ${s.titleHi} — ${s.actionHi}`).join('\n') +
-      (k.escalateHi ? `\n\n⚠️ ${k.escalateHi}` : '') +
-      '\n\nपक्की पहचान हेतु पत्ती की फोटो से जांच करें या निःशुल्क किसान कॉल सेंटर 1800-180-1551 पर कॉल करें।';
-  }
-
-  // 2. Spray / weather timing — we have no live weather offline, so never claim "today is ideal".
-  if (q.includes('सिंचाई') || q.includes('पानी कब') || q.includes('irrigat')) {
-    const c = almanacCrop(ctx.crop), water = c && c.agronomy && c.agronomy.waterHi;
-    if (water) return isEn ? `${ctx.cropLabelEn} irrigation: ${water}` : `${ctx.cropLabelHi} की सिंचाई: ${water} मिट्टी में नमी देखकर ही पानी दें।`;
-  }
-  if (q.includes('मौसम') || q.includes('बारिश') || q.includes('स्प्रे') || q.includes('छिड़काव') || q.includes('weather') || q.includes('spray')) {
-    const w = window.KRISHI_LIVE_WEATHER;
-    if (w && typeof w.temp === 'number' && Date.now() - (w.asOf || 0) < 3 * 3600000 && window.KrishiWeather) {
-      const v = window.KrishiWeather.sprayVerdict(w);
-      return isEn
-        ? `${v.text}. Now: ${w.temp}°C, humidity ${w.humidity}%, wind ${w.wind} km/h${w.rain6h !== null ? `, rain chance in 6 hours ${w.rain6h}%` : ''}.`
-        : `${v.text}। अभी: ${w.temp}°C, नमी ${w.humidity}%, हवा ${w.wind} km/h${w.rain6h !== null ? `, अगले 6 घंटे में बारिश की संभावना ${w.rain6h}%` : ''}।`;
-    }
-    return isEn
-      ? `${OFFLINE_TAG_EN}Live weather for ${ctx.stateLabelEn} is not available right now. General rule: spray only when no rain is expected for 6 hours and wind is calm, ideally 6:30–9:30 AM or 4:30–6:30 PM. Check IMD/Meghdoot or call 1800-180-1551.`
-      : `${OFFLINE_TAG_HI}${ctx.stateLabelHi} का लाइव मौसम अभी उपलब्ध नहीं है। सामान्य नियम: अगले 6 घंटे बारिश की संभावना न हो और हवा शांत हो तभी स्प्रे करें — सुबह 6:30–9:30 या शाम 4:30–6:30 सबसे उपयुक्त। ताज़ा पूर्वानुमान हेतु मेघदूत ऐप देखें या 1800-180-1551 पर कॉल करें।`;
-  }
-  if (q.includes('खाद') || q.includes('यूरिया') || q.includes('डीएपी') || q.includes('पोटाश') || q.includes('जिंक') || q.includes('npk') || q.includes('urea') || q.includes('dap')) {
-    const ag = (almanacCrop(ctx.crop) || {}).agronomy || {};
-    const npk = npkNumbers(ag.npkKgPerAcre);
-    if (!npk) {
-      return ag.npkKgPerAcre
-        ? `${ctx.cropLabelHi} हेतु खाद: ${ag.npkKgPerAcre}। ${ag.fertiliserPlanHi || ''} सही मात्रा मिट्टी जांच व KVK (1800-180-1551) से तय करें।`
-        : `${ctx.cropLabelHi} की खाद मात्रा के लिए "खाद व मौसम" स्क्रीन का गणक देखें या किसान कॉल सेंटर 1800-180-1551 से पूछें।`;
-    }
-    const dapKg = npk.p / 0.46, ac = ctx.areaAcres, b1 = (x) => Math.round(x * 10) / 10;
-    const dap = b1(dapKg * ac / 50), urea = b1(Math.max(0, npk.n - dapKg * 0.18) / 0.46 * ac / 45), mop = b1(npk.k / 0.6 * ac / 50);
-    return isEn
-      ? `For ${ac} acres of ${ctx.cropLabelEn} (N:P:K ${ag.npkKgPerAcre} kg/acre): ${dap} bags DAP (50 kg), ${urea} bags urea (45 kg), ${mop} bags MOP (50 kg). Adjust to your soil test.`
-      : `${ac} एकड़ ${ctx.cropLabelHi} हेतु (N:P:K ${ag.npkKgPerAcre} kg/एकड़): डीएपी ${dap} बोरी (50 kg), यूरिया ${urea} बोरी (45 kg), पोटाश ${mop} बोरी (50 kg)। ${ag.fertiliserPlanHi || ''} मिट्टी जांच के अनुसार मात्रा घटाएँ-बढ़ाएँ।`;
-  }
-  if (q.includes('योजना') || q.includes('बीमा') || q.includes('सब्सिडी') || q.includes('पीएम') || q.includes('लोन') || q.includes('kcc') || q.includes('scheme')) {
-    const stSch = flagshipFor(ctx);
-    const kcc = Math.round(ctx.areaAcres * 28000 * 1.1);
-    return isEn
-      ? `For your ${ctx.areaAcres} acre farm in ${ctx.stateLabelEn}: PM-KISAN ₹6,000/yr + State Flagship Scheme, 4% KCC limit ₹${kcc.toLocaleString('en-IN')}, and 72h PMFBY crop insurance.`
-      : `${ctx.stateLabelHi} में आपके ${ctx.areaAcres} एकड़ खेत हेतु: 1) ${stSch.titleHi}, 2) पीएम-किसान ₹6,000/वर्ष, 3) 4% ब्याज पर KCC ऋण सीमा ₹${kcc.toLocaleString('en-IN')}, तथा PMFBY फसल बीमा उपलब्ध है।`;
-  }
-  if (q.includes('मंडी') || q.includes('भाव') || q.includes('रेट') || q.includes('कीमत') || q.includes('बेच') || q.includes('mandi') || q.includes('price') || q.includes('rate')) {
-    // Only real Agmarknet data already loaded for this farmer — never a guessed price
-    const daily = window.KrishiMandiDaily ? window.KrishiMandiDaily.peek(ctx) : null;
-    const best = daily ? window.KrishiMandiDaily.bestFor(daily, ctx.crop, ctx.district) : null;
-    if (best) {
-      const d = window.KrishiMandiDaily.fmtDate(best.arrivalDate);
-      return isEn
-        ? `${OFFLINE_TAG_EN}Agmarknet (${d}): ${ctx.cropLabelEn} at ${best.market} (${best.district}) modal ₹${best.modalInrPerQtl}/qtl, range ₹${best.minInrPerQtl}–₹${best.maxInrPerQtl}. Freight extra. See the Mandi tab for more markets.`
-        : `${OFFLINE_TAG_HI}एगमार्कनेट (${d}): ${best.market} (${best.district}) में ${ctx.cropLabelHi} का मॉडल भाव ₹${best.modalInrPerQtl.toLocaleString('en-IN')}/क्विंटल (दायरा ₹${best.minInrPerQtl.toLocaleString('en-IN')}–₹${best.maxInrPerQtl.toLocaleString('en-IN')})। भाड़ा अलग। और मंडियों के लिए "मंडी मार्गदर्शन" देखें।`;
-    }
-    return isEn
-      ? `${OFFLINE_TAG_EN}Today's mandi price for ${ctx.cropLabelEn} is not available in the app right now. Check e-NAM / Agmarknet or call 1800-180-1551 before selling.`
-      : `${OFFLINE_TAG_HI}${ctx.cropLabelHi} का आज का मंडी भाव अभी ऐप में उपलब्ध नहीं है। बेचने से पहले e-NAM / एगमार्कनेट देखें या 1800-180-1551 पर कॉल करें।`;
-  }
-  // 3. Anything else: be honest instead of returning an unrelated prescription.
-  return isEn
-    ? `${OFFLINE_TAG_EN}The AI assistant is offline, so I could not answer this question reliably. For a leaf problem, use the Leaf Scan tab. For anything else, call the free Kisan Call Centre 1800-180-1551 (22 languages) or your nearest KVK.`
-    : `${OFFLINE_TAG_HI}AI सहायक अभी ऑफ़लाइन है, इसलिए इस प्रश्न का भरोसेमंद उत्तर नहीं दे सकता। पत्ती/फसल की समस्या हो तो "पत्ती जांच" से फोटो लें। अन्य प्रश्नों हेतु निःशुल्क किसान कॉल सेंटर 1800-180-1551 (22 भाषाएं) या नजदीकी KVK से संपर्क करें।`;
-}
-
-// Keyword → leaf-vision knowledge-base entry (works fully offline).
-const OFFLINE_DISEASE_KEYWORDS = [
-  ['RUST', ['रतुआ', 'गेरुई', 'गेरूई', 'rust']],
-  ['BLAST', ['झोंका', 'ब्लास्ट', 'blast', 'गर्दन तोड़']],
-  ['BLIGHT', ['झुलसा', 'blight', 'पछेती', 'अगेती']],
-  ['POWDERY_MILDEW', ['भभूतिया', 'चूर्णिल', 'powdery', 'mildew', 'सफेद पाउडर']],
-  ['SIGATOKA', ['सिगाटोका', 'sigatoka']],
-  ['MOSAIC_VIRUS', ['मोज़ेक', 'मोजेक', 'mosaic', 'वायरस', 'virus', 'पत्ती मरोड़', 'leaf curl']],
-  ['LEAF_SPOT', ['पत्ती धब्बा', 'धब्बे', 'leaf spot', 'spots']],
-  ['ZN_DEF', ['खैरा', 'जिंक की कमी', 'zinc deficiency']],
-  ['FE_DEF', ['आयरन की कमी', 'लोहे की कमी', 'iron deficiency']],
-  ['N_DEF', ['नाइट्रोजन की कमी', 'nitrogen deficiency']],
-  ['K_DEF', ['पोटाश की कमी', 'potash deficiency', 'potassium deficiency']],
-  ['P_DEF', ['फॉस्फोरस की कमी', 'phosphorus deficiency', 'बैंगनी पत्ती']],
-  ['MG_DEF', ['मैग्नीशियम', 'magnesium', 'लाल पत्ती']],
-  ['S_DEF', ['सल्फर की कमी', 'गंधक की कमी', 'sulphur deficiency', 'sulfur deficiency']]
-];
-
-function matchOfflineDiseaseQuery(q) {
-  const kb = window.KrishiLeafVision && window.KrishiLeafVision.KNOWLEDGE;
-  if (!kb) return null;
-  for (const [code, words] of OFFLINE_DISEASE_KEYWORDS) {
-    if (kb[code] && words.some(w => q.includes(w))) return kb[code];
-  }
-  return null;
-}
-
-async function submitMitraInput() {
+async function submitMitraInput() { // answers: mitra.js
   const input = document.getElementById('mitraQueryInput');
-  const ansText = document.getElementById('mitraAnswerText');
-  const query = input ? input.value.trim() : '';
-  if (!query) return;
-
-  const ctx = typeof window.getFarmerContext === 'function'
-    ? window.getFarmerContext()
-    : { state: 'Madhya Pradesh', stateCode: 'MP', stateLabelHi: 'मध्य प्रदेश', stateLabelEn: 'Madhya Pradesh', hubDistrictHi: 'इंदौर', hubDistrictEn: 'Indore', crop: 'SOYBEAN', cropLabelHi: 'सोयाबीन', cropLabelEn: 'Soybean', areaAcres: 3.5, soil: { ph: 7.5 } };
-
-  if (ansText) ansText.innerText = 'किसान ई-मित्र सोच रहा है...';
-
-  try {
-    const res = await fetch(`${API_BASE}/assistant/ask`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query,
-        language: LANG_VOICE_MAP[currentLanguage] || 'hi-IN',
-        state: ctx.state,
-        crop: ctx.crop,
-        acreage: ctx.areaAcres,
-        acres: ctx.areaAcres
-      })
-    });
-    if (!res.ok) throw new Error('Assistant API offline');
-    const data = await res.json();
-    const reply = currentLanguage === 'en' ? (data.answerEn || data.answerHi) : (data.answerHi || data.answerEn);
-    if (!reply) throw new Error('Empty reply');
-    if (ansText) {
-      ansText.innerText = reply;
-      ansText.dataset.liveAnswered = '1';
-    }
-    lastMitraSpokenText = data.ttsSpeechTextHi || reply;
-    speakVoiceText(lastMitraSpokenText, currentLanguage);
-    updateJsonConsole(data);
-  } catch (err) {
-    const fallback = buildOfflineMitraReply(query, ctx);
-    if (ansText) {
-      ansText.innerText = fallback;
-      ansText.dataset.liveAnswered = '1';
-    }
-    lastMitraSpokenText = fallback;
-    speakVoiceText(fallback, currentLanguage);
-  }
+  await window.KrishiMitra.ask(input ? input.value : '');
 }
 
 function speakLastMitraAnswer() {
@@ -6028,12 +4032,6 @@ function updateJsonConsole(payload) {
   }
 }
 
-function toggleBackendConsole() {
-  if (typeof toggleDevConsoleModal === 'function') {
-    toggleDevConsoleModal();
-  }
-}
-
 function flipLiveCamera() {
   if (typeof flipCameraSimulation === 'function') {
     flipCameraSimulation();
@@ -6045,300 +4043,14 @@ function toggleTorch() {
   if (btn) btn.classList.toggle('active');
 }
 
-function simulatePushNotification() {
-  // Real alerts come from FCM; this test hook only shows real Agmarknet data, never sample prices.
-  const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : null;
-  const daily = ctx && window.KrishiMandiDaily ? window.KrishiMandiDaily.peek(ctx) : null;
-  const best = daily ? window.KrishiMandiDaily.bestFor(daily, ctx.crop, ctx.district) : null;
-  if (best) alert(`🔔 ${best.market}: ${ctx.cropLabelHi} ₹${best.modalInrPerQtl}/क्विंटल (${window.KrishiMandiDaily.fmtDate(best.arrivalDate)})`);
-}
-
 // ----------------------------------------------------------------------------
 // MODULE 6: State-Wise Farmer Challenges & Tech Intervention Hub (viewStateMatrix)
 // ----------------------------------------------------------------------------
-let currentSelectedStateCode = 'UP_BR';
-let stateMatrixManuallySelected = false;
-let lastStateChallengePayload = null;
-
-const OFFLINE_STATE_CHALLENGES_MAP = {
-  UP_BR: {
-    state_code: 'UP_BR',
-    state_name_hi: 'उत्तर प्रदेश एवं बिहार (गंगा-यमुना जलोढ़ मैदानी क्षेत्र)',
-    state_name_en: 'Uttar Pradesh & Bihar (Middle & Lower Gangetic Plains)',
-    agro_climatic_zone_hi: 'गंगा-यमुना जलोढ़ दोमट मिट्टी (Gangetic Alluvial Loam, pH 7.1 - 7.6)',
-    dominant_crops_hi: 'गेहूँ (HD-2967), धान (सांभा मंसूरी/सोनम), गन्ना (Co-0238), आलू, मक्का',
-    soil_water_challenge_hi: 'सघन धान-गेहूँ चक्र से मिट्टी में जिंक (0.51 ppm) व बोरॉन की कमी तथा पूर्वी उ.प्र./उत्तर बिहार में जलभराव व मार्च में अचानक गर्म पछुआ हवा (Terminal Heat) से गेहूँ सिकुड़ना।',
-    pest_disease_challenge_hi: 'गन्ने में लाल सड़न (Red Rot), आलू में कोहरे से पछेती झुलसा (Late Blight) एवं धान में शीथ झुलसा व भूरा फुदका (BPH) का प्रकोप।',
-    banned_pesticides_list: 'Monocrotophos (Vegetables), Endosulfan, Carbofuran 50% SP',
-    tech_solution_title_hi: 'गेहूँ हीट-शील्ड (0-52-34 स्प्रे) + आलू झुलसा पूर्व-चेतावनी + ट्राइकोडर्मा पेड़ी गन्ना प्रबंधन',
-    tech_solution_steps_hi: [
-      '1. मार्च हीटवेव सुरक्षा: गेहूँ की दूधिया अवस्था में तापमान >33°C होते ही घुलनशील 0-52-34 (1 kg/एकड़) का शाम को छिड़काव — दाना सिकुड़ने से 18% बचाव।',
-      '2. आलू एवं धान सुरक्षा: कोहरे से पहले आलू पर ट्राइकोडर्मा/पोटेशियम फॉस्फोनेट सुरक्षा कवच तथा धान में BPH रोकने हेतु यूरिया की जगह 0-0-50 + नीमास्त्र प्रयोग।',
-      '3. गन्ना लाल सड़न निवारण: Co-0238 के स्थान पर CoLk-14201 / Co-0118 किस्म व ट्राइकोडर्मा समृद्ध गोबर खाद का प्रयोग।'
-    ],
-    chc_equipment_name_hi: 'लेजर लैंड लेवलर + जीरो-टिल सीड ड्रिल',
-    chc_subsidy_pct: 50,
-    chc_rent_per_acre_inr: 400,
-    estimated_roi_per_acre_inr: 4100,
-    state_scheme_highlight_hi: 'उ.प्र. निजी कृषि नलकूप 100% मुफ्त बिजली + बिहार कृषि इनपुट अनुदान एवं गन्ना पर्ची ई-गन्ना भुगतान'
-  },
-  MP: {
-    state_code: 'MP',
-    state_name_hi: 'मध्य प्रदेश (मालवा एवं निमाड़ काली मिट्टी क्षेत्र)',
-    state_name_en: 'Madhya Pradesh (Malwa & Nimar Black Soil Belt)',
-    agro_climatic_zone_hi: 'काली चिकनी मिट्टी (Deep Black Vertisol, pH 7.6 - 8.2)',
-    dominant_crops_hi: 'सोयाबीन (JS 20-34), शरबती गेहूँ, चना, लहसुन, मक्का',
-    soil_water_challenge_hi: 'क्षारीय काली मिट्टी (pH > 7.6) में जिंक (0.45 ppm) व सल्फर लॉक हो जाता है तथा अतिवृष्टि में जलभराव से जड़ गलन (Root Rot) होती है।',
-    pest_disease_challenge_hi: 'जिंक की कमी से होने वाले पीलापन (Chlorosis) को स्थानीय डीलर पीला मोज़ेक वायरस (YMV) समझकर अनावश्यक कीटनाशक बिकवा देते हैं।',
-    banned_pesticides_list: 'Monocrotophos (Vegetables), Endosulfan, Methyl Parathion',
-    tech_solution_title_hi: 'AI पीलापन विभेदक + चिलेटेड जिंक-EDTA स्प्रे + BBF (चौड़ी क्यारी-नाली) प्लांटर',
-    tech_solution_steps_hi: [
-      '1. AI पत्ती स्कैन: सममित शिरा-मध्य पीलापन (Zinc कमी) और विषम मोज़ेक (YMV) को 3 सेकंड में अलग कर अनावश्यक कीटनाशक खर्च रोकता है।',
-      '2. क्षारीय मृदा बाईपास: पत्तियों पर चिलेटेड जिंक (Zn-EDTA 12% @ 1g/L) + ZSB जैव-उर्वरक का छिड़काव।',
-      '3. जल निकासी तकनीक: बुवाई में BBF (Broad-Bed Furrow) प्लांटर से अतिवृष्टि जल निकासी एवं 25% बीज बचत।'
-    ],
-    chc_equipment_name_hi: 'BBF (चौड़ी क्यारी) ट्रैक्टर प्लांटर',
-    chc_subsidy_pct: 50,
-    chc_rent_per_acre_inr: 450,
-    estimated_roi_per_acre_inr: 3450,
-    state_scheme_highlight_hi: 'म.प्र. ई-कृषि यंत्र अनुदान (50% सब्सिडी) + मुख्यमंत्री किसान कल्याण योजना (₹6,000 अतिरिक्त)'
-  },
-  PB_HR: {
-    state_code: 'PB_HR',
-    state_name_hi: 'पंजाब एवं हरियाणा (सिंचित धान-गेहूँ पट्टी)',
-    state_name_en: 'Punjab & Haryana (Indo-Gangetic Plains)',
-    agro_climatic_zone_hi: 'जलोढ़ सिंचित मैदान (Trans-Gangetic Alluvial Plains)',
-    dominant_crops_hi: 'धान (PR-126 / बासमती 1121), गेहूँ (HD-3086), सरसों, आलू',
-    soil_water_challenge_hi: '78% ब्लॉकों में भूजल स्तर गिर रहा है; यूरिया के अत्यधिक प्रयोग से NPK अनुपात असंतुलित व जैविक कार्बन <0.35% है।',
-    pest_disease_challenge_hi: 'धान-गेहूँ के बीच पराली संकट एवं बासमती में 10 प्रतिबंधित रसायनों के अवशेष (MRL) से निर्यात रिजेक्शन जोखिम।',
-    banned_pesticides_list: 'Tricyclazole, Buprofezin, Acephate, Chlorpyrifos, Propiconazole, Thiamethoxam, Profenofos, Carbendazim, Triazophos, Methomyl',
-    tech_solution_title_hi: 'हैप्पी सीडर / पूसा डीकंपोजर + बासमती MRL-सुरक्षित बायो प्रोटोकॉल + DSR',
-    tech_solution_steps_hi: [
-      '1. बासमती MRL सुरक्षा: प्रतिबंधित रसायनों के स्थान पर ट्राइकोडर्मा + स्यूडोमोनास + ऑर्थो-सिलिकिक एसिड प्रयोग।',
-      '2. पराली समाधान: सुपर सीडर / हैप्पी सीडर व पूसा बायो-डीकंपोजर से पराली को खाद में बदलना।',
-      '3. भूजल बचत: धान की सीधी बुवाई (DSR) से 35% पानी बचत व सरकारी प्रोत्साहन।'
-    ],
-    chc_equipment_name_hi: 'सुपर सीडर / हैप्पी सीडर',
-    chc_subsidy_pct: 65,
-    chc_rent_per_acre_inr: 550,
-    estimated_roi_per_acre_inr: 4800,
-    state_scheme_highlight_hi: 'पंजाब/हरियाणा DSR ₹1,500–₹7,000/एकड़ प्रोत्साहन + CRM मशीनरी पर 50%-80% सब्सिडी'
-  },
-  MH: {
-    state_code: 'MH',
-    state_name_hi: 'महाराष्ट्र (विदर्भ, मराठवाड़ा व खानदेश पट्टी)',
-    state_name_en: 'Maharashtra (Vidarbha, Marathwada & Khandesh)',
-    agro_climatic_zone_hi: 'दक्कन बेसाल्ट काली मिट्टी (Medium-Deep Black Regur)',
-    dominant_crops_hi: 'कपास, सोयाबीन, केला (जलगाँव), गन्ना, टमाटर, प्याज',
-    soil_water_challenge_hi: 'वर्षा आधारित क्षेत्रों में 15-20 दिन मानसून खंड (Dry Spell) से कपास/सोयाबीन के फूल व पाते झड़ना।',
-    pest_disease_challenge_hi: 'कपास में गुलाबी सुंडी (Pink Bollworm) व लाल पत्ती (Mg कमी) तथा केले में सिगाटोका धब्बा।',
-    banned_pesticides_list: 'Monocrotophos, Unapproved Synthetic Pyrethroid Cocktails',
-    tech_solution_title_hi: 'सूखा-रोधी 13-0-45 पर्णीय कवच + गुलाबी सुंडी फेरोमोन/ट्राइकोग्रामा IPM',
-    tech_solution_steps_hi: [
-      '1. सूखा सुरक्षा: मानसून खंड में 13-0-45 (10g/L) स्प्रे व कोल्पा गुड़ाई से नमी संरक्षण।',
-      '2. कपास लाल पत्ती व सुंडी रोकथाम: MgSO4 (1%) स्प्रे + 8 फेरोमोन ट्रैप/एकड़।',
-      '3. केला सिगाटोका नियंत्रण: निचली सूखी पत्तियां हटाकर बैसिलस सबटिलिस बायो-स्प्रे।'
-    ],
-    chc_equipment_name_hi: 'सोलर ड्रिप व मल्चिंग तकनीक',
-    chc_subsidy_pct: 60,
-    chc_rent_per_acre_inr: 450,
-    estimated_roi_per_acre_inr: 4500,
-    state_scheme_highlight_hi: 'नमो शेतकरी महासन्मान निधि (₹6,000 अतिरिक्त) + महाडीबीटी 80% ड्रिप व शेततळे अनुदान'
-  },
-  SOUTH: {
-    state_code: 'SOUTH',
-    state_name_hi: 'आंध्र प्रदेश, तेलंगाना एवं कर्नाटक',
-    state_name_en: 'Andhra Pradesh, Telangana & Karnataka',
-    agro_climatic_zone_hi: 'लाल दोमट एवं काली मिट्टी (Red Alfisol & Vertisol)',
-    dominant_crops_hi: 'लाल मिर्च (गुंटूर/वारंगल), धान (सोना मसूरी), टमाटर (कोलार), कपास',
-    soil_water_challenge_hi: 'बोरवेल निर्भरता एवं सूक्ष्म पोषक तत्व (बोरॉन व कैल्शियम) न्यूनता से फल फटना व झड़ना।',
-    pest_disease_challenge_hi: 'मिर्च में विदेशी ब्लैक थ्रिप्स (Thrips parvispinus) एवं लीफ कर्ल वायरस का तीव्र प्रसार।',
-    banned_pesticides_list: 'Chlorpyrifos, Triazophos, Monocrotophos (Export Chilli MRL Ban)',
-    tech_solution_title_hi: '20 नीले चिपचिपे ट्रैप + ब्यूवेरिया बेसियाना बायो-स्टैक + ड्रिप फर्टिगेशन',
-    tech_solution_steps_hi: [
-      '1. ब्लैक थ्रिप्स नियंत्रण: 20 नीले स्टिकी ट्रैप/एकड़ + ब्यूवेरिया बेसियाना (5g/L) व नीम तेल (10000 ppm) का रोटेशन।',
-      '2. निर्यात ग्रेड गुणवत्ता: रासायनिक अवशेष रहित उत्पादन से गुंटूर/वारंगल मंडी में ₹1,500+/क्विं प्रीमियम।'
-    ],
-    chc_equipment_name_hi: 'बायो-IPM किट व माइक्रो फर्टिगेशन',
-    chc_subsidy_pct: 55,
-    chc_rent_per_acre_inr: 450,
-    estimated_roi_per_acre_inr: 6200,
-    state_scheme_highlight_hi: 'रायथु भरोसा / अन्नदाता सुखीभव (₹13,500–₹15,000/वर्ष) + कृषि भाग्य सिंचाई अनुदान'
-  },
-  GJ_RJ: {
-    state_code: 'GJ_RJ',
-    state_name_hi: 'गुजरात एवं राजस्थान (शुष्क एवं अर्ध-शुष्क पट्टी)',
-    state_name_en: 'Gujarat & Rajasthan (Arid & Semi-Arid Zone)',
-    agro_climatic_zone_hi: 'रेतीली दोमट एवं लवणीय-क्षारीय मिट्टी (pH 7.8 - 8.4)',
-    dominant_crops_hi: 'कपास (शंकर-6), मूंगफली, गेहूँ, जीरा, सरसों, आलू (डीसा)',
-    soil_water_challenge_hi: 'कम वर्षा, लवणीय भूजल एवं पाला/शीतलहर से जीरा व सरसों में क्षति।',
-    pest_disease_challenge_hi: 'मूंगफली में सफेद लट (White Grub), कपास में सफेद मक्खी व जीरा झुलसा (Blight)।',
-    banned_pesticides_list: 'Chlorpyrifos & Profenofos on Export Cumin (IPM Mandatory)',
-    tech_solution_title_hi: 'सोलर ड्रिप + मेटाराइजियम सफेद लट बायो-कवच + पाला गंधक सुरक्षा',
-    tech_solution_steps_hi: [
-      '1. सफेद लट नियंत्रण: बुवाई में मेटाराइजियम एनीसोप्ली (2 kg/एकड़) गोबर खाद के साथ।',
-      '2. पाला सुरक्षा: शीतलहर की रात हल्की सिंचाई + घुलनशील गंधक (80% WP @ 2g/L) छिड़काव।'
-    ],
-    chc_equipment_name_hi: 'पीएम-कुसुम सोलर ड्रिप व स्प्रिंकलर',
-    chc_subsidy_pct: 70,
-    chc_rent_per_acre_inr: 400,
-    estimated_roi_per_acre_inr: 4900,
-    state_scheme_highlight_hi: 'गुजरात किसान सूर्योदय दिन-बिजली + राजस्थान तारबंदी/डिग्गी सब्सिडी'
-  },
-  EAST: {
-    state_code: 'EAST',
-    state_name_hi: 'पश्चिम बंगाल, ओडिशा एवं असम',
-    state_name_en: 'West Bengal, Odisha & Assam (Humid Eastern Zone)',
-    agro_climatic_zone_hi: 'अम्लीय जलोढ़ एवं लेटराइट मिट्टी (pH 5.2 - 6.0)',
-    dominant_crops_hi: 'धान (स्वर्णा/गोविंदभोग), आलू (ज्योति), टमाटर, मक्का, सब्जियां',
-    soil_water_challenge_hi: 'अम्लीय मिट्टी (pH < 5.8) में फॉस्फोरस लॉक होना तथा चक्रवाती अतिवृष्टि जलभराव।',
-    pest_disease_challenge_hi: 'उच्च आर्द्रता (>80%) के कारण धान में पीला तना छेदक व आलू में पछेती झुलसा।',
-    banned_pesticides_list: 'Monocrotophos, Phorate, Endosulfan',
-    tech_solution_title_hi: 'अम्लीय मृदा डोलोमाइट सुधार + ट्राइकोग्रामा जैविक कार्ड + जल-सहिष्णु धान',
-    tech_solution_steps_hi: [
-      '1. मृदा pH सुधार: बुवाई से पूर्व 100-150 kg कृषि चूना / डोलोमाइट प्रति एकड़।',
-      '2. जैविक तना छेदक नियंत्रण: 8 फेरोमोन ट्रैप + ट्राइकोग्रामा जैपोनिकम परजीवी कार्ड।'
-    ],
-    chc_equipment_name_hi: 'पावर टिलर व सोलर जल पंप',
-    chc_subsidy_pct: 60,
-    chc_rent_per_acre_inr: 350,
-    estimated_roi_per_acre_inr: 3900,
-    state_scheme_highlight_hi: 'कृषक बंधु ₹10,000/वर्ष (बंगाल) + ओडिशा धान ₹3,100/क्विंटल समृद्ध कृषक खरीद'
-  },
-  HILLS: {
-    state_code: 'HILLS',
-    state_name_hi: 'केरल एवं हिमाचल प्रदेश (पर्वतीय व तटीय बागवानी)',
-    state_name_en: 'Kerala & Himachal Pradesh (Hill & Spice Belt)',
-    agro_climatic_zone_hi: 'पर्वतीय ह्यूमस एवं तटीय लेटराइट मिट्टी (pH 5.2 - 5.9)',
-    dominant_crops_hi: 'पहाड़ी टमाटर, सेब/आलू (हिमाचल), नेन्द्रन केला, काली मिर्च व सब्जी (केरल)',
-    soil_water_challenge_hi: 'ढलान वाली भूमि में पोषक तत्व बहना (Leaching) एवं हिमाचल में ओलावृष्टि संकट।',
-    pest_disease_challenge_hi: 'केरल में क्विक विल्ट/प्रकंद गलन एवं हिमाचल में टमाटर फल सड़न।',
-    banned_pesticides_list: 'Chlorpyrifos, Profenofos, Glyphosate, Imidacloprid on Spices (Kerala)',
-    tech_solution_title_hi: '80% अनुदानित एंटी-हेल नेट + केरल IISR ट्राइकोडर्मा बायो-कैप्सूल',
-    tech_solution_steps_hi: [
-      '1. जैविक जड़ कवच: IISR ट्राइकोडर्मा बायो-कैप्सूल एवं स्यूडोमोनास 5g/L जड़ ड्रेंचिंग।',
-      '2. ओलावृष्टि बचाव: बागवानी फसलों पर सरकारी अनुदानित एंटी-हेल नेट व मल्चिंग।'
-    ],
-    chc_equipment_name_hi: 'एंटी-हेल नेट व बायो-किट',
-    chc_subsidy_pct: 80,
-    chc_rent_per_acre_inr: 350,
-    estimated_roi_per_acre_inr: 7500,
-    state_scheme_highlight_hi: 'हिमाचल 80% एंटी-हेल नेट अनुदान + केरल सुभिक्षा सब्जी आधार मूल्य सुरक्षा'
-  }
-};
-
-function selectStateChallenge(stateCode, chipBtn) {
-  currentSelectedStateCode = stateCode;
-  stateMatrixManuallySelected = true;
-  const bar = document.getElementById('stateMatrixSelectorBar');
-  if (bar) {
-    bar.querySelectorAll('.crop-chip').forEach(b => b.classList.remove('active'));
-  }
-  if (chipBtn) chipBtn.classList.add('active');
-  loadStateChallengeMatrix();
-}
-
-async function loadStateChallengeMatrix() {
-  const detailBox = document.getElementById('stateChallengeDetailBox');
-  if (!detailBox) return;
-
-  const ctx = typeof window.getFarmerContext === 'function'
-    ? window.getFarmerContext()
-    : { stateCode: 'MP', areaAcres: 3.5 };
-
-  if (!stateMatrixManuallySelected && ctx.stateCode) {
-    currentSelectedStateCode = ctx.stateCode;
-  }
-  const bar = document.getElementById('stateMatrixSelectorBar');
-  if (bar) {
-    bar.querySelectorAll('.crop-chip').forEach((btn) => {
-      const m = (btn.getAttribute('onclick') || '').match(/'([A-Z_]+)'/);
-      btn.classList.toggle('active', Boolean(m && m[1] === currentSelectedStateCode));
-    });
-  }
-
-  try {
-    const res = await fetch(`${API_BASE}/states/challenges?state=${encodeURIComponent(currentSelectedStateCode)}&acreage=${ctx.areaAcres}`);
-    if (!res.ok) throw new Error('State Challenges API error');
-    const data = await res.json();
-    lastStateChallengePayload = data;
-    renderStateChallengeMatrix(data.selectedState, data.activeChcBookings || [], ctx.areaAcres);
-    updateJsonConsole(data);
-  } catch (err) {
-    const fallbackState = OFFLINE_STATE_CHALLENGES_MAP[currentSelectedStateCode] || OFFLINE_STATE_CHALLENGES_MAP.UP_BR;
-    renderStateChallengeMatrix(fallbackState, [], ctx.areaAcres);
-  }
-}
-
-function renderStateChallengeMatrix(st, bookings, acresOverride) {
-  const detailBox = document.getElementById('stateChallengeDetailBox');
-  const bookingsBox = document.getElementById('chcBookingsListContainer');
-  if (!detailBox || !st) return;
-
-  const acres = acresOverride || (typeof window.getFarmerContext === 'function' ? window.getFarmerContext().areaAcres : 3.5);
-  const fmtArea = typeof window.formatLandArea === 'function' ? window.formatLandArea(acres) : `${acres} एकड़`;
-  const steps = Array.isArray(st.tech_solution_steps_hi) ? st.tech_solution_steps_hi : [];
-  const totalRoi = st.farmCalculation?.totalEstimatedRoiInr ?? Math.round(st.estimated_roi_per_acre_inr * acres);
-
-  const banned = String(st.banned_pesticides_list || '').split(/\s*,\s*/).filter(Boolean);
-  // Accordion: the actionable part first and open; context sections collapsed
-  detailBox.innerHTML = `
-    <div class="state-challenge-hero">
-      <span class="state-zone-badge"><i class="fa-solid fa-layer-group"></i> ${st.agro_climatic_zone_hi}</span>
-      <h4>${st.state_name_hi}</h4>
-      <div class="sg-crops"><i class="fa-solid fa-seedling"></i> मुख्य फसलें: <strong>${st.dominant_crops_hi}</strong></div>
-    </div>
-
-    <details class="sg-section sg-do" open>
-      <summary><span class="sg-ico"><i class="fa-solid fa-list-check"></i></span> क्या करें: ${st.tech_solution_title_hi}</summary>
-      <ol class="sg-steps">${steps.map(step => `<li data-translatable="true">${String(step).replace(/^\s*\d+\.\s*/, '')}</li>`).join('')}</ol>
-      <div class="sg-saving"><i class="fa-solid fa-piggy-bank"></i> अनुमानित बचत: <strong>₹${Number(st.estimated_roi_per_acre_inr).toLocaleString('en-IN')}/एकड़</strong> • ${fmtArea}: <strong>₹${Number(totalRoi).toLocaleString('en-IN')}</strong></div>
-    </details>
-
-    <details class="sg-section">
-      <summary><span class="sg-ico amber"><i class="fa-solid fa-droplet-slash"></i></span> मिट्टी व पानी की समस्या</summary>
-      <p>${st.soil_water_challenge_hi}</p>
-    </details>
-
-    <details class="sg-section">
-      <summary><span class="sg-ico red"><i class="fa-solid fa-bug"></i></span> मुख्य रोग व कीट</summary>
-      <p>${st.pest_disease_challenge_hi}</p>
-    </details>
-
-    <details class="sg-section">
-      <summary><span class="sg-ico red"><i class="fa-solid fa-ban"></i></span> प्रतिबंध / सावधानी वाले रसायन</summary>
-      <div class="sg-chips">${banned.map(b => `<span class="sg-chip">${b}</span>`).join('')}</div>
-      <p class="sg-note">इनमें कुछ केवल बासमती या सब्ज़ी में मना हैं। डालने से पहले लेबल देखें और KVK 1800-180-1551 से अपनी फसल के लिए पुष्टि करें।</p>
-    </details>
-
-    <details class="sg-section">
-      <summary><span class="sg-ico blue"><i class="fa-solid fa-landmark"></i></span> राज्य सरकार की योजनाएं</summary>
-      <p data-translatable="true">${st.state_scheme_highlight_hi}</p>
-    </details>
-  `;
-
-  if (bookingsBox) {
-    bookingsBox.innerHTML = '';
-  }
-}
-
-async function bookStateTechSolution(_stateCode) {
-  openEcosystemView('viewSchemes');
-}
-
-function speakStateChallengeSummary() {
-  const st = lastStateChallengePayload?.selectedState || OFFLINE_STATE_CHALLENGES_MAP[currentSelectedStateCode] || OFFLINE_STATE_CHALLENGES_MAP.MP;
-  const text = `${st.state_name_hi} में किसानों की मुख्य चुनौती: ${st.soil_water_challenge_hi} इसका तकनीकी समाधान: ${st.tech_solution_title_hi}, जिससे प्रति एकड़ ${st.estimated_roi_per_acre_inr} रुपये की बचत होती है।`;
-  speakHindiText(text);
-}
 
 // ============================================================================
 // 19. LICENSED AGRICULTURE GRADUATE STATUTORY COMMERCE & CLINICAL ADVISORY
 // ============================================================================
-let currentAgriGraduateProfile = null;
 let currentClinicProductCategory = 'ALL';
-let lastActivePrescriptionData = null;
-let activeFarmerKhataData = null;
 
 // Offline Fallback Datasets for Edge/Offline Functionality
 const OFFLINE_LICENSED_PRODUCTS = [
@@ -6458,55 +4170,6 @@ const OFFLINE_LICENSED_PRODUCTS = [
   }
 ];
 
-// 19.1 Load Agri Graduate Hub Main Entry Point
-async function loadAgriGraduateClinicHub() {
-  if (typeof window.renderSelfReliantGuidanceHub === 'function') {
-    window.renderSelfReliantGuidanceHub();
-  }
-}
-
-function renderGraduateProfileBanner(profileData) {
-  const g = profileData?.graduate;
-  if (!g) return;
-
-  const nameEl = document.getElementById('gradNameText');
-  const degEl = document.getElementById('gradDegreeText');
-  const uniEl = document.getElementById('gradUniText');
-
-  if (nameEl) nameEl.innerText = g.graduate_name;
-  if (degEl) degEl.innerText = g.qualification;
-  if (uniEl) uniEl.innerText = g.university;
-}
-
-// 19.2 Clinic Sub-Tabs Switcher
-function switchClinicSubTab(tabName) {
-  const tabs = ['products', 'rx', 'khata', 'consult'];
-  tabs.forEach(t => {
-    const btn = document.getElementById(`btnClinicTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
-    const pane = document.getElementById(`clinicTabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
-    if (btn) btn.classList.toggle('active', t === tabName);
-    if (pane) pane.classList.toggle('hidden', t !== tabName);
-  });
-
-  if (tabName === 'products') {
-    loadClinicProducts(currentClinicProductCategory);
-  } else if (tabName === 'rx') {
-    lookupAgriGraduateRx('9876543210');
-  } else if (tabName === 'khata') {
-    loadFarmerKhataLedger('9876543210');
-  } else if (tabName === 'consult') {
-    loadRecentConsultationBookings();
-  }
-}
-
-// 19.3 Filter Products by Category
-function filterClinicProducts(category, chipBtn) {
-  currentClinicProductCategory = category;
-  document.querySelectorAll('.product-category-bar .prod-cat-chip').forEach(b => b.classList.remove('active'));
-  if (chipBtn) chipBtn.classList.add('active');
-  loadClinicProducts(category);
-}
-
 // 19.4 Load Certified Products Catalog
 async function loadClinicProducts(category = 'ALL') {
   const listEl = document.getElementById('clinicProductList');
@@ -6592,309 +4255,12 @@ async function orderProductDirect() {
   switchView('viewClinic');
 }
 
-// 19.6 Look Up Agri-Rx Digital Prescription
-async function lookupAgriGraduateRx(mobileOrRxNo) {
-  const defaultRx = {
-    prescription_no: 'AGRI-RX-2026-0814',
-    farmer_name: 'रमेश पटेल (Ramesh Patel)',
-    mobile_number: '9876543210',
-    village: 'मुल्लापुरा, बड़नगर, उज्जैन',
-    crop_name: 'SOYBEAN',
-    acreage: 3.5,
-    primary_diagnosis_hi: 'सोयाबीन पीला मोजेक वायरस (YMV) एवं तीव्र जिंक-आयरन कमी',
-    doctor_notes_hi: 'दिन की तेज धूप में छिड़काव कदापि न करें। सुबह 07:00 से 10:00 बजे के मध्य सिलिकॉन स्प्रेडर के साथ स्प्रे करें। 7 दिन बाद क्लिनिक में फॉलो-अप दें।',
-    graduate_reg_no: 'MANAGE/ACABC/MP-UJ/2022/9481',
-    digital_signature_stamp: 'DIGI-STAMP-JNKVV-AGRI-GRAD-7749',
-    rx_items_json: [
-      {
-        product_code: 'KIT-SOY-YMV-01',
-        product_name: 'सोयाबीन पीला मोजेक डॉक्टर किट (3-इन-1 क्लीनिकल पैक)',
-        quantity: 3,
-        dosage_instructions: '1 किट प्रति एकड़ (150-200 लीटर पानी में घोलकर सुबह स्प्रे करें)',
-        rate_inr: 850
-      },
-      {
-        product_code: 'NUT-ZN-BORON-01',
-        product_name: 'चिलेटेड जिंक 12% + बोरॉन 20% कॉम्बो पैक',
-        quantity: 2,
-        dosage_instructions: '500 ग्राम प्रति 200 लीटर पानी (फली भराई से पहले)',
-        rate_inr: 450
-      }
-    ]
-  };
-
-  const rx = lastActivePrescriptionData || defaultRx;
-
-  const noTag = document.getElementById('rxCardNoTag');
-  const nameEl = document.getElementById('rxFarmerName');
-  const mobEl = document.getElementById('rxFarmerMobile');
-  const vilEl = document.getElementById('rxFarmerVillage');
-  const diagEl = document.getElementById('rxDiagnosisTitle');
-  const notesEl = document.getElementById('rxDoctorNotesText');
-  const stampEl = document.getElementById('rxStampCode');
-  const acabcEl = document.getElementById('rxAcabcReg');
-  const totalAmtEl = document.getElementById('rxBillingTotalAmt');
-  const tbody = document.getElementById('rxItemsTbody');
-
-  if (noTag) noTag.innerText = rx.prescription_no;
-  if (nameEl) nameEl.innerText = rx.farmer_name;
-  if (mobEl) mobEl.innerHTML = `<i class="fa-solid fa-phone"></i> +91 ${rx.mobile_number}`;
-  if (vilEl) vilEl.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${rx.village} | ${rx.acreage} एकड़`;
-  if (diagEl) diagEl.innerText = rx.primary_diagnosis_hi;
-  if (notesEl) notesEl.innerText = rx.doctor_notes_hi;
-  if (stampEl) stampEl.innerText = rx.digital_signature_stamp;
-  if (acabcEl) acabcEl.innerText = rx.graduate_reg_no;
-
-  let totalAmt = 0;
-  if (tbody) {
-    tbody.innerHTML = (rx.rx_items_json || []).map(item => {
-      const lineTotal = (item.rate_inr || 0) * (item.quantity || 1);
-      totalAmt += lineTotal;
-      return `
-        <tr>
-          <td><strong>${item.product_name}</strong><br><small style="color:#64748b;">${item.product_code}</small></td>
-          <td><strong>${item.quantity}</strong></td>
-          <td><small>${item.dosage_instructions}</small></td>
-          <td><strong class="text-green">₹${lineTotal.toLocaleString('en-IN')}</strong></td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  if (totalAmtEl) {
-    totalAmtEl.innerText = `₹ ${totalAmt.toLocaleString('en-IN')}.00`;
-  }
-}
-
 // 19.7 Convert Active Diagnosis to Written Agri-Rx and Prefilled Cart (1-Click Auto-Converter)
 async function convertActiveDiagnosisToRxAndCart() {
   switchView('viewClinic');
   if (typeof window.renderSelfReliantGuidanceHub === 'function') {
     window.renderSelfReliantGuidanceHub();
   }
-}
-
-// 19.8 Dispense and Bill Rx Order (Pay-After-Harvest Credit vs. UPI)
-async function dispenseAndBillRxOrder() {
-  const selectedModeInput = document.querySelector('input[name="clinicPaymentMode"]:checked');
-  const paymentMode = selectedModeInput ? selectedModeInput.value : 'PAY_AFTER_HARVEST_CREDIT';
-  const rx = lastActivePrescriptionData || {
-    prescription_no: 'AGRI-RX-2026-0814',
-    farmer_name: 'रमेश पटेल (Ramesh Patel)',
-    mobile_number: '9876543210',
-    village: 'मुल्लापुरा, बड़नगर, उज्जैन',
-    rx_items_json: [
-      { product_code: 'KIT-SOY-YMV-01', product_name: 'सोयाबीन पीला मोजेक डॉक्टर किट', quantity: 3, rate_inr: 850 },
-      { product_code: 'NUT-ZN-BORON-01', product_name: 'चिलेटेड जिंक 12% + बोरॉन 20%', quantity: 2, rate_inr: 450 }
-    ]
-  };
-
-  const orderPayload = {
-    prescriptionNo: rx.prescription_no,
-    farmerName: rx.farmer_name,
-    mobileNumber: rx.mobile_number,
-    village: rx.village,
-    items: (rx.rx_items_json || []).map(i => ({
-      productCode: i.product_code,
-      productName: i.product_name,
-      quantity: i.quantity,
-      rate: i.rate_inr
-    })),
-    paymentMode: paymentMode,
-    harvestCreditDueDate: '2026-11-20 (सोयाबीन विक्रय उपरांत)'
-  };
-
-  try {
-    const res = await fetch(`${API_BASE}/graduate/orders`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(orderPayload)
-    });
-    const data = await res.json();
-    alert(`📜 GST चालान एवं दवाइयां डिस्पैच!\n\nऑर्डर नं: ${data.order?.order_no || 'ORD-2026-DISP'}\nचालान रसीद: ${data.order?.invoice_docket || 'INV-MP-UJJ-2026'}\nभुगतान: ${paymentMode === 'PAY_AFTER_HARVEST_CREDIT' ? 'फसल कटाई बाद भुगतान (किसान बही-खाता अपडेट)' : 'तत्काल UPI / COD'}\n\nडिजिटल SMS रसीद + WhatsApp पर्चा किसान को प्रेषित किया गया।`);
-    switchClinicSubTab('khata');
-    loadFarmerKhataLedger(rx.mobile_number);
-  } catch (err) {
-    alert(`📜 GST चालान एवं दवाइयां डिस्पैच!\n\nभुगतान: ${paymentMode === 'PAY_AFTER_HARVEST_CREDIT' ? 'फसल कटाई बाद भुगतान (किसान बही-खाता अपडेट)' : 'तत्काल UPI / COD'}\n\nडिजिटल SMS रसीद + WhatsApp पर्चा किसान को प्रेषित किया गया।`);
-    switchClinicSubTab('khata');
-    loadFarmerKhataLedger('9876543210');
-  }
-}
-
-// 19.9 Farmer Bahi-Khata Credit Ledger Loader
-async function loadFarmerKhataLedger(mobileNumber = '9876543210') {
-  let khata = null;
-  try {
-    const res = await fetch(`${API_BASE}/graduate/khata/${mobileNumber}`);
-    khata = await res.json();
-    activeFarmerKhataData = khata;
-  } catch (err) {
-    khata = {
-      farmerName: 'रमेश पटेल (Ramesh Patel)',
-      mobileNumber: mobileNumber,
-      totalCreditLimit: 25000,
-      totalOutstandingCredit: 2200,
-      totalSettledCredit: 1000,
-      orders: [
-        {
-          order_no: 'ORD-KHATA-2026-1049',
-          prescription_no: 'AGRI-RX-2026-0814',
-          net_payable_inr: 3200,
-          credit_settled_amount_inr: 1000,
-          payment_mode: 'PAY_AFTER_HARVEST_CREDIT',
-          harvest_credit_due_date: '2026-11-20 (सोयाबीन मंडी विक्रय उपरांत)',
-          invoice_docket: 'INV-MP-UJJ-2026-88321',
-          order_status: 'CONFIRMED_DISPATCH',
-          created_at: '2026-10-18T10:30:00Z',
-          items_json: [
-            { name: 'सोयाबीन पीला मोजेक डॉक्टर किट (x3)', amount: 2550 },
-            { name: 'चिलेटेड जिंक 12% + बोरॉन 20% (x2)', amount: 900 }
-          ]
-        }
-      ]
-    };
-    activeFarmerKhataData = khata;
-  }
-
-  const nameEl = document.getElementById('khataFarmerName');
-  const limitEl = document.getElementById('khataTotalCreditLimit');
-  const dueEl = document.getElementById('khataOutstandingDue');
-  const settledEl = document.getElementById('khataSettledAmount');
-  const ordersListEl = document.getElementById('khataOrdersList');
-
-  if (nameEl) nameEl.innerText = `${khata.farmerName} (खाता #${khata.mobileNumber})`;
-  if (limitEl) limitEl.innerText = `₹ ${Number(khata.totalCreditLimit).toLocaleString('en-IN')}`;
-  if (dueEl) dueEl.innerText = `₹ ${Number(khata.totalOutstandingCredit).toLocaleString('en-IN')}`;
-  if (settledEl) settledEl.innerText = `₹ ${Number(khata.totalSettledCredit).toLocaleString('en-IN')}`;
-
-  if (ordersListEl) {
-    const orders = khata.orders || [];
-    if (orders.length === 0) {
-      ordersListEl.innerHTML = '<p style="color:#64748b; font-size:var(--t-xs); text-align:center;">कोई पूर्व उधारी प्रविष्टि नहीं मिली।</p>';
-    } else {
-      ordersListEl.innerHTML = orders.map(ord => `
-        <div class="khata-entry-card">
-          <div class="khata-entry-info">
-            <h6>${ord.order_no} <span class="badge-credit-mode">${ord.payment_mode === 'PAY_AFTER_HARVEST_CREDIT' ? 'फसल उधारी' : 'कैश/UPI'}</span></h6>
-            <p>पर्चा: <code>${ord.prescription_no || 'DIRECT-SALE'}</code> • चालान: ${ord.invoice_docket}</p>
-            <p style="color:#047857;">देय तिथि: ${ord.harvest_credit_due_date || 'मंडी विक्रय उपरांत'}</p>
-          </div>
-          <div class="khata-entry-amt">
-            <strong>₹${Number(ord.net_payable_inr).toLocaleString('en-IN')}</strong>
-            <small style="color:#64748b; font-size:var(--t-2xs);">जमा: ₹${Number(ord.credit_settled_amount_inr || 0).toLocaleString('en-IN')}</small>
-          </div>
-        </div>
-      `).join('');
-    }
-  }
-}
-
-// 19.10 Record Credit Repayment / Settlement Modal
-function openKhataSettlementModal() {
-  const amt = prompt('मंडी विक्रय उपरांत आंशिक भुगतान राशि दर्ज करें (₹):', '1000');
-  if (!amt || isNaN(amt) || Number(amt) <= 0) return;
-
-  const num = Number(amt);
-  if (activeFarmerKhataData) {
-    activeFarmerKhataData.totalSettledCredit += num;
-    activeFarmerKhataData.totalOutstandingCredit = Math.max(0, activeFarmerKhataData.totalOutstandingCredit - num);
-  }
-
-  alert(`✅ ₹${num.toLocaleString('en-IN')} का भुगतान बही-खाता में दर्ज किया गया!\n\nरसीद संख्या: REC-MP-UJJ-${Math.floor(10000 + Math.random() * 90000)}\nनया बकाया: ₹${activeFarmerKhataData ? activeFarmerKhataData.totalOutstandingCredit.toLocaleString('en-IN') : '1,200'}\n\nडिजिटल SMS किसान के मोबाइल 9876543210 पर प्रेषित।`);
-  loadFarmerKhataLedger('9876543210');
-}
-
-// 19.11 Consultation Fee Display Updater
-function updateConsultationFeeDisplay() {
-  const typeSelect = document.getElementById('consultTypeSelect');
-  const feeLabel = document.getElementById('consultFeeLabel');
-  if (!typeSelect || !feeLabel) return;
-
-  const val = typeSelect.value;
-  if (val === 'TELE_VIDEO_CALL') {
-    feeLabel.innerText = '₹ 0 (निःशुल्क ACABC योजना)';
-  } else if (val === 'IN_PERSON_FIELD_AUDIT') {
-    feeLabel.innerText = '₹ 499 (खेत विजिट एवं सॉइल ऑडिट)';
-  } else {
-    feeLabel.innerText = '₹ 1,499 (सम्पूर्ण मौसमी फसल सुरक्षा)';
-  }
-}
-
-// 19.12 Submit Graduate Consultation Booking
-async function submitGraduateConsultationBooking() {
-  const typeSelect = document.getElementById('consultTypeSelect');
-  const cropInput = document.getElementById('consultCropName');
-  const acreageInput = document.getElementById('consultAcreage');
-  const slotInput = document.getElementById('consultSlotInput');
-  const notesInput = document.getElementById('consultNotesInput');
-
-  const payload = {
-    farmerName: 'रमेश पटेल (Ramesh Patel)',
-    mobileNumber: '9876543210',
-    cropName: cropInput ? cropInput.value : 'SOYBEAN',
-    acreage: acreageInput ? Number(acreageInput.value) : 3.5,
-    consultationType: typeSelect ? typeSelect.value : 'TELE_VIDEO_CALL',
-    scheduledSlot: slotInput ? slotInput.value : '2026-10-19 शाम 05:30 बजे',
-    agronomistNotes: notesInput ? notesInput.value : 'फसल सुरक्षा लाइव मार्गदर्शन'
-  };
-
-  try {
-    const res = await fetch(`${API_BASE}/graduate/consultations`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    alert(`📅 परामर्श अपॉइंटमेंट कन्फर्म!\n\nबुकिंग संदर्भ: ${data.booking?.booking_ref || 'CONS-VID-2026'}\nसमय: ${payload.scheduledSlot}\nडॉक्टर: विकास चतुर्वेदी, B.Sc. (Agri), JNKVV\n\nWhatsApp वीडियो कॉल लिंक किसान के फोन पर भेज दिया गया है।`);
-    loadRecentConsultationBookings();
-  } catch (err) {
-    alert(`📅 परामर्श अपॉइंटमेंट कन्फर्म!\n\nसमय: ${payload.scheduledSlot}\nडॉक्टर: विकास चतुर्वेदी, B.Sc. (Agri), JNKVV\n\nWhatsApp वीडियो कॉल लिंक किसान के फोन पर भेज दिया गया है।`);
-    loadRecentConsultationBookings();
-  }
-}
-
-// 19.13 Load Recent Consultations List
-function loadRecentConsultationBookings() {
-  const listEl = document.getElementById('recentConsultBookingsList');
-  if (!listEl) return;
-
-  const bookings = [
-    {
-      ref: 'CONS-VID-2026-4412',
-      type: 'व्हाट्सएप HD वीडियो परामर्श',
-      slot: '2026-10-19 शाम 05:30 बजे',
-      crop: 'सोयाबीन (3.5 एकड़)',
-      status: 'पुष्ट (Confirmed)'
-    }
-  ];
-
-  listEl.innerHTML = bookings.map(b => `
-    <div class="consult-booking-card">
-      <div>
-        <strong>${b.type}</strong>
-        <div style="font-size:var(--t-2xs); color:#64748b;">संदर्भ: <code>${b.ref}</code> • ${b.crop}</div>
-        <div style="font-size:var(--t-2xs); color:#047857;"><i class="fa-solid fa-clock"></i> ${b.slot}</div>
-      </div>
-      <span class="badge-status-valid">${b.status}</span>
-    </div>
-  `).join('');
-}
-
-function showGraduateStatutoryCredentialsModal() {
-  alert(
-    `🏛️ अधिकृत कृषि स्नातक वैधानिक प्रत्यय-पत्र (Statutory Accreditation Vault)\n\n` +
-    `👤 स्नातक: विकास चतुर्वेदी (Vikas Chaturvedi)\n` +
-    `🎓 योग्यता: B.Sc. (Hons) Agriculture, M.Sc. Agronomy & Seed Technology\n` +
-    `🏛️ विश्वविद्यालय: जवाहरलाल नेहरू कृषि विश्वविद्यालय (JNKVV), जबलपुर (2021)\n\n` +
-    `📜 विधिक लाइसेंस एवं पंजीकरण (Statutory Licenses):\n` +
-    `1. बीज अधिनियम 1966 धारा 7: MP/UJJ/SEED-LIC/1966/ACT-8420\n` +
-    `2. उर्वरक नियंत्रण आदेश (FCO) 1985: MP/UJJ/FCO-1985/DEALER-4910\n` +
-    `3. कीटनाशी अधिनियम 1968 CIB&RC: MP/UJJ/INSECT-1968/CIBRC-6021\n` +
-    `4. DGCA अनुमोदित कृषि ड्रोन पायलट RPC: DGCA/RPC/ROTOR-AGRI/2024/0932\n` +
-    `5. ACABC / MANAGE / कृषि मंत्रालय पंजीयन: MANAGE/ACABC/MP-UJ/2022/9481\n` +
-    `6. डिजिटल अधिकृत मुहर कोड: DIGI-STAMP-JNKVV-AGRI-GRAD-7749\n\n` +
-    `⚖️ भारत सरकार के नियमों के अनुसार कृषि स्नातक को किसानों के लिए कस्टम उर्वरक मिश्रण, प्रमाणित बीज विक्रय तथा पर्चा जारी करने का पूर्ण कानूनी अधिकार प्राप्त है।`
-  );
 }
 
 // ============================================================================
@@ -6931,13 +4297,31 @@ async function loadDiagnosisHistory() {
   renderSearchHistoryScreen();
 }
 
+// Full phone storage must never lose the results: older photos go first, then the oldest entries
+function saveHistoryToPhone() {
+  allDiagnosisHistory = allDiagnosisHistory.slice(0, 100);
+  for (let keep = 40; ; keep = Math.floor(keep / 2)) {
+    const list = allDiagnosisHistory.map((d, i) => (i < keep || !d.imageUrl ? d : Object.assign({}, d, { imageUrl: '' })));
+    try { localStorage.setItem(getCustomerHistoryStorageKey(), JSON.stringify(list)); return; } catch (e) { if (!keep) return; }
+  }
+}
+// Small copy of the photo for the history list (the full photo filled the phone's storage after a few scans)
+function historyThumb(img) {
+  try {
+    if (!img || !img.naturalWidth || img.classList.contains('hidden')) return '';
+    const k = Math.min(1, 320 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.7);
+  } catch (e) { return ''; }
+}
+
 // 20.2 Save New Diagnosis to History
 function saveDiagnosisToHistory(item) {
   if (!item || !item.id) return;
   allDiagnosisHistory = [item, ...allDiagnosisHistory.filter(d => d.id !== item.id && !String(d.id).startsWith('diag-starter-'))];
-  try {
-    localStorage.setItem(getCustomerHistoryStorageKey(), JSON.stringify(allDiagnosisHistory));
-  } catch (e) {}
+  saveHistoryToPhone();
+  if (window.KrishiBackup) window.KrishiBackup.touch();
   renderRecentDiagnosesList();
   renderSearchHistoryScreen();
 }
@@ -7004,11 +4388,9 @@ function renderSearchHistoryScreen() {
     const uniqueCrops = new Set(allDiagnosisHistory.map(d => d.cropSpecies || 'SOYBEAN'));
     activeCropsEl.innerText = uniqueCrops.size;
   }
-  if (avgAccEl && allDiagnosisHistory.length > 0) {
+  if (avgAccEl) {
     const scored = allDiagnosisHistory.filter(d => typeof d.accuracyPct === 'number' && d.accuracyPct > 0);
-    avgAccEl.innerText = scored.length
-      ? `${(scored.reduce((acc, d) => acc + d.accuracyPct, 0) / scored.length).toFixed(1)}%`
-      : '—';
+    avgAccEl.innerText = scored.length ? `${Math.round(scored.reduce((acc, d) => acc + d.accuracyPct, 0) / scored.length)}%` : '—';
   }
 
   if (filtered.length === 0) {

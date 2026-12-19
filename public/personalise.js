@@ -333,9 +333,9 @@
     if (!grid) return;
     var stages = p.crops.map(function (c) { var s = cropStage(c, p.month); return s ? s.id : 'OFF'; });
     var first;
-    if (stages.indexOf('SOW') >= 0 || stages.indexOf('PLAN') >= 0) first = ['viewCropFit', 'viewSoilAtlas', 'viewFertGuide', 'viewMandi'];
-    else if (stages.indexOf('GROW') >= 0) first = ['viewCalendar', 'viewFertGuide', 'viewClinic', 'viewMandi'];
-    else first = ['viewMandi', 'viewSchemes', 'viewCropFit'];
+    if (stages.indexOf('SOW') >= 0 || stages.indexOf('PLAN') >= 0) first = ['viewCropFit', 'viewSoilAtlas', 'viewFertGuide'];
+    else if (stages.indexOf('GROW') >= 0) first = ['viewCalendar', 'viewFertGuide', 'viewDiary'];
+    else first = ['viewCropFit', 'viewAgriNews', 'viewDiary'];
     var tiles = Array.prototype.slice.call(grid.querySelectorAll('.quick-tile'));
     if (!grid.dataset.origOrder) tiles.forEach(function (t, i) { t.dataset.origIdx = i; });
     grid.dataset.origOrder = '1';
@@ -362,7 +362,7 @@
     }).join('');
     if (!rows) return '';
     return '<div class="fg-foryou"><h6><i class="fa-solid fa-user-check"></i> आपकी फसलों के लिए खाद योजना (' + esc(p.land.hi) + ', ' + esc(String(p.areaAcres)) + ' एकड़)</h6>' + rows +
-      '<p class="fg-foryou-note">मात्रा सामान्य सिफारिश है — मिट्टी जांच (Soil Health Card) के अनुसार घटाएं-बढ़ाएं।</p></div>';
+      '<p class="fg-foryou-note">यह एक एकड़ की सामान्य सिफारिश है।</p><button type="button" class="btn btn-secondary btn-block" onclick="openFertilizerCalculator()"><i class="fa-solid fa-calculator"></i> <span>अपने खेत की बोरियाँ गिनें</span></button></div>';
   }
   function mountFert() {
     var root = $('fertGuideRoot');

@@ -156,7 +156,7 @@
     card = document.createElement('div');
     card.id = 'guestSaveCard'; card.className = 'guest-save-card';
     card.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><div><strong>अपनी जानकारी सुरक्षित रखें (वैकल्पिक)</strong>' +
-      '<p>मुफ़्त खाता बनाएं — जांच इतिहास व खेत की जानकारी का बैकअप, दूसरे फ़ोन पर भी। बिना खाते के भी पूरा ऐप चलता है।</p>' +
+      '<p>मुफ़्त खाता बनाएं — जाँच के नतीजे, खर्च, मृदा कार्ड व खेत की जानकारी का बैकअप, दूसरे फ़ोन पर भी। बिना खाते के भी पूरा ऐप चलता है।</p>' +
       '<div class="guest-save-actions"><button type="button" class="btn btn-primary" onclick="KrishiGuest.signUp()">खाता बनाएं</button><button type="button" class="btn btn-link" id="guestSaveLater">अभी नहीं</button></div></div>';
     anchor.insertAdjacentElement('afterend', card);
     wireSaveLater(card);

@@ -15,6 +15,8 @@ import IMD from '../mandi-api/lib/imd-districts.js';
 import { parseCap, kindsOf, kindsInText } from '../mandi-api/lib/warnings-core.js';
 import { planWarnings, planOutbreaks, isTopic } from '../mandi-api/lib/live-core.js';
 import LGD from '../mandi-api/lib/lgd-districts.js';
+import { readQuestion, cleanAnswer, namesChemical, buildPrompt } from '../mandi-api/lib/ask-core.js';
+import { mergeBackup, MAX } from '../mandi-api/lib/backup-core.js';
 import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -445,6 +447,59 @@ t('every crop has machines, water and spraying items; pictures and sources exist
     if (!p.draw) assert.ok(p.by && /^(CC|Public domain)/.test(p.lic) && /^https:\/\/commons\.wikimedia\.org\//.test(p.url) && !/NC|ND/.test(p.lic), `${k}: credit`);
   }
   for (const c of codes) for (const s of ['m', 'w', 'a']) assert.ok(window.KrishiFarmTech.itemsFor(c, s).some((i) => i.st === 'now'), `${c}: nothing in ${s}`);
+});
+
+// --- किसान ई-मित्र (web_simulator/mitra.js, mandi-api/lib/ask-core.js)
+t('ई-मित्र answers common questions from the crop guide', () => {
+  const window = { KrishiCropText: { seed: (x) => x } };
+  const almanac = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/data/crop-variety-almanac.json'), 'utf8'));
+  new Function('window', 'document', fs.readFileSync(path.join(root, 'web_simulator/mitra.js'), 'utf8'))(window, {});
+  const ctx = { crop: 'WHEAT', cropLabelHi: 'गेहूँ', exactState: 'Uttar Pradesh', areaAcres: 2, soilCard: null };
+  const ask = (q) => window.KrishiMitra._local(q, ctx, { almanac, soil: () => '', knowledge: { RUST: { nameHi: 'रतुआ', seenHi: 'x', step1: { titleHi: 'a', actionHi: 'b' } } } });
+  const is = (q, kind, crop, has) => {
+    const r = ask(q); assert.ok(r, `${q}: no answer`); assert.equal(r.kind, kind, q); if (crop) assert.equal(r.crop, crop, q);
+    if (has) assert.match(r.lines.flat().join(' '), has, q);
+  };
+  is('चने में उकठा रोग का इलाज', 'disease', 'CHICKPEA', /उकठा/);
+  is('चना की बुवाई कब करें', 'sowing', 'CHICKPEA');
+  is('गेहूं की कौन सी किस्म अच्छी है', 'variety', 'WHEAT', /आपके राज्य/);
+  is('टमाटर में कितना पानी दें', 'water', 'TOMATO');
+  is('खरपतवार की दवा चने में', 'weed', 'CHICKPEA', /लेबल/);
+  is('धान में कितनी यूरिया डालें', 'fertiliser', 'PADDY');
+  is('गेहूं में पीला रतुआ', 'disease', 'WHEAT');
+  is('पीएम किसान योजना', 'scheme');
+  for (const q of ['गाय दूध कम दे रही है', 'भैंस को बुखार है', 'ट्रैक्टर का लोन कैसे चुकाएं कल']) if (/गाय|भैंस/.test(q)) assert.equal(ask(q), null, q);
+  assert.equal(window.KrishiMitra._crop('रोटी बनाना कैसे', almanac), null);
+});
+t('AI answers never carry a pesticide or an off-topic reply', () => {
+  assert.equal(readQuestion({ q: '?' }), null);
+  assert.equal(readQuestion({ q: 'क'.repeat(900), lang: 'xx' }).q.length, 400);
+  assert.ok(namesChemical('मैन्कोजेब 75 WP डालें') && namesChemical('Spray mancozeb') && !namesChemical('नीम का तेल डालें'));
+  assert.equal(cleanAnswer({ topic: 'OTHER', sure: 'HIGH', answer: 'यह एक लंबा उत्तर है जो नहीं दिखना चाहिए।' }), null);
+  const r = cleanAnswer({ topic: 'FARMING', sure: 'HIGH', answer: 'सड़े पौधे उखाड़कर खेत से दूर दबाएं।\nकार्बेन्डाजिम 2 ग्राम डालें।\n<b>पानी रुकने न दें।</b>' });
+  assert.ok(!/कार्बे|</.test(r.answer) && /पानी रुकने/.test(r.answer)); assert.equal(r.sure, 'MEDIUM');
+  assert.match(buildPrompt(readQuestion({ q: 'गाय दूध कम दे रही है', lang: 'mr' }), '2026-12-19'), /Marathi[\s\S]*QUESTION: गाय/);
+});
+
+// --- account backup (mandi-api/lib/backup-core.js)
+t('account backup joins two phones, keeps deletions and stays small', () => {
+  const e = (id, amt) => ({ id, date: '2026-12-01', type: 'EXPENSE', categoryHi: 'खाद', amountInr: amt });
+  let b = mergeBackup(null, { expenses: [e('a', 10), e('b', 20), e('bad', -5)], scans: [{ id: 's1', date: '2026-12-02', diseaseTitle: 'रतुआ<script>', imageUrl: 'data:x' }], soilCard: { v: { ph: 7.1, zn: 0.4, evil: 1 }, at: 5 } });
+  assert.deepEqual(b.expenses.map((x) => x.id).sort(), ['a', 'b']);
+  assert.ok(!b.scans[0].imageUrl && !/</.test(b.scans[0].diseaseTitle)); assert.deepEqual(b.soilCard.v, { ph: 7.1, zn: 0.4 });
+  b = mergeBackup(b, { expenses: [e('a', 15), e('c', 30)], deleted: ['b'] });
+  assert.deepEqual(b.expenses.map((x) => [x.id, x.amountInr]).sort(), [['a', 15], ['c', 30]]);
+  assert.equal(b.soilCard.at, 5);
+  assert.equal(mergeBackup(b, { expenses: [e('b', 20)] }).expenses.length, 2);
+  assert.equal(mergeBackup(b, { soilCardRemovedAt: 9 }).soilCard, null);
+  const big = mergeBackup(null, { scans: Array.from({ length: 400 }, (_, i) => ({ id: 'x' + i, date: '2026-12-02', diseaseTitle: 'र'.repeat(400), symptoms: 'र'.repeat(900) })) });
+  assert.ok(big.scans.length <= MAX.scans && Buffer.byteLength(JSON.stringify(big)) <= MAX.bytes);
+});
+
+// --- files the app needs without internet
+t('every script of the page is in the offline list', () => {
+  const W = path.join(root, 'web_simulator'), html = fs.readFileSync(path.join(W, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(W, 'sw.js'), 'utf8');
+  for (const [, f] of html.matchAll(/<script[^>]+src="([^":?]+\.js)/g)) assert.ok(sw.includes(`'./${f}'`), f);
 });
 
 console.log(`\n🎉 ${passed} data-pipeline tests passed`);

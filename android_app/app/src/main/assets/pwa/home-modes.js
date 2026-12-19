@@ -12,8 +12,8 @@
   var KEY = 'mridak_home_mode_v1';
   var SEE_CURE = 'पूरा इलाज देखें';
   var MODES = {
-    doctor: { color: '#14532d', views: ['viewCamera', 'viewProcessing', 'viewQuestionnaire', 'viewRecommendation', 'viewSearchHistory', 'viewEscalation', 'viewMitra', 'viewAlerts'], render: renderDoctor },
-    grow: { color: '#4a2610', views: ['viewCalendar', 'viewCropFit', 'viewSoilAtlas', 'viewFertGuide', 'viewClinic', 'viewFarm', 'viewFarmTech', 'viewStateMatrix'], render: renderGrow },
+    doctor: { color: '#14532d', views: ['viewCamera', 'viewProcessing', 'viewQuestionnaire', 'viewRecommendation', 'viewSearchHistory', 'viewMitra', 'viewAlerts'], render: renderDoctor },
+    grow: { color: '#4a2610', views: ['viewCalendar', 'viewCropFit', 'viewSoilAtlas', 'viewFertGuide', 'viewClinic', 'viewFarm', 'viewFarmTech', 'viewStateMatrix', 'viewDiary'], render: renderGrow },
     sell: { color: '#451a3a', views: ['viewMandi'], render: renderSell },
     money: { color: '#14305f', views: ['viewSchemes', 'viewAgriNews'], render: renderMoney }
   };

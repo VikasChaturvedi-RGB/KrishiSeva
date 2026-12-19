@@ -47,10 +47,6 @@ window.MRIDAK_REGIONS = {
       znStatusHi: 'जिंक न्यून (0.51 ppm)',
       irrigationHi: 'निःशुल्क निजी नलकूप (ट्यूबवेल) + नहर सिंचाई'
     },
-    kvk: {
-      drHi: 'डॉ. राजेश कुमार त्रिपाठी (वरिष्ठ पादप रोग वैज्ञानिक)',
-      kvkHi: 'ICAR-IIPR कानपुर / BHU वाराणसी / RPCAU पूसा (उ.प्र.-बिहार)'
-    },
     bannedChemHi: 'मोनोक्रोटोफॉस (सब्जियों पर प्रतिबंधित), एंडोसल्फान, कार्बोफ्यूरान 50% SP',
     offlineMandis: [
       { mandi_name: 'Kanpur Chakeri APMC Mandi (e-NAM, उ.प्र.)', crop_code: 'WHEAT', crop_name_hi: 'गेहूँ (HD-2967 / DBW-187)', crop_name_en: 'Wheat (HD-2967)', modal_price_qtl: 2685, msp_price_qtl: 2425, price_change_24h: 65, distance_km: 14, arrival_tonnes: 1340, sell_hold_signal: 'STRONG_SELL', advisory_hi: 'कानपुर आटा मिलों की मांग से गेहूँ MSP (₹2,425) से ₹260 ऊपर है। <12% नमी पर बेचें।', advisory_en: 'Kanpur flour mill demand keeping wheat ₹260/qtl above MSP.' },
@@ -84,10 +80,6 @@ window.MRIDAK_REGIONS = {
       znStatusHi: 'जिंक की कमी (0.45 ppm)',
       irrigationHi: 'ट्यूबवेल + स्प्रिंकलर / ड्रिप'
     },
-    kvk: {
-      drHi: 'डॉ. सुरेश वर्मा (वरिष्ठ कृषि वैज्ञानिक)',
-      kvkHi: 'ICAR-IISR इंदौर / RVSKVV KVK उज्जैन (म.प्र.)'
-    },
     bannedChemHi: 'मोनोक्रोटोफॉस (सब्जियों पर), एंडोसल्फान, मिथाइल पैराथियान',
     offlineMandis: [
       { mandi_name: 'Indore Chhavani APMC Mandi (e-NAM, म.प्र.)', crop_code: 'SOYBEAN', crop_name_hi: 'सोयाबीन (JS 20-34)', crop_name_en: 'Soybean (JS 20-34)', modal_price_qtl: 5240, msp_price_qtl: 4892, price_change_24h: 115, distance_km: 24, arrival_tonnes: 1120, sell_hold_signal: 'STRONG_SELL', advisory_hi: 'इंदौर मंडी में सोयाबीन MSP से ₹348 ऊपर है। <10% नमी पर बेचें।', advisory_en: 'Indore soybean trading ₹348/qtl above MSP.' },
@@ -117,10 +109,6 @@ window.MRIDAK_REGIONS = {
       znStatusHi: 'जिंक व कार्बन न्यून (0.48 ppm)',
       irrigationHi: 'नहर + सबमर्सिबल ट्यूबवेल (DSR जल बचत)'
     },
-    kvk: {
-      drHi: 'डॉ. हरप्रीत सिंह गिल (वरिष्ठ शस्य वैज्ञानिक)',
-      kvkHi: 'PAU लुधियाना / ICAR-IIWBR करनाल KVK'
-    },
     bannedChemHi: 'बासमती में 10 रसायन प्रतिबंधित: ट्राईसाइक्लाजोल, बुप्रोफेज़िन, एसीफेट, क्लोरोपायरीफॉस, थायमेथॉक्सम, कार्बेन्डाजिम',
     offlineMandis: [
       { mandi_name: 'Khanna Grain Market APMC (पंजाब)', crop_code: 'PADDY', crop_name_hi: 'धान (PR-126 / बासमती)', crop_name_en: 'Paddy (PR-126 / Basmati)', modal_price_qtl: 2890, msp_price_qtl: 2320, price_change_24h: 65, distance_km: 18, arrival_tonnes: 2150, sell_hold_signal: 'STRONG_SELL', advisory_hi: 'खन्ना मंडी में निर्यात मांग से धान MSP से ₹570 ऊपर है।', advisory_en: 'Export demand lifting Khanna paddy ₹570/qtl over MSP.' },
@@ -149,10 +137,6 @@ window.MRIDAK_REGIONS = {
       zn: 0.46,
       znStatusHi: 'जिंक व मैग्नीशियम न्यून (0.46 ppm)',
       irrigationHi: 'ड्रिप सिंचाई + शेततळे (खेत तालाब)'
-    },
-    kvk: {
-      drHi: 'डॉ. अनिल देशमुख (वरिष्ठ कीट एवं उद्यानिकी वैज्ञानिक)',
-      kvkHi: 'PDKV अकोला / MPKV राहुरी / KVK जलगाँव'
     },
     bannedChemHi: 'मोनोक्रोटोफॉस, प्रोफेनोफॉस+साइपरमेथ्रिन अनधिकृत मिश्रण, फिप्रोनिल (बिना सुरक्षा किट)',
     offlineMandis: [
@@ -184,10 +168,6 @@ window.MRIDAK_REGIONS = {
       znStatusHi: 'बोरॉन व जिंक न्यून (0.52 ppm)',
       irrigationHi: 'बोरवेल + माइक्रो ड्रिप फर्टिगेशन'
     },
-    kvk: {
-      drHi: 'डॉ. वेंकटेश्वर राव (वरिष्ठ उद्यानिकी वैज्ञानिक)',
-      kvkHi: 'ANGRAU गुंटूर / PJTSAU वारंगल / ICAR-IIHR बेंगलुरु'
-    },
     bannedChemHi: 'क्लोरोपायरीफॉस (निर्यात मिर्च पर), मोनोक्रोटोफॉस, ट्राइजोफॉस (EU MRL अलर्ट)',
     offlineMandis: [
       { mandi_name: 'Guntur Mirchi Yard e-NAM (आंध्र प्रदेश)', crop_code: 'CHILLI', crop_name_hi: 'लाल मिर्च (तेजा S-17)', crop_name_en: 'Chilli (Teja S-17)', modal_price_qtl: 17400, msp_price_qtl: 13500, price_change_24h: 350, distance_km: 20, arrival_tonnes: 710, sell_hold_signal: 'STRONG_SELL', advisory_hi: 'गुंटूर मिर्ची यार्ड में निर्यात मांग से लाल मिर्च ₹17,400/क्विंटल है।', advisory_en: 'Strong export demand at Guntur Mirchi Yard.' },
@@ -218,10 +198,6 @@ window.MRIDAK_REGIONS = {
       znStatusHi: 'सल्फर व जिंक न्यून (0.43 ppm)',
       irrigationHi: 'सोलर पंप + फव्वारा (Sprinkler) व ड्रिप'
     },
-    kvk: {
-      drHi: 'डॉ. भरत भाई पटेल (वरिष्ठ शुष्क कृषि वैज्ञानिक)',
-      kvkHi: 'JAU जूनागढ़-राजकोट / ICAR-CAZRI जोधपुर KVK'
-    },
     bannedChemHi: 'जीरा/मसाला निर्यात पर क्लोरोपायरीफॉस व प्रोफेनोफॉस वर्जित (IPM बायो-प्रोटोकॉल अनिवार्य)',
     offlineMandis: [
       { mandi_name: 'Gondal Rajkot APMC Yard (गुजरात)', crop_code: 'COTTON', crop_name_hi: 'कपास (शंकर-6)', crop_name_en: 'Cotton (Shankar-6)', modal_price_qtl: 7920, msp_price_qtl: 7521, price_change_24h: 110, distance_km: 18, arrival_tonnes: 1410, sell_hold_signal: 'STRONG_SELL', advisory_hi: 'गोंडल (राजकोट) मंडी में शंकर-6 कपास MSP से ₹399 ऊपर है।', advisory_en: 'Shankar-6 cotton ₹399/qtl above MSP in Gondal.' },
@@ -251,10 +227,6 @@ window.MRIDAK_REGIONS = {
       znStatusHi: 'बोरॉन व जिंक न्यून (0.54 ppm)',
       irrigationHi: 'वर्षा आधारित + उथले नलकूप'
     },
-    kvk: {
-      drHi: 'डॉ. सुब्रत चटर्जी (वरिष्ठ धान एवं आलू विशेषज्ञ)',
-      kvkHi: 'ICAR-NRRI कटक / BCKV कल्याणी / AAU जोरहाट'
-    },
     bannedChemHi: 'चाय/सब्जी पट्टी में मोनोक्रोटोफॉस, फोरेट एवं एंडोसल्फान पूर्णतः प्रतिबंधित',
     offlineMandis: [
       { mandi_name: 'Burdwan e-NAM Regulated Rice Yard (प. बंगाल)', crop_code: 'PADDY', crop_name_hi: 'धान (स्वर्णा / मिनीकिट)', crop_name_en: 'Paddy (Swarna / Minikit)', modal_price_qtl: 2560, msp_price_qtl: 2320, price_change_24h: 55, distance_km: 15, arrival_tonnes: 1620, sell_hold_signal: 'STRONG_SELL', advisory_hi: 'बर्दवान मंडी में धान MSP से ₹240 ऊपर है।', advisory_en: 'Burdwan paddy trading ₹240/qtl above MSP.' },
@@ -283,10 +255,6 @@ window.MRIDAK_REGIONS = {
       zn: 0.56,
       znStatusHi: 'कैल्शियम व बोरॉन न्यून (0.56 ppm)',
       irrigationHi: 'गुरुत्व स्प्रिंकलर / वर्षा जल संचयन'
-    },
-    kvk: {
-      drHi: 'डॉ. विक्रम ठाकुर / डॉ. राजीव नायर (उद्यानिकी वैज्ञानिक)',
-      kvkHi: 'YSPUHF नौणी सोलन (हिमाचल) / KAU त्रिशूर (केरल)'
     },
     bannedChemHi: 'केरल राज्य में क्लोरोपायरीफॉस, प्रोफेनोफॉस, इमिडाक्लोप्रिड (मसालों पर) व ग्लाइफोसेट प्रतिबंधित',
     offlineMandis: [
@@ -376,8 +344,7 @@ window.getFarmerContext = function() {
     crops,
     areaAcres,
     landUnit,
-    soil: region.soil,
-    kvk: region.kvk,
+    soilCard: window.KrishiSoilCard ? window.KrishiSoilCard.get() : null, // only the farmer's own card, never a regional average
     bannedChemHi: region.bannedChemHi,
     region
   };
@@ -436,7 +403,6 @@ window.syncAllModulesToFarmerContext = function() {
   window.currentAcreage = ctx.areaAcres;
   if (typeof currentCrop !== 'undefined') currentCrop = ctx.crop;
   if (typeof currentAcreage !== 'undefined') currentAcreage = ctx.areaAcres;
-  if (typeof currentSelectedStateCode !== 'undefined') currentSelectedStateCode = ctx.stateCode;
   if (window.KrishiB2C) {
     window.KrishiB2C.selectedCrops = ctx.farmSet ? ctx.crops : []; // the example farm's crop is not the farmer's choice
     localStorage.setItem('krishi_b2c_crops', JSON.stringify(ctx.crops));
@@ -490,13 +456,6 @@ window.syncAllModulesToFarmerContext = function() {
       btn.classList.toggle('active', Boolean(m && m[1] === ctx.crop));
     });
   }
-  const stBar = document.getElementById('stateMatrixSelectorBar');
-  if (stBar) {
-    stBar.querySelectorAll('.crop-chip').forEach((btn) => {
-      const m = (btn.getAttribute('onclick') || '').match(/'([A-Z_]+)'/);
-      btn.classList.toggle('active', Boolean(m && m[1] === ctx.stateCode));
-    });
-  }
   const procCropEl = document.getElementById('procCropName');
   if (procCropEl) procCropEl.innerText = isEn ? ctx.cropLabelEn : ctx.cropFullHi;
 
@@ -529,7 +488,6 @@ window.syncAllModulesToFarmerContext = function() {
     });
   }
 
-  const offOut = ctx.region.offlineOutbreak;
   const tileMitraSub = document.getElementById('homeTileMitraSub');
   if (tileMitraSub) {
     // Real farmer reports fill this in (outbreak-radar.js); no fixed regional sample
@@ -538,45 +496,13 @@ window.syncAllModulesToFarmerContext = function() {
 
   const tileSoilSub = document.getElementById('homeTileSoilSub');
   if (tileSoilSub) {
-    tileSoilSub.innerText = isEn ? `pH ${ctx.soil.ph} • Zn ${ctx.soil.zn} ppm` : ctx.soil.znStatusHi;
+    tileSoilSub.innerText = ctx.soilCard ? 'मेरा मृदा कार्ड जुड़ा है' : 'प्रकार, कमियाँ, मृदा कार्ड';
   }
 
   const tileRxSub = document.getElementById('homeTileRxSub');
   if (tileRxSub) {
     const meta = window.MRIDAK_CROP_META[ctx.crop] || window.MRIDAK_CROP_META.WHEAT;
     tileRxSub.innerText = isEn ? `${meta.en} Care` : `${meta.hi}: ${meta.step1ShortHi}`;
-  }
-
-  // 5. Sync Soil Health Passport (viewFarm)
-  const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
-  setTxt('soilValZn', `${ctx.soil.zn} ppm`);
-  setTxt('soilValPh', String(ctx.soil.ph));
-  setTxt('soilStatusPh', ctx.soil.phStatusHi);
-  setTxt('soilValN', `${ctx.soil.n} kg/ha`);
-  setTxt('soilValK', `${ctx.soil.k} kg/ha`);
-  const parcelEl = document.getElementById('farmParcelMeta');
-  if (parcelEl) {
-    parcelEl.innerHTML = isEn
-      ? `Region: <strong>${String(ctx.placeEn).replace(/[<>&]/g, '')}</strong> | Area: <strong>${fmtArea}</strong>`
-      : `क्षेत्र: <strong>${String(ctx.placeHi).replace(/[<>&]/g, '')}</strong> | रकबा: <strong>${fmtArea}</strong>`;
-  }
-  const soilTypeEl = document.getElementById('soilTypeDesc');
-  if (soilTypeEl) {
-    soilTypeEl.innerHTML = isEn
-      ? `Soil Type: <strong>${ctx.soil.typeEn}</strong>`
-      : `मिट्टी का प्रकार: <strong>${ctx.soil.typeHi}</strong>`;
-  }
-  const irrigEl = document.getElementById('irrigationDesc');
-  if (irrigEl) {
-    irrigEl.innerHTML = `सिंचाई साधन: <strong>${ctx.soil.irrigationHi}</strong>`;
-  }
-
-  // 6. Sync Escalation KVK Scientist & Prescription State Ban Button
-  setTxt('escScientistName', ctx.kvk.drHi);
-  setTxt('escKvkLocation', ctx.kvk.kvkHi);
-  const rxStateBtn = document.getElementById('rxActiveStateBtn');
-  if (rxStateBtn) {
-    rxStateBtn.innerText = `${ctx.stateLabelHi} (${ctx.stateCode})`;
   }
 
   // 7. Sync Kisan e-Mitra Prompt Chips & Initial Answer to Customer's State, Crop & Acreage
@@ -626,7 +552,6 @@ window.syncAllModulesToFarmerContext = function() {
     })
     .catch(() => {});
 
-  if (window.KrishiOutbreaks) window.KrishiOutbreaks.paintHomeTile();
 };
 
 async function sha256Hex(input) {
@@ -1372,6 +1297,7 @@ window.KrishiGoogleCloud = {
 
   // Save a signed-in farmer's session and open the app (shared by OTP and DOB login)
   finishLogin(authOutcome, fallbackCrop) {
+    const guestUid = this.customerSession ? null : localStorage.getItem('krishi_anon_farmer_uid');
     const sessionObj = {
       authenticated: true,
       isNewUser: authOutcome.isNewUser,
@@ -1404,6 +1330,11 @@ window.KrishiGoogleCloud = {
 
     this.restoreCustomerSession();
     this.hydrateSavedFarmProfile();
+    if (window.KrishiBackup) {
+      window.KrishiBackup.adoptGuest(guestUid, authOutcome.user.uid); // what they wrote as a guest comes along
+      window.KrishiBackup.paint();
+      setTimeout(() => window.KrishiBackup.sync(), 1500);
+    }
 
     const targetView = (typeof pendingProtectedView !== 'undefined' && pendingProtectedView && pendingProtectedView !== 'viewAuth')
       ? pendingProtectedView
@@ -1577,17 +1508,6 @@ window.KrishiGoogleCloud = {
       window.syncAllModulesToFarmerContext();
       this.updateStatusBadge();
       if (window.KrishiWeather) window.KrishiWeather.refresh(false);
-    } catch {}
-  },
-
-  async syncDiaryToFirestoreFree(entries) {
-    try {
-      const apiBase = typeof API_BASE !== 'undefined' ? API_BASE : '/v1';
-      await fetch(`${apiBase}/google-free/sync-diary`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ uid: this.customerSession?.user?.uid || this.anonymousFarmerId, entries: entries.slice(0, 50) })
-      });
     } catch {}
   }
 };

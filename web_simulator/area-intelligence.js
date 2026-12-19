@@ -505,7 +505,10 @@
     var shc = (r.soilHealthCardGuidanceHi || []).length ? '<div class="ai-card"><h5>मृदा स्वास्थ्य कार्ड (निःशुल्क) कैसे बनवाएं</h5><ul class="ai-shc">' +
       r.soilHealthCardGuidanceHi.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></div>' : '';
 
-    box.innerHTML = freshnessHtml(r.freshness, r._source) + soilCard + shares + defs + plan + diy + shc +
+    var hasCard = window.KrishiSoilCard && window.KrishiSoilCard.get();
+    var mine = '<div class="ai-card"><h5>' + (hasCard ? 'आपका मृदा कार्ड जुड़ा है' : 'अपना मृदा कार्ड जोड़ें') + '</h5><p>' + (hasCard ? 'खाद की गणना आपके कार्ड से हो रही है।' : 'नीचे पूरे क्षेत्र का औसत है। अपने खेत का सही हाल मृदा कार्ड से मिलता है।') + '</p>' +
+      '<button type="button" class="acc-pill-btn" onclick="KrishiSoilCard.open()"><i class="fa-solid fa-id-card"></i> ' + (hasCard ? 'कार्ड देखें' : 'कार्ड के अंक लिखें') + '</button></div>';
+    box.innerHTML = freshnessHtml(r.freshness, r._source) + mine + soilCard + shares + defs + plan + diy + shc +
       '<p class="ai-disclaimer"><i class="fa-solid fa-circle-info"></i> ' + esc(r.disclaimerHi) + '</p>';
   }
 

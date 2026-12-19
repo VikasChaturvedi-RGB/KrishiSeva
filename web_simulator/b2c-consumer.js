@@ -222,34 +222,40 @@ window.KrishiB2C = {
 
   // B2C Consumer Helpful Micro-Feedback (No PII, helps improve guidance quality)
   recordHelpfulFeedback(itemType, isHelpful, btnEl) {
-    const isEn = (window.currentLanguage || 'hi') === 'en';
-    if (btnEl && btnEl.parentElement) {
-      btnEl.parentElement.innerHTML = isHelpful
-        ? `<span style="color:var(--ds-brand); font-weight:700; font-size:var(--t-xs);">🙏 ${isEn ? 'Thank you! Glad this helped your farm.' : 'धन्यवाद! आपकी प्रतिक्रिया से मार्गदर्शन और बेहतर होगा।'}</span>`
-        : `<span style="color:#b45309; font-weight:700; font-size:var(--t-xs);">📞 ${isEn ? 'Need closer help? Call free scientist at 1800-180-1551.' : 'अधिक मदद हेतु निःशुल्क वैज्ञानिक से बात करें: 1800-180-1551'}</span>`;
-    }
+    const row = document.getElementById('rxHelpfulRow') || (btnEl && btnEl.parentElement);
+    if (window.KrishiFeedback) window.KrishiFeedback.vote(itemType, isHelpful, (document.getElementById('rxDiseaseTitle') || {}).innerText || '');
+    if (!row) return;
+    if (!this._helpfulHtml) this._helpfulHtml = row.innerHTML;
+    row.innerHTML = isHelpful
+      ? '<span class="rx-voted">🙏 धन्यवाद! आपकी राय हम तक पहुँच गई।</span>'
+      : '<span class="rx-voted">क्या गलत लगा? बताएं, हम सुधारेंगे।</span><button type="button" class="acc-pill-btn" onclick="KrishiFeedback.open(\'problem\')">लिखें</button><a class="acc-pill-btn" href="tel:18001801551">📞 1800-180-1551</a>';
+  },
+  // A new advice gets its own 👍/👎 again
+  resetHelpful() {
+    const row = document.getElementById('rxHelpfulRow');
+    if (row && this._helpfulHtml) row.innerHTML = this._helpfulHtml;
   },
 
-  // Firebase Cloud Messaging (FCM Free) Web Push Notification Opt-In
   // DPDP Act 2023 Consumer Data Portability & Right to Erasure
   exportMyFarmData() {
-    const pick = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } };
+    const pick = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch (e) { return d; } };
+    // Expenses and scans are stored per account or guest id, so collect every one kept on this phone
+    const all = (prefix) => Object.keys(localStorage).filter((k) => k.indexOf(prefix) === 0).reduce((out, k) => out.concat(pick(k, [])), []);
     const payload = {
       exportedAt: new Date().toISOString(),
       app: 'मृदक (Mridak)',
-      profile: pick('krishi_farmer_profile_v2', '{}'),
+      profile: pick('krishi_farmer_profile_v2', {}),
       crops: this.selectedCrops,
-      sprayDiary: pick('mridak_spray_diary_v1', '[]'),
-      expenseDiary: pick('krishi_private_farm_diary_v1', '[]'),
-      scanHistory: pick('agriscan_search_history', '[]'),
-      weatherPlace: pick('mridak_weather_geo_v2', 'null'),
-      settings: { language: localStorage.getItem('agriscan_language'), landUnit: localStorage.getItem('krishi_land_unit'), alerts: pick('mridak_alert_prefs_v1', '{}') }
+      soilCard: pick('mridak_soil_card_v1', null),
+      sprayDiary: pick('mridak_spray_diary_v1', []),
+      expenseDiary: all('krishi_private_farm_diary_v1').filter((e) => e && !/^d[123]$/.test(e.id)),
+      scanHistory: all('agriscan_search_history'),
+      weatherPlace: pick('mridak_weather_geo_v2', null),
+      settings: { language: localStorage.getItem('agriscan_language'), landUnit: localStorage.getItem('krishi_land_unit'), alerts: pick('mridak_alert_prefs_v1', {}) }
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `krishi-sahayak-my-farm-data-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
+    const T = window.KrishiI18n ? window.KrishiI18n.t : (x) => x;
+    const how = window.KrishiFiles.save(`mridak-my-farm-data-${payload.exportedAt.slice(0, 10)}.json`, 'application/json', new TextEncoder().encode(JSON.stringify(payload, null, 2)));
+    this.showToast(T(how === 'unsupported' ? 'डेटा डाउनलोड के लिए ऐप अपडेट करें।' : 'आपका डेटा तैयार है।'));
   },
 
   showToast(message) {
@@ -272,8 +278,12 @@ window.KrishiB2C = {
     const isEn = (window.currentLanguage || 'hi') === 'en';
     const ok = confirm(isEn
       ? 'Delete all saved farm profile, scan history, and diary entries from this device?'
-      : 'क्या आप इस फोन से अपना सहेजा गया खेत विवरण, जांच इतिहास और डायरी डेटा हटाना चाहते हैं?');
+      : 'इस फ़ोन से खेत का विवरण, जाँच इतिहास, मृदा कार्ड और दोनों डायरियाँ हटाएं? खाता है तो वह बना रहेगा।');
     if (!ok) return;
+    this.eraseThisPhone();
+  },
+
+  eraseThisPhone() {
     const left = window.KrishiAlerts ? window.KrishiAlerts.leaveLive() : Promise.resolve(); // reads its record before it is erased
     // Everything this app ever saved here, not a fixed list: new features must not be forgotten
     Object.keys(localStorage).filter(k => /^(krishi_|mridak_|agriscan_)/.test(k)).forEach(k => localStorage.removeItem(k));

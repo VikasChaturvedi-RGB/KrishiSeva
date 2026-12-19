@@ -1950,7 +1950,7 @@ body.farmer-portal-body {
 /* ==========================================================================
    11. SCREEN 7: ESCALATION & SCREEN 8: CLINIC POS & SCREEN 9: FARM
    ========================================================================== */
-.escalation-card, .clinic-container, .farm-screen-card {
+.clinic-container, .farm-screen-card {
   background: white;
   border-radius: 20px;
   padding: 16px;
@@ -1959,102 +1959,6 @@ body.farmer-portal-body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.esc-badge-red {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #fee2e2;
-  color: #991b1b;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: var(--t-xs);
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.esc-title {
-  font-size: var(--t-l);
-  font-weight: 800;
-  color: var(--text-dark);
-}
-
-.esc-sub {
-  font-size: var(--t-xs);
-  color: #64748b;
-}
-
-.sla-timer-card {
-  background: #fef2f2;
-  border: 1px solid #fee2e2;
-  border-radius: 14px;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.sla-icon {
-  font-size: var(--t-2xl);
-  color: #dc2626;
-}
-
-.sla-label {
-  font-size: var(--t-2xs);
-  color: #991b1b;
-  display: block;
-}
-
-.sla-clock {
-  font-size: var(--t-m);
-  color: #991b1b;
-}
-
-.agronomist-profile-card {
-  background: #f8fafc;
-  border-radius: 14px;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.ag-avatar {
-  width: 44px;
-  height: 44px;
-  background: #e2e8f0;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--t-l);
-  color: #475569;
-}
-
-.ag-info h4 {
-  font-size: var(--t-s);
-  font-weight: 800;
-}
-
-.ag-info p {
-  font-size: var(--t-xs);
-  color: #64748b;
-}
-
-.badge-specialist {
-  font-size: var(--t-2xs);
-  background: var(--ds-brand-line);
-  color: var(--ds-brand);
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-weight: 700;
-}
-
-.esc-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
 }
 
 /* Clinic POS */
@@ -2923,6 +2827,9 @@ body.farmer-portal-body {
 }
 
 .badge-soil-linked {
+  border: 0;
+  min-height: 36px;
+  cursor: pointer;
   background: #e0f2fe;
   color: #0369a1;
   font-size: var(--t-2xs);
@@ -4535,10 +4442,6 @@ body.farmer-portal-body {
   margin-top: 4px;
 }
 
-
-
-
-
 /* ==========================================================================
    PURE GUIDANCE TRUST BAR, 22-LANGUAGE AUDIO PICKER & VOICE COMPANION
    ========================================================================== */
@@ -5540,3 +5443,42 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 
 /* empty compliance tag (badges removed) */
 .compliance-status-tag:empty { display: none; }
+
+/* ---------- Soil card (soil-card.js) ---------- */
+.sc-text, .sc-note { margin: 8px 0; font-size: var(--fs-body); line-height: 1.5; color: var(--ds-text); }
+.sc-note { font-size: var(--fs-cap); color: var(--ds-muted); }
+.sc-list { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+.sc-row { padding: 10px 12px; border: 1px solid var(--ds-line); border-radius: 12px; background: var(--ds-card); }
+.sc-row.sc-bad { border-color: #fcd34d; background: #fffbeb; }
+.sc-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sc-name { font-weight: 700; color: var(--ds-ink); }
+.sc-state { font-weight: 700; }
+.sc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 10px 0; }
+.sc-field { display: grid; gap: 4px; font-size: var(--t-m); font-weight: 600; color: var(--ds-ink); }
+.sc-field input, .sc-date input { width: 100%; min-height: 48px; padding: 8px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: var(--t-l); background: #fff; box-sizing: border-box; }
+.sc-error { color: #b91c1c; font-weight: 600; font-size: var(--t-m); }
+
+/* ---------- ई-मित्र, state guide, schemes, diary, account ---------- */
+#mitraAnswerText { font-size: var(--fs-body); line-height: 1.55; }
+.mt-line { display: block; margin: 0 0 6px; }
+.mt-note { display: block; margin-top: 8px; color: var(--ds-muted); }
+#mitraMoreBtn { margin-top: 10px; min-height: 44px; }
+.sg-pick { display: grid; gap: 4px; margin: 0 0 12px; font-weight: 700; color: var(--ds-ink); }
+.sg-pick select { min-height: 48px; width: 100%; }
+.sg-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; font-size: var(--fs-body); line-height: 1.5; }
+.sg-section .acc-pill-btn { margin-top: 10px; min-height: 44px; }
+.scheme-docs { display: block; margin: 6px 0; }
+.scheme-how > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--ds-brand); }
+.scheme-how ol { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 6px; font-size: var(--fs-body); line-height: 1.5; }
+.scheme-how .btn { text-decoration: none; margin: 0 8px 8px 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.diary-tabs { margin-bottom: 12px; }
+#viewDiary [hidden], #mitraMoreBtn[hidden], .rx-state-note[hidden] { display: none !important; }
+.rx-state-note, .rx-ev-later { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; font-size: var(--t-m); line-height: 1.45; }
+.rx-state-note { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.rx-ev-later { background: var(--ds-brand-soft); color: var(--ds-brand-dark); border: 1px solid var(--ds-brand-line); }
+.rx-voted { opacity: 1; border-color: var(--ds-brand) !important; background: var(--ds-brand-soft) !important; }
+.cloud-account-box { margin: 12px 0; padding: 12px; border: 1px solid var(--ds-line); border-radius: 12px; background: var(--ds-card); }
+#costDiaryPane h6 { font-size: var(--t-m); }
+#costDiaryPane .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#costDiaryPane .form-select, #costDiaryPane .form-control { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: var(--t-m); background: #fff; box-sizing: border-box; }

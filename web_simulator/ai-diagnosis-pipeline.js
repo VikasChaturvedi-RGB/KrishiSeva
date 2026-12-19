@@ -263,6 +263,34 @@
     };
   }
 
+  // AI answer, with spray advice that fits the crop; without AI only a rough, non-chemical estimate
+  function finalAdvice(ai, local, features, crop) {
+    var engine = window.KrishiLeafVision, final;
+    if (ai.ok) {
+      final = localFromAi(ai.data.result, ai.data.model, engine, features);
+      if (final.solution && engine.sprayStep) final = Object.assign({}, final, { solution: Object.assign({}, final.solution, { step3: engine.sprayStep(final.code, crop, final.solution.step3) }) });
+      return final;
+    }
+    // Colour measurement alone must never look like a confident diagnosis
+    final = Object.assign({}, local, { confidence: Math.min(local.confidence, 0.4), confidenceBand: 'LOW' });
+    if (local.solution && local.solution.step3 && local.solution.step3.isRecommended) {
+      final.solution = Object.assign({}, local.solution, { step3: { titleHi: 'दवा खरीदने से पहले पूछें', actionHi: 'केवल फोटो के आधार पर रसायन न डालें। नज़दीकी KVK या किसान कॉल सेंटर 1800-180-1551 से पुष्टि करें।', isRecommended: true } });
+    }
+    return final;
+  }
+
+  // A photo taken without internet: the AI looks at it later (app.js keeps the request on the phone)
+  async function recheck(item) {
+    var ai = await askAi(item.req);
+    if (!ai.ok) return { ok: false, reason: ai.reason };
+    var features = { quality: item.quality || { issues: [] } };
+    return { ok: true, result: {
+      __pipeline: true, mode: 'photo', crop: item.crop, local: finalAdvice(ai, null, features, item.crop), features: null, frames: null,
+      server: null, serverStatus: 'AI_OK', diagnosisId: null, serverPayload: null, ai: ai.data.result, outbreakCounted: !!ai.data.outbreakCounted,
+      source: 'VISION_AI', createdAt: item.at, historyId: item.id
+    } };
+  }
+
   // --------------------------------------------------------------------------
   // Main entry
   // --------------------------------------------------------------------------
@@ -307,21 +335,10 @@
     } catch (e) { images = []; }
 
     onStage(3, 'फोटो AI को भेजी गई — जवाब की प्रतीक्षा...');
-    var ai = opts.offline || !images.length ? { ok: false, reason: 'OFFLINE' } : await askAi({
-      images: images, crop: opts.crop, state: opts.state || '', district: opts.district || '',
-      humidity: typeof opts.humidity === 'number' ? opts.humidity : undefined, lang: window.currentLanguage || 'hi', device: installId()
-    });
-    var final = local;
-    if (ai.ok) final = localFromAi(ai.data.result, ai.data.model, engine, features);
-    // Spray advice must fit the crop, not only the disease
-    if (final && final.solution && engine.sprayStep) final = Object.assign({}, final, { solution: Object.assign({}, final.solution, { step3: engine.sprayStep(final.code, opts.crop, final.solution.step3) }) });
-    else {
-      // Colour measurement alone must never look like a confident diagnosis
-      final = Object.assign({}, local, { confidence: Math.min(local.confidence, 0.4), confidenceBand: 'LOW' });
-      if (local.solution && local.solution.step3 && local.solution.step3.isRecommended) {
-        final.solution = Object.assign({}, local.solution, { step3: { titleHi: 'दवा खरीदने से पहले पूछें', actionHi: 'केवल फोटो के आधार पर रसायन न डालें। नज़दीकी KVK या किसान कॉल सेंटर 1800-180-1551 से पुष्टि करें।', isRecommended: true } });
-      }
-    }
+    var req = { images: images, crop: opts.crop, state: opts.state || '', district: opts.district || '',
+      humidity: typeof opts.humidity === 'number' ? opts.humidity : undefined, lang: window.currentLanguage || 'hi', device: installId() };
+    var ai = opts.offline || !images.length ? { ok: false, reason: 'OFFLINE' } : await askAi(req);
+    var final = finalAdvice(ai, local, features, opts.crop);
     onStage(4, ai.ok ? 'AI ने फोटो जांच ली' : 'AI उपलब्ध नहीं — केवल रंग-आधारित अनुमान', ai);
 
     return {
@@ -329,6 +346,7 @@
       server: null, serverStatus: ai.ok ? 'AI_OK' : ai.reason, diagnosisId: null, serverPayload: null,
       ai: ai.ok ? ai.data.result : null, outbreakCounted: !!(ai.ok && ai.data.outbreakCounted),
       source: ai.ok ? 'VISION_AI' : 'COLOUR_ESTIMATE',
+      retry: !ai.ok && images.length && /^(OFFLINE|NETWORK|TIMEOUT)$/.test(ai.reason) ? { req: Object.assign({}, req, { images: images.slice(0, 1) }), quality: features.quality } : null,
       elapsedMs: Math.round(performance.now() - startedAt), createdAt: new Date().toISOString()
     };
   }
@@ -462,6 +480,7 @@
 
   window.KrishiDiagnosisPipeline = {
     run: run,
+    recheck: recheck,
     previewQualityCheck: previewQualityCheck,
     startLiveFrameGrab: startLiveFrameGrab,
     stopLiveFrameGrab: stopLiveFrameGrab,

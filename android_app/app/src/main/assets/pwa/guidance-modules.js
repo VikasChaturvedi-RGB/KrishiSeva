@@ -237,9 +237,7 @@ function savePrivateFarmDiary(entries) {
   try {
     localStorage.setItem(getDiaryStorageKey(), JSON.stringify(entries));
   } catch (e) {}
-  if (window.KrishiGoogleCloud && typeof window.KrishiGoogleCloud.syncDiaryToFirestoreFree === 'function') {
-    window.KrishiGoogleCloud.syncDiaryToFirestoreFree(entries);
-  }
+  if (window.KrishiBackup) window.KrishiBackup.touch();
 }
 
 window.switchGuidanceTab = function(tabKey, btnEl) {
@@ -249,7 +247,6 @@ window.switchGuidanceTab = function(tabKey, btnEl) {
     diy: 'guidePaneDiy',
     purity: 'guidePanePurity',
     climate: 'guidePaneClimate',
-    diary: 'guidePaneDiary',
     helpline: 'guidePaneHelpline'
   };
   Object.entries(panes).forEach(([k, id]) => {
@@ -407,6 +404,7 @@ window.renderPrivateDiaryEntries = function() {
 window.removePrivateDiaryEntry = function(id) {
   if (!window.confirm('यह लिखा हुआ हिसाब हटाएं?')) return;
   savePrivateFarmDiary(getPrivateFarmDiary().filter((e) => e.id !== id));
+  if (window.KrishiBackup) window.KrishiBackup.forget(id);
   window.renderPrivateDiaryEntries();
 };
 

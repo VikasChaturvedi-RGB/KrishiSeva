@@ -7,13 +7,16 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
+import android.util.Base64
 import android.webkit.JavascriptInterface
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.FileProvider
 import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
 import `in`.gov.krishisahayak.guide.alerts.CropAlerts
 import `in`.gov.krishisahayak.guide.mlkit.OnDeviceTranslatorManager
 import org.json.JSONObject
+import java.io.File
 import java.util.Locale
 
 /**
@@ -68,6 +71,32 @@ class KrishiJsBridge(
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(chooser)
+    }
+
+    /** Opens the phone's share / save sheet for a PDF or data file made in the app. True when it opened. */
+    @JavascriptInterface
+    fun saveFile(name: String, mime: String, base64: String): Boolean {
+        return try {
+            if (base64.length > 12_000_000) return false
+            val dir = File(context.cacheDir, "shared").apply { mkdirs() }
+            dir.listFiles()?.forEach { it.delete() } // only the latest file is kept
+            val safeName = name.replace(Regex("[^A-Za-z0-9._-]"), "_").trim('.').take(80).ifBlank { "mridak" }
+            val file = File(dir, safeName)
+            file.writeBytes(Base64.decode(base64, Base64.DEFAULT))
+            val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
+            val type = if (mime == "application/pdf" || mime == "application/json") mime else "application/octet-stream"
+            val send = Intent(Intent.ACTION_SEND).apply {
+                setDataAndType(uri, type)
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(Intent.createChooser(send, safeName).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            })
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     @JavascriptInterface
