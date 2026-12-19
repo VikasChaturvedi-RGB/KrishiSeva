@@ -237,7 +237,7 @@
     var lines = read().slice(0, 30).map(function (e) {
       return [e.date, e.crop ? cropName(e.crop) : '', e.product, e.purpose, e.dose ? e.dose + ' ' + T(e.unit || '') : '', e.area ? e.area + ' ' + T('एकड़') : '', e.cost ? '₹' + e.cost : ''].filter(Boolean).join(' | ');
     });
-    var text = T('मेरी छिड़काव व खाद डायरी') + ' (mridak.com)\n' + lines.join('\n');
+    var text = T('मेरी छिड़काव व खाद डायरी') + ' (' + (window.mridakShareUrl ? window.mridakShareUrl().replace('https://', '') : 'mridak.com') + ')\n' + lines.join('\n');
     track('spray_diary_shared', { entries: lines.length });
     if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { window.alert(T('डायरी कॉपी हो गई — WhatsApp/SMS में चिपकाएं।')); });

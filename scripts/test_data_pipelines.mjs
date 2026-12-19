@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { normaliseRecord, isoFromAgmarkDate, median } from './lib/agmarknet.mjs';
 import { groupByStateAndCrop, stateSlug } from './refresh_mandi_prices.mjs';
+import { CARDS, sharePage } from './share-pages.mjs';
 import { parseDay, joinDays, keepStates } from '../mandi-api/lib/imd-core.js';
 import IMD from '../mandi-api/lib/imd-districts.js';
 import { parseCap, kindsOf, kindsInText } from '../mandi-api/lib/warnings-core.js';
@@ -312,6 +313,21 @@ t('an outbreak is pushed at 3 farmers on 2 networks, to that crop only', () => {
   assert.equal(Rules.live({ ...ctx, told: r.told }, p.messages[0].data, NOW).notes.length, 0);
   assert.equal(Rules.live({ ...ctx, crops: ['WHEAT'] }, p.messages[0].data, NOW).notes.length, 0);
   assert.equal(Rules.live({ ...ctx, outbreak: false }, p.messages[0].data, NOW).notes.length, 0);
+});
+
+t('every app language has its own link preview, with the same numbers as the Hindi one', () => {
+  const html = fs.readFileSync(path.join(root, 'web_simulator/index.html'), 'utf8');
+  const langs = [...fs.readFileSync(path.join(root, 'web_simulator/locales22.js'), 'utf8').matchAll(/"code": "([a-z]{2,3})"/g)].map((m) => m[1]).filter((c) => c !== 'hi');
+  assert.deepEqual(Object.keys(CARDS).sort(), [...new Set(langs)].sort());
+  const nums = (s) => (s.match(/\d+/g) || []).sort().join();
+  const hi = /og:description" content="([^"]*)/.exec(html)[1], hiT = /og:title" content="([^"]*)/.exec(html)[1];
+  const hosting = fs.readFileSync(path.join(root, 'firebase.json'), 'utf8');
+  for (const [l, [, title, text]] of Object.entries(CARDS)) {
+    assert.equal(nums(text), nums(hi), l); assert.equal(nums(title), nums(hiT), l);
+    const page = sharePage(html, l);
+    assert.ok(page.includes(`og:title" content="${title}"`) && page.includes(`og:url" content="https://mridak.com/${l}"`) && page.includes(`canonical" href="https://mridak.com/${l}"`), l);
+    assert.ok(new RegExp(`privacy\\|.*\\b${l}\\b`).test(hosting), l); // never served stale
+  }
 });
 
 t('IMD\'s map filled for a few states only is used, and the others keep their last one', () => {

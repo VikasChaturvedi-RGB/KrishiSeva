@@ -199,7 +199,9 @@ window.KrishiB2C = {
         : '🌾 किसान मित्रों के लिए 100% निःशुल्क "मृदक (Mridak.com)" ऐप — 20 भाषाओं में बोलकर पत्ती जांच, जीवामृत विधि, नकली खाद पहचान व मंडी मार्गदर्शन पाएं:';
     }
 
-    const shareUrl = 'https://mridak.com'; // never the Android app's private address
+    // The link opens (and previews) in the farmer's language; never the Android app's private address
+    const shareUrl = window.mridakShareUrl ? window.mridakShareUrl() : 'https://mridak.com';
+    if (window.KrishiI18n) { title = window.KrishiI18n.t(title); body = window.KrishiI18n.t(body); }
 
     if (window.AndroidBridge && typeof window.AndroidBridge.shareText === 'function') {
       window.AndroidBridge.shareText(`${body}\n${shareUrl}`);

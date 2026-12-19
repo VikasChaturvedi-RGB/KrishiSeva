@@ -1,6 +1,27 @@
 // Krishi Swasthya Sahayak (AgriScan AI) - Unified Interactive Client & PWA Engine
 // Inside the Android app the page lives on a private address, so site links must name the real site
 const MRIDAK_SITE = 'https://mridak.com';
+// Each language has its own address (mridak.com/kn), because WhatsApp shows the preview of the
+// address that was shared. Pages: scripts/share-pages.mjs.
+function languageFromAddress() {
+  const m = /^\/([a-z]{2,3})$/.exec(window.location.pathname);
+  return m && (window.KRISHI_SUPPORTED_LANGUAGES || []).some((l) => l.code === m[1]) ? m[1] : null;
+}
+languageFromAddress.first = languageFromAddress();
+window.mridakShareUrl = () => MRIDAK_SITE + (!window.currentLanguage || window.currentLanguage === 'hi' ? '' : '/' + window.currentLanguage);
+// Keep the address bar (and the link the browser's own Share button sends) in the language on screen
+function syncLanguageAddress(lang) {
+  const { hostname, pathname, search, hash } = window.location;
+  if (!/(^|\.)mridak\.com$|^kris-seva\.|^localhost$|^127\.0\.0\.1$/.test(hostname)) return; // not inside the Android app
+  if (pathname !== '/' && pathname !== '/index.html' && !languageFromAddress()) return;
+  const want = lang === 'hi' ? '/' : '/' + lang;
+  try { if (pathname !== want) window.history.replaceState(window.history.state, '', want + search + hash); } catch (e) { return; }
+  // The tab title is in the language of the page that was opened; a browser's Share button sends it too
+  const opened = syncLanguageAddress.opened = syncLanguageAddress.opened || { lang: languageFromAddress.first || 'hi', title: document.title };
+  document.title = lang === opened.lang ? opened.title : 'Mridak — mridak.com';
+  const link = document.querySelector('link[rel="canonical"]');
+  if (link) link.href = MRIDAK_SITE + want;
+}
 if (typeof document !== 'undefined' && window.location.hostname === 'appassets.androidplatform.net') {
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('a[href^="/"]').forEach((a) => a.setAttribute('href', MRIDAK_SITE + a.getAttribute('href')));
@@ -2745,7 +2766,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
   // First open: the phone's own language if we support it (location refines it later, guest-mode.js)
   let savedLang = localStorage.getItem('agriscan_language') ||
-    (window.KrishiGuest && window.KrishiGuest.languageFromPhone()) || 'hi';
+    (window.KrishiGuest && window.KrishiGuest.languageFromPhone()) || languageFromAddress() || 'hi';
   // A language that is no longer offered (e.g. Urdu, Santali) falls back to Hindi
   if (window.KRISHI_SUPPORTED_LANGUAGES && !window.KRISHI_SUPPORTED_LANGUAGES.some(x => x.code === savedLang)) {
     savedLang = 'hi';
@@ -3262,6 +3283,7 @@ function applyLanguageStrings(langCode) {
   }
   const langMeta = (window.KRISHI_SUPPORTED_LANGUAGES || []).find(x => x.code === langCode);
   document.documentElement.lang = langCode;
+  syncLanguageAddress(langCode);
   if (window.mridakLoadScriptFont) window.mridakLoadScriptFont(langCode);
   document.documentElement.dir = (langMeta && langMeta.rtl) ? 'rtl' : 'ltr';
 

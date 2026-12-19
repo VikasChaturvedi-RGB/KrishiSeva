@@ -225,7 +225,7 @@
       c.cropNameHi + ' (' + c.cropNameEn + ')' + (v.releasedBy ? ' • ' + v.releasedBy : '') + (v.releaseYear ? ' • ' + v.releaseYear : ''),
       (v.altNames || []).length ? T('अन्य नाम') + ': ' + v.altNames.join(', ') : '',
       T('प्रमाणित बीज (नीला टैग), पक्के बिल के साथ।'),
-      '— mridak.com'].filter(Boolean).join('\n');
+      '— ' + (window.mridakShareUrl ? window.mridakShareUrl().replace('https://', '') : 'mridak.com')].filter(Boolean).join('\n');
   }
   function dealer(code, i) {
     load().then(function (a) {

@@ -31,6 +31,12 @@ Thumbs.db
 .firebase/
 scripts/i18n/work/
 
+# App page per language (mridak.com/kn): made by npm run build
+/web_app/[a-z][a-z].html
+/web_app/[a-z][a-z][a-z].html
+/public/[a-z][a-z].html
+/public/[a-z][a-z][a-z].html
+
 # Android signing key: never in git
 *.jks
 *.keystore

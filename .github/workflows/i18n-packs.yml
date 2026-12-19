@@ -81,6 +81,9 @@ jobs:
           # main may have moved during the long run (an app push changes the list of texts).
           # Keep this run's translations, rebuild the text list on top, and retry the push.
           for i in 1 2 3; do
+            # The build also restamps sw.js, which is not committed here (the deploy builds it again).
+            # Left over, it makes the rebase refuse to start.
+            git checkout -- .
             git fetch origin main
             if ! git rebase -X theirs origin/main; then
               # only the generated text list can still clash: take main's copy, regenerate below

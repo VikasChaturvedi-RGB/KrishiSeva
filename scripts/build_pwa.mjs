@@ -10,6 +10,7 @@
 // ============================================================================
 import fs from 'node:fs';
 import path from 'node:path';
+import { CARDS, sharePage } from './share-pages.mjs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -113,5 +114,11 @@ for (const t of targets) {
   const webOnly = t.startsWith('android_app') ? ['crops', 'owner-report.html'] : [];
   for (const d of webOnly) fs.rmSync(path.join(dest, d), { recursive: true, force: true });
   fs.cpSync(src, dest, { recursive: true, filter: (p) => !webOnly.some((d) => p === path.join(src, d) || p.startsWith(path.join(src, d) + path.sep)) });
+}
+// 4. The same app page with its link preview in each language: mridak.com/kn, /ta …
+const indexHtml = fs.readFileSync(path.join(src, 'index.html'), 'utf8');
+for (const lang of Object.keys(CARDS)) {
+  const page = sharePage(indexHtml, lang);
+  for (const t of targets) if (!t.startsWith('android_app')) fs.writeFileSync(path.join(root, t, `${lang}.html`), page);
 }
 console.log(`✓ Mirrored web_simulator → ${targets.join(', ')}`);

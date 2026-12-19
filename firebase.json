@@ -41,7 +41,7 @@
         ]
       },
       {
-        "source": "/@(|app|download|privacy)",
+        "source": "/@(|app|download|privacy|en|mr|pa|gu|bn|te|ta|kn|ml|or|as|kok|ne|doi|mai|bho|raj|hne|bgc)",
         "headers": [
           { "key": "Cache-Control", "value": "no-cache" }
         ]
