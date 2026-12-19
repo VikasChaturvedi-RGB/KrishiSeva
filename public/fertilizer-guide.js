@@ -19,7 +19,7 @@
   var DISCLAIMER_EN = 'Content is for general educational awareness only and does not constitute certified agronomic or legal advice. ' +
     'Consult your local Krishi Vigyan Kendra (KVK) or State Agriculture Officer before applying any chemical inputs.';
   // Screens that give technical / input advice
-  var TECH_VIEWS = ['viewFertGuide', 'viewRecommendation', 'viewClinic', 'viewCalendar', 'viewSoilAtlas', 'viewCropFit', 'viewStateMatrix', 'viewMitra'];
+  var TECH_VIEWS = ['viewFertGuide', 'viewFarmTech', 'viewRecommendation', 'viewClinic', 'viewCalendar', 'viewSoilAtlas', 'viewCropFit', 'viewStateMatrix', 'viewMitra'];
 
   function disclaimerHtml(compact) {
     var body = '<p class="agri-disclaimer-hi">' + DISCLAIMER_HI + '</p>' +

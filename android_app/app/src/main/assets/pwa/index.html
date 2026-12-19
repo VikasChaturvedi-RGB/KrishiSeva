@@ -804,6 +804,17 @@
                 <button type="button" class="hm-tab" role="tab" id="hmTabMoney" data-m="money" aria-selected="false" aria-controls="hmPanelMoney"><i class="fa-solid fa-landmark"></i><span>पैसा, योजना</span></button>
               </div>
 
+              <!-- Machines, water, applying inputs: for one crop, crop can be changed (farm-tech.js) -->
+              <section class="ft-home" aria-labelledby="homeTechTitle">
+                <h3 class="hm-h" id="homeTechTitle">नई तकनीक, आपकी फसल के लिए</h3>
+                <div class="ft-crop" id="homeTechCrop"></div>
+                <div class="ft-tiles">
+                  <button type="button" class="ft-tile" onclick="KrishiFarmTech.open('m')"><img src="images/farm-tech/home-m-s.webp" width="180" height="120" loading="lazy" decoding="async" alt=""><span>खेती की मशीनें</span></button>
+                  <button type="button" class="ft-tile" onclick="KrishiFarmTech.open('w')"><img src="images/farm-tech/home-w-s.webp" width="180" height="120" loading="lazy" decoding="async" alt=""><span>सिंचाई और पानी की बचत</span></button>
+                  <button type="button" class="ft-tile" onclick="KrishiFarmTech.open('a')"><img src="images/farm-tech/home-a-s.webp" width="180" height="120" loading="lazy" decoding="async" alt=""><span>खाद और दवा डालने के तरीके</span></button>
+                </div>
+              </section>
+
               <!-- doctor: photograph the leaf -->
               <div class="hm-panel" data-panel="doctor" id="hmPanelDoctor" role="tabpanel" aria-labelledby="hmTabDoctor">
                 <div class="hm-hero">
@@ -2073,6 +2084,24 @@
           </section>
 
           <!-- ================================================================ -->
+          <!-- Screen: machines, irrigation, applying inputs, by crop (farm-tech.js) -->
+          <!-- ================================================================ -->
+          <section id="viewFarmTech" class="screen-view">
+            <div class="ecosystem-screen-card">
+              <div class="view-sub-header">
+                <button class="btn-back-pill" onclick="navigateToHome()">
+                  <i class="fa-solid fa-house"></i> <span>होम</span>
+                </button>
+                <span class="sub-header-title">खेती की नई तकनीक</span>
+                <button class="btn-help-pill" onclick="switchView('viewFertGuide')" title="खाद ज्ञान">
+                  <i class="fa-solid fa-flask"></i>
+                </button>
+              </div>
+              <div id="farmTechRoot" class="farm-tech-root"></div>
+            </div>
+          </section>
+
+          <!-- ================================================================ -->
           <!-- Screen: Agriculture News (ICAR, universities, KVK, companies)     -->
           <!-- ================================================================ -->
           <section id="viewAgriNews" class="screen-view">
@@ -2194,6 +2223,7 @@
   <script src="variety-finder.js"></script>
   <script src="alerts.js"></script>
   <script src="home-modes.js"></script>
+  <script src="farm-tech.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

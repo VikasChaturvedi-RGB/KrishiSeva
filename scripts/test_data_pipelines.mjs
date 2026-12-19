@@ -313,4 +313,29 @@ t('an outbreak is pushed at 3 farmers on 2 networks, to that crop only', () => {
   assert.equal(Rules.live({ ...ctx, outbreak: false }, p.messages[0].data, NOW).notes.length, 0);
 });
 
+// --- machines, water and spraying by crop (web_simulator/farm-tech*.js)
+t('every crop has machines, water and spraying items; pictures and sources exist', () => {
+  const W = path.join(root, 'web_simulator'), window = { document: {} };
+  const document = { readyState: 'complete', getElementById: () => null };
+  for (const f of ['crop-catalog-data.js', 'farm-tech-data.js', 'farm-tech-photos.js', 'farm-tech.js']) new Function('window', 'document', fs.readFileSync(path.join(W, f), 'utf8'))(window, document);
+  const d = window.MRIDAK_FARM_TECH, photos = window.MRIDAK_FARM_TECH_PHOTOS, codes = window.MRIDAK_CROP_CATALOG.map((c) => c.code);
+  const groups = new Set(window.MRIDAK_CROP_CATALOG.map((c) => c.group)), ids = new Set();
+  for (const spec of [...Object.values(d.sets), ...d.items.map((i) => i.c)]) for (const tok of spec.split(/\s+/)) {
+    const k = tok.replace(/^-/, '');
+    assert.ok(k === '*' || (k[0] === '@' ? d.sets[k.slice(1)] : codes.includes(k) || groups.has(k)), `unknown crop "${k}"`);
+  }
+  for (const i of d.items) {
+    assert.ok(!ids.has(i.id), `duplicate ${i.id}`); ids.add(i.id);
+    assert.ok(i.hi && i.en && i.use && i.how.length, i.id);
+    if (i.src) assert.ok(d.src[i.src.split(':')[0]], `${i.id}: source`);
+    if (i.gain && /\d/.test(i.gain)) assert.ok(i.src, `${i.id}: number without a source`);
+    if (i.img) assert.ok(photos[i.img], `${i.id}: no picture ${i.img}`);
+  }
+  for (const [k, p] of Object.entries(photos)) {
+    assert.ok(fs.existsSync(path.join(W, 'images/farm-tech', k + (p.draw ? '.svg' : '.webp'))), `${k}: file missing`);
+    if (!p.draw) assert.ok(p.by && /^(CC|Public domain)/.test(p.lic) && /^https:\/\/commons\.wikimedia\.org\//.test(p.url) && !/NC|ND/.test(p.lic), `${k}: credit`);
+  }
+  for (const c of codes) for (const s of ['m', 'w', 'a']) assert.ok(window.KrishiFarmTech.itemsFor(c, s).some((i) => i.st === 'now'), `${c}: nothing in ${s}`);
+});
+
 console.log(`\n🎉 ${passed} data-pipeline tests passed`);

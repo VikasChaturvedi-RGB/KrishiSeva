@@ -2974,6 +2974,8 @@ function switchView(viewId, pushHistory = true) {
     if (window.KrishiFertGuide) window.KrishiFertGuide.render();
     if (window.KrishiPersona) window.KrishiPersona.mountFert();  } else if (viewId === 'viewFeedback') {
     if (window.KrishiFeedback) window.KrishiFeedback.render();
+  } else if (viewId === 'viewFarmTech') {
+    if (window.KrishiFarmTech) window.KrishiFarmTech.render();
   } else if (viewId === 'viewAlerts') {
     if (window.KrishiAlerts) window.KrishiAlerts.render();
   } else if (viewId === 'viewAgriNews') {

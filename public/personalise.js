@@ -324,6 +324,7 @@
     if (!$('homeForYou')) return;
     reorderTiles(profile());
     if (window.KrishiModes) window.KrishiModes.refresh(); else renderCrop();
+    if (window.KrishiFarmTech) window.KrishiFarmTech.renderHome();
   }
 
   // Season-first order for the tool tiles (the rest keep their order)
