@@ -70,5 +70,7 @@ export function parseCap(xml, id) {
   const d = districtsOf(info).filter((x) => !seen.has(x.join()) && seen.add(x.join()));
   if (!kinds.length || !d.length || !from || !to) return null;
   const high = /extreme|severe/i.test(tag(info, 'severity'));
-  return { id, kinds, sev: high ? 'high' : 'medium', from: new Date(from).toISOString(), to: new Date(to).toISOString(), d };
+  // who signed it: the app names IMD as the source only when it is IMD
+  const src = /\bIMD\b|meteorolog/i.test(tag(xml, 'sender') + ' ' + tag(info, 'senderName')) ? 'imd' : 'state';
+  return { id, src, kinds, sev: high ? 'high' : 'medium', from: new Date(from).toISOString(), to: new Date(to).toISOString(), d };
 }

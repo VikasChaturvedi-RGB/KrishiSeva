@@ -23,9 +23,10 @@ export function planWarnings(warnings, sent, now) {
       if (!isTopic(topic)) continue;
       if (!byTopic.has(topic)) byTopic.set(topic, { pair, kinds: {} });
       const kinds = byTopic.get(topic).kinds;
-      for (const kind of w.kinds) { // the strongest warning of each kind, then the longest
-        const old = kinds[kind], high = w.sev === 'high';
-        if (!old || (high && old.sev !== 'high') || (high === (old.sev === 'high') && to > Date.parse(old.to))) kinds[kind] = w;
+      for (const kind of w.kinds) { // the strongest warning of each kind, then IMD's own, then the longest
+        const old = kinds[kind];
+        const rank = (x) => (x.sev === 'high' ? 2 : 0) + (x.src === 'imd' ? 1 : 0);
+        if (!old || rank(w) > rank(old) || (rank(w) === rank(old) && to > Date.parse(old.to))) kinds[kind] = w;
       }
     }
   }
@@ -39,7 +40,7 @@ export function planWarnings(warnings, sent, now) {
     if (!due.length) continue;
     const keys = due.map((kind) => `${topic}|${kind}`);
     due.forEach((kind, i) => { next[keys[i]] = [now, kinds[kind].sev === 'high' ? 1 : 0]; });
-    const w = due.map((kind) => ({ kinds: [kind], sev: kinds[kind].sev, from: kinds[kind].from, to: kinds[kind].to, d: [pair] }));
+    const w = due.map((kind) => ({ ...(kinds[kind].src ? { src: kinds[kind].src } : {}), kinds: [kind], sev: kinds[kind].sev, from: kinds[kind].from, to: kinds[kind].to, d: [pair] }));
     const ttl = Math.min(DAY, Math.max(...w.map((x) => Date.parse(x.to))) - now);
     messages.push({ topic, keys, data: { t: 'wx', w: JSON.stringify(w) }, ttl });
   }

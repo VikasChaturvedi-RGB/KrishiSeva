@@ -151,15 +151,17 @@ class CropAlertWorker(context: Context, params: WorkerParameters) : CoroutineWor
         if (live == null && !ctx.optBoolean("on")) return Result.success()
         return try {
             val rules = context.assets.open("pwa/alerts-rules.js").bufferedReader().use { it.readText() }
-            if (live != null) {
-                // read and written again as JSON: only data reaches the script
-                runRules(rules, "MridakAlertRules.live($ctx, ${JSONObject(live)}, Date.now())")?.let { tell(it) }
-                return Result.success()
-            }
             val urls = JSONObject(
                 runRules(rules, "{w: MridakAlertRules.WARNINGS_URL, f: ${if (ctx.isNull("lat")) "''" else "MridakAlertRules.forecastUrl(${ctx.getDouble("lat")}, ${ctx.getDouble("lon")})"}}")
                     ?: return Result.retry()
             )
+            if (live != null) {
+                // the models confirm the warning, or it is worded as a possibility; without network it goes out as it is
+                val check = withContext(Dispatchers.IO) { getJson(urls.optString("f"), 6000) }
+                // read and written again as JSON: only data reaches the script
+                runRules(rules, "MridakAlertRules.live($ctx, ${JSONObject(live)}, Date.now(), false, ${check ?: "null"})")?.let { tell(it) }
+                return Result.success()
+            }
             val (forecast, warnings) = withContext(Dispatchers.IO) { getJson(urls.optString("f")) to getJson(urls.getString("w")) }
             if (forecast == null && warnings == null) return Result.retry()
             val answer = runRules(
@@ -188,12 +190,12 @@ class CropAlertWorker(context: Context, params: WorkerParameters) : CoroutineWor
     }
 
     /** Re-reads the answer as JSON, so only data (never code) from the network reaches the script */
-    private fun getJson(url: String): JSONObject? {
+    private fun getJson(url: String, timeoutMs: Int = 20000): JSONObject? {
         if (url.isBlank()) return null
         val c = URL(url).openConnection() as HttpURLConnection
         return try {
-            c.connectTimeout = 15000
-            c.readTimeout = 20000
+            c.connectTimeout = minOf(15000, timeoutMs)
+            c.readTimeout = timeoutMs
             c.setRequestProperty("User-Agent", "Mridak-Android")
             if (c.responseCode == 200) JSONObject(c.inputStream.bufferedReader().use { it.readText() }) else null
         } catch (_: Exception) {

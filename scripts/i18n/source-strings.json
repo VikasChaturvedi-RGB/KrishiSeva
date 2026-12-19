@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-19T09:37:00.614Z",
- "count": 6489,
+ "generatedAt": "2026-12-19T13:34:16.582Z",
+ "count": 6502,
  "strings": [
   {
    "key": "ftarqz",
@@ -5393,6 +5393,14 @@
    ]
   },
   {
+   "key": "1ky750w",
+   "text": "CPRI का झुलसा मॉडल और Open-Meteo का मौसम अनुमान",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1ffr2x3",
    "text": "CSIR-IHBT पालमपुर से तकनीकी सलाह।",
    "placeholders": 0,
@@ -6315,6 +6323,14 @@
    ]
   },
   {
+   "key": "zod7o1",
+   "text": "Open-Meteo का मौसम अनुमान",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1x0vm1k",
    "text": "OTP प्राप्त करें",
    "placeholders": 0,
@@ -6748,16 +6764,16 @@
    ]
   },
   {
-   "key": "ohczqg",
-   "text": "अगले 5 दिन आपकी फसल पर मौसम का कोई बड़ा खतरा नहीं दिखता।",
+   "key": "1gz3joq",
+   "text": "अगले 3 दिन आपकी फसल पर मौसम का कोई बड़ा खतरा नहीं दिखता।",
    "placeholders": 0,
    "files": [
     "alerts.js"
    ]
   },
   {
-   "key": "2pzwz4",
-   "text": "अगले 5 दिन: रात",
+   "key": "1yr83e",
+   "text": "अगले 3 दिन: रात",
    "placeholders": 0,
    "files": [
     "alerts.js"
@@ -39767,6 +39783,14 @@
    ]
   },
   {
+   "key": "1mynqfy",
+   "text": "भारत मौसम विज्ञान विभाग (IMD)",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "19php8h",
    "text": "भारी बारिश",
    "placeholders": 0,
@@ -43401,6 +43425,30 @@
    ]
   },
   {
+   "key": "1hxj6m",
+   "text": "मौसम मॉडल ECMWF, GFS और ICON",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1dyui8g",
+   "text": "मौसम मॉडल अभी सरकारी चेतावनी से पूरी तरह मेल नहीं खाते। फिर भी तैयारी रखें।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "1m8at",
+   "text": "मौसम मॉडल यह दिखा रहे हैं, पर मौसम विभाग (IMD) ने अभी यह चेतावनी नहीं दी है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "1pzi7wj",
    "text": "मौसम लोड हो रहा है...",
    "placeholders": 0,
@@ -43417,8 +43465,8 @@
    ]
   },
   {
-   "key": "el8c1h",
-   "text": "मौसम: आपके ज़िले की सरकारी चेतावनी (NDMA/मौसम विभाग) और Open-Meteo का अगले 5 दिन का अनुमान • झुलसा: नमी और ठंड के घंटों की गिनती (CPRI मॉडल) • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।",
+   "key": "z9k9tq",
+   "text": "मौसम: तारीख और चेतावनी मौसम विभाग (IMD) और NDMA से, फिर ECMWF, GFS और ICON मॉडल से मिलान। मेल न हो तो \"संभावना\" लिखा आता है • झुलसा: नमी और ठंड के घंटों की गिनती (CPRI मॉडल) • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।",
    "placeholders": 0,
    "files": [
     "alerts.js"
@@ -43536,6 +43584,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ltcza9",
+   "text": "यह 3 दिन से आगे की बात है। पास आने पर फिर जाँचेंगे।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -43753,6 +43809,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "1utvz1p",
+   "text": "यह मौसम मॉडल का अनुमान है।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -44533,6 +44597,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1k070cl",
+   "text": "राज्य आपदा प्रबंधन, NDMA SACHET",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -48469,6 +48541,14 @@
    ]
   },
   {
+   "key": "13kk2hw",
+   "text": "सबसे ज़्यादा संभावना: {0}",
+   "placeholders": 1,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "xqbynj",
    "text": "सबसे नई पत्तियाँ लगभग सफेद-पीली, शिराएं हरी (बारीक जाल जैसी); चूनेदार/क्षारीय मिट्टी व धान की सूखी नर्सरी में आम।",
    "placeholders": 0,
@@ -48578,6 +48658,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "14u7r55",
+   "text": "संभावना",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {
@@ -48860,6 +48948,14 @@
    ]
   },
   {
+   "key": "sksio1",
+   "text": "सरकारी चेतावनी और ज़्यादातर मौसम मॉडल एक जैसा बता रहे हैं।",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
+   ]
+  },
+  {
    "key": "130nanh",
    "text": "सरकारी चेतावनी खत्म हुई",
    "placeholders": 0,
@@ -48900,24 +48996,24 @@
    ]
   },
   {
-   "key": "yiyko9",
-   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में बहुत ठंड रहेगी।",
+   "key": "t5mb3t",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में बहुत ठंड रह सकती है।",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
    ]
   },
   {
-   "key": "vmtsvy",
-   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में भारी बारिश होगी।",
+   "key": "u04gvb",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में भारी बारिश हो सकती है।",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
    ]
   },
   {
-   "key": "1lg9wnj",
-   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में लू चलेगी।",
+   "key": "1u861gr",
+   "text": "सरकारी मौसम चेतावनी: आपके ज़िले में लू चल सकती है।",
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
@@ -51319,6 +51415,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "18a7kyd",
+   "text": "स्रोत",
+   "placeholders": 0,
+   "files": [
+    "alerts-rules.js"
    ]
   },
   {

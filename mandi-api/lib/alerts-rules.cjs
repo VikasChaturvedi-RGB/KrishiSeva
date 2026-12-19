@@ -65,7 +65,7 @@
     },
     cold: {
       title: 'बहुत ठंड का खतरा',
-      official: 'सरकारी मौसम चेतावनी: आपके ज़िले में बहुत ठंड रहेगी।',
+      official: 'सरकारी मौसम चेतावनी: आपके ज़िले में बहुत ठंड रह सकती है।',
       act: 'शाम को हल्की सिंचाई करें। नर्सरी और छोटे पौधों को ढकें।',
       hurts: [
         [join(POTATO, FRUIT_VEG, VINES), 'धूप और गर्मी कम मिलने से पौधा बढ़ना रोक देता है। फूल झड़ते हैं।', 'फसल देर से तैयार होगी और कम निकलेगी।'],
@@ -98,7 +98,7 @@
     },
     heat: {
       title: 'तेज़ गर्मी और लू',
-      official: 'सरकारी मौसम चेतावनी: आपके ज़िले में लू चलेगी।',
+      official: 'सरकारी मौसम चेतावनी: आपके ज़िले में लू चल सकती है।',
       act: 'शाम को हल्की सिंचाई करें। दोपहर में छिड़काव न करें और खाद न डालें। पशुओं को छाया और पानी दें।',
       hurts: [
         [GRAIN, 'गर्मी से दाना जल्दी पक जाता है और पूरा नहीं भरता।', 'दाना पतला और हल्का रहेगा। पैदावार घटेगी।'],
@@ -109,7 +109,7 @@
     },
     rain: {
       title: 'भारी बारिश',
-      official: 'सरकारी मौसम चेतावनी: आपके ज़िले में भारी बारिश होगी।',
+      official: 'सरकारी मौसम चेतावनी: आपके ज़िले में भारी बारिश हो सकती है।',
       act: 'खेत से पानी निकलने की नाली आज ही साफ करें। खाद और दवा अभी न डालें, बह जाएगी।',
       hurts: [
         [set('PADDY'), 'ज़्यादा पानी में छोटे पौधे डूबते हैं और बड़ी फसल गिर जाती है।', 'पौधे गल सकते हैं और दाना कम मिलेगा।'],
@@ -158,7 +158,22 @@
     thunder: 'बादल गरजने और बिजली गिरने का मौसम बन रहा है।',
     hail: 'आंधी के साथ ओले गिरने का मौसम बन रहा है।'
   };
-  var LABEL = { cause: 'क्यों', effect: 'फसल पर असर', loss: 'आपका नुकसान', act: 'क्या करें' };
+  var LABEL = { cause: 'क्यों', effect: 'फसल पर असर', loss: 'आपका नुकसान', act: 'क्या करें', src: 'स्रोत', maybe: 'संभावना' };
+  var CONF = {
+    sure: 'सरकारी चेतावनी और ज़्यादातर मौसम मॉडल एक जैसा बता रहे हैं।',
+    maybe: 'मौसम मॉडल अभी सरकारी चेतावनी से पूरी तरह मेल नहीं खाते। फिर भी तैयारी रखें।',
+    far: 'यह 3 दिन से आगे की बात है। पास आने पर फिर जाँचेंगे।',
+    model: 'मौसम मॉडल यह दिखा रहे हैं, पर मौसम विभाग (IMD) ने अभी यह चेतावनी नहीं दी है।',
+    modelOnly: 'यह मौसम मॉडल का अनुमान है।',
+    days: 'सबसे ज़्यादा संभावना: {0}'
+  };
+  var SRC = {
+    imd: 'भारत मौसम विज्ञान विभाग (IMD)',
+    state: 'राज्य आपदा प्रबंधन, NDMA SACHET',
+    models: 'मौसम मॉडल ECMWF, GFS और ICON',
+    forecast: 'Open-Meteo का मौसम अनुमान',
+    blight: 'CPRI का झुलसा मॉडल और Open-Meteo का मौसम अनुमान'
+  };
   // /api/warnings kinds → the kinds above
   var OFFICIAL = { frost: 'frost', coldday: 'cold', coldwave: 'cold', fog: 'fog', storm: 'storm', hail: 'hail', rain: 'rain', heat: 'heat' };
   // Crop stands ripe in these months: ordinary rain (≥ 15.6 mm) already spoils it
@@ -207,7 +222,7 @@
   function forecastUrl(lat, lon) {
     return 'https://api.open-meteo.com/v1/forecast?latitude=' + Number(lat).toFixed(2) + '&longitude=' + Number(lon).toFixed(2) +
       '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max,weather_code' +
-      '&hourly=relative_humidity_2m,temperature_2m,visibility&past_days=2&forecast_days=6&timezone=Asia%2FKolkata';
+      '&hourly=relative_humidity_2m,temperature_2m,visibility&past_days=2&forecast_days=6&timezone=Asia%2FKolkata&models=best_match,' + MODELS.join(',');
   }
 
   // Split one danger into the farmer's crop groups → alerts. Nothing for crops it does not hurt.
@@ -229,60 +244,134 @@
       out.push({
         id: 'wx-' + hit.kind + g + '-' + hit.date, key: 'wx-' + hit.kind + g, type: 'weather', kind: hit.kind, sev: hit.sev, date: hit.date,
         titleHi: K.title, causeHi: hit.cause, causeNum: hit.num == null ? null : hit.num, effectHi: h[1], lossHi: h[2], actHi: K.act,
-        crops: groups[g], official: !!hit.official
+        crops: groups[g], official: !!hit.official,
+        conf: hit.conf, confHi: hit.why || '', srcHi: hit.src, days: hit.conf === 'maybe' && hit.days.join() !== hit.date ? hit.days : []
       });
     });
     return out;
   }
 
+  // ------------------------------------------------------------ IMD first, then the models
+  // 1. Dates and dangers come from the official warning (IMD first, then the state authority).
+  // 2. ECMWF, GFS and ICON are the second opinion: two of the three must show it.
+  // 3. All agree → a firm alert. If not → "संभावना" and the days they share. An official
+  //    warning is never dropped because the models are quiet.
+  // 4. Today and the next 3 days; later only an orange or red official warning, as "संभावना".
+  var MODELS = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless'], AHEAD = 3;
+  // One answer holds every model as "<name>_<model>" → { daily, hourly, models: [daily, …] }
+  function views(forecast) {
+    var pick = function (block, m) {
+      if (!block || !block.time) return null;
+      var o = { time: block.time }, n = 0;
+      Object.keys(block).forEach(function (k) { if (k.slice(-m.length - 1) === '_' + m) { o[k.slice(0, -m.length - 1)] = block[k]; n++; } });
+      return n ? o : null;
+    };
+    if (!forecast) return { daily: null, hourly: null, models: [] };
+    var daily = pick(forecast.daily, 'best_match') || forecast.daily || null;
+    var models = MODELS.map(function (m) { return pick(forecast.daily, m); }).filter(Boolean);
+    return { daily: daily, hourly: pick(forecast.hourly, 'best_match') || forecast.hourly || null, models: models.length ? models : daily ? [daily] : [], many: models.length > 1 };
+  }
+  function at(d, k, day) { var i = d.time.indexOf(day), v = i < 0 || !d[k] ? null : d[k][i]; return typeof v === 'number' ? v : null; }
+  // Does this model back an official warning on this day? Looser than our own limits: a model
+  // gives the average of a wide square, the warning is for the worst place in the district.
+  function backs(d, kind, day) {
+    var hi = at(d, 'temperature_2m_max', day), lo = at(d, 'temperature_2m_min', day), rain = at(d, 'precipitation_sum', day), gust = at(d, 'wind_gusts_10m_max', day), code = at(d, 'weather_code', day);
+    if (hi === null && lo === null && rain === null) return null;
+    if (kind === 'frost') return lo !== null && lo <= 5;
+    if (kind === 'cold') return (hi !== null && hi <= 18) || (lo !== null && lo <= 6);
+    if (kind === 'heat') return hi !== null && hi >= 39;
+    if (kind === 'rain') return rain !== null && rain >= 35.5;
+    if (kind === 'storm') return code >= 95 || (gust !== null && gust >= 40);
+    if (kind === 'hail') return code >= 95;
+    return null; // fog: only one of the models gives visibility
+  }
+  function agreed(models, kind, day) {
+    var v = models.map(function (d) { return backs(d, kind, day); }).filter(function (x) { return x !== null; });
+    return v.length < 2 ? null : v.filter(Boolean).length >= 2;
+  }
+  function isImd(w) { return w.src === 'imd' || /^imd-/.test(w.id || ''); }
+
   // farm = { crops: [codes], district, stateEn }; forecast = Open-Meteo answer or null;
   // warnings = the list from /api/warnings or null; now = ms
-  function build(farm, forecast, warnings, now) {
-    var today = indiaDay(now), lastDay = addDays(today, 4), hits = {};
+  // onlyOfficial: a pushed warning; the models then only confirm it
+  function build(farm, forecast, warnings, now, onlyOfficial) {
+    var today = indiaDay(now), lastDay = addDays(today, AHEAD), hits = {}, V = views(forecast);
     farm = { crops: farm.crops || [], district: farm.district || '', stateEn: farm.stateEn || '', hills: !!(forecast && forecast.elevation > 1000) };
+    // say "IMD is silent" only when IMD's list for this state was read
+    var silent = (warnings || []).some(function (w) { return isImd(w) && Date.parse(w.to) > now && (w.d || []).some(function (p) { return stateKey(p[1]) === stateKey(farm.stateEn); }); }) ? CONF.model : CONF.modelOnly;
     function add(kind, date, sev, cause, num, danger, crops) {
-      var rank = (sev === 'high' ? 10000 : 0) + danger;
+      var rank = (sev === 'high' ? 10000 : 0) + danger, old = hits[kind], days = (old ? old.days : []).concat(date);
       // the most dangerous day stands for the whole spell
-      if (!hits[kind] || hits[kind].rank < rank) hits[kind] = { kind: kind, date: date, sev: sev, cause: cause, num: num, rank: rank, crops: crops };
+      if (!old || old.rank < rank) hits[kind] = { kind: kind, date: date, sev: sev, cause: cause, num: num, rank: rank, crops: crops, days: days, conf: 'maybe', why: silent, src: V.many ? SRC.models : SRC.forecast };
+      else old.days = days;
     }
-    var daily = forecast && forecast.daily, hourly = forecast && forecast.hourly;
-    ((daily && daily.time) || []).forEach(function (day, i) {
+    ((V.daily && V.daily.time) || []).forEach(function (day) {
       if (day < today || day > lastDay) return;
-      var at = function (k) { var a = daily[k]; return a && typeof a[i] === 'number' ? a[i] : null; };
-      var tmax = at('temperature_2m_max'), tmin = at('temperature_2m_min'), rain = at('precipitation_sum'), gust = at('wind_gusts_10m_max'), code = at('weather_code');
       var month = Number(day.slice(5, 7)), r = Math.round;
-      if (tmax !== null && tmax >= 40) add('heat', day, tmax >= 45 ? 'high' : 'medium', CAUSE.heat, r(tmax), tmax);
-      else if (tmax !== null && tmax >= 34 && (month === 2 || month === 3)) add('heat', day, 'medium', CAUSE.heat, r(tmax), tmax, farm.crops.filter(function (c) { return GRAIN[c]; }));
-      if (tmin !== null && tmin <= 4) add('frost', day, tmin <= 2 ? 'high' : 'medium', CAUSE.frost, r(tmin), 50 - tmin);
-      if (!farm.hills && tmax !== null && tmin !== null && tmax <= 16 && tmin <= 10) add('cold', day, 'medium', CAUSE.cold, r(tmax), 50 - tmax);
-      if (rain !== null && rain >= 64.5) add('rain', day, rain >= 115.6 ? 'high' : 'medium', CAUSE.rain, r(rain), rain);
-      if (rain !== null && rain >= 15.6) {
+      // The middle value of the models that show it; nothing when only one of several does
+      var vote = function (k, test) {
+        var all = V.models.map(function (d) { return at(d, k, day); }).filter(function (x) { return x !== null; });
+        var yes = all.filter(test).sort(function (a, b) { return a - b; }), n = yes.length;
+        return n && n >= Math.min(2, all.length) ? (yes[Math.floor((n - 1) / 2)] + yes[Math.ceil((n - 1) / 2)]) / 2 : null;
+      };
+      var tmax = vote('temperature_2m_max', function (v) { return v >= 40; }), warm = vote('temperature_2m_max', function (v) { return v >= 34; });
+      var tmin = vote('temperature_2m_min', function (v) { return v <= 4; }), rain = vote('precipitation_sum', function (v) { return v >= 64.5; });
+      var wet = vote('precipitation_sum', function (v) { return v >= 15.6; }), gust = vote('wind_gusts_10m_max', function (v) { return v >= 50; });
+      var thunder = vote('weather_code', function (v) { return v >= 95; });
+      if (tmax !== null) add('heat', day, tmax >= 45 ? 'high' : 'medium', CAUSE.heat, r(tmax), tmax);
+      else if (warm !== null && (month === 2 || month === 3)) add('heat', day, 'medium', CAUSE.heat, r(warm), warm, farm.crops.filter(function (c) { return GRAIN[c]; }));
+      if (tmin !== null) add('frost', day, tmin <= 2 ? 'high' : 'medium', CAUSE.frost, r(tmin), 50 - tmin);
+      var chill = vote('temperature_2m_max', function (v) { return v <= 16; });
+      if (!farm.hills && chill !== null && vote('temperature_2m_min', function (v) { return v <= 10; }) !== null) add('cold', day, 'medium', CAUSE.cold, r(chill), 50 - chill);
+      if (rain !== null) add('rain', day, rain >= 115.6 ? 'high' : 'medium', CAUSE.rain, r(rain), rain);
+      if (wet !== null) {
         var ripe = farm.crops.filter(function (c) { return RIPE.some(function (x) { return x[0][c] && x[1].indexOf(month) >= 0; }); });
-        if (ripe.length) add('harvest', day, 'high', CAUSE.rain, r(rain), rain, ripe);
+        if (ripe.length) add('harvest', day, 'high', CAUSE.rain, r(wet), wet, ripe);
       }
-      if (code === 96 || code === 99) add('hail', day, 'high', CAUSE.hail, null, code);
-      else if (gust !== null && gust >= 50) add('storm', day, gust >= 70 ? 'high' : 'medium', CAUSE.storm, r(gust), gust);
-      else if (code === 95) add('storm', day, 'medium', CAUSE.thunder, null, 1);
-      var foggy = 0;
-      ((hourly && hourly.time) || []).forEach(function (t, h) { if (t.slice(0, 10) === day && hourly.visibility && typeof hourly.visibility[h] === 'number' && hourly.visibility[h] <= 500) foggy++; });
-      if (foggy >= 3) add('fog', day, 'medium', CAUSE.fog, foggy, foggy);
+      if (thunder !== null && V.models.some(function (d) { return at(d, 'weather_code', day) >= 96; })) add('hail', day, 'high', CAUSE.hail, null, 96);
+      else if (gust !== null) add('storm', day, gust >= 70 ? 'high' : 'medium', CAUSE.storm, r(gust), gust);
+      else if (thunder !== null) add('storm', day, 'medium', CAUSE.thunder, null, 1);
+      var foggy = 0, see = V.hourly && V.hourly.visibility;
+      ((see && V.hourly.time) || []).forEach(function (t, h) { if (t.slice(0, 10) === day && typeof see[h] === 'number' && see[h] <= 500) foggy++; });
+      if (foggy >= 3) { add('fog', day, 'medium', CAUSE.fog, foggy, foggy); hits.fog.src = SRC.forecast; }
     });
-    var wet = blightDay(hourly, today);
-    if (wet) add('blight', wet, 'high', CAUSE.blight, null, 1);
+    var wetDay = blightDay(V.hourly, today, lastDay);
+    if (wetDay) hits.blight = { kind: 'blight', date: wetDay, sev: 'high', cause: CAUSE.blight, num: null, days: [], conf: '', src: SRC.blight };
 
-    // Official warnings for the farmer's own district replace our forecast of the same danger
+    // Official warnings for the farmer's own district replace the models' forecast of the same danger
+    var told = {};
     (farm.district && farm.stateEn ? warnings || [] : []).forEach(function (w) {
-      if (!(Date.parse(w.to) > now) || !(w.d || []).some(function (p) { return samePlace(p, farm); })) return;
-      var from = indiaDay(Date.parse(w.from)), day = from < today ? today : from;
+      var to = Date.parse(w.to);
+      if (!(to > now) || !(w.d || []).some(function (p) { return samePlace(p, farm); })) return;
+      var from = indiaDay(Date.parse(w.from)), day = from < today ? today : from, far = day > lastDay;
+      if (far && (w.sev !== 'high' || day > addDays(today, 4))) return;
+      // a warning runs to 8:30 the next morning: that last night belongs to the day before
+      var end = indiaDay(to - 8.5 * 3600000 - 1), until = indiaDay(to), days = [];
+      for (var x = day; x === day || (x <= end && x <= lastDay); x = addDays(x, 1)) days.push(x);
       (w.kinds || []).forEach(function (k) {
         var kind = OFFICIAL[k];
-        if (!kind || day > lastDay) return;
+        if (!kind) return;
         // fog warnings are graded for road travel, not for crops
-        var sev = kind === 'fog' ? 'medium' : w.sev === 'high' ? 'high' : 'medium', old = hits[kind];
-        if (old && old.official && (old.sev === 'high' || sev !== 'high')) return;
-        hits[kind] = { kind: kind, date: day, sev: old && old.sev === 'high' ? 'high' : sev, cause: KINDS[kind].official, num: null, official: true };
+        var sev = kind === 'fog' ? 'medium' : w.sev === 'high' ? 'high' : 'medium', old = told[kind], imd = isImd(w);
+        var rank = (far ? 0 : 4) + (sev === 'high' ? 2 : 0) + (imd ? 1 : 0);
+        if (old && old.rank > rank) return;
+        if (!old || old.rank < rank) old = told[kind] = { rank: rank, sev: sev, imd: imd, far: far, days: {} };
+        days.forEach(function (d) {
+          var next = addDays(d, 1), ok = agreed(V.models, kind, d);
+          if (ok === false && !/^(heat|cold)$/.test(kind) && next <= until && agreed(V.models, kind, next)) ok = true;
+          old.days[d] = old.days[d] || ok;
+        });
       });
     });
+    Object.keys(told).forEach(function (kind) {
+      var o = told[kind], days = Object.keys(o.days).sort(), yes = days.filter(function (d) { return o.days[d]; });
+      var checked = !o.far && days.every(function (d) { return o.days[d] !== null; }), sure = checked && yes.length === days.length;
+      hits[kind] = { kind: kind, date: days[0], sev: o.sev === 'high' || (hits[kind] && hits[kind].sev === 'high') ? 'high' : o.sev, cause: KINDS[kind].official, num: null, official: true,
+        days: sure || o.far ? [] : yes, conf: sure ? 'sure' : checked || o.far ? 'maybe' : '', why: sure ? CONF.sure : o.far ? CONF.far : checked ? CONF.maybe : '', src: o.imd ? SRC.imd : SRC.state };
+    });
+    // Rain on a ripe crop is the same rain the official warning speaks of
+    if (hits.harvest && hits.rain && hits.rain.official) ['date', 'official', 'days', 'conf', 'why', 'src'].forEach(function (k) { hits.harvest[k] = hits.rain[k]; });
+    if (onlyOfficial) Object.keys(hits).forEach(function (k) { if (!hits[k].official) delete hits[k]; });
 
     var out = [], byKind = {};
     Object.keys(hits).forEach(function (k) { byKind[k] = alertsFor(hits[k], farm); });
@@ -317,9 +406,9 @@
     Object.keys(live).forEach(function (k) { delete ended[k]; });
     return { live: list(live), ended: list(ended) };
   }
-  // Coldest night and warmest day of the next 5 days, or null
+  // Coldest night and warmest day until 3 days from now, or null
   function outlook(forecast, now) {
-    var d = forecast && forecast.daily, today = indiaDay(now), last = addDays(today, 4), lo = [], hi = [];
+    var d = views(forecast).daily, today = indiaDay(now), last = addDays(today, AHEAD), lo = [], hi = [];
     ((d && d.time) || []).forEach(function (day, i) {
       if (day < today || day > last) return;
       if (typeof d.temperature_2m_min[i] === 'number') lo.push(d.temperature_2m_min[i]);
@@ -329,7 +418,7 @@
   }
 
   // First day (today or later) that ends a 7-day window wet and cool enough for late blight
-  function blightDay(hourly, today) {
+  function blightDay(hourly, today, last) {
     var t = (hourly && hourly.time) || [], rh = (hourly && hourly.relative_humidity_2m) || [], tc = (hourly && hourly.temperature_2m) || [];
     var wet = 0, cool = 0;
     var isWet = function (i) { return typeof rh[i] === 'number' && rh[i] >= 85 ? 1 : 0; };
@@ -337,7 +426,7 @@
     for (var i = 0; i < t.length; i++) {
       wet += isWet(i) - (i >= 168 ? isWet(i - 168) : 0);
       cool += isCool(i) - (i >= 168 ? isCool(i - 168) : 0);
-      if (wet >= 90 && cool >= 115) { var d = t[i].slice(0, 10); d = d < today ? today : d; return d > addDays(today, 4) ? addDays(today, 4) : d; }
+      if (wet >= 90 && cool >= 115) { var d = t[i].slice(0, 10); d = d < today ? today : d; return d > last ? last : d; }
     }
     return null;
   }
@@ -351,25 +440,30 @@
       [K.title, K.act, K.official].forEach(function (s) { if (s) out[s] = 1; });
       K.hurts.forEach(function (h) { out[h[1]] = 1; out[h[2]] = 1; });
     });
-    [CAUSE, LABEL, OUTBREAK].forEach(function (o) { Object.keys(o).forEach(function (k) { out[o[k]] = 1; }); });
+    [CAUSE, LABEL, CONF, SRC, OUTBREAK].forEach(function (o) { Object.keys(o).forEach(function (k) { out[o[k]] = 1; }); });
     return Object.keys(out);
   }
   // ctx = { names: {CODE: name}, tr: {hindi: translated}, locale }
   function notification(a, ctx) {
     var tr = function (s) { return (ctx.tr && ctx.tr[s]) || s; };
     var names = a.crops.map(function (c) { return (ctx.names && ctx.names[c]) || ''; }).filter(Boolean);
-    var day = fmtDay(a.date);
-    try { if (ctx.locale && ctx.locale !== 'hi-IN') day = new Date(a.date + 'T12:00:00+05:30').toLocaleDateString(ctx.locale, { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }); } catch (e) {}
+    var show = function (iso) {
+      try { if (ctx.locale && ctx.locale !== 'hi-IN') return new Date(iso + 'T12:00:00+05:30').toLocaleDateString(ctx.locale, { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }); } catch (e) {}
+      return fmtDay(iso);
+    };
+    var rows = [[LABEL.cause, fill(tr(a.causeHi), a.causeNum)], [LABEL.effect, tr(a.effectHi)], [LABEL.loss, tr(a.lossHi)], [LABEL.act, tr(a.actHi)], [LABEL.src, tr(a.srcHi)]]
+      .map(function (p) { return tr(p[0]) + ': ' + p[1]; });
+    if (a.days.length) rows.splice(1, 0, fill(tr(CONF.days), a.days.map(show).join(', ')));
     return {
       id: a.key,
-      title: (names.length ? names.slice(0, 3).join(', ') + ': ' : '') + tr(a.titleHi) + ' (' + day + ')',
-      body: [[LABEL.cause, fill(tr(a.causeHi), a.causeNum)], [LABEL.effect, tr(a.effectHi)], [LABEL.loss, tr(a.lossHi)], [LABEL.act, tr(a.actHi)]]
-        .map(function (p) { return tr(p[0]) + ': ' + p[1]; }).join('\n')
+      title: (names.length ? names.slice(0, 3).join(', ') + ': ' : '') + tr(a.titleHi) + ' (' + (a.conf === 'maybe' ? tr(LABEL.maybe) + ', ' : '') + show(a.date) + ')',
+      body: rows.join('\n')
     };
   }
   // What to put on the phone now: dangers of today and the next two days, once per danger
   // in 3 days (a 5-day cold spell is one message, not five) unless it turned serious.
   // told = { 'wx-frost0:medium': ms }. Returns { show: [alerts], told }.
+  // Told as "संभावना" and now confirmed for today or tomorrow: told once more.
   // live = a new official warning: a second hailstorm tomorrow is news again, a fifth foggy day is not
   function toTell(alerts, told, now, limit, live) {
     var soon = addDays(indiaDay(now), 2), next = {}, show = [];
@@ -379,10 +473,12 @@
       return at && (!live || !/^(storm|hail|rain)$/.test(a.kind) || now - at < 20 * 3600000);
     };
     alerts.forEach(function (a) {
-      if (a.date > soon || heard(a, 'high') || (a.sev !== 'high' && heard(a, 'medium'))) return;
+      var confirmed = a.conf === 'sure' && next[a.key + ':maybe'] && a.date <= addDays(indiaDay(now), 1);
+      if (a.date > soon || (!confirmed && (heard(a, 'high') || (a.sev !== 'high' && heard(a, 'medium'))))) return;
       if (show.length >= (limit || 2)) return;
       show.push(a);
       next[a.key + ':' + a.sev] = now;
+      if (a.conf === 'maybe') next[a.key + ':maybe'] = now; else delete next[a.key + ':maybe'];
     });
     return { show: show, told: next };
   }
@@ -415,8 +511,9 @@
   var OUTBREAK = { DISEASE: 'आपके ज़िले में इस फसल में रोग फैल रहा है', PEST: 'आपके ज़िले में इस फसल में कीट फैल रहा है',
     seen: '{0} किसानों की फोटो जाँच में यही समस्या मिली', act: 'आज ही अपना खेत देखें। लक्षण दिखें तो ऐप में फोटो से जाँच करें।' };
   // msg = { t: 'wx', w: '[warnings]' } or { t: 'ob', c: '{crop, name, category, farmers, id}' }.
+  // forecast = Open-Meteo answer, when the phone could get it: confirms the warning or marks it "संभावना".
   // must = the browser insists on showing something: then the plain official sentence, without sound
-  function live(ctx, msg, now, must) {
+  function live(ctx, msg, now, must, forecast) {
     var none = { notes: [], told: (ctx && ctx.told) || {} }, tr = function (s) { return (ctx.tr && ctx.tr[s]) || s; };
     if (!ctx || !msg) return none;
     if (msg.t === 'ob') {
@@ -428,7 +525,7 @@
         body: (c.name ? c.name + '\n' : '') + fill(tr(OUTBREAK.seen), c.farmers) + '\n' + tr(LABEL.act) + ': ' + tr(OUTBREAK.act) }] };
     }
     if (msg.t !== 'wx' || !ctx.on) return none;
-    var w = JSON.parse(msg.w), r = toTell(build(ctx, null, w, now), ctx.told, now, 2, true);
+    var w = JSON.parse(msg.w), r = toTell(build(ctx, forecast || null, w, now, true), ctx.told, now, 2, true);
     var notes = notesFor(r.show, ctx, now);
     if (!notes.length && must) official(ctx, w, now).live.slice(0, 1).forEach(function (o) { notes.push({ id: 'official-' + o.kind, title: tr(o.titleHi), body: tr(o.textHi), silent: true }); });
     return { notes: notes, told: r.told };
@@ -437,7 +534,7 @@
   root.MridakAlertRules = {
     topic: topic, live: live,
     build: build, official: official, outlook: outlook, notification: notification, toTell: toTell, background: background, texts: texts, forecastUrl: forecastUrl,
-    fmtDay: fmtDay, fill: fill, LABEL: LABEL, WARNINGS_URL: 'https://mandi-api-black.vercel.app/api/warnings', placeKey: placeKey, samePlace: samePlace
+    fmtDay: fmtDay, fill: fill, LABEL: LABEL, CONF: CONF, WARNINGS_URL: 'https://mandi-api-black.vercel.app/api/warnings', placeKey: placeKey, samePlace: samePlace
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.MridakAlertRules;
 })(typeof self !== 'undefined' ? self : this);

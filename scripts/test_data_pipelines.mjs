@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { normaliseRecord, isoFromAgmarkDate, median } from './lib/agmarknet.mjs';
 import { groupByStateAndCrop, stateSlug } from './refresh_mandi_prices.mjs';
-import { parseDay, joinDays } from '../mandi-api/lib/imd-core.js';
+import { parseDay, joinDays, keepStates } from '../mandi-api/lib/imd-core.js';
 import IMD from '../mandi-api/lib/imd-districts.js';
 import { parseCap, kindsOf, kindsInText } from '../mandi-api/lib/warnings-core.js';
 import { planWarnings, planOutbreaks, isTopic } from '../mandi-api/lib/live-core.js';
@@ -188,8 +188,9 @@ t('the phone tells each danger once, not every day', () => {
   const ctx = { on: true, ...up(['POTATO']), names: { POTATO: 'आलू' }, tr: {}, locale: 'hi-IN', told: {} };
   const one = Rules.background(ctx, f, null, NOW);
   assert.equal(one.notes.length, 1);
-  assert.equal(one.notes[0].title, 'आलू: पाला गिरने का खतरा (18 दिसंबर)');
-  assert.equal(one.notes[0].body.split('\n').length, 4);
+  assert.equal(one.notes[0].title, 'आलू: पाला गिरने का खतरा (संभावना, 18 दिसंबर)');
+  assert.equal(one.notes[0].body.split('\n').length, 6); // why, shared days, effect, loss, what to do, source
+  assert.match(one.notes[0].body, /सबसे ज़्यादा संभावना: 18 दिसंबर, 19 दिसंबर, 20 दिसंबर/);
   assert.equal(Rules.background({ ...ctx, told: one.told }, f, null, NOW + 86400000).notes.length, 0);
   const worse = forecast({ daily: { temperature_2m_min: { 3: 0 } } });
   assert.equal(Rules.background({ ...ctx, told: one.told }, worse, null, NOW + 86400000).notes.length, 1);
@@ -311,6 +312,98 @@ t('an outbreak is pushed at 3 farmers on 2 networks, to that crop only', () => {
   assert.equal(Rules.live({ ...ctx, told: r.told }, p.messages[0].data, NOW).notes.length, 0);
   assert.equal(Rules.live({ ...ctx, crops: ['WHEAT'] }, p.messages[0].data, NOW).notes.length, 0);
   assert.equal(Rules.live({ ...ctx, outbreak: false }, p.messages[0].data, NOW).notes.length, 0);
+});
+
+t('IMD\'s map filled for a few states only is used, and the others keep their last one', () => {
+  const part = (date, states, set) => parseDay(imdPage(date, set).split(',\n').filter((x) => { const p = IMD[/"id": "(\d+)"/.exec(x)[1]]; return states.includes(p[1 + 1]); }).join(',\n'));
+  const store = new Map();
+  const full = joinDays([keepStates(store, [parseDay(imdPage('2026-12-18', { 152: [Y, 'Frost'], 561: [O, 'Cold Wave'] }))], NOW)]);
+  assert.equal(full.length, 2);
+  const punjab = part('2026-12-18', ['Punjab', 'Himachal Pradesh'], {});
+  assert.deepEqual([...punjab.states].sort(), ['Himachal Pradesh', 'Punjab']);
+  const now = joinDays([keepStates(store, [punjab], NOW + HR)]); // Himachal's warning is withdrawn, Odisha's stays
+  assert.deepEqual(now.map((w) => w.d[0][1]), ['Odisha']);
+  assert.equal(keepStates(store, [punjab], NOW + 20 * HR).length, 0);
+});
+
+// --- IMD first, then ECMWF, GFS and ICON
+// per model: { e, g, i } = a change for forecast(); the answer looks like Open-Meteo's with several models
+function models(m) {
+  const base = forecast(), out = { elevation: 120, daily: { time: base.daily.time }, hourly: { time: base.hourly.time } };
+  for (const [name, f] of Object.entries({ best_match: base, ecmwf_ifs025: forecast({ daily: m.e }), gfs_seamless: forecast({ daily: m.g }), icon_seamless: forecast({ daily: m.i }) })) {
+    for (const part of ['daily', 'hourly']) for (const [k, v] of Object.entries(f[part])) if (k !== 'time') out[part][`${k}_${name}`] = part === 'hourly' && k === 'visibility' && /ecmwf|icon/.test(name) ? v.map(() => null) : v;
+  }
+  return out;
+}
+const imdWarn = (kind, from, days, o = {}) => ({ id: `imd-${kind}`, src: 'imd', kinds: [kind], sev: 'high', from: `${from}T03:00:00.000Z`, to: new Date(Date.parse(`${from}T03:00:00Z`) + days * 24 * HR).toISOString(), d: AZ, ...o });
+const az = (crops) => ({ crops, district: 'Azamgarh', stateEn: 'Uttar Pradesh' });
+const wet = (o) => ({ precipitation_sum: o });
+
+t('IMD gives the dates; when the models agree the alert is firm and names IMD', () => {
+  const f = models({ e: wet({ 4: 60 }), g: wet({ 4: 45 }), i: wet({ 4: 5 }) });
+  const [a] = Rules.build(az(['POTATO']), f, [imdWarn('rain', '2026-12-20', 1)], NOW);
+  assert.deepEqual([a.kind, a.date, a.conf, a.days.length, a.official], ['rain', '2026-12-20', 'sure', 0, true]);
+  assert.match(a.srcHi, /IMD/);
+  const n = Rules.notification(a, { names: { POTATO: 'आलू' } });
+  assert.equal(n.title, 'आलू: भारी बारिश (20 दिसंबर)');
+  assert.match(n.body, /स्रोत: भारत मौसम विज्ञान विभाग \(IMD\)$/);
+});
+
+t('when the models do not agree it says संभावना with the shared days, and the warning stays', () => {
+  const w = [imdWarn('rain', '2026-12-18', 3)]; // 18, 19, 20
+  const [a] = Rules.build(az(['POTATO']), models({ e: wet({ 4: 60 }), g: wet({ 4: 45 }), i: {} }), w, NOW);
+  assert.deepEqual([a.conf, a.days, a.date, a.sev], ['maybe', ['2026-12-19', '2026-12-20'], '2026-12-18', 'high']); // IMD's 19th runs to 8:30 on the 20th
+  const [b] = Rules.build(az(['POTATO']), models({ e: wet({ 4: 60 }) }), w, NOW); // one model alone is no support
+  assert.deepEqual([b.conf, b.days], ['maybe', []]);
+  const [c] = Rules.build(az(['POTATO']), null, w, NOW); // no forecast: no claim about the models
+  assert.deepEqual([c.conf, c.confHi], ['', '']);
+  const [d] = Rules.build(az(['WHEAT']), models({}), [imdWarn('fog', '2026-12-19', 1)], NOW); // only one model has visibility
+  assert.deepEqual([d.kind, d.conf], ['fog', '']);
+});
+
+t('without an official warning two models must agree, and it stays a possibility', () => {
+  const cold = (o) => ({ temperature_2m_min: o }), other = [{ ...imdWarn('fog', '2026-12-18', 1), d: [['Budaun', 'Uttar Pradesh']] }];
+  assert.equal(Rules.build(az(['POTATO']), models({ e: cold({ 4: 1 }) }), other, NOW).length, 0);
+  const [a] = Rules.build(az(['POTATO']), models({ e: cold({ 4: 1 }), i: cold({ 4: 3 }) }), other, NOW);
+  assert.deepEqual([a.kind, a.conf, a.causeNum, a.official], ['frost', 'maybe', 2, false]);
+  assert.match(a.confHi, /IMD\) ने अभी यह चेतावनी नहीं दी/);
+  assert.match(a.srcHi, /ECMWF/);
+  assert.doesNotMatch(Rules.build(az(['POTATO']), models({ e: cold({ 4: 1 }), i: cold({ 4: 3 }) }), null, NOW)[0].confHi, /IMD/); // IMD was not read
+});
+
+t('alerts look 3 days ahead; later only a serious official warning, as a possibility', () => {
+  const far = (sev) => Rules.build(az(['POTATO']), models({}), [imdWarn('rain', '2026-12-22', 1, { sev })], NOW);
+  assert.deepEqual(far('high').map((x) => [x.date, x.conf]), [['2026-12-22', 'maybe']]);
+  assert.equal(far('medium').length, 0);
+  const cold = { temperature_2m_min: { 6: 1 } }; // 22 December
+  assert.equal(Rules.build(az(['POTATO']), models({ e: cold, g: cold, i: cold }), null, NOW).length, 0);
+});
+
+t('a possibility that is confirmed the next morning is told once more, then not again', () => {
+  const w = [imdWarn('rain', '2026-12-20', 1)], ctx = { on: true, ...az(['POTATO']), names: {}, told: {} }, yes = models({ e: wet({ 4: 60 }), g: wet({ 4: 60 }) });
+  const one = Rules.background(ctx, models({}), w, NOW), next = NOW + 24 * HR;
+  assert.match(one.notes[0].title, /संभावना/);
+  const two = Rules.background({ ...ctx, told: one.told }, yes, w, next);
+  assert.equal(two.notes.length, 1);
+  assert.doesNotMatch(two.notes[0].title, /संभावना/);
+  const three = Rules.background({ ...ctx, told: two.told }, models({}), w, next + HR);
+  assert.equal(three.notes.length, 0);
+  assert.equal(Rules.background({ ...ctx, told: three.told }, yes, w, next + 2 * HR).notes.length, 0);
+});
+
+t('a pushed warning is checked on the phone, and only the official danger is shown', () => {
+  const cold = { temperature_2m_min: { 3: 1 } }, f = models({ e: { ...cold, ...wet({ 3: 60 }) }, g: { ...cold, ...wet({ 3: 60 }) } });
+  const { messages } = planWarnings([imdWarn('rain', '2026-12-19', 1)], {}, NOW);
+  const ctx = { on: true, ...az(['POTATO']), names: {}, told: {} };
+  assert.deepEqual(Rules.live(ctx, messages[0].data, NOW, false, f).notes.map((n) => n.title), ['भारी बारिश (19 दिसंबर)']);
+  assert.match(Rules.live(ctx, messages[0].data, NOW, false, f).notes[0].body, /\(IMD\)/);
+  assert.match(Rules.live(ctx, messages[0].data, NOW, false, models({})).notes[0].title, /संभावना/);
+  assert.equal(Rules.live(ctx, messages[0].data, NOW).notes.length, 1); // no network: it still goes out
+});
+
+t('the source is IMD only when IMD signed the warning', () => {
+  const cap = (s) => parseCap(CAP('Heavy Rain', 'Haridwar districts of Uttarakhand').replace('<cap:status>', `<cap:sender>${s}</cap:sender><cap:status>`), '1').src;
+  assert.deepEqual([cap('IMD-Lucknow'), cap('Haryana-SDMA')], ['imd', 'state']);
 });
 
 // --- machines, water and spraying by crop (web_simulator/farm-tech*.js)

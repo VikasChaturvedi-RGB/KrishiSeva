@@ -5,7 +5,7 @@
 // Either one is enough for an answer.
 // ============================================================================
 import { parseFeed, parseCap } from './warnings-core.js';
-import { parseDay, joinDays } from './imd-core.js';
+import { parseDay, joinDays, keepStates } from './imd-core.js';
 
 const BASE = 'https://sachet.ndma.gov.in/cap_public_website/';
 const LOOK_BACK_MS = 3 * 86400000; // a warning older than this has ended
@@ -20,13 +20,18 @@ async function get(url, ms) {
 // IMD changes its map a few times a day: ask at most every 30 minutes, and after a failure every 10
 const IMD_PAGE = 'https://mausam.imd.gov.in/responsive/districtWiseWarning.php?day=Day_';
 let imd = { at: 0, ok: false, warnings: [] }, imdBusy = null;
+const imdStates = new Map();
+// IMD's site now and then answers with a broken page: ask once more before giving up on a day
+async function readDay(n) {
+  try { return parseDay(await get(IMD_PAGE + n, 8000)); } catch { await new Promise((ok) => setTimeout(ok, 1500)); return parseDay(await get(IMD_PAGE + n, 8000)); }
+}
 function readImd(now) {
   if (now - imd.at < (imd.ok ? 30 : 10) * 60000) return Promise.resolve(imd);
-  imdBusy = imdBusy || Promise.allSettled([1, 2, 3, 4, 5].map(async (n) => parseDay(await get(IMD_PAGE + n, 12000)))).then((r) => {
+  imdBusy = imdBusy || Promise.allSettled([1, 2, 3, 4, 5].map(readDay)).then((r) => {
     const days = r.filter((x) => x.status === 'fulfilled').map((x) => x.value), bad = r.find((x) => x.status === 'rejected');
     if (bad) console.error('imd', days.length + ' of 5 days read:', bad.reason && bad.reason.message);
     // Nothing read: keep the last map, its warnings end by themselves
-    imd = { at: now, ok: !bad, warnings: days.length ? joinDays(days) : imd.warnings, read: days.length };
+    imd = { at: now, ok: !bad, warnings: days.length ? joinDays([keepStates(imdStates, days, now)]) : imd.warnings, read: days.length, states: imdStates.size };
     return imd;
   }).finally(() => { imdBusy = null; });
   return imdBusy;
@@ -41,7 +46,7 @@ export async function readWarnings(now, budgetMs) {
     if (!map.read) throw a.reason;
   }
   const own = a.status === 'fulfilled' ? a.value : { warnings: [], failed: 1 };
-  return { warnings: own.warnings.concat(map.warnings), failed: own.failed, sources: { sachet: a.status === 'fulfilled', imdDays: map.read || 0 } };
+  return { warnings: own.warnings.concat(map.warnings), failed: own.failed, sources: { sachet: a.status === 'fulfilled', imdDays: map.read || 0, imdStates: map.states || 0 } };
 }
 
 async function readSachet(now, budgetMs) {

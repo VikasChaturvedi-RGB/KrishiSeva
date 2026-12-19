@@ -11,16 +11,20 @@ const DAY = 86400000;
 // The map says only "Fog", not how dense; every other label reads like a SACHET event
 const kindOfLabel = (s) => (/^fog$/i.test(s) ? ['fog'] : kindsOf(s));
 
-// One day's page → [{ d: [district, state], kinds, level, from }], or an error when it is not the map
+// One day's page → [{ d: [district, state], kinds, level, from }] with .states = the states on it,
+// or an error when it is not the map. IMD fills the map state by state: on the evening of
+// 19 Dec 2026 it held 4 states only, so a part of the country is a good answer too.
 export function parseDay(html) {
-  const out = [];
-  let known = 0;
+  const out = [], states = new Set();
+  let known = 0, listed = 0;
   for (const m of html.matchAll(/\{\s*"title":\s*"(?:[^"\\]|\\.)*",\s*"id":[^{}]*\}/g)) {
     let a;
     try { a = JSON.parse(m[0]); } catch { continue; }
+    listed++;
     const place = IMD[a.id];
     if (!place || place[0] !== a.title) continue;
     known++;
+    states.add(place[2]);
     const day = /Date:\s*(\d{4}-\d\d-\d\d)/.exec(a.balloonText || '');
     const labels = [...String(a.balloonText || '').matchAll(/<p>([^<]+)<\/p>/g)].map((x) => x[1].trim()).filter((x) => !/^Updated on/i.test(x));
     const kinds = [...new Set(labels.flatMap(kindOfLabel))];
@@ -28,8 +32,17 @@ export function parseDay(html) {
     const color = String(a.color || '').toUpperCase();
     out.push({ d: [place[1], place[2]], kinds, level: color === '#FF0000' ? 3 : color === '#FFA500' ? 2 : 1, from: Date.parse(day[1] + 'T08:30:00+05:30') });
   }
-  if (known < 500) throw new Error('IMD page changed');
-  return out;
+  if (known < 20 || known < listed * 0.9) throw new Error(`IMD page changed: ${known} of ${listed} districts known`);
+  return Object.assign(out, { states });
+}
+
+// The newest map of every state. A state that is not on the page now keeps its last map for up
+// to 18 hours (its warnings also end by themselves). store = Map(state → { at, rows })
+export function keepStates(store, days, now) {
+  const on = new Set(days.flatMap((x) => [...x.states]));
+  for (const s of on) store.set(s, { at: now, rows: days.flat().filter((x) => x.d[1] === s) });
+  for (const [s, v] of store) if (now - v.at > 18 * 3600000) store.delete(s);
+  return [...store.values()].flatMap((v) => v.rows);
 }
 
 // Days → warnings in the same shape as parseCap. Days in a row become one warning.
@@ -55,7 +68,7 @@ export function joinDays(days) {
     const key = [r.kind, r.high, r.from, r.to].join('|');
     if (!groups.has(key)) {
       const iso = (ms) => new Date(ms).toISOString();
-      groups.set(key, { id: `imd-${r.kind}-${r.high ? 'h' : 'm'}-${iso(r.from).slice(0, 10)}-${(r.to - r.from) / DAY}`, kinds: [r.kind], sev: r.high ? 'high' : 'medium', from: iso(r.from), to: iso(r.to), d: [],
+      groups.set(key, { id: `imd-${r.kind}-${r.high ? 'h' : 'm'}-${iso(r.from).slice(0, 10)}-${(r.to - r.from) / DAY}`, src: 'imd', kinds: [r.kind], sev: r.high ? 'high' : 'medium', from: iso(r.from), to: iso(r.to), d: [],
         ...(r.kind === 'fog' || (!r.high && /^(storm|rain)$/.test(r.kind)) ? { watch: true } : {}) });
     }
     const g = groups.get(key);

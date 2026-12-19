@@ -297,15 +297,25 @@
   function cropChips(it) {
     return it.crops && it.crops.length && window.KrishiCrops ? '<div class="al-crops">' + it.crops.map(function (c) { return '<span>' + window.KrishiCrops.icon(c) + ' ' + esc(window.KrishiCrops.name(c)) + '</span>'; }).join('') + '</div>' : '';
   }
+  // How far the official warning and the weather models agree, and the days they share
+  function confHtml(it) {
+    if (!it.confHi) return '';
+    var R = window.MridakAlertRules, days = (it.days || []).map(function (d) {
+      try { return new Date(d + 'T12:00:00+05:30').toLocaleDateString(window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN', { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }); } catch (e) { return R.fmtDay(d); }
+    });
+    return '<div class="al-conf ' + it.conf + '">' + (it.conf === 'maybe' ? '<b>' + esc(R.LABEL.maybe) + '</b> ' : '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> ') + '<span>' + esc(it.confHi) + '</span>' +
+      (days.length ? '<p>' + esc(R.fill(R.CONF.days, days.join(', '))) + '</p>' : '') + '</div>';
+  }
   // Weather: crop first, then why → effect on the crop → what is lost → what to do
   function weatherCard(it, seen) {
     var R = window.MridakAlertRules, L = R.LABEL;
     var row = function (cls, icon, label, text) { return '<div class="al-row ' + cls + '"><i class="fa-solid ' + icon + '"></i><div><b>' + esc(label) + '</b><p>' + esc(text) + '</p></div></div>'; };
     return '<article class="al-card al-weather' + (it.sev ? ' sev-' + it.sev : '') + (seen ? '' : ' unread') + '"><div class="al-b">' +
       '<div class="al-top"><span class="al-type">' + (it.official ? '<i class="fa-solid fa-building-columns"></i> <span>सरकारी चेतावनी</span>' : esc(TYPE.weather.label)) + '</span><span class="al-when">' + esc(dayLabel(it.date)) + '</span></div>' +
-      '<h6>' + esc(it.titleHi) + '</h6>' + cropChips(it) +
+      '<h6>' + esc(it.titleHi) + '</h6>' + confHtml(it) + cropChips(it) +
       row('cause', 'fa-cloud', L.cause, R.fill(it.causeHi, it.causeNum)) + row('effect', 'fa-leaf', L.effect, it.effectHi) +
-      row('loss', 'fa-indian-rupee-sign', L.loss, it.lossHi) + row('act', 'fa-check', L.act, it.actHi) + '</div></article>';
+      row('loss', 'fa-indian-rupee-sign', L.loss, it.lossHi) + row('act', 'fa-check', L.act, it.actHi) +
+      (it.srcHi ? '<small class="al-src"><span>' + esc(L.src) + '</span>: <span>' + esc(it.srcHi) + '</span></small>' : '') + '</div></article>';
   }
   function clock(ms) { return new Date(ms).toLocaleTimeString(window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }); }
   // "No alert" must never look like "not working": say what was checked, for where, and when
@@ -320,9 +330,9 @@
     else {
       if (n) body += p('आपकी फसल के लिए मौसम चेतावनी नीचे देखें।');
       else if (c.official.live.length) body += c.official.live.map(function (o) { return p(o.textHi); }).join('') + p('आपकी चुनी हुई फसलों पर इसका बड़ा असर नहीं दिखता।');
-      else if (c.forecast) body += p('अगले 5 दिन आपकी फसल पर मौसम का कोई बड़ा खतरा नहीं दिखता।');
+      else if (c.forecast) body += p('अगले 3 दिन आपकी फसल पर मौसम का कोई बड़ा खतरा नहीं दिखता।');
       else body += p('आपके ज़िले में अभी कोई सरकारी मौसम चेतावनी नहीं है।');
-      if (c.forecast) body += p('अगले 5 दिन: रात ' + c.forecast.min + '°C तक, दिन ' + c.forecast.max + '°C तक', 'al-mute');
+      if (c.forecast) body += p('अगले 3 दिन: रात ' + c.forecast.min + '°C तक, दिन ' + c.forecast.max + '°C तक', 'al-mute');
       else body += p('मौसम का अनुमान अभी नहीं मिला।', 'al-mute');
       if (!n && !c.official.live.length) body += c.official.ended.map(function (o) {
         return '<p class="al-mute"><span>' + esc(o.titleHi) + '</span>: <span>सरकारी चेतावनी खत्म हुई</span> <span data-no-i18n>' + esc(clock(o.to)) + '</span>. <span>नई चेतावनी आते ही यहाँ दिखेगी।</span></p>';
@@ -370,7 +380,7 @@
       (perm === 'granted' ? '<p class="al-perm ok"><i class="fa-solid fa-circle-check"></i> <span>फ़ोन पर सूचना चालू है।</span>' + (isLive() ? ' <span>नई सरकारी चेतावनी जारी होने पर जल्दी सूचना आएगी।</span>' : '') + '</p>'
         : perm === 'denied' ? '<p class="al-perm"><i class="fa-solid fa-bell-slash"></i> फ़ोन की सेटिंग में इस ऐप/वेबसाइट की सूचनाएं बंद हैं — वहाँ से चालू करें।</p>' +
           (bridge() ? '<button type="button" class="btn btn-secondary btn-block" onclick="AndroidBridge.openAlertSettings()"><i class="fa-solid fa-gear"></i> सेटिंग खोलें</button>' : '') : '') +
-      '<p class="al-note">मौसम: आपके ज़िले की सरकारी चेतावनी (NDMA/मौसम विभाग) और Open-Meteo का अगले 5 दिन का अनुमान • झुलसा: नमी और ठंड के घंटों की गिनती (CPRI मॉडल) • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।</p>' +
+      '<p class="al-note">मौसम: तारीख और चेतावनी मौसम विभाग (IMD) और NDMA से, फिर ECMWF, GFS और ICON मॉडल से मिलान। मेल न हो तो "संभावना" लिखा आता है • झुलसा: नमी और ठंड के घंटों की गिनती (CPRI मॉडल) • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।</p>' +
       '<p id="alertsMsg" class="al-note" hidden></p></section>';
   }
 

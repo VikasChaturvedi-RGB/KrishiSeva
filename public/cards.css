@@ -417,3 +417,5 @@ button:focus-visible, summary:focus-visible, .news-card a:focus-visible { outlin
 
 /* Scroll targets clear the sticky header */
 .vcard, .ai-crop-card, #cfAnyCropOut { scroll-margin-top: 64px; }
+.al-conf { margin: 6px 0 2px; padding: 8px 10px; border-radius: 10px; font-size: var(--t-s); line-height: 1.5; background: #fff; border: 1px solid #e7dfc8; color: var(--c-ink); } .al-conf.sure > i { color: var(--c-green); }
+.al-conf.maybe > b { display: inline-block; padding: 0 8px; border-radius: 99px; background: var(--c-amber-wash); color: var(--c-amber); } .al-conf p { margin: 4px 0 0; font-weight: 700; }
