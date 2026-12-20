@@ -906,6 +906,11 @@
 
               <h3 class="home-section-title">सभी सुविधाएं</h3>
               <div class="home-quick-grid home-tools-grid">
+                <button type="button" class="quick-tile" onclick="openDiaryTab('sum')">
+                  <span class="tile-icon clinic-icon"><i class="fa-solid fa-book-open"></i></span>
+                  <span class="tile-title">मेरी खेती</span>
+                  <span class="tile-sub">डायरी • खर्च • उपज</span>
+                </button>
                 <button type="button" class="quick-tile" onclick="openEcosystemView('viewCalendar')">
                   <span class="tile-icon cal-icon"><i class="fa-solid fa-calendar-check"></i></span>
                   <span class="tile-title" id="homeTileCal">खाद व मौसम</span>
@@ -925,11 +930,6 @@
                   <span class="tile-icon soil-icon"><i class="fa-solid fa-id-card"></i></span>
                   <span class="tile-title">मृदा कार्ड</span>
                   <span class="tile-sub">जाँच के अंक लिखें</span>
-                </button>
-                <button type="button" class="quick-tile" onclick="switchView('viewDiary')">
-                  <span class="tile-icon clinic-icon"><i class="fa-solid fa-book-open"></i></span>
-                  <span class="tile-title">मेरी डायरी</span>
-                  <span class="tile-sub">छिड़काव • खर्च</span>
                 </button>
                 <button type="button" class="quick-tile" onclick="KrishiFarmTech.open('m')">
                   <span class="tile-icon crop-icon"><i class="fa-solid fa-tractor"></i></span>
@@ -1437,7 +1437,7 @@
           </section>
 
           <!-- ================================================================ -->
-          <!-- Screen: मेरी डायरी — sprays & fertiliser (spray-diary.js), costs (guidance-modules.js) -->
+          <!-- Screen: मेरी खेती — the farmer's own section (my-farm.js, spray-diary.js) -->
           <!-- ================================================================ -->
           <section id="viewDiary" class="screen-view">
             <div class="ecosystem-screen-card">
@@ -1445,48 +1445,17 @@
                 <button class="btn-back-pill" onclick="navigateToHome()">
                   <i class="fa-solid fa-house"></i> <span>होम</span>
                 </button>
-                <span class="sub-header-title">मेरी डायरी</span>
+                <span class="sub-header-title">मेरी खेती</span>
               </div>
+              <div id="myFarmAccount"></div>
               <div class="clinic-sub-tabs diary-tabs" role="tablist">
-                <button type="button" class="clinic-tab-btn active" role="tab" data-diary="spray" onclick="openDiaryTab('spray')">छिड़काव व खाद</button>
-                <button type="button" class="clinic-tab-btn" role="tab" data-diary="cost" onclick="openDiaryTab('cost')">खर्च व बचत</button>
+                <button type="button" class="clinic-tab-btn active" role="tab" data-diary="sum" onclick="openDiaryTab('sum')">हिसाब</button>
+                <button type="button" class="clinic-tab-btn" role="tab" data-diary="spray" onclick="openDiaryTab('spray')">डायरी</button>
+                <button type="button" class="clinic-tab-btn" role="tab" data-diary="cost" onclick="openDiaryTab('cost')">खर्च</button>
+                <button type="button" class="clinic-tab-btn" role="tab" data-diary="yield" onclick="openDiaryTab('yield')">उपज व बिक्री</button>
               </div>
-              <div class="eco-section-card" id="sprayDiaryRoot"><!-- spray-diary.js --></div>
-              <div id="costDiaryPane" hidden>
-                <div class="khata-header-card">
-                  <span class="khata-badge"><i class="fa-solid fa-lock"></i> आपके फ़ोन पर; खाता हो तो बैकअप भी</span>
-                  <div class="khata-metrics-grid" style="grid-template-columns:1fr 1fr; margin-top:10px;">
-                    <div class="khata-metric-box">
-                      <span class="lbl" data-translatable="true">कुल खर्च</span>
-                      <strong class="text-blue" id="diaryTotalSpent">₹ 0</strong>
-                    </div>
-                    <div class="khata-metric-box">
-                      <span class="lbl" data-translatable="true">कुल बचत</span>
-                      <strong class="text-green" id="diaryTotalSaved">₹ 0</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="eco-section-card" style="margin-top:10px;">
-                  <h6 style="margin-bottom:8px;" data-translatable="true">+ नया खर्च या बचत लिखें</h6>
-                  <div class="form-row-2" style="margin-bottom:8px;">
-                    <select id="diaryEntryType" class="form-select">
-                      <option value="EXPENSE">खेती का खर्च</option>
-                      <option value="SAVING">बचत</option>
-                    </select>
-                    <input type="number" id="diaryEntryAmount" class="form-control" placeholder="राशि ₹ (उदा. 850)">
-                  </div>
-                  <div class="form-row-2" style="margin-bottom:8px;">
-                    <input type="text" id="diaryEntryCategory" class="form-control" placeholder="किस काम का (जैसे खाद, निंदाई)">
-                    <input type="text" id="diaryEntryNote" class="form-control" placeholder="विवरण (वैकल्पिक)">
-                  </div>
-                  <button type="button" class="btn btn-primary btn-block" onclick="window.addPrivateDiaryEntry()">
-                    <i class="fa-solid fa-plus"></i> <span data-translatable="true">मेरी डायरी में जोड़ें</span>
-                  </button>
-                </div>
-
-                <div id="privateDiaryEntriesList" class="khata-orders-list" style="margin-top:10px;"></div>
-              </div>
+              <div class="eco-section-card" id="sprayDiaryRoot" hidden><!-- spray-diary.js --></div>
+              <div class="eco-section-card" id="myFarmPane"><!-- my-farm.js --></div>
             </div>
           </section>
 
@@ -2001,6 +1970,10 @@
             <i class="fa-solid fa-landmark-dome"></i>
             <span id="navLabelSchemes">योजना</span>
           </button>
+          <button class="nav-item" id="navMyFarm" onclick="openDiaryTab('sum')">
+            <i class="fa-solid fa-book-open"></i>
+            <span>मेरी खेती</span>
+          </button>
         </nav>
 
       </div>
@@ -2041,6 +2014,7 @@
   <script src="alerts-rules.js"></script>
   <script src="outbreak-radar.js"></script>
   <script src="spray-diary.js"></script>
+  <script src="my-farm.js"></script>
   <script src="variety-finder.js"></script>
   <script src="alerts.js"></script>
   <script src="home-modes.js"></script>

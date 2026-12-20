@@ -217,29 +217,6 @@ const FREE_PUBLIC_HELPLINES = [
   }
 ];
 
-const DIARY_STORAGE_KEY = 'krishi_private_farm_diary_v1';
-
-function getDiaryStorageKey() {
-  const uid = (typeof window.getFarmerContext === 'function' && window.getFarmerContext()?.uid) || 'default';
-  return `${DIARY_STORAGE_KEY}_${uid}`;
-}
-
-function getPrivateFarmDiary() {
-  try {
-    const raw = localStorage.getItem(getDiaryStorageKey());
-    // drop the three examples that older versions saved (ids d1–d3)
-    if (raw) return JSON.parse(raw).filter((e) => e && !/^d[123]$/.test(e.id));
-  } catch (e) {}
-  return []; // starts empty: example entries used to be counted in the farmer's own totals
-}
-
-function savePrivateFarmDiary(entries) {
-  try {
-    localStorage.setItem(getDiaryStorageKey(), JSON.stringify(entries));
-  } catch (e) {}
-  if (window.KrishiBackup) window.KrishiBackup.touch();
-}
-
 window.switchGuidanceTab = function(tabKey, btnEl) {
   document.querySelectorAll('#viewClinic .clinic-tab-btn').forEach(b => b.classList.remove('active'));
   if (btnEl) btnEl.classList.add('active');
@@ -343,7 +320,6 @@ window.renderSelfReliantGuidanceHub = function() {
   }
 
   // 4. Farmer's Private Cost & Savings Self-Diary
-  window.renderPrivateDiaryEntries();
 
   // 5. Free Public Extension Helplines
   const helpBox = document.getElementById('freeHelplinesList');
@@ -365,68 +341,4 @@ window.renderSelfReliantGuidanceHub = function() {
     }).join('');
   }
 
-};
-
-window.renderPrivateDiaryEntries = function() {
-  const entries = getPrivateFarmDiary();
-  const isEn = (window.currentLanguage || 'hi') === 'en';
-  let totalSpent = 0;
-  let totalSaved = 0;
-  entries.forEach(e => {
-    if (e.type === 'SAVING') totalSaved += Number(e.amountInr || 0);
-    else totalSpent += Number(e.amountInr || 0);
-  });
-
-  const spentEl = document.getElementById('diaryTotalSpent');
-  const savedEl = document.getElementById('diaryTotalSaved');
-  const listEl = document.getElementById('privateDiaryEntriesList');
-  if (spentEl) spentEl.innerText = `₹${totalSpent.toLocaleString('en-IN')}`;
-  if (savedEl) savedEl.innerText = `₹${totalSaved.toLocaleString('en-IN')}`;
-
-  if (listEl) {
-    const safe = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    if (!entries.length) { listEl.innerHTML = '<p class="eco-desc-text">अभी कोई खर्च या बचत नहीं लिखी। ऊपर रकम लिखकर जोड़ें।</p>'; return; }
-    listEl.innerHTML = entries.map(e => `
-      <div class="khata-entry-card">
-        <div class="khata-entry-info">
-          <h6 data-translatable="true">${safe(e.categoryHi)} <span class="badge-credit-mode" style="background:${e.type === 'SAVING' ? '#dcfce7' : '#e0f2fe'}; color:${e.type === 'SAVING' ? '#166534' : '#0369a1'};">${e.type === 'SAVING' ? (isEn ? 'Saved' : 'बचत') : (isEn ? 'Cost' : 'लागत')}</span></h6>
-          <p data-translatable="true">${safe(e.noteHi)} • <small>${safe(e.date)}</small></p>
-          <button type="button" class="btn-link" onclick="removePrivateDiaryEntry('${safe(e.id)}')">हटाएं</button>
-        </div>
-        <div class="khata-entry-amt">
-          <strong class="${e.type === 'SAVING' ? 'text-green' : ''}">₹${Number(e.amountInr).toLocaleString('en-IN')}</strong>
-        </div>
-      </div>
-    `).join('');
-  }
-};
-
-window.removePrivateDiaryEntry = function(id) {
-  if (!window.confirm('यह लिखा हुआ हिसाब हटाएं?')) return;
-  savePrivateFarmDiary(getPrivateFarmDiary().filter((e) => e.id !== id));
-  if (window.KrishiBackup) window.KrishiBackup.forget(id);
-  window.renderPrivateDiaryEntries();
-};
-
-window.addPrivateDiaryEntry = function() {
-  const typeEl = document.getElementById('diaryEntryType');
-  const catEl = document.getElementById('diaryEntryCategory');
-  const amtEl = document.getElementById('diaryEntryAmount');
-  const noteEl = document.getElementById('diaryEntryNote');
-  const amt = Number(amtEl ? amtEl.value : 0);
-  if (!amt || amt <= 0) return;
-
-  const entries = getPrivateFarmDiary();
-  entries.unshift({
-    id: 'd-' + Date.now(),
-    date: new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10),
-    type: typeEl ? typeEl.value : 'EXPENSE',
-    categoryHi: catEl ? catEl.value : 'खेत कार्य',
-    amountInr: amt,
-    noteHi: noteEl ? noteEl.value.trim() : ''
-  });
-  savePrivateFarmDiary(entries);
-  if (amtEl) amtEl.value = '';
-  if (noteEl) noteEl.value = '';
-  window.renderPrivateDiaryEntries();
 };

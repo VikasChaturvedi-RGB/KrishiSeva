@@ -1772,6 +1772,7 @@ function switchView(viewId, pushHistory = true) {
     const navMitra = document.getElementById('navMitra');
     if (navMitra) navMitra.classList.add('active');
   } else if (viewId === 'viewDiary') {
+    document.getElementById('navMyFarm')?.classList.add('active');
     openDiaryTab();
   } else if (viewId === 'viewStateMatrix') {
     if (window.KrishiStateGuide) window.KrishiStateGuide.render();
@@ -1794,15 +1795,15 @@ function switchView(viewId, pushHistory = true) {
   }
 }
 
-// मेरी डायरी: 'spray' (spray-diary.js) or 'cost' (guidance-modules.js)
-let diaryTab = 'spray';
+// मेरी खेती: 'sum' | 'cost' | 'yield' (my-farm.js) or 'spray' (spray-diary.js)
+let diaryTab = 'sum';
 function openDiaryTab(tab) {
   if (tab) diaryTab = tab;
   if (!document.querySelector('#viewDiary.active')) return switchView('viewDiary');
   document.querySelectorAll('#viewDiary [data-diary]').forEach((b) => { const on = b.dataset.diary === diaryTab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
   document.getElementById('sprayDiaryRoot').hidden = diaryTab !== 'spray';
-  document.getElementById('costDiaryPane').hidden = diaryTab !== 'cost';
-  if (diaryTab === 'spray') { if (window.KrishiSprayDiary) window.KrishiSprayDiary.render(); } else if (window.renderSelfReliantGuidanceHub) window.renderSelfReliantGuidanceHub();
+  if (window.KrishiMyFarm) window.KrishiMyFarm.setTab(diaryTab);
+  if (diaryTab === 'spray' && window.KrishiSprayDiary) window.KrishiSprayDiary.render();
 }
 
 function switchNav(viewId, btnElement) {

@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var KEY = 'mridak_spray_diary_v1';
-  var MAX = 300;
+  var MAX = 1000;
   var state = { editing: null, prefill: null, showAll: false };
 
   var KINDS = [
@@ -43,10 +43,11 @@
   }
   function txt(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001F<>]/g, '').trim().slice(0, n); }
 
-  function read() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function read() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter(function (e) { return e && e.id && e.date; }) : []; } catch (e) { return []; } }
   function write(list) {
+    if (list.length > MAX) { window.alert(T('डायरी भर गई है। नया लिखने से पहले कुछ पुराने काम हटाएं।')); return false; }
     list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.createdAt || 0) - (a.createdAt || 0); });
-    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); } catch (e) { window.alert(T('फ़ोन में जगह नहीं बची, इसलिए डायरी सहेजी नहीं गई। पुरानी फोटो या ऐप हटाकर फिर कोशिश करें।')); return false; }
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { window.alert(T('फ़ोन में जगह नहीं बची, इसलिए डायरी सहेजी नहीं गई। पुरानी फोटो या ऐप हटाकर फिर कोशिश करें।')); return false; }
     if (window.KrishiAlerts) window.KrishiAlerts.refresh();
     return true;
   }
@@ -102,13 +103,17 @@
   }
 
   // ------------------------------------------------------------------ UI
+  // The farmer's own crops first, then the whole list. sel: crop code, '' = none, null = the farmer's only crop
+  function cropOptions(sel) {
+    var crops = farmerCrops();
+    if (sel === null) sel = crops.length === 1 ? crops[0] : '';
+    if (sel && crops.indexOf(sel) < 0) crops = [sel].concat(crops);
+    return crops.map(function (c) { return '<option value="' + esc(c) + '"' + (sel === c ? ' selected' : '') + '>' + cropIcon(c) + ' ' + esc(cropName(c)) + '</option>'; }).join('') +
+      (window.KrishiCrops && window.KrishiCrops.optionsHtml ? window.KrishiCrops.optionsHtml(null, crops.reduce(function (m, c) { m[c] = 1; return m; }, {})) : '');
+  }
   function formHtml() {
     var e = state.editing || state.prefill || {};
-    var crops = farmerCrops();
-    if (e.crop && crops.indexOf(e.crop) < 0) crops = [e.crop].concat(crops);
-    var selCrop = state.editing ? e.crop : (e.crop || crops[0]);
-    var cropOpts = crops.map(function (c) { return '<option value="' + esc(c) + '"' + (selCrop === c ? ' selected' : '') + '>' + cropIcon(c) + ' ' + esc(cropName(c)) + '</option>'; }).join('') +
-      (window.KrishiCrops && window.KrishiCrops.optionsHtml ? window.KrishiCrops.optionsHtml(e.crop, crops.reduce(function (m, c) { m[c] = 1; return m; }, {})) : '');
+    var cropOpts = cropOptions(state.editing ? e.crop || '' : (e.crop || farmerCrops()[0]));
     return '<form class="sd-form" onsubmit="KrishiSprayDiary.save(event)">' +
       '<div class="sd-kinds">' + KINDS.map(function (k) {
         return '<label class="sd-kind"><input type="radio" name="sdKind" value="' + k.id + '"' + ((e.kind || 'spray') === k.id ? ' checked' : '') + '><span><i class="fa-solid ' + k.icon + '"></i> ' + esc(T(k.label)) + '</span></label>';
@@ -167,24 +172,29 @@
       (cost ? '<span><b>₹' + cost.toLocaleString('en-IN') + '</b> ' + esc(T('खर्च')) + '</span>' : '') + '<small>' + esc(T('पिछले 6 महीने')) + '</small></div>';
   }
 
+  function remindersHtml() {
+    var rem = reminders();
+    return rem.length ? '<div class="sd-reminders">' + rem.slice(0, 4).map(function (r) {
+      var t = reminderText(r);
+      return '<div class="sd-rem ' + r.kind + (r.kind === 'repeat' && r.days <= 0 ? ' urgent' : '') + '"><i class="fa-solid ' + (r.kind === 'repeat' ? 'fa-bell' : 'fa-hourglass-half') + '"></i><div><b>' + esc(t.title) + '</b><small>' + esc(t.body) + '</small></div></div>';
+    }).join('') + '</div>' : '';
+  }
+
   function render() {
     var root = $('sprayDiaryRoot');
     if (!root) return;
-    var list = read(), rem = reminders();
+    var list = read();
     var formOpen = !!(state.editing || state.prefill || state.formOpen);
     var shown = state.showAll ? list : list.slice(0, 5);
     root.innerHTML =
       '<div class="eco-card-header"><h5><i class="fa-solid fa-book-open text-green"></i> <span>' + esc(T('छिड़काव व खाद डायरी')) + '</span></h5>' +
       (formOpen ? '' : '<button type="button" class="hm-edit" onclick="KrishiSprayDiary.openForm()">+ ' + esc(T('नया लिखें')) + '</button>') + '</div>' +
-      (rem.length ? '<div class="sd-reminders">' + rem.slice(0, 4).map(function (r) {
-        var t = reminderText(r);
-        return '<div class="sd-rem ' + r.kind + (r.kind === 'repeat' && r.days <= 0 ? ' urgent' : '') + '"><i class="fa-solid ' + (r.kind === 'repeat' ? 'fa-bell' : 'fa-hourglass-half') + '"></i><div><b>' + esc(t.title) + '</b><small>' + esc(t.body) + '</small></div></div>';
-      }).join('') + '</div>' : '') +
+      remindersHtml() +
       (formOpen ? formHtml() : '') +
       summaryHtml(list) +
       (list.length ? shown.map(entryHtml).join('') +
         (list.length > 5 ? '<button type="button" class="al-link sd-more" onclick="KrishiSprayDiary.toggleAll()">' + esc(T(state.showAll ? 'कम दिखाएं' : 'सभी देखें')) + ' (' + list.length + ')</button>' : '') +
-        '<div class="sd-foot"><button type="button" class="al-link" onclick="KrishiSprayDiary.share()"><i class="fa-solid fa-share-nodes"></i> ' + esc(T('डायरी भेजें (KVK/दुकान)')) + '</button></div>'
+        '<div class="sd-foot"><button type="button" class="al-link" onclick="KrishiSprayDiary.share()"><i class="fa-solid fa-share-nodes"></i> ' + esc(T('डायरी भेजें (KVK/दुकान)')) + '</button></div><p class="sc-note">' + esc(T('छिड़काव डायरी केवल इस फ़ोन में रहती है, खाते के बैकअप में नहीं जाती।')) + '</p>'
         : (formOpen ? '' : '<p class="eco-desc-text">' + esc(T('हर छिड़काव और खाद यहाँ लिखें: कब दोबारा करना है और कटाई कब सुरक्षित है, इसकी याद ऐप दिलाएगा। डायरी केवल आपके फ़ोन में रहती है।')) + '</p>'));
   }
 
@@ -193,7 +203,7 @@
     if (ev) ev.preventDefault();
     var kindEl = document.querySelector('input[name="sdKind"]:checked');
     var date = val('sdDate');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < '2000-01-01') { window.alert(T('सही तारीख चुनें।')); return; }
     var product = txt(val('sdProduct'), 80);
     if (!product) { var p = $('sdProduct'); if (p) p.focus(); return; }
     var bad = [['sdArea', 10000], ['sdCost', 10000000], ['sdRepeat', 90], ['sdWait', 120]].filter(function (x) { return num(val(x[0]), x[1]) !== num(val(x[0]), x[1]); })[0]; // NaN
@@ -215,13 +225,16 @@
     render();
   }
 
+  var lastRepeat = 0;
   function repeatNow(id) {
     var list = read(), e = list.filter(function (x) { return x.id === id; })[0];
-    if (!e) return;
+    if (!e || e.repeatDone || Date.now() - lastRepeat < 1200) return; // the new entry's button lands under the finger
+    lastRepeat = Date.now();
     e.repeatDone = true;
     // the repeat is a new spray: same product, today's date, same repeat & waiting period
     list.unshift(Object.assign({}, e, { id: 'sd' + Date.now().toString(36), date: today(), repeatDone: false, createdAt: Date.now(), note: '' }));
-    write(list); render();
+    if (!write(list)) return;
+    render();
     track('spray_diary_repeated', { kind: e.kind });
   }
   function remove(id) {
@@ -267,6 +280,7 @@
   window.KrishiSprayDiary = {
     render: render, save: save, edit: edit, remove: remove, repeatNow: repeatNow, openForm: openForm, closeForm: closeForm,
     share: share, open: open, offerFromResult: offerFromResult, fromLastResult: fromLastResult, alertItems: alertItems,
+    list: read, cropOptions: cropOptions, remindersHtml: remindersHtml, util: { esc: esc, T: T, num: num, txt: txt, today: today },
     reminders: reminders, toggleAll: function () { state.showAll = !state.showAll; render(); }, _remindersFor: remindersFor
   };
 

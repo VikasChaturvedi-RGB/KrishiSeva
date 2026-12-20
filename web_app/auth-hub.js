@@ -278,7 +278,10 @@
       busy('authDetBtn', true, 'खाता बन रहा है...');
       var s = state.signedIn;
       var reg = window.resolveMridakRegion ? window.resolveMridakRegion(loc.state) : { defaultCrop: 'WHEAT' };
-      var crop = ($('authDetCrop') || {}).value || reg.defaultCrop;
+      // The farm already set up on this phone without an account goes into the new account
+      var had = window.getFarmerContext ? window.getFarmerContext() : {}; if (!had.farmSet) had = {};
+      var crop = ($('authDetCrop') || {}).value || had.crop || reg.defaultCrop;
+      var crops = [crop].concat((had.crops || []).filter(function (c) { return c !== crop; })), area = had.areaAcres || 3.5, unit = had.landUnit || 'ACRE';
       var name = String(($('authDetName') || {}).value || '').trim().slice(0, 80) || s.displayName || ('किसान मित्र (+91-' + mobile.slice(-4) + ')');
       var now = new Date().toISOString();
       var lang = window.currentLanguage || 'hi';
@@ -286,12 +289,12 @@
         uid: s.uid, userId: s.uid, mobileNumber: mobile, mobileMasked: maskMobile(mobile), email: s.email || (state.pendingSignup || {}).email || '',
         name: name, fullName: name, authMethod: s.method, state: loc.state, district: loc.district || '', pincode: loc.pincode || '',
         locationSource: loc.source === 'GPS' ? 'GPS' : (loc.pincode ? 'PINCODE' : 'MANUAL'),
-        crop: crop, crops: [crop], areaAcres: 3.5, landUnit: 'ACRE', preferredLanguage: lang, updatedAt: now
+        crop: crop, crops: crops, areaAcres: area, landUnit: unit, preferredLanguage: lang, updatedAt: now
       };
       var fields = {
         uid: { stringValue: u.uid }, name: { stringValue: u.name }, mobile: { stringValue: mobile }, mobileMasked: { stringValue: u.mobileMasked },
-        authMethod: { stringValue: s.method }, state: { stringValue: u.state }, crop: { stringValue: crop }, areaAcres: { doubleValue: 3.5 },
-        landUnit: { stringValue: 'ACRE' }, language: { stringValue: lang }, locationSource: { stringValue: u.locationSource }, updatedAt: { stringValue: now }
+        authMethod: { stringValue: s.method }, state: { stringValue: u.state }, crop: { stringValue: crop }, areaAcres: { doubleValue: area },
+        landUnit: { stringValue: unit }, language: { stringValue: lang }, locationSource: { stringValue: u.locationSource }, updatedAt: { stringValue: now }
       };
       if (u.email) fields.email = { stringValue: u.email.toLowerCase() };
       if (u.district) fields.district = { stringValue: u.district };
@@ -789,7 +792,7 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.KrishiAuth = {
+  window.KrishiAuth = { config: cfg,
     warmUp: warmUp, webConfig: cfg,
     show: show, mpinLogin: mpinLogin, forgetDevice: forgetDevice, forgotMpin: forgotMpin,
     google: function () { oauth('google'); }, apple: function () { oauth('apple'); },

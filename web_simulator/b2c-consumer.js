@@ -239,8 +239,9 @@ window.KrishiB2C = {
   // DPDP Act 2023 Consumer Data Portability & Right to Erasure
   exportMyFarmData() {
     const pick = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? d; } catch (e) { return d; } };
-    // Expenses and scans are stored per account or guest id, so collect every one kept on this phone
-    const all = (prefix) => Object.keys(localStorage).filter((k) => k.indexOf(prefix) === 0).reduce((out, k) => out.concat(pick(k, [])), []);
+    // Only this farmer's records: another farmer may have signed in on the same phone
+    const me = window.KrishiGoogleCloud?.customerSession?.user?.uid || window.getFarmerContext().uid;
+    const all = (prefix) => pick(`${prefix}_${me}`, []);
     const payload = {
       exportedAt: new Date().toISOString(),
       app: 'मृदक (Mridak)',
@@ -249,6 +250,7 @@ window.KrishiB2C = {
       soilCard: pick('mridak_soil_card_v1', null),
       sprayDiary: pick('mridak_spray_diary_v1', []),
       expenseDiary: all('krishi_private_farm_diary_v1').filter((e) => e && !/^d[123]$/.test(e.id)),
+      yieldAndSales: all('mridak_yield_v1'),
       scanHistory: all('agriscan_search_history'),
       weatherPlace: pick('mridak_weather_geo_v2', null),
       settings: { language: localStorage.getItem('agriscan_language'), landUnit: localStorage.getItem('krishi_land_unit'), alerts: pick('mridak_alert_prefs_v1', {}) }
@@ -278,7 +280,7 @@ window.KrishiB2C = {
     const isEn = (window.currentLanguage || 'hi') === 'en';
     const ok = confirm(isEn
       ? 'Delete all saved farm profile, scan history, and diary entries from this device?'
-      : 'इस फ़ोन से खेत का विवरण, जाँच इतिहास, मृदा कार्ड और दोनों डायरियाँ हटाएं? खाता है तो वह बना रहेगा।');
+      : 'इस फ़ोन से खेत का विवरण, जाँच इतिहास, मृदा कार्ड, डायरी, खर्च और उपज का हिसाब हटाएं? खाता है तो वह बना रहेगा।');
     if (!ok) return;
     this.eraseThisPhone();
   },

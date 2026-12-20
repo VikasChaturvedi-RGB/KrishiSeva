@@ -1066,9 +1066,11 @@ window.KrishiGoogleCloud = {
   },
 
   async refreshFirebaseIdToken(refreshToken) {
-    if (!this.firebaseConfig?.apiKey || !refreshToken) return;
+    // The Android app cannot load /__/firebase/init.json: use the same public key as the sign-in screen
+    const apiKey = this.firebaseConfig?.apiKey || window.KrishiAuth?.config().apiKey;
+    if (!apiKey || !refreshToken) return;
     try {
-      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(this.firebaseConfig.apiKey)}`, {
+      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(apiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(refreshToken)}`
@@ -1298,6 +1300,7 @@ window.KrishiGoogleCloud = {
   // Save a signed-in farmer's session and open the app (shared by OTP and DOB login)
   finishLogin(authOutcome, fallbackCrop) {
     const guestUid = this.customerSession ? null : localStorage.getItem('krishi_anon_farmer_uid');
+    if (window.KrishiBackup) authOutcome.user = window.KrishiBackup.enter(authOutcome.user.uid, authOutcome.user);
     const sessionObj = {
       authenticated: true,
       isNewUser: authOutcome.isNewUser,
@@ -1344,6 +1347,9 @@ window.KrishiGoogleCloud = {
   },
 
   logoutCustomer() {
+    const who = this.customerSession?.user;
+    if (who && window.KrishiBackup) window.KrishiBackup.leave(who.uid, who);
+    this.anonymousFarmerId = localStorage.getItem('krishi_anon_farmer_uid');
     localStorage.removeItem(MRIDAK_SESSION_KEY);
     try { window.KrishiAnalytics && window.KrishiAnalytics.clearIdentity(); } catch (e) {}
     this.customerSession = null;
@@ -1353,6 +1359,8 @@ window.KrishiGoogleCloud = {
     if (typeof authToken !== 'undefined') authToken = null;
     if (typeof currentUser !== 'undefined') currentUser = null;
     this.syncAuthGateUi();
+    ['nameInput', 'homeFarmerName'].forEach((id) => { const el = document.getElementById(id); if (el) { if ('value' in el) el.value = ''; else el.textContent = 'किसान मित्र'; } });
+    if (window.KrishiSprayDiary) window.KrishiSprayDiary.render();
     try { if (window.KrishiAuth) window.KrishiAuth.signOut(); } catch {}
     this.showLoginMessage('आप सफलतापूर्वक लॉगआउट हो गए हैं। कृपया MPIN से दोबारा लॉगिन करें।', false);
     const mobEl = document.getElementById('loginMobileInput');

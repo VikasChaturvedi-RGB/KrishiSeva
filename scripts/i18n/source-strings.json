@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-19T23:19:56.118Z",
- "count": 6369,
+ "generatedAt": "2026-12-20T11:09:33.493Z",
+ "count": 6435,
  "strings": [
   {
    "key": "ftarqz",
@@ -1053,14 +1053,6 @@
    "placeholders": 0,
    "files": [
     "app.js"
-   ]
-  },
-  {
-   "key": "1d9l665",
-   "text": "+ नया खर्च या बचत लिखें",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -6516,6 +6508,14 @@
    ]
   },
   {
+   "key": "zi0qkg",
+   "text": "अन्य",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "6o1p3",
    "text": "अन्य काम",
    "placeholders": 0,
@@ -6586,6 +6586,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "12txa05",
+   "text": "अपना खाता बनाएं",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -6843,11 +6851,19 @@
    ]
   },
   {
-   "key": "1733sdr",
-   "text": "अभी कोई खर्च या बचत नहीं लिखी। ऊपर रकम लिखकर जोड़ें।",
+   "key": "chqig7",
+   "text": "अभी कोई कटाई या बिक्री नहीं लिखी। कटाई के बाद उपज और बेचने पर रकम लिखें।",
    "placeholders": 0,
    "files": [
-    "guidance-modules.js"
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "aep5nz",
+   "text": "अभी कोई खर्च नहीं लिखा। बीज, खाद, मज़दूरी का पहला खर्च लिखें।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -6856,6 +6872,22 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "1x68t87",
+   "text": "अभी तक घाटा",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "bw6u1y",
+   "text": "अभी तक बचत",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -8180,8 +8212,8 @@
    ]
   },
   {
-   "key": "1ohgtu4",
-   "text": "आपकी फसलें, खर्च का हिसाब, जाँच के नतीजे, मृदा कार्ड और छिड़काव डायरी आपके अपने फ़ोन पर रहते हैं।",
+   "key": "bqmwdo",
+   "text": "आपकी फसलें, खर्च, उपज और बिक्री का हिसाब, जाँच के नतीजे, मृदा कार्ड और छिड़काव डायरी आपके अपने फ़ोन पर रहते हैं।",
    "placeholders": 0,
    "files": [
     "privacy.html"
@@ -8250,6 +8282,14 @@
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "5amwx7",
+   "text": "आपकी लिखी बचत",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -8387,14 +8427,6 @@
    "placeholders": 0,
    "files": [
     "app.js"
-   ]
-  },
-  {
-   "key": "gs6z7c",
-   "text": "आपके फ़ोन पर; खाता हो तो बैकअप भी",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -8942,6 +8974,14 @@
    ]
   },
   {
+   "key": "1lprqjr",
+   "text": "इकाई",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "r4vgby",
    "text": "इक्का-दुक्का पौधे",
    "placeholders": 0,
@@ -9295,11 +9335,19 @@
    ]
   },
   {
-   "key": "1jokn3r",
-   "text": "इस फ़ोन से खेत का विवरण, जाँच इतिहास, मृदा कार्ड और दोनों डायरियाँ हटाएं? खाता है तो वह बना रहेगा।",
+   "key": "15enp51",
+   "text": "इस फ़ोन से खेत का विवरण, जाँच इतिहास, मृदा कार्ड, डायरी, खर्च और उपज का हिसाब हटाएं? खाता है तो वह बना रहेगा।",
    "placeholders": 0,
    "files": [
     "b2c-consumer.js"
+   ]
+  },
+  {
+   "key": "1plrqyv",
+   "text": "इस फ़ोन से डेटा हटाएं",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -9415,6 +9463,22 @@
    ]
   },
   {
+   "key": "193260u",
+   "text": "इस साल का खर्च भी लिखें, तभी असली बचत दिखेगी।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "12gzczz",
+   "text": "इस साल का हिसाब अभी खाली है। खर्च, कटाई और बिक्री लिखते जाएं, बचत अपने आप निकलेगी।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "m5ov1u",
    "text": "इस साल फल कम मिलेंगे।",
    "placeholders": 0,
@@ -9453,6 +9517,14 @@
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "u43k7r",
+   "text": "इसमें छिड़काव डायरी में लिखा खर्च भी है",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -10065,7 +10137,32 @@
    "text": "उपज",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "ejlwm6",
+   "text": "उपज (नग)",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "jf38l1",
+   "text": "उपज और बिक्री",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "15w4eic",
+   "text": "उपज व बिक्री",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -10381,6 +10478,14 @@
    ]
   },
   {
+   "key": "19q3p7d",
+   "text": "एक क्विंटल पर लागत",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "34gpzb",
    "text": "एक खेत में लगातार जीरा न लें (उकठा); बाजरा–जीरा चक्र अच्छा। बादल व नमी से झुलसा।",
    "placeholders": 0,
@@ -10565,6 +10670,14 @@
    ]
   },
   {
+   "key": "19had9a",
+   "text": "एक ही खेत की कई तुड़ाई हो तो हर बार वही एकड़ लिखें।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1k9e8io",
    "text": "एक ही खेत में लगातार न लगाएं (प्रकंद सड़न); 3 साल फसल चक्र।",
    "placeholders": 0,
@@ -10614,6 +10727,7 @@
     "guidance-modules.js",
     "index.html",
     "locales22.js#hi",
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -10623,6 +10737,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "xev2sg",
+   "text": "एकड़ अंकों में लिखें, जैसे 2.5",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -11050,6 +11172,14 @@
    ]
   },
   {
+   "key": "1ac369e",
+   "text": "औसत भाव मिला (प्रति क्विंटल)",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "19694vh",
    "text": "औसत सटीकता (Avg Acc)",
    "placeholders": 0,
@@ -11153,7 +11283,24 @@
    "text": "कटाई",
    "placeholders": 0,
    "files": [
+    "my-farm.js",
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "1btnedi",
+   "text": "कटाई / तुड़ाई",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "b648gb",
+   "text": "कटाई / मड़ाई",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -11870,6 +12017,7 @@
    "text": "कम दिखाएं",
    "placeholders": 0,
    "files": [
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -12255,6 +12403,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1x68ncp",
+   "text": "कहाँ / किसे बेचा",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -12687,6 +12843,30 @@
    ]
   },
   {
+   "key": "jw7bcq",
+   "text": "कितना बेचा",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "1eccl9v",
+   "text": "कितनी उपज मिली",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "574r3s",
+   "text": "कितने एकड़ से",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1texspt",
    "text": "किनारा झुलसना पोटाश कमी है, रोग नहीं — फफूंदनाशक न डालें।",
    "placeholders": 0,
@@ -12711,6 +12891,14 @@
    ]
   },
   {
+   "key": "f2fsqq",
+   "text": "किलो",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "2z2kga",
    "text": "किलो/एकड़",
    "placeholders": 0,
@@ -12727,11 +12915,19 @@
    ]
   },
   {
-   "key": "1ldf0lu",
-   "text": "किस काम का (जैसे खाद, निंदाई)",
+   "key": "1qxa95r",
+   "text": "किस काम का",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "1fbx320",
+   "text": "किस फसल साल का?",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -12898,6 +13094,7 @@
     "b2c-consumer.js",
     "google-cloud-client.js",
     "index.html",
+    "my-farm.js",
     "personalise.js"
    ]
   },
@@ -13280,7 +13477,7 @@
    "text": "कुल खर्च",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "my-farm.js"
    ]
   },
   {
@@ -13298,14 +13495,6 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "index.html"
-   ]
-  },
-  {
-   "key": "1m2zz81",
-   "text": "कुल बचत",
-   "placeholders": 0,
-   "files": [
     "index.html"
    ]
   },
@@ -14843,7 +15032,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "crop-text-hi.js"
+    "crop-text-hi.js",
+    "my-farm.js"
    ]
   },
   {
@@ -15068,6 +15258,7 @@
    "text": "खरपतवार नियंत्रण",
    "placeholders": 0,
    "files": [
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -15306,6 +15497,8 @@
    "text": "खर्च",
    "placeholders": 0,
    "files": [
+    "index.html",
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -15318,6 +15511,14 @@
    ]
   },
   {
+   "key": "1co7lxv",
+   "text": "खर्च और उपज का बैकअप हो गया है।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "384p99",
    "text": "खर्च बड़ा है। बैंक कर्ज़ से पहले बागवानी विभाग से अनुदान की मंज़ूरी लें।",
    "placeholders": 0,
@@ -15326,16 +15527,8 @@
    ]
   },
   {
-   "key": "1lijc51",
-   "text": "खर्च व बचत",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "niv51g",
-   "text": "खर्च, जाँच के नतीजे और मृदा कार्ड का बैकअप हो गया है।",
+   "key": "1ieyc63",
+   "text": "खर्च, उपज, जाँच के नतीजे और मृदा कार्ड का बैकअप हो गया है।",
    "placeholders": 0,
    "files": [
     "farm-backup.js"
@@ -15366,6 +15559,14 @@
    ]
   },
   {
+   "key": "1nxkn58",
+   "text": "खाता और खेत",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "14yj526",
    "text": "खाता नहीं हट सका। थोड़ी देर बाद फिर कोशिश करें।",
    "placeholders": 0,
@@ -15388,7 +15589,8 @@
    "files": [
     "google-cloud-client.js",
     "guest-mode.js",
-    "index.html"
+    "index.html",
+    "my-farm.js"
    ]
   },
   {
@@ -15400,8 +15602,8 @@
    ]
   },
   {
-   "key": "1tchycd",
-   "text": "खाता बनाने पर ही खेत का विवरण, खर्च का हिसाब, जाँच के नतीजे (बिना फोटो) और मृदा कार्ड की प्रति Google Cloud (`asia-south1` मुंबई, भारत) में HTTPS/TLS एन्क्रिप्शन और सख्त Firestore Security Rules के साथ रखी जाती है, ताकि नया फ़ोन लेने पर वापस मिले। छिड़काव डायरी फ़ोन से बाहर नहीं जाती।",
+   "key": "1eepzdn",
+   "text": "खाता बनाने पर ही खेत का विवरण, खर्च, उपज और बिक्री का हिसाब, जाँच के नतीजे (बिना फोटो) और मृदा कार्ड की प्रति Google Cloud (`asia-south1` मुंबई, भारत) में HTTPS/TLS एन्क्रिप्शन और सख्त Firestore Security Rules के साथ रखी जाती है, ताकि नया फ़ोन लेने पर वापस मिले। छिड़काव डायरी फ़ोन से बाहर नहीं जाती।",
    "placeholders": 0,
    "files": [
     "privacy.html"
@@ -15437,6 +15639,7 @@
    "placeholders": 0,
    "files": [
     "mitra.js",
+    "my-farm.js",
     "personalise.js",
     "spray-diary.js"
    ]
@@ -15849,14 +16052,6 @@
    ]
   },
   {
-   "key": "14rl73n",
-   "text": "खेत कार्य",
-   "placeholders": 0,
-   "files": [
-    "guidance-modules.js"
-   ]
-  },
-  {
    "key": "ua9ulh",
    "text": "खेत की गहरी जुताई; शाम को कटे पौधों के पास मिट्टी में इल्लियाँ ढूँढकर नष्ट करें; मेड़ों पर घास साफ़ रखें।",
    "placeholders": 0,
@@ -16086,7 +16281,7 @@
    "text": "खेती का खर्च",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "my-farm.js"
    ]
   },
   {
@@ -19930,19 +20125,27 @@
    ]
   },
   {
-   "key": "pv6o0n",
-   "text": "छिड़काव • खर्च",
+   "key": "10dgus8",
+   "text": "छिड़काव का सही समय मौसम देखकर बताया जाएगा।",
    "placeholders": 0,
    "files": [
     "index.html"
    ]
   },
   {
-   "key": "10dgus8",
-   "text": "छिड़काव का सही समय मौसम देखकर बताया जाएगा।",
+   "key": "2fu1mm",
+   "text": "छिड़काव डायरी केवल इस फ़ोन में रहती है, खाते के बैकअप में नहीं जाती।",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "580sxg",
+   "text": "छिड़काव डायरी में लिखा खर्च अपने आप जुड़ता है। उसे यहाँ दोबारा न लिखें।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -19959,14 +20162,6 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
-   ]
-  },
-  {
-   "key": "qdszod",
-   "text": "छिड़काव व खाद",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -20453,6 +20648,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "i4sviv",
+   "text": "ज़मीन का किराया",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -21899,6 +22102,14 @@
    ]
   },
   {
+   "key": "1tzoyrz",
+   "text": "जुताई / मशीन",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1e6ujix",
    "text": "जुताई से कटाई तक, और नई खोज",
    "placeholders": 0,
@@ -22662,7 +22873,8 @@
    "text": "टन",
    "placeholders": 0,
    "files": [
-    "area-intelligence-engine.js"
+    "area-intelligence-engine.js",
+    "my-farm.js"
    ]
   },
   {
@@ -23439,8 +23651,40 @@
    ]
   },
   {
+   "key": "d1t4ub",
+   "text": "डायरी",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "wmrvth",
+   "text": "डायरी • खर्च • उपज",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "19twnvw",
    "text": "डायरी कॉपी हो गई — WhatsApp/SMS में चिपकाएं।",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "dksrxx",
+   "text": "डायरी खोलें",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "atonef",
+   "text": "डायरी भर गई है। नया लिखने से पहले कुछ पुराने काम हटाएं।",
    "placeholders": 0,
    "files": [
     "spray-diary.js"
@@ -23524,7 +23768,8 @@
    "text": "डेटा डाउनलोड",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "my-farm.js"
    ]
   },
   {
@@ -23999,6 +24244,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "4r9u18",
+   "text": "ढुलाई",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -24524,7 +24777,16 @@
    "text": "तारीख",
    "placeholders": 0,
    "files": [
+    "my-farm.js",
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "ppe00c",
+   "text": "तारीख के हिसाब से",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -25515,6 +25777,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ac84em",
+   "text": "दवा",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -27529,6 +27799,14 @@
    ]
   },
   {
+   "key": "1mzhw5c",
+   "text": "नग",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "11ay1a6",
    "text": "नजदीकी कृषि विज्ञान केंद्र (ICAR - KVK) निःशुल्क मिट्टी व पौध जांच",
    "placeholders": 0,
@@ -27761,6 +28039,14 @@
    ]
   },
   {
+   "key": "pptkmv",
+   "text": "नया खर्च",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "2fjze1",
    "text": "नया खाता (Sign up)",
    "placeholders": 0,
@@ -27789,6 +28075,7 @@
    "text": "नया लिखें",
    "placeholders": 0,
    "files": [
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -28849,6 +29136,7 @@
    "text": "नोट",
    "placeholders": 0,
    "files": [
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -31596,6 +31884,14 @@
    ]
   },
   {
+   "key": "1a0lmmc",
+   "text": "पूरे खेत का",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "p4nl4s",
    "text": "पूरे खेत में एक जैसा",
    "placeholders": 0,
@@ -32028,6 +32324,14 @@
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "wdfc8b",
+   "text": "पैसा कहाँ लगा",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -32592,6 +32896,14 @@
    ]
   },
   {
+   "key": "1ufbzl3",
+   "text": "प्रति एकड़ उपज",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1192u8e",
    "text": "प्रति एकड़ गोबर खाद 8 टन; यूरिया 90 kg + SSP 150 kg + MOP 40 kg — छँटाई (दिसम्बर-जनवरी) के बाद।",
    "placeholders": 0,
@@ -32640,6 +32952,14 @@
    ]
   },
   {
+   "key": "151yuv0",
+   "text": "प्रति क्विंटल",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "wsvcm8",
    "text": "प्रति खंभा गोबर खाद 10–15 kg; वर्ष में 3–4 बार 19:19:19 या यूरिया+SSP+MOP थोड़ा-थोड़ा (फूल पर पोटाश अधिक)।",
    "placeholders": 0,
@@ -32685,6 +33005,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "fn8ioa",
+   "text": "प्रति नग",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -34139,6 +34467,7 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -34232,6 +34561,14 @@
    ]
   },
   {
+   "key": "18o8lsn",
+   "text": "फसल के हिसाब से",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1ao9rbi",
    "text": "फसल के हिसाब से बीज की प्लेट बदलें।",
    "placeholders": 0,
@@ -34269,6 +34606,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "cagw42",
+   "text": "फसल चुनें",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "1db0ite",
+   "text": "फसल चुनें।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -34415,6 +34768,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "82t3vi",
+   "text": "फसल साल (जून से मई)",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -35148,11 +35509,27 @@
    ]
   },
   {
+   "key": "1eodwbz",
+   "text": "फ़ोन बदले या खोए, तो भी खर्च और उपज का हिसाब वापस मिलेगा। खाता मुफ़्त है और ज़रूरी नहीं।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1t7tqv8",
    "text": "फ़ोन में जगह नहीं बची, इसलिए डायरी सहेजी नहीं गई। पुरानी फोटो या ऐप हटाकर फिर कोशिश करें।",
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "flzj94",
+   "text": "फ़ोन में जगह नहीं बची, इसलिए यह नहीं लिखा गया। पुरानी फोटो या ऐप हटाकर फिर कोशिश करें।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -35275,8 +35652,7 @@
    "text": "बचत",
    "placeholders": 0,
    "files": [
-    "guidance-modules.js",
-    "index.html"
+    "my-farm.js"
    ]
   },
   {
@@ -35532,6 +35908,7 @@
    "text": "बदलाव सहेजें",
    "placeholders": 0,
    "files": [
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -35543,6 +35920,7 @@
     "area-intelligence.js",
     "guest-mode.js",
     "index.html",
+    "my-farm.js",
     "soil-card.js",
     "spray-diary.js"
    ]
@@ -36252,6 +36630,46 @@
    ]
   },
   {
+   "key": "8x8exs",
+   "text": "बिकना बाकी",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "5jkhf6",
+   "text": "बिक्री",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "vsqlqr",
+   "text": "बिक्री लिखने पर बचत या घाटा दिखेगा।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "11xac3x",
+   "text": "बिक्री से मिले",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "1c79a63",
+   "text": "बिक्री, लिखी हुई उपज से ज़्यादा है। कोई कटाई लिखना रह गई हो तो जोड़ें।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1e5mlux",
    "text": "बिजली राहत",
    "placeholders": 0,
@@ -36349,6 +36767,14 @@
    ]
   },
   {
+   "key": "10egnxr",
+   "text": "बिना फसल चुने लिखा खर्च",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1ttgmsw",
    "text": "बिना रंग का मिट्टी का घड़ा गर्दन तक गाड़ें।",
    "placeholders": 0,
@@ -36428,6 +36854,14 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "174e0ex",
+   "text": "बीज / पौध",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -37976,7 +38410,8 @@
    "text": "बैकअप बाकी है। इंटरनेट मिलते ही अपने आप होगा।",
    "placeholders": 0,
    "files": [
-    "farm-backup.js"
+    "farm-backup.js",
+    "my-farm.js"
    ]
   },
   {
@@ -38977,12 +39412,28 @@
    ]
   },
   {
+   "key": "h47abw",
+   "text": "भाव (₹ प्रति क्विंटल या नग)",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1engen7",
    "text": "भाव लाए जा रहे हैं…",
    "placeholders": 0,
    "files": [
     "home-modes.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "1v7dc23",
+   "text": "भाव लिखेंगे तो रकम अपने आप भरेगी। तुलाई या आढ़त कटी हो तो मिली हुई रकम लिखें।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -39357,6 +39808,14 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "evhd0t",
+   "text": "मज़दूरी",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -39972,6 +40431,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1h245t",
+   "text": "मात्रा अंकों में लिखें, जैसे 18.5",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -41697,6 +42164,14 @@
    ]
   },
   {
+   "key": "k1u4a5",
+   "text": "मेरा डेटा",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "17cx23m",
    "text": "मेरा डेटा, मेरा अधिकार (DPDP गोपनीयता सुरक्षा)",
    "placeholders": 0,
@@ -41745,27 +42220,27 @@
    ]
   },
   {
+   "key": "5qk5eh",
+   "text": "मेरी खेती",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1x2f936",
+   "text": "मेरी खेती का हिसाब",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "pbb8ew",
    "text": "मेरी छिड़काव व खाद डायरी",
    "placeholders": 0,
    "files": [
     "spray-diary.js"
-   ]
-  },
-  {
-   "key": "c49yne",
-   "text": "मेरी डायरी",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
-   "key": "1wxk84i",
-   "text": "मेरी डायरी में जोड़ें",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -42803,6 +43278,14 @@
    ]
   },
   {
+   "key": "o5yxyh",
+   "text": "यह ऊपर के जोड़ में शामिल नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "qiwuu5",
    "text": "यह एक एकड़ की सामान्य सिफारिश है।",
    "placeholders": 0,
@@ -42833,6 +43316,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "d4bez4",
+   "text": "यह किसी एक फसल में नहीं जोड़ा गया।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -43056,7 +43547,7 @@
    "text": "यह लिखा हुआ हिसाब हटाएं?",
    "placeholders": 0,
    "files": [
-    "guidance-modules.js"
+    "my-farm.js"
    ]
   },
   {
@@ -43064,7 +43555,8 @@
    "text": "यह लॉगिन केवल इस फ़ोन पर है। बैकअप के लिए इंटरनेट चालू करके फिर से लॉगिन करें।",
    "placeholders": 0,
    "files": [
-    "farm-backup.js"
+    "farm-backup.js",
+    "my-farm.js"
    ]
   },
   {
@@ -43375,6 +43867,22 @@
    ]
   },
   {
+   "key": "h85spa",
+   "text": "रकम (₹)",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "uvb30y",
+   "text": "रकम अंकों में लिखें, जैसे 1500। सीमा 1 करोड़ रुपये।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "14g0f8",
    "text": "रंग गहरा भूरा-काला, गीली करने पर 2.5–5 cm का रिबन बनता है।",
    "placeholders": 0,
@@ -43469,6 +43977,7 @@
    "text": "रद्द करें",
    "placeholders": 0,
    "files": [
+    "my-farm.js",
     "soil-card.js",
     "spray-diary.js"
    ]
@@ -44066,14 +44575,6 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
-   ]
-  },
-  {
-   "key": "1ugia28",
-   "text": "राशि ₹ (उदा. 850)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -45467,14 +45968,6 @@
    ]
   },
   {
-   "key": "p5aigy",
-   "text": "लागत",
-   "placeholders": 0,
-   "files": [
-    "guidance-modules.js"
-   ]
-  },
-  {
    "key": "j2nigv",
    "text": "लागू नहीं।",
    "placeholders": 0,
@@ -45763,11 +46256,20 @@
    ]
   },
   {
+   "key": "watbvm",
+   "text": "लिख लिया गया।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "fg7x0d",
    "text": "लिखें",
    "placeholders": 0,
    "files": [
-    "b2c-consumer.js"
+    "b2c-consumer.js",
+    "my-farm.js"
    ]
   },
   {
@@ -45925,7 +46427,8 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js",
-    "index.html"
+    "index.html",
+    "my-farm.js"
    ]
   },
   {
@@ -46688,14 +47191,6 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "1akcxsr",
-   "text": "विवरण (वैकल्पिक)",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -47804,6 +48299,7 @@
    "placeholders": 0,
    "files": [
     "index.html",
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -48619,6 +49115,22 @@
    ]
   },
   {
+   "key": "1vpwvak",
+   "text": "सही तारीख चुनें।",
+   "placeholders": 0,
+   "files": [
+    "spray-diary.js"
+   ]
+  },
+  {
+   "key": "1pu3w5h",
+   "text": "सही तारीख चुनें। आने वाली तारीख नहीं चलेगी।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "1ob6rxi",
    "text": "सही नोज़ल चुनना",
    "placeholders": 0,
@@ -48923,6 +49435,14 @@
     "app.js",
     "mitra.js",
     "personalise.js"
+   ]
+  },
+  {
+   "key": "zu50s6",
+   "text": "सिंचाई / बिजली",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -50501,7 +51021,7 @@
    "text": "हटाएं",
    "placeholders": 0,
    "files": [
-    "guidance-modules.js",
+    "my-farm.js",
     "spray-diary.js"
    ]
   },
@@ -51142,6 +51662,14 @@
    ]
   },
   {
+   "key": "1wxsvfs",
+   "text": "हाथ में मिले (₹)",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "c2sfqe",
    "text": "हाथ से पत्ती हटाने के मुकाबले ₹9,290 प्रति हेक्टेयर की बचत।",
    "placeholders": 0,
@@ -51229,6 +51757,30 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "77tird",
+   "text": "हिसाब",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "zsszyj",
+   "text": "हिसाब कॉपी हो गया। WhatsApp में चिपकाएं।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "13h3fig",
+   "text": "हिसाब भेजें",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {

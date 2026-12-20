@@ -496,6 +496,17 @@ t('account backup joins two phones, keeps deletions and stays small', () => {
   assert.ok(big.scans.length <= MAX.scans && Buffer.byteLength(JSON.stringify(big)) <= MAX.bytes);
 });
 
+t('account backup keeps harvests and sales, and the newest edit wins', () => {
+  const y = (o) => ({ id: 'y1', date: '2026-04-10', kind: 'sale', crop: 'WHEAT', qty: 10, unit: 'q', amount: 24000, buyer: 'मंडी<b>', ...o });
+  let b = mergeBackup(null, { yields: [y(), y({ id: 'y2', kind: 'harvest', area: 2.5 }), y({ id: 'y3', qty: -1 }), y({ id: 'y4', unit: 'x' }), y({ id: 'y5', amount: 0 }), y({ id: 'y6', crop: '__proto__' })] });
+  assert.deepEqual(b.yields.map((x) => x.id).sort(), ['y1', 'y2']);
+  assert.ok(!/</.test(b.yields.find((x) => x.id === 'y1').buyer)); assert.equal(b.yields.find((x) => x.id === 'y2').area, 2.5);
+  const c = { id: 'c1', date: '2026-11-01', type: 'EXPENSE', categoryHi: 'बीज', crop: 'WHEAT', yr: 2026 };
+  b = mergeBackup(b, { expenses: [{ ...c, amountInr: 200, at: 2000 }] });
+  b = mergeBackup(b, { expenses: [{ ...c, amountInr: 100, at: 1000 }] }); // a phone that was offline brings the old figure
+  assert.deepEqual([b.expenses[0].amountInr, b.expenses[0].crop, b.expenses[0].yr, b.yields.length], [200, 'WHEAT', 2026, 2]);
+});
+
 // --- files the app needs without internet
 t('every script of the page is in the offline list', () => {
   const W = path.join(root, 'web_simulator'), html = fs.readFileSync(path.join(W, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(W, 'sw.js'), 'utf8');
