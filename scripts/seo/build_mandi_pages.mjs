@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LANG } from './mandi-lang.mjs';
+import { GUIDES } from './crop-lang.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = 'https://mridak.com';
@@ -171,7 +172,7 @@ ${share(`${fill(t.cH, w)}: ${rs(c.median)} ${t.unit}. ${high}`, u)}
 <h2>${esc(fill(part ? t.listCut : t.list, w))}</h2><div class="t"><table><tr><th>${esc(t.market)}</th><th class="n">${esc(t.min)}</th><th class="n">${esc(t.usual)}</th><th class="n">${esc(t.max)}</th></tr>${c.markets.map((m) => `<tr><td>${esc(m[0])}<small>${esc(m[1])}${m[2] && m[2] !== 'Other' ? ' • ' + esc(m[2]) : ''} • ${day(m[6])}</small></td><td class="n">${rs(m[3])}</td><td class="n"><b>${rs(m[4])}</b></td><td class="n">${rs(m[5])}</td></tr>`).join('')}</table></div>
 ${c.days.length > 2 ? `<h2>${esc(t.days)}</h2><div class="t"><table><tr><th>${esc(t.date)}</th><th class="n">${esc(t.mid)}</th></tr>${[...c.days].reverse().map(([d, x]) => `<tr><td>${day(d)}</td><td class="n">${rs(x)}</td></tr>`).join('')}</table></div>` : ''}
 ${others.length ? `<h2>${esc(fill(t.others, w))}</h2><div class="g">${others.map((x) => `<a href="${root0}/${x.slug}/${n.slug}">${esc(x.name)}<small>${rs(x.c.median)} • ${day(x.c.date)}</small></a>`).join('')}</div>` : ''}
-<p><a href="${url}">${esc(fill(t.back, w))}</a>${t.guide ? ` • <a href="/crops/${n.slug}">${esc(fill(t.guide, w))}</a>` : ''}</p>` }));
+<p><a href="${url}">${esc(fill(t.back, w))}</a>${t.guide ? ` • <a href="/crops/${n.slug}">${esc(fill(t.guide, w))}</a>` : GUIDES[l] && GUIDES[l].crops.includes(code) ? ` • <a href="/crops/${l}/${n.slug}">${esc(fill(GUIDES[l].w.more, w))}</a>` : ''}</p>` }));
       }
     }
 
@@ -244,7 +245,7 @@ async function main() {
   fs.writeFileSync(path.join(out, 'sitemap-mandi.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   // Crop guides point at their own price page when there is one
   const has = new Set(crops); let linked = 0;
-  for (const f of fs.readdirSync(path.join(out, 'crops'))) {
+  for (const f of fs.readdirSync(path.join(out, 'crops')).filter((x) => x.endsWith('.html'))) { // folders hold the regional guides
     const p = path.join(out, 'crops', f), slug = f.replace(/\.html$/, ''), t = fs.readFileSync(p, 'utf8');
     const to = slug === 'index' ? '/mandi' : has.has(slug) ? '/mandi/' + slug : '';
     if (to && t.includes('href="/#mandi"')) { fs.writeFileSync(p, t.replace('href="/#mandi"', `href="${to}"`)); linked++; }

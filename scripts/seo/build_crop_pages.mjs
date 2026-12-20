@@ -15,6 +15,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CARDS } from '../share-pages.mjs';
+import { buildRegional, regionalLinks } from './regional-guides.mjs';
+import { GUIDES } from './crop-lang.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const web = path.join(root, 'web_simulator');
@@ -86,7 +88,7 @@ footer{max-width:760px;margin:24px auto 0;padding:16px;font-size:13px;color:var(
 const gtmHead = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=${GTM}"></script>`;
 
-function page({ urlPath, title, description, body, jsonld, ogType = 'article' }) {
+function page({ urlPath, title, description, body, jsonld, ogType = 'article', versions = [] }) {
   const url = SITE + urlPath;
   return `<!DOCTYPE html>
 <html lang="hi">
@@ -95,7 +97,7 @@ function page({ urlPath, title, description, body, jsonld, ogType = 'article' })
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
+<link rel="canonical" href="${url}">${versions.length ? [['hi', urlPath], ...versions, ['x-default', urlPath]].map(([l, u]) => `\n<link rel="alternate" hreflang="${l}" href="${SITE}${u}">`).join('') : ''}
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${url}">
@@ -220,14 +222,18 @@ ${related.length ? `<h2>${esc(group.hi)} की अन्य फसलें</h2
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'मृदक', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'फसलें', item: SITE + '/crops' }, { '@type': 'ListItem', position: 3, name: hi, item: SITE + '/crops/' + c.slug }] },
     ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })) }] : [])
   ] };
-  return page({ urlPath: '/crops/' + c.slug, title, description, body, jsonld });
+  const versions = regionalLinks(c.code, c.slug);
+  const other = versions.length ? `<p>${versions.map(([l, u]) => `<a href="${u}" hreflang="${l}">${LANG_NAME[l]}</a>`).join(' • ')}</p>\n` : '';
+  return page({ urlPath: '/crops/' + c.slug, title, description, body: body.replace('<p class="lead">', () => other + '<p class="lead">'), jsonld, versions });
 }
 
+const LANG_NAME = { mr: 'मराठी', te: 'తెలుగు', ta: 'தமிழ்' };
 function indexPage() {
   const byGroup = Object.keys(GROUPS).map((g) => [g, crops.filter((c) => c.group === g)]).filter(([, l]) => l.length);
   const body = `<nav class="crumbs"><a href="/">मृदक</a> › फसलें</nav>
 <h1>🌾 ${crops.length} फसलों की खेती की जानकारी — उन्नत किस्में, बुवाई, खाद व रोग</h1>
 <p class="lead">अनाज, दलहन, तिलहन, सब्ज़ी, फल, फूल और मसाले — हर फसल के लिए सरकारी संस्थानों की उन्नत किस्में, बुवाई का सही समय, खाद की मात्रा, सिंचाई और प्रमुख रोग, हिन्दी में और निःशुल्क।</p>
+<p>${Object.keys(GUIDES).map((l) => `<a href="/crops/${l}" hreflang="${l}">${LANG_NAME[l]}</a>`).join(' • ')}</p>
 <div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
 ${byGroup.map(([g, list]) => `<h2>${esc(GROUPS[g].hi)} <small style="color:var(--mute);font-weight:400">(${esc(GROUPS[g].en)})</small></h2><div class="grid">${list.map((c) => `<a href="/crops/${c.slug}">${c.icon || '🌱'} ${esc(c.hi)}<small>${esc(c.en)}</small></a>`).join('')}</div>`).join('\n')}`;
   const jsonld = { '@context': 'https://schema.org', '@graph': [
@@ -235,7 +241,7 @@ ${byGroup.map(([g, list]) => `<h2>${esc(GROUPS[g].hi)} <small style="color:var(-
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'मृदक', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'फसलें', item: SITE + '/crops' }] },
     { '@type': 'ItemList', itemListElement: crops.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/crops/' + c.slug, name: c.hi })) }
   ] };
-  return page({ urlPath: '/crops', title: `${crops.length} फसलों की खेती — उन्नत किस्में, बुवाई का समय, खाद व रोग (हिन्दी) | मृदक`, description: `गेहूँ, धान, सरसों, चना, सोयाबीन, कपास, टमाटर, आम, गेंदा समेत ${crops.length} फसलों की सरकारी उन्नत किस्में, बुवाई का समय, खाद, सिंचाई और रोग — निःशुल्क, हिन्दी में।`, body, jsonld, ogType: 'website' });
+  return page({ urlPath: '/crops', title: `${crops.length} फसलों की खेती — उन्नत किस्में, बुवाई का समय, खाद व रोग (हिन्दी) | मृदक`, description: `गेहूँ, धान, सरसों, चना, सोयाबीन, कपास, टमाटर, आम, गेंदा समेत ${crops.length} फसलों की सरकारी उन्नत किस्में, बुवाई का समय, खाद, सिंचाई और रोग — निःशुल्क, हिन्दी में।`, body, jsonld, ogType: 'website', versions: Object.keys(GUIDES).map((l) => [l, '/crops/' + l]) });
 }
 
 // ---------------------------------------------------------------- write
@@ -245,12 +251,24 @@ fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'index.html'), indexPage());
 for (const c of crops) fs.writeFileSync(path.join(outDir, c.slug + '.html'), cropPage(c));
 
+// The same guides in regional languages, for each state's main crops
+const keyOf = new Map(JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8')).strings.map((s) => [s.text, s.key]));
+const packs = Object.fromEntries(Object.keys(GUIDES).map((l) => { const p = JSON.parse(fs.readFileSync(path.join(web, 'i18n', l + '.json'), 'utf8')).strings; return [l, (t) => p[keyOf.get(t)]]; }));
+const regional = buildRegional(crops, packs, { CSS, head: gtmHead, reviewed });
+for (const [u, html] of regional.files) {
+  const file = path.join(web, /^\/crops\/\w\w$/.test(u) ? u + '/index.html' : u + '.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
+regional.skipped.forEach((s) => console.warn('⚠️ left out: ' + s));
+
 // Google understands two-letter language codes only
 const langs = Object.keys(CARDS).filter((l) => l.length === 2);
 const alternates = [['hi', '/'], ...langs.map((l) => [l, '/' + l]), ['x-default', '/']].map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${u}"/>`).join('');
 const urls = [
   ['/', 'weekly', '1.0'], ...langs.map((l) => ['/' + l, 'weekly', '0.7']), ['/crops', 'monthly', '0.9'],
   ...crops.map((c) => ['/crops/' + c.slug, 'monthly', '0.8']),
+  ...[...regional.files.keys()].map((u) => [u, 'monthly', '0.8']),
   ['/download', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3']
 ];
 fs.writeFileSync(path.join(web, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
@@ -261,4 +279,4 @@ ${urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${reviewed}</la
 // The same addresses for scripts/seo/build_mandi_pages.mjs
 fs.writeFileSync(path.join(root, 'scripts/seo/crop-slugs.json'), JSON.stringify(Object.fromEntries(crops.map((c) => [c.code, c.slug]))) + '\n');
 const missing = CATALOG.filter((c) => !almanac.crops[c.code]).map((c) => c.code);
-console.log(`✓ crops/ (${crops.length} crop pages + index), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);
+console.log(`✓ crops/ (${crops.length} crop pages + index, ${regional.files.size} regional), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);

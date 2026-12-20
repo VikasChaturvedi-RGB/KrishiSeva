@@ -21,6 +21,7 @@ import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mj
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 import * as mandi from './seo/build_mandi_pages.mjs';
+import { GUIDES, safeText } from './seo/crop-lang.mjs';
 import { LANG } from './seo/mandi-lang.mjs';
 const require = createRequire(import.meta.url);
 const Loc = require(path.join(root, 'web_simulator/location-resolver.js'));
@@ -539,6 +540,32 @@ t('mandi pages: every language has every sentence, with the same blanks to fill'
   assert.ok(files.get('/mandi/pa/punjab/wheat').includes('ਕਣਕ') && files.has('/mandi/en/punjab/wheat') && !files.has('/mandi/mr/punjab'));
   for (const u of ['/mandi/punjab/wheat', '/mandi/en/punjab/wheat', '/mandi/pa/punjab/wheat']) for (const x of ['hi', 'en', 'pa']) assert.ok(files.get(u).includes(`hreflang="${x}"`), u + x);
   assert.ok(!mandi.buildPages(store, catalog, { WHEAT: 'wheat' }, '2026-12-20').files.has('/mandi/pa/punjab'), 'no name for the crop: no page, never a wrong word');
+});
+
+t('regional crop guides: same doses, per acre, warnings kept, nothing left out', () => {
+  const hi = 'टेबुकोनाजोल 25.9 EC 250 ml/एकड़। KVK से पूछें', ok = 'டெபுகோனசோல் 25.9 EC 250 ml/ஏக்கர். KVK கேட்கவும்';
+  assert.equal(safeText(hi, ok), '');
+  for (const bad of [ok.replace('ஏக்கர்', 'எக்டர்'), ok.replace('250', '25'), ok.replace('EC', 'SC'), ok.replace('KVK', ''), '']) assert.ok(safeText(hi, bad), bad);
+  const A = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/data/crop-variety-almanac.json'), 'utf8')).crops;
+  const key = new Map(JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8')).strings.map((s) => [s.text, s.key]));
+  const words = Object.keys(GUIDES.mr.w).sort().join();
+  for (const [l, g] of Object.entries(GUIDES)) {
+    const pack = JSON.parse(fs.readFileSync(path.join(root, `web_simulator/i18n/${l}.json`), 'utf8')).strings;
+    assert.equal(Object.keys(g.w).sort().join(), words, l);
+    for (const c of g.crops) {
+      const ag = A[c].agronomy, wc = ag.weedControl || {};
+      for (const x of [ag.fertiliserPlanHi, ag.mineralsHi, ag.waterHi, wc.cultureHi, wc.noteHi, ...(ag.keyDiseases || []).flatMap((d) => [d.nameHi, d.remedyHi]), ...(wc.herbicides || []).flatMap((h) => [h.product, h.dose, h.timeHi, h.targetHi])].filter(Boolean)) assert.equal(safeText(x, pack[key.get(x)]), '', `${l} ${c}: ${x}`);
+    }
+  }
+});
+
+t('no language turns a dose per acre into a dose per hectare', () => {
+  const { strings } = JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8'));
+  const ha = /हेक्ट|எக்டர்|எக்டேர்|ஹெக்ட|హెక్టా|ಹೆಕ್ಟ|ഹെക്ട|হেক্ট|ਹੈਕਟ|હેક્ટ|ହେକ୍ଟ|hectare/i;
+  for (const f of fs.readdirSync(path.join(root, 'web_simulator/i18n')).filter((x) => x.endsWith('.json'))) {
+    const p = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/i18n', f), 'utf8')).strings;
+    for (const s of strings) if (p[s.key] && !ha.test(s.text)) assert.ok(!ha.test(p[s.key]), `${f}: ${s.text}`);
+  }
 });
 
 t('no two common crops share a name in any language', () => {
