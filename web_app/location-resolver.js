@@ -38,8 +38,8 @@
   };
   var PIN3 = {
     // Uttarakhand sits inside the UP prefixes
-    244: 'Uttarakhand', 246: 'Uttarakhand', 247: 'Uttarakhand', 248: 'Uttarakhand', 249: 'Uttarakhand',
-    262: 'Uttarakhand', 263: 'Uttarakhand',
+    248: 'Uttarakhand', 249: 'Uttarakhand', 263: 'Uttarakhand',
+    194: 'Ladakh', 821: 'Bihar', 823: 'Bihar', 824: 'Bihar',
     403: 'Goa',
     // Jharkhand / Bihar split (81x)
     814: 'Jharkhand', 815: 'Jharkhand', 816: 'Jharkhand',
@@ -49,8 +49,14 @@
     // North-east circle (79x) is Assam except these
     790: 'Arunachal Pradesh', 791: 'Arunachal Pradesh', 792: 'Arunachal Pradesh',
     793: 'Meghalaya', 794: 'Meghalaya', 795: 'Manipur', 796: 'Mizoram', 797: 'Nagaland', 798: 'Nagaland', 799: 'Tripura',
-    737: 'Sikkim', 682: 'Kerala', 605: 'Puducherry', 744: 'Andaman and Nicobar Islands'
+    737: 'Sikkim', 682: 'Kerala', 744: 'Andaman and Nicobar Islands'
   };
+
+  // Prefixes shared by two states, checked against India Post (Dec 2026)
+  var SPLIT = [
+    [/^(24471|246[0-4]|2476|26230[89]|262310|26240[1-5]|262[56])/, 'Uttarakhand'],
+    [/^6050/, 'Puducherry'], [/^(1600[0-4]|16010[12])/, 'Chandigarh'], [/^813208/, 'Jharkhand']
+  ];
 
   var STATE_HI = {
     'Uttar Pradesh': 'उत्तर प्रदेश', 'Bihar': 'बिहार', 'Madhya Pradesh': 'मध्य प्रदेश', 'Maharashtra': 'महाराष्ट्र',
@@ -71,6 +77,7 @@
   function stateFromPincode(pin) {
     if (!isValidPincode(pin)) return null;
     var s = String(pin);
+    for (var i = 0; i < SPLIT.length; i++) if (SPLIT[i][0].test(s)) return SPLIT[i][1];
     return PIN3[Number(s.slice(0, 3))] || PIN2[Number(s.slice(0, 2))] || null;
   }
 

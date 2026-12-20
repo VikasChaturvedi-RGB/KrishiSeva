@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-20T11:23:21.115Z",
- "count": 6435,
+ "generatedAt": "2026-12-20T16:39:57.375Z",
+ "count": 6507,
  "strings": [
   {
    "key": "ftarqz",
@@ -65,6 +65,14 @@
    "placeholders": 0,
    "files": [
     "mandi-daily.js"
+   ]
+  },
+  {
+   "key": "1vka77l",
+   "text": ".* (पी|निगल) (लि|ली|गय|गई|चुक)",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -161,6 +169,14 @@
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "q1p8bx",
+   "text": "( भी| ही| गलती से)? (खा|पी|निगल|चाट) ?(लि|ली|ले|गय|गई|गए|चुक|रह)",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -369,6 +385,14 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "tyq1cl",
+   "text": "(यूरिया|जहर|जहरीला|दवा|दवाई|कीटनाशक|खाद|सल्फास|डीएपी|गोली|पेस्टीसाइड|poison|pesticide|urea|insecticide|zeher|jahar|keetnashak)",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -2538,6 +2562,14 @@
    ]
   },
   {
+   "key": "14vg9mv",
+   "text": "14416 पर कॉल करें: टेली-मानस, मुफ़्त, दिन-रात, आपकी भाषा में।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "12il8s4",
    "text": "15 अक्टूबर – 15 नवम्बर (अगेती हरी मटर: अक्टूबर प्रथम सप्ताह)",
    "placeholders": 0,
@@ -4078,6 +4110,14 @@
    ]
   },
   {
+   "key": "4falve",
+   "text": "6 अंकों का कोड",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "clb67z",
    "text": "6 अंकों का पिन कोड",
    "placeholders": 0,
@@ -4880,6 +4920,14 @@
    ]
   },
   {
+   "key": "1usahry",
+   "text": "Google या ईमेल वाला खाता है",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1j1gv6q",
    "text": "GPS से केवल आपका जिला/राज्य पता किया जाता है — सटीक लोकेशन सेव नहीं होती।",
    "placeholders": 0,
@@ -5381,6 +5429,22 @@
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "znud1q",
+   "text": "MPIN बदलें",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "x55g6v",
+   "text": "MPIN भूल गए तो नया बनाने का कोड इसी ईमेल पर आएगा।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -6718,6 +6782,14 @@
    ]
   },
   {
+   "key": "15qcrj0",
+   "text": "अपने आप दवा न दें। पशु को छाया में बाँधें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "smosam",
    "text": "अपने कीट की सही गंध वाली टिकिया लें।",
    "placeholders": 0,
@@ -6835,6 +6907,22 @@
    ]
   },
   {
+   "key": "1hpyea5",
+   "text": "अभी 108 पर कॉल करें (एंबुलेंस, मुफ़्त)।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
+   "key": "10dc64h",
+   "text": "अभी 1962 पर कॉल करें (पशु चिकित्सा, मुफ़्त) या पास के पशु डॉक्टर को बुलाएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "vr1i0y",
    "text": "अभी उदाहरण दिख रहा है। राज्य और फसल चुनें।",
    "placeholders": 0,
@@ -6888,6 +6976,14 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "1u0m8x0",
+   "text": "अभी दिखाने के लिए कोई अलर्ट नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -8004,6 +8100,14 @@
    ]
   },
   {
+   "key": "108vc7o",
+   "text": "आप अकेले नहीं हैं। अभी किसी से बात करें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "ur0k80",
    "text": "आप सफलतापूर्वक लॉगआउट हो गए हैं। कृपया MPIN से दोबारा लॉगिन करें।",
    "placeholders": 0,
@@ -8331,6 +8435,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "gmkw04",
+   "text": "आपके खाते के ईमेल पर 6 अंकों का कोड भेजा जाएगा।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -9031,6 +9143,14 @@
    ]
   },
   {
+   "key": "1n3569c",
+   "text": "इंटरनेट देखकर फिर कोशिश करें।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "908hs9",
    "text": "इंटरनेट नहीं मिला।",
    "placeholders": 0,
@@ -9223,6 +9343,22 @@
    ]
   },
   {
+   "key": "1ad5ikr",
+   "text": "इस खाते में अभी MPIN नहीं है। पहले MPIN बनाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "5wg1uz",
+   "text": "इस नंबर के खाते में ईमेल नहीं मिला, इसलिए कोड नहीं भेजा जा सका।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "rfzxo9",
    "text": "इस निदान में छिड़काव की आवश्यकता नहीं",
    "placeholders": 0,
@@ -9265,6 +9401,14 @@
   {
    "key": "q38mub",
    "text": "इस फसल की बुवाई का समय अभी आने वाला है",
+   "placeholders": 0,
+   "files": [
+    "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "l57ig1",
+   "text": "इस फसल की बुवाई का समय अभी दूर है",
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
@@ -9388,6 +9532,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "1g1mw2f",
+   "text": "इस मोबाइल नंबर से खाता पहले से है। उसी के MPIN से लॉगिन करें। MPIN याद न हो तो \"MPIN भूल गए?\" दबाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
    ]
   },
   {
@@ -9569,6 +9721,14 @@
    ]
   },
   {
+   "key": "5vp3sj",
+   "text": "ईख",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "bsfqwb",
    "text": "ईंट-लाल या पीला-लाल रंग; सूखने पर कड़ी परत, कंकड़/मुरम दिखाई देते हैं।",
    "placeholders": 0,
@@ -9582,6 +9742,22 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1n6snsc",
+   "text": "ईमेल जुड़ गया। MPIN भूल गए तो कोड इसी पर आएगा।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "1d3cyo7",
+   "text": "ईमेल जोड़ें",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -9625,11 +9801,43 @@
    ]
   },
   {
+   "key": "1uyxo7j",
+   "text": "ईमेल पता सही नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
+   "key": "hl8c9f",
+   "text": "ईमेल पर कोड भेजने की सेवा अभी चालू नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "l4wehn",
+   "text": "ईमेल बदलें",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "lrjpq",
    "text": "ईमेल लिंक से लॉगिन हो रहा है...",
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1a4hisg",
+   "text": "ईमेल लिखें। MPIN भूल गए तो कोड इसी पर आएगा।",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
    ]
   },
   {
@@ -10211,6 +10419,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "bivogh",
+   "text": "उल्टी न कराएं। मुँह से कुछ खिलाएं-पिलाएं नहीं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -10964,6 +11180,14 @@
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "yicmel",
+   "text": "ऐप बिना खाते के भी पूरा चलता है।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -13211,11 +13435,27 @@
    ]
   },
   {
+   "key": "mt7h8q",
+   "text": "किसी की जान को खतरा हो तो अभी 108 पर कॉल करें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "12jue4v",
    "text": "किसी कीटनाशक/दवा के साथ मिलाने से पहले जार टेस्ट करें। बच्चों व खाद्य पदार्थों से दूर, ठंडी जगह रखें।",
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1x1h02h",
+   "text": "किसी को करंट लगा हो तो:",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -13617,7 +13857,8 @@
    "text": "कृपया ईमेल में आया 6 अंकों का कोड डालें।",
    "placeholders": 0,
    "files": [
-    "auth-hub.js"
+    "auth-hub.js",
+    "my-farm.js"
    ]
   },
   {
@@ -14660,7 +14901,9 @@
    "text": "कोड भेजें",
    "placeholders": 0,
    "files": [
-    "auth-hub.js"
+    "auth-hub.js",
+    "index.html",
+    "my-farm.js"
    ]
   },
   {
@@ -15634,6 +15877,14 @@
    ]
   },
   {
+   "key": "1s8usll",
+   "text": "खाते में ईमेल नहीं है?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1h53bvt",
    "text": "खाद",
    "placeholders": 0,
@@ -16016,6 +16267,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1dagemb",
+   "text": "खून बह रहा हो तो साफ़ कपड़े से कसकर दबाए रखें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -17575,6 +17834,22 @@
    ]
   },
   {
+   "key": "u7kcd9",
+   "text": "गेहु",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
+   "key": "tdljac",
+   "text": "गेहू",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "14m48zj",
    "text": "गेहूँ",
    "placeholders": 0,
@@ -17594,6 +17869,22 @@
    "placeholders": 0,
    "files": [
     "personalise.js"
+   ]
+  },
+  {
+   "key": "1csqj8",
+   "text": "गेंहू",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
+   "key": "1w965e",
+   "text": "गेंहूं",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -18382,7 +18673,8 @@
    "text": "घंटे पहले",
    "placeholders": 0,
    "files": [
-    "agri-news.js"
+    "agri-news.js",
+    "weather-live.js"
    ]
   },
   {
@@ -18423,6 +18715,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "13m6nnu",
+   "text": "घर के किसी भरोसे के आदमी को अभी अपने पास बुलाएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -19464,6 +19764,14 @@
    ]
   },
   {
+   "key": "1wx5ns2",
+   "text": "चलने न दें। कटी जगह को हिलाएं नहीं। अंगूठी, कड़ा और तंग कपड़ा उतार दें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "swpiyn",
    "text": "चश्मा और मज़बूत जूते पहनें।",
    "placeholders": 0,
@@ -19621,6 +19929,7 @@
    "text": "चावल",
    "placeholders": 0,
    "files": [
+    "mitra.js",
     "personalise.js"
    ]
   },
@@ -19744,6 +20053,14 @@
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "huk4yu",
+   "text": "चीरा न लगाएं, ज़हर न चूसें, कसकर न बाँधें, झाड़-फूँक में समय न गँवाएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -21140,6 +21457,14 @@
    ]
   },
   {
+   "key": "et2q1o",
+   "text": "जान को खतरा हो तो 112 या 108 पर कॉल करें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "2p9ko3",
    "text": "जानकारी अभी नहीं खुल सकी। इंटरनेट जाँचें।",
    "placeholders": 0,
@@ -21957,6 +22282,14 @@
    ]
   },
   {
+   "key": "7rg2kc",
+   "text": "जिस फ़ोन में आपका खाता अभी भी खुला है, उसमें \"मेरी खेती\" खोलें और \"ईमेल जोड़ें\" दबाएं। फिर यहाँ कोड आ जाएगा।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1pgub8m",
    "text": "जिस बैंक में खाता है, वहाँ KCC का फ़ॉर्म माँगें। PM-KISAN वाले किसानों के लिए एक पन्ने का फ़ॉर्म है।",
    "placeholders": 0,
@@ -22545,6 +22878,14 @@
    ]
   },
   {
+   "key": "11yk1nn",
+   "text": "जैसे 2.5",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "1iwx9j8",
    "text": "जैसे: नीम तेल, यूरिया, डब्बे पर लिखा नाम",
    "placeholders": 0,
@@ -22566,6 +22907,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ewrqif",
+   "text": "जो खाया है उसका डिब्बा या नमूना डॉक्टर को दिखाएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -24757,6 +25106,14 @@
    ]
   },
   {
+   "key": "1dbrak7",
+   "text": "तार, गीली ज़मीन या करंट लगे आदमी को न छुएं। सबको दूर रखें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "1ab3cj7",
    "text": "तारबंदी अनुदान",
    "placeholders": 0,
@@ -25006,6 +25363,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "urbvew",
+   "text": "तुरंत सरकारी अस्पताल जाएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -25796,6 +26161,14 @@
    ]
   },
   {
+   "key": "1jjwu8p",
+   "text": "दवा और उसकी मात्रा KVK से पूछकर तय करें",
+   "placeholders": 0,
+   "files": [
+    "app.js"
+   ]
+  },
+  {
    "key": "u4rth6",
    "text": "दवा का असर खत्म होने का इंतज़ार",
    "placeholders": 0,
@@ -25868,6 +26241,14 @@
    ]
   },
   {
+   "key": "1j6r0kg",
+   "text": "दवा छिड़कते समय तबीयत बिगड़ी हो तो खेत से खुली हवा में लाएं, कपड़े बदलें, साबुन-पानी से धोएं और डिब्बा साथ ले जाएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "2c5ewx",
    "text": "दवा छिड़कते समय बचाव",
    "placeholders": 0,
@@ -25886,6 +26267,14 @@
   {
    "key": "cq6j0l",
    "text": "दवा डालने से पहले डिब्बे का लेबल पढ़ें और अपनी फसल का नाम देख लें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
+   "key": "19f3qxo",
+   "text": "दवा या खाद का डिब्बा साथ अस्पताल ले जाएं।",
    "placeholders": 0,
    "files": [
     "mitra.js"
@@ -26372,6 +26761,14 @@
    ]
   },
   {
+   "key": "1my8awt",
+   "text": "देर न करें, तबीयत ठीक लगे तब भी।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "h208y8",
    "text": "देर से दबाने पर तना सख्त हो जाता है और गलने में समय लगता है।",
    "placeholders": 0,
@@ -26740,6 +27137,14 @@
    "placeholders": 0,
    "files": [
     "variety-finder.js"
+   ]
+  },
+  {
+   "key": "vgkyp6",
+   "text": "धन",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -28023,11 +28428,28 @@
    ]
   },
   {
+   "key": "q2mh8p",
+   "text": "नया MPIN (4 अंक)",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "11hpez7",
+   "text": "नया MPIN बन गया, पर लॉगिन पूरा नहीं हुआ। नए MPIN से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
    "key": "1pshyar",
    "text": "नया MPIN बनाएं",
    "placeholders": 0,
    "files": [
-    "auth-hub.js"
+    "auth-hub.js",
+    "index.html"
    ]
   },
   {
@@ -28737,6 +29159,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "skaf24",
+   "text": "नीचे की चेतावनी पिछली जाँच की है।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -30133,11 +30563,27 @@
    ]
   },
   {
+   "key": "mbo9mr",
+   "text": "पर आया 6 अंकों का कोड",
+   "placeholders": 0,
+   "files": [
+    "my-farm.js"
+   ]
+  },
+  {
    "key": "hhyq2d",
    "text": "पर करें",
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "ihui3t",
+   "text": "पर कोड भेजा गया है। स्पैम फ़ोल्डर भी देखें।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -30565,6 +31011,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "y0aipz",
+   "text": "पहले बिजली बंद कराएं: 1912 (बिजली विभाग)।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -31104,6 +31558,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "1fvc8wk",
+   "text": "पिछली फोटो की जाँच हो गई। नतीजा इतिहास में देखें।",
+   "placeholders": 0,
+   "files": [
+    "app.js"
    ]
   },
   {
@@ -35348,6 +35810,14 @@
    ]
   },
   {
+   "key": "14r856s",
+   "text": "फोटो इस फसल की नहीं लगती",
+   "placeholders": 0,
+   "files": [
+    "ai-diagnosis-pipeline.js"
+   ]
+  },
+  {
    "key": "13qpoo9",
    "text": "फोटो के पिक्सेल पढ़े जा रहे हैं...",
    "placeholders": 0,
@@ -36667,6 +37137,14 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "1kdz52r",
+   "text": "बिजली बंद होने के बाद ही पास जाएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -38398,6 +38876,22 @@
    ]
   },
   {
+   "key": "1sonuqs",
+   "text": "बेहोश हो तो करवट से लिटाएं, मुँह से कुछ न दें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
+   "key": "1nnid9s",
+   "text": "बेहोश हो तो करवट से लिटाएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "1lz1hey",
    "text": "बैंक पासबुक, आधार से जुड़ी",
    "placeholders": 0,
@@ -39488,6 +39982,14 @@
    ]
   },
   {
+   "key": "13v0a1a",
+   "text": "भुट्टा",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "1wvc5fg",
    "text": "भुट्टे धूप में अच्छी तरह सुखाएँ।",
    "placeholders": 0,
@@ -39661,6 +40163,14 @@
    ]
   },
   {
+   "key": "xd87ak",
+   "text": "मकई",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "1nfjcuc",
    "text": "मक्का",
    "placeholders": 0,
@@ -39773,6 +40283,14 @@
   {
    "key": "nwv2jx",
    "text": "मक्खी",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
+   "key": "1cgy7u7",
+   "text": "मक्खी इल्ली सूंडी कीट लट",
    "placeholders": 0,
    "files": [
     "mitra.js"
@@ -41302,6 +41820,14 @@
    ]
   },
   {
+   "key": "kebufv",
+   "text": "मिर्ची",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "ka5ktg",
    "text": "मिल या किराया केंद्र से पहले समय तय करें।",
    "placeholders": 0,
@@ -41975,6 +42501,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "lu6b6c",
+   "text": "में मे का की के को से है हैं हो हूं था थी और या पर पे कब कैसे कितना कितनी कितने क्या कौन कौनसी सा सी लग गया गई गए रहा रही रहे पड देना दें करना करें करे डालें डाले वाली वाला दवा दवाई रोकथाम इलाज उपाय बचाव कमी in of the for and a",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -43335,11 +43869,27 @@
    ]
   },
   {
+   "key": "jbfomw",
+   "text": "यह जवाब आपकी चुनी फसल के लिए है। दूसरी फसल हो तो उसका नाम लिखकर पूछें।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "1vtyp5m",
    "text": "यह जाँच आपके ज़िले के रोग-कीट रडार में गिनी गई (बिना नाम, फ़ोन या फोटो), ताकि पास के किसान समय पर सावधान हों।",
    "placeholders": 0,
    "files": [
     "outbreak-radar.js"
+   ]
+  },
+  {
+   "key": "1l3mw87",
+   "text": "यह जाँच पुरानी है। इंटरनेट देखकर दोबारा जाँचें।",
+   "placeholders": 0,
+   "files": [
+    "alerts.js"
    ]
   },
   {
@@ -43423,6 +43973,14 @@
    ]
   },
   {
+   "key": "1ju8x15",
+   "text": "यह पुराना मौसम है। स्प्रे से पहले मौसम देखें",
+   "placeholders": 0,
+   "files": [
+    "weather-live.js"
+   ]
+  },
+  {
    "key": "1lpmgza",
    "text": "यह पोषण की कमी है, रोग नहीं — कोई भी कीटनाशक या \"टॉनिक\" न खरीदें।",
    "placeholders": 0,
@@ -43492,14 +44050,6 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
-   ]
-  },
-  {
-   "key": "1k7tm5d",
-   "text": "यह मोबाइल नंबर किसी दूसरे खाते से जुड़ा है। उसी खाते से लॉगिन करें।",
-   "placeholders": 0,
-   "files": [
-    "auth-hub.js"
    ]
   },
   {
@@ -43854,6 +44404,7 @@
    "text": "रकबा (एकड़)",
    "placeholders": 0,
    "files": [
+    "index.html",
     "spray-diary.js"
    ]
   },
@@ -47404,6 +47955,14 @@
    ]
   },
   {
+   "key": "loaw09",
+   "text": "शरीर या कपड़ों पर दवा लगी हो तो कपड़े उतारें और साबुन-पानी से धोएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "1f85zey",
    "text": "शहरों में अधिक माँग।",
    "placeholders": 0,
@@ -48684,6 +49243,14 @@
    ]
   },
   {
+   "key": "1cjyt78",
+   "text": "सरसो",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
+   ]
+  },
+  {
    "key": "1lv6zqa",
    "text": "सरसों",
    "placeholders": 0,
@@ -49176,6 +49743,14 @@
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "10y6oos",
+   "text": "साँप को पकड़ने न जाएं।",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {
@@ -50424,6 +50999,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "1m5bsyc",
+   "text": "सोयाबिन",
+   "placeholders": 0,
+   "files": [
+    "mitra.js"
    ]
   },
   {

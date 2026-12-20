@@ -62,13 +62,13 @@
   function farmKey(pr) { return [pr.stateEn, pr.district].concat(pr.allCrops).join('|'); }
 
   // ------------------------------------------------------------------ sources
-  function getJson(url) { return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  // One slow source must not hold back the others: after this long it counts as "not answered"
+  function within(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); }
+  function getJson(url) { return within(fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }), 12000); }
   function weatherSource(pr) {
     if (!pr.farmSet) return Promise.resolve([]); // no farm chosen: nothing here would be about this farmer
     var R = window.MridakAlertRules;
-    var geo = readJson(GEO_KEY, null);
-    var ready = geo && geo.lat ? Promise.resolve(geo)
-      : (window.KrishiWeather ? window.KrishiWeather.refresh(true).then(function () { return readJson(GEO_KEY, null); }) : Promise.resolve(null));
+    var ready = window.KrishiWeather ? window.KrishiWeather.geo() : Promise.resolve(null);
     return ready.catch(function () { return null; }).then(function (g) {
       return Promise.all([g && g.lat ? getJson(R.forecastUrl(g.lat, g.lon)) : null, getJson(R.WARNINGS_URL)]);
     }).then(function (x) {
@@ -136,26 +136,38 @@
     return daysAgo(it.date) <= (it.type in MAX_AGE_DAYS ? MAX_AGE_DAYS[it.type] : 30) && daysAgo(it.date) >= -10;
   }
 
+  function isLocal(k) { return k === 'weather' || k === 'outbreak'; } // belongs to one farm only
+  function assemble(parts, pr) {
+    var diary = window.KrishiSprayDiary ? window.KrishiSprayDiary.alertItems() : [];
+    var all = [].concat(diary, parts.weather, parts.outbreak, parts.feed, parts.news, parts.variety).filter(function (it) { return it && it.type && fitsFarmer(it, pr); });
+    var sevRank = { high: 0, medium: 1 };
+    all.sort(function (a, b) {
+      var sev = function (x) { return x.sev in sevRank ? sevRank[x.sev] : 2; }; // high is 0, so "|| 2" put it last
+      var urg = function (x) { return x.type === 'weather' ? 0 : x.type === 'diary' ? 1 : x.type === 'outbreak' ? 2 : 3; };
+      if (urg(a) !== urg(b)) return urg(a) - urg(b);
+      if (a.type === 'weather' || a.type === 'outbreak' || a.type === 'diary') return sev(a) - sev(b) || (a.date < b.date ? -1 : 1);
+      return a.date < b.date ? 1 : -1;
+    });
+    state.list = all;
+    return all;
+  }
+
   function refresh(force) {
     // force = the farm changed: an answer already on its way is for the old place, so ask again after it
     if (state.loading) return force === true ? state.loading.then(function () { return refresh(); }) : state.loading;
     var pr = profile();
     var cache = readJson(CACHE_KEY, { parts: {} });
-    state.loading = Promise.all([weatherSource(pr), feedSource(), newsSchemes(pr), varietySource(pr), outbreakSource()]).then(function (r) {
-      var parts = { weather: r[0], feed: r[1], news: r[2], variety: r[3], outbreak: r[4] };
-      Object.keys(parts).forEach(function (k) { if (parts[k] === null) parts[k] = (k !== 'weather' || cache.farm === farmKey(pr)) && cache.parts[k] || []; });
+    var known = function (k) { return (!isLocal(k) || cache.farm === farmKey(pr)) && cache.parts[k] || []; }, parts = {};
+    ['weather', 'feed', 'news', 'variety', 'outbreak'].forEach(function (k) { parts[k] = known(k); });
+    assemble(parts, pr); // another farm's dangers leave the list at once
+    var weather = within(weatherSource(pr), 40000).then(function (w) { // the place, then the forecast
+      if (w) { parts.weather = w; assemble(parts, pr); paint(); } // danger first, the rest when it comes
+      return w;
+    });
+    state.loading = Promise.all([weather, within(feedSource(), 12000), within(newsSchemes(pr), 12000), within(varietySource(pr), 12000), within(outbreakSource(), 12000)]).then(function (r) {
+      ['weather', 'feed', 'news', 'variety', 'outbreak'].forEach(function (k, i) { if (r[i]) parts[k] = r[i]; });
       writeJson(CACHE_KEY, { at: Date.now(), farm: farmKey(pr), parts: parts });
-      var diary = window.KrishiSprayDiary ? window.KrishiSprayDiary.alertItems() : [];
-      var all = [].concat(diary, parts.weather, parts.outbreak, parts.feed, parts.news, parts.variety).filter(function (it) { return it && it.type && fitsFarmer(it, pr); });
-      var sevRank = { high: 0, medium: 1 };
-      all.sort(function (a, b) {
-        var sev = function (x) { return x.sev in sevRank ? sevRank[x.sev] : 2; }; // high is 0, so "|| 2" put it last
-        var urg = function (x) { return x.type === 'weather' ? 0 : x.type === 'diary' ? 1 : x.type === 'outbreak' ? 2 : 3; };
-        if (urg(a) !== urg(b)) return urg(a) - urg(b);
-        if (a.type === 'weather' || a.type === 'outbreak' || a.type === 'diary') return sev(a) - sev(b) || (a.date < b.date ? -1 : 1);
-        return a.date < b.date ? 1 : -1;
-      });
-      state.list = all;
+      var all = assemble(parts, pr);
       notifyNew().then(saveSwContext);
       return all;
     }).then(function (x) { state.loading = null; paint(); return x; }, function () { state.loading = null; paint(); return state.list; }); // paint after loading ends, or the status box would stay on "checking"
@@ -318,15 +330,26 @@
       (it.srcHi ? '<small class="al-src"><span>' + esc(L.src) + '</span>: <span>' + esc(it.srcHi) + '</span></small>' : '') + '</div></article>';
   }
   function clock(ms) { return new Date(ms).toLocaleTimeString(window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }); }
+  function clockDay(ms) { // with the date, unless it was today
+    var d = new Date(ms + 5.5 * 3600000).toISOString().slice(0, 10);
+    return (d === today() ? '' : window.MridakAlertRules.fmtDay(d) + ', ') + clock(ms);
+  }
+  var CHECK_OLD_MS = 6 * 3600000;
+  function lastCheck(pr) { var c = readJson(CHECK_KEY, null); return c && c.farm === farmKey(pr) ? c : null; }
+  // Both the forecast and the official warnings were read a short time ago for this farm, and nothing is wrong
+  function allClear(pr) {
+    var c = lastCheck(pr);
+    return !!(pr.farmSet && prefs().weather && c && Date.now() - c.at < CHECK_OLD_MS && c.forecast && c.gotWarnings && !c.official.live.length && !state.list.some(function (it) { return it.type === 'weather'; }));
+  }
   // "No alert" must never look like "not working": say what was checked, for where, and when
   function statusBox(pr) {
     if (!pr.farmSet || !prefs().weather) return '';
-    var c = readJson(CHECK_KEY, null), n = enabledList().filter(function (it) { return it.type === 'weather'; }).length;
-    if (c && c.farm !== farmKey(pr)) c = null;
+    var c = lastCheck(pr), n = enabledList().filter(function (it) { return it.type === 'weather'; }).length;
     var p = function (s, cls) { return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(s) + '</p>'; };
-    var head = '<div class="al-status-top"><b data-no-i18n><i class="fa-solid fa-location-dot"></i> ' + esc(pr.district || T(pr.stateHi || pr.stateEn)) + '</b>' + (c ? '<span><span>जाँचा गया</span> <span data-no-i18n>' + esc(clock(c.at)) + '</span></span>' : '') + '</div>';
+    var head = '<div class="al-status-top"><b data-no-i18n><i class="fa-solid fa-location-dot"></i> ' + esc(pr.district || T(pr.stateHi || pr.stateEn)) + '</b>' + (c ? '<span><span>जाँचा गया</span> <span data-no-i18n>' + esc(clockDay(c.at)) + '</span></span>' : '') + '</div>';
     var body = '';
     if (!c) body = p(state.loading ? 'आपके खेत का मौसम जाँचा जा रहा है...' : 'मौसम की जानकारी अभी नहीं मिली। इंटरनेट देखकर दोबारा जाँचें।');
+    else if (Date.now() - c.at >= CHECK_OLD_MS) body = p(state.loading ? 'आपके खेत का मौसम जाँचा जा रहा है...' : 'यह जाँच पुरानी है। इंटरनेट देखकर दोबारा जाँचें।') + (n ? p('नीचे की चेतावनी पिछली जाँच की है।', 'al-mute') : '');
     else {
       if (n) body += p('आपकी फसल के लिए मौसम चेतावनी नीचे देखें।');
       else if (c.official.live.length) body += c.official.live.map(function (o) { return p(o.textHi); }).join('') + p('आपकी चुनी हुई फसलों पर इसका बड़ा असर नहीं दिखता।');
@@ -335,7 +358,7 @@
       if (c.forecast) body += p('अगले 3 दिन: रात ' + c.forecast.min + '°C तक, दिन ' + c.forecast.max + '°C तक', 'al-mute');
       else body += p('मौसम का अनुमान अभी नहीं मिला।', 'al-mute');
       if (!n && !c.official.live.length) body += c.official.ended.map(function (o) {
-        return '<p class="al-mute"><span>' + esc(o.titleHi) + '</span>: <span>सरकारी चेतावनी खत्म हुई</span> <span data-no-i18n>' + esc(clock(o.to)) + '</span>. <span>नई चेतावनी आते ही यहाँ दिखेगी।</span></p>';
+        return '<p class="al-mute"><span>' + esc(o.titleHi) + '</span>: <span>सरकारी चेतावनी खत्म हुई</span> <span data-no-i18n>' + esc(clockDay(o.to)) + '</span>. <span>नई चेतावनी आते ही यहाँ दिखेगी।</span></p>';
       }).join('');
       if (!c.gotWarnings) body += p('सरकारी चेतावनी अभी नहीं मिल पाई।', 'al-mute');
     }
@@ -372,7 +395,7 @@
         return '<button type="button" class="al-chip' + (state.filter === t.id ? ' active' : '') + '" onclick="KrishiAlerts.filter(\'' + t.id + '\')">' + esc(t.label) + ' <b>' + n + '</b></button>';
       }).join('') + '</div>' +
       (list.length ? list.map(function (it) { return card(it, seen[it.id]); }).join('')
-        : '<div class="al-empty"><i class="fa-regular fa-bell"></i><p>' + (state.loading ? 'अलर्ट जाँचे जा रहे हैं...' : state.filter === 'weather' || state.filter === 'all' ? 'अभी कोई अलर्ट नहीं — मौसम सामान्य है। नया कुछ होने पर यहाँ दिखेगा।' : 'इस प्रकार का कोई अलर्ट अभी नहीं। नया कुछ होने पर यहाँ दिखेगा।') + '</p></div>') +
+        : '<div class="al-empty"><i class="fa-regular fa-bell"></i><p>' + (state.loading ? 'अलर्ट जाँचे जा रहे हैं...' : state.filter === 'weather' || state.filter === 'all' ? (allClear(farm) ? 'अभी कोई अलर्ट नहीं — मौसम सामान्य है। नया कुछ होने पर यहाँ दिखेगा।' : 'अभी दिखाने के लिए कोई अलर्ट नहीं है।') : 'इस प्रकार का कोई अलर्ट अभी नहीं। नया कुछ होने पर यहाँ दिखेगा।') + '</p></div>') +
       '<section class="al-settings"><h6><i class="fa-solid fa-sliders"></i> कौन-से अलर्ट चाहिए</h6>' + TYPES.map(function (t) {
         return '<label class="al-toggle"><span><i class="fa-solid ' + t.icon + '"></i><span><b>' + esc(t.label) + '</b><small>' + esc(t.sub) + '</small></span></span>' +
           '<input type="checkbox"' + (p[t.id] ? ' checked' : '') + ' onchange="KrishiAlerts.setPref(\'' + t.id + '\', this.checked)"></label>';

@@ -1695,6 +1695,7 @@ function switchView(viewId, pushHistory = true) {
 
   // Camera stream lifecycle management
   if (viewId === 'viewCamera') {
+    if (captureUsed) { captureUsed = false; currentUploadedFile = null; currentUploadedFileName = null; resetMediaCapture(); } // an analysed photo is not a new one
     startLiveCameraStream(currentFacingMode);
   } else {
     stopLiveCameraStream();
@@ -2237,6 +2238,8 @@ function onMainShutterClick() {
 //   'camera' | 'gallery' | 'video' | 'sample' (farmer tapped "Samples")
 let currentMediaSource = null;
 let lastScanSource = null;
+let captureUsed = false; // this photo has been sent for a check
+let scanRun = 0;
 
 function scanToast(msg) {
   if (window.KrishiB2C && typeof window.KrishiB2C.showToast === 'function') window.KrishiB2C.showToast(msg);
@@ -2613,6 +2616,10 @@ async function startPhysiologicalAnalysis() {
     return;
   }
   lastScanSource = currentMediaSource;
+  // Everything that belongs to this photo is noted now: the farmer may open another photo or crop before the answer comes
+  const myRun = ++scanRun;
+  const scan = { crop: currentCrop, source: currentMediaSource, photo: historyThumb(document.getElementById('leafPreviewImg'), 900), thumb: historyThumb(document.getElementById('leafPreviewImg')) };
+  captureUsed = true;
   switchView('viewProcessing');
 
   const progressBar = document.getElementById('procProgressBar');
@@ -2638,6 +2645,7 @@ async function startPhysiologicalAnalysis() {
 
   const pct = { 1: 30, 2: 60, 3: 85, 4: 100 };
   const onStage = (n, label, detail) => {
+    if (myRun !== scanRun) return;
     stages.forEach((s, i) => { if (s) s.className = 'stepper-stage ' + (i < n - 1 ? 'completed' : i === n - 1 ? 'active' : 'pending'); });
     if (progressBar) progressBar.style.width = pct[n] + '%';
     if (pctText) pctText.innerText = pct[n] + '%';
@@ -2662,7 +2670,7 @@ async function startPhysiologicalAnalysis() {
   const result = window.KrishiDiagnosisPipeline
     ? await window.KrishiDiagnosisPipeline.run({
         mode: currentMediaMode === 'video' ? 'video' : 'photo',
-        crop: currentCrop,
+        crop: scan.crop,
         acres: currentAcreage,
         state: savedProfile?.state,
         district: savedProfile?.district,
@@ -2677,6 +2685,15 @@ async function startPhysiologicalAnalysis() {
     return;
   }
 
+  result.scan = scan;
+  // A newer check was started, or the farmer went to another screen: keep the answer in the history, do not jump to it
+  if (myRun !== scanRun || !document.querySelector('#viewProcessing.active')) {
+    if (scan.source === 'sample' || result.source === 'SAFE_FALLBACK') return;
+    persistDiagnosisResult(result, buildReportFromResult(result));
+    queueScanForAi(result);
+    scanToast(window.KrishiI18n ? window.KrishiI18n.t('पिछली फोटो की जाँच हो गई। नतीजा इतिहास में देखें।') : 'पिछली फोटो की जाँच हो गई। नतीजा इतिहास में देखें।');
+    return;
+  }
   stages.forEach(s => { if (s) s.className = 'stepper-stage completed'; });
   currentDiagnosisData = result.server || { diagnosisId: null };
   window.lastDiagnosisResult = result;
@@ -2689,7 +2706,7 @@ async function startPhysiologicalAnalysis() {
   switchView('viewRecommendation');
 
   logToConsole('AI Diagnosis Completed', {
-    crop: currentCrop,
+    crop: scan.crop,
     code: result.local.code,
     confidence: result.local.confidence,
     source: result.source,
@@ -2975,7 +2992,7 @@ async function syncOfflineDiagnoses() {
       saveHistoryToPhone();
       done++;
       const open = window.lastDiagnosisResult;
-      if (open && open.historyId === item.id && document.querySelector('#viewRecommendation.active')) { window.lastDiagnosisResult = out.result; renderDynamicRecommendation(out.result); }
+      if (open && open.historyId === item.id && document.querySelector('#viewRecommendation.active')) { out.result.scan = open.scan; window.lastDiagnosisResult = out.result; renderDynamicRecommendation(out.result); }
     }
   } finally { isSyncingScans = false; }
   if (!done) return;
@@ -3169,7 +3186,7 @@ function answerDiagnosisQuestion(questionId, value) {
   const ctx = Object.assign({}, result.answers || {}, { [questionId]: value });
   const savedProfile = (() => { try { return JSON.parse(localStorage.getItem('krishi_farmer_profile_v2') || 'null'); } catch (e) { return null; } })();
   const prior = window.KrishiAreaIntel && window.KrishiAreaIntel.getSoilDeficiencyPrior ? window.KrishiAreaIntel.getSoilDeficiencyPrior() : {};
-  const local = window.KrishiLeafVision.diagnose(result.features, { crop: result.crop, leafAge: ctx.leafAge || null, areaPrior: prior, state: savedProfile?.state });
+  const local = window.KrishiDiagnosisPipeline.colourAdvice(window.KrishiLeafVision.diagnose(result.features, { crop: result.crop, leafAge: ctx.leafAge || null, areaPrior: prior, state: savedProfile?.state }));
   local.needsAdaptiveQuestions = false;
   const updated = Object.assign({}, result, { local, answers: ctx });
   window.lastDiagnosisResult = updated;
@@ -3180,7 +3197,8 @@ function answerDiagnosisQuestion(questionId, value) {
 
 // Save to history & activity log ONCE per diagnosis (not on every re-render / language switch)
 function persistDiagnosisResult(result, report, isUpdate = false) {
-  if (lastScanSource === 'sample') return; // demo scans on sample leaves are not the farmer's history
+  const scan = (result && result.scan) || { crop: currentCrop, source: lastScanSource, thumb: historyThumb(document.getElementById('leafPreviewImg')) };
+  if (scan.source === 'sample') return; // demo scans on sample leaves are not the farmer's history
   if (!result || !report) return;
   const L = result.local;
   const ctx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : { stateLabelHi: 'भारत', hubDistrictHi: 'क्षेत्र' };
@@ -3192,18 +3210,17 @@ function persistDiagnosisResult(result, report, isUpdate = false) {
     currentUser.deficiencies = report.diseaseTitle;
     currentUser.suggestions = `${report.step1.action} | ${report.step2.action}`;
   }
-  const leafPreview = document.getElementById('leafPreviewImg');
   const id = result.historyId || `diag-${Date.now()}`;
   result.historyId = id;
   const entry = {
     id,
-    cropSpecies: currentCrop || ctx.crop || 'WHEAT',
-    cropName: report.crop || currentCrop,
+    cropSpecies: scan.crop || ctx.crop || 'WHEAT',
+    cropName: report.crop || scan.crop,
     diseaseTitle: report.diseaseTitle || 'फसल जांच',
     scientificName: report.scientificName || '',
     confidence: report.confidence,
     accuracyPct: report.confidencePct,
-    imageUrl: historyThumb(leafPreview),
+    imageUrl: scan.thumb || '',
     date: result.createdAt || new Date().toISOString(),
     symptoms: (L.seenHi || '').slice(0, 110),
     report: Object.assign({}, report, { _result: undefined, saved: true })
@@ -3248,7 +3265,8 @@ function updateAcreage(val) {
     } else if (spec) {
       calcSum.innerHTML = `कुल मात्रा: <strong>${formatStepDose(spec, currentAcreage)}</strong>`;
     } else {
-      calcSum.innerHTML = 'इस निदान में छिड़काव की आवश्यकता नहीं';
+      // step 3 may say "ask the KVK first": that is not the same as "no spray needed"
+      calcSum.innerHTML = report.step3 && /पूछें/.test(report.step3.title || '') ? 'दवा और उसकी मात्रा KVK से पूछकर तय करें' : 'इस निदान में छिड़काव की आवश्यकता नहीं';
     }
   }
 }
@@ -3316,15 +3334,18 @@ async function downloadPrescriptionPdf() {
   if (!title) return;
   const ctx = window.getFarmerContext ? window.getFarmerContext() : {};
   const place = currentLanguage === 'en' ? ctx.placeEn : ctx.placeHi;
-  const img = document.getElementById('leafPreviewImg');
-  const own = img && !img.classList.contains('hidden') && lastScanSource !== 'sample' && img.naturalWidth;
+  // The photo that belongs to the advice on the screen, not the one last opened in the camera
+  const rep = activeDiagnosisReport || {}, kept = rep.saved ? allDiagnosisHistory.find((h) => h.report === rep) : null, scan = (rep._result || {}).scan;
+  const src = kept ? kept.imageUrl : scan && scan.source !== 'sample' ? scan.photo : '';
+  let img = null;
+  if (/^data:image\//.test(src || '')) { img = new Image(); img.src = src; try { await img.decode(); } catch (e) { img = null; } }
   const day = new Date().toLocaleDateString(window.mridakDateLocale ? window.mridakDateLocale() : 'hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   const blocks = [
     { t: 'h1', s: `${T('मृदक')} — ${T('फसल सलाह पर्चा')}` },
     { t: 'small', s: [day, ctx.farmSet ? place : '', txt('acreageValue')].filter(Boolean).join(' • ') },
     { t: 'line' }, { t: 'h2', s: title }, { t: 'small', s: [txt('rxScientificName'), txt('rxConfidencePill')].filter(Boolean).join(' • ') }
   ];
-  if (own) blocks.push({ t: 'img', el: img });
+  if (img) blocks.push({ t: 'img', el: img });
   [1, 2, 3].forEach((n) => {
     const h = txt(`step${n}Title`), body = txt(`step${n}ActionText`), dose = txt(`step${n}Dose`);
     if (h || body) blocks.push({ t: 'h2', s: h }, { t: 'p', s: body }, { t: 'small', s: dose ? `${T('खुराक')}: ${dose}` : '' });
@@ -4307,10 +4328,10 @@ function saveHistoryToPhone() {
   }
 }
 // Small copy of the photo for the history list (the full photo filled the phone's storage after a few scans)
-function historyThumb(img) {
+function historyThumb(img, max) {
   try {
     if (!img || !img.naturalWidth || img.classList.contains('hidden')) return '';
-    const k = Math.min(1, 320 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    const k = Math.min(1, (max || 320) / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
     c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     return c.toDataURL('image/jpeg', 0.7);

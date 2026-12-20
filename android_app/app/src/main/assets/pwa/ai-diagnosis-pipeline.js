@@ -232,6 +232,9 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  // Shown in place of a chemical whenever the photo alone is not enough to name one
+  var ASK_FIRST = { titleHi: 'दवा खरीदने से पहले पूछें', actionHi: 'केवल फोटो के आधार पर रसायन न डालें। नज़दीकी KVK या किसान कॉल सेंटर 1800-180-1551 से पुष्टि करें।', isRecommended: true };
+
   // Vision answer → the result shape the advice screen uses. Curated knowledge-base
   // advice when the model matched a known problem; otherwise non-chemical steps only.
   function localFromAi(ai, model, engine, features) {
@@ -239,22 +242,24 @@
     ai = JSON.parse(JSON.stringify(ai).replace(/[<>]/g, ''));
     model = String(model || '').replace(/[<>]/g, '');
     var kb = engine.KNOWLEDGE[ai.kbCode];
-    var known = kb && ai.kbCode !== 'UNCERTAIN' && ai.isPlant && ai.photoUsable;
-    var conf = ai.isPlant && ai.photoUsable ? ai.confidence : 0;
+    var known = kb && ai.kbCode !== 'UNCERTAIN' && ai.isPlant && ai.photoUsable && ai.cropMatches !== 'NO'; // the guide's advice is for the chosen crop only
+    var otherCrop = ai.isPlant && ai.photoUsable && ai.cropMatches === 'NO';
+    var conf = ai.isPlant && ai.photoUsable ? (otherCrop ? Math.min(ai.confidence, 0.5) : ai.confidence) : 0;
     var un = engine.KNOWLEDGE.UNCERTAIN;
-    var name = !ai.isPlant ? 'फोटो में पौधा नहीं दिखा' : !ai.photoUsable ? 'फोटो साफ़ नहीं है — दोबारा लें' : (ai.name || (kb && kb.nameHi) || un.nameHi);
+    var name = !ai.isPlant ? 'फोटो में पौधा नहीं दिखा' : !ai.photoUsable ? 'फोटो साफ़ नहीं है — दोबारा लें' : otherCrop ? 'फोटो इस फसल की नहीं लगती' : (ai.name || (kb && kb.nameHi) || un.nameHi);
     var join = function (a) { return (a || []).map(function (x, i) { return (i + 1) + '. ' + x; }).join(' '); };
     var usable = ai.isPlant && ai.photoUsable;
-    var solution = known && conf >= 0.5
+    var sure = known && conf >= 0.55; // below this the screen says "low confidence": no product, no dose
+    var solution = sure
       ? { step1: kb.step1, step2: kb.step2, step3: kb.step3 }
       : usable && (ai.immediateSteps || []).length
         ? { step1: { titleHi: 'तुरंत यह करें', actionHi: join(ai.immediateSteps), dose: null },
             step2: { titleHi: 'जैविक व बचाव उपाय', actionHi: join(ai.organicSteps), dose: null },
-            step3: { titleHi: 'दवा खरीदने से पहले पूछें', actionHi: 'केवल फोटो के आधार पर रसायन न डालें। नज़दीकी KVK या किसान कॉल सेंटर 1800-180-1551 से पुष्टि करें।', isRecommended: true } }
+            step3: ASK_FIRST }
         : { step1: un.step1, step2: un.step2, step3: un.step3 };
     var escalate = [ai.photoAdvice && !ai.photoUsable ? ai.photoAdvice : '', ai.cropMatches === 'NO' && ai.cropSeenEn ? 'चुनी गई फसल से फोटो मेल नहीं खाती — फोटो में: ' + ai.cropSeenEn : '', ai.whenToAskExpert || (kb && kb.escalateHi) || ''].filter(Boolean).map(esc).join(' • ');
     return {
-      engineVersion: model, code: ai.kbCode, backendCode: kb ? kb.backendCode || null : null, category: ai.category,
+      engineVersion: model, fromGuide: !!sure, code: ai.cropMatches === 'NO' ? 'UNCERTAIN' : ai.kbCode, backendCode: kb ? kb.backendCode || null : null, category: ai.category,
       nameHi: name, nameEn: ai.nameEn, seenHi: esc(ai.seen), confidence: conf, severity: ai.severity,
       confidenceBand: conf >= 0.75 ? 'HIGH' : conf >= 0.55 ? 'MEDIUM' : 'LOW', reason: null,
       differentials: (ai.others || []).map(function (o) { return { code: 'AI', nameHi: esc(o.name), score: o.likelihood }; }),
@@ -268,13 +273,17 @@
     var engine = window.KrishiLeafVision, final;
     if (ai.ok) {
       final = localFromAi(ai.data.result, ai.data.model, engine, features);
-      if (final.solution && engine.sprayStep) final = Object.assign({}, final, { solution: Object.assign({}, final.solution, { step3: engine.sprayStep(final.code, crop, final.solution.step3) }) });
+      if (final.fromGuide && final.solution && engine.sprayStep) final = Object.assign({}, final, { solution: Object.assign({}, final.solution, { step3: engine.sprayStep(final.code, crop, final.solution.step3) }) });
       return final;
     }
-    // Colour measurement alone must never look like a confident diagnosis
-    final = Object.assign({}, local, { confidence: Math.min(local.confidence, 0.4), confidenceBand: 'LOW' });
+    return colourAdvice(local);
+  }
+
+  // Colour measurement alone must never look like a confident diagnosis (also after the farmer answers a question)
+  function colourAdvice(local) {
+    var final = Object.assign({}, local, { confidence: Math.min(local.confidence, 0.4), confidenceBand: 'LOW' });
     if (local.solution && local.solution.step3 && local.solution.step3.isRecommended) {
-      final.solution = Object.assign({}, local.solution, { step3: { titleHi: 'दवा खरीदने से पहले पूछें', actionHi: 'केवल फोटो के आधार पर रसायन न डालें। नज़दीकी KVK या किसान कॉल सेंटर 1800-180-1551 से पुष्टि करें।', isRecommended: true } });
+      final.solution = Object.assign({}, local.solution, { step3: ASK_FIRST });
     }
     return final;
   }
@@ -481,6 +490,7 @@
   window.KrishiDiagnosisPipeline = {
     run: run,
     recheck: recheck,
+    colourAdvice: colourAdvice,
     previewQualityCheck: previewQualityCheck,
     startLiveFrameGrab: startLiveFrameGrab,
     stopLiveFrameGrab: stopLiveFrameGrab,

@@ -49,14 +49,14 @@
   function cfg() { var c = gc() && gc().firebaseConfig; return c && c.apiKey ? c : FALLBACK_CONFIG; }
 
   // ---------------------------------------------------------------- UI basics
-  var SCREENS = ['Login', 'Email', 'Signup', 'Details', 'SetMpin', 'Passkey'];
+  var SCREENS = ['Login', 'Email', 'Signup', 'Details', 'SetMpin', 'Passkey', 'Reset'];
   function show(name) {
     SCREENS.forEach(function (s) { var el = $('authScr' + s); if (el) el.classList.toggle('hidden', s !== name); });
     message('');
     var hub = $('authHub'), legacy = $('legacyDobLogin');
     if (hub) hub.classList.remove('hidden');
     if (legacy) legacy.classList.add('hidden');
-    var focus = { Login: 'authMpinInput', Email: 'authEmailInput', Signup: 'authSignupMobile', SetMpin: 'authNewMpin' }[name];
+    var focus = { Login: 'authMpinInput', Email: 'authEmailInput', Signup: 'authSignupMobile', Reset: 'authResetId', SetMpin: 'authNewMpin' }[name];
     if (focus && $(focus) && !$(focus).closest('.hidden')) setTimeout(function () { try { $(focus).focus(); } catch (e) {} }, 50);
   }
 
@@ -199,8 +199,9 @@
   function afterSignIn(s) {
     state.signedIn = s;
     return fetchFarmer(s).then(function (doc) {
-      if (!doc) return startDetails();
+      if (!doc) { if (state.resetPin) { state.pendingSignup = { mobile: state.resetId.indexOf('@') < 0 ? state.resetId : '' }; state.signupPin = state.resetPin; state.resetPin = ''; } return startDetails(); }
       state.user = userFromDoc(doc, s);
+      if (state.resetPin) { var np = state.resetPin; state.resetPin = ''; return mpinSaved(np); } // came in with the recovery code
       if (s.method === 'MPIN') return finish(false);
       return needsMpin().then(function (need) { return need ? startSetMpin() : finish(false); });
     });
@@ -347,10 +348,62 @@
   function mpinSaved(pin) {
     var s = state.signedIn, u = state.user;
     var mobile = normMobile(u.mobileNumber);
-    return writeVault(pin, s, u, isMobile(mobile) ? mobile : (u.email || s.email)).then(function () {
+    var id = isMobile(mobile) ? mobile : (state.resetId || u.email || s.email);
+    state.resetId = '';
+    return writeVault(pin, s, u, id).then(function () {
       if (passkeysAvailable() && !hasPasskeyHint(s.uid)) { show('Passkey'); return; }
       finish(state.newUser);
     });
+  }
+
+  // ---------------------------------------------------------------- forgotten MPIN: code by email, then a new MPIN
+  function resetStep(two) {
+    $('authResetStep1').classList.toggle('hidden', two); $('authResetStep2').classList.toggle('hidden', !two);
+  }
+  function resetSend(again) {
+    if (state.busy) return;
+    var id = again ? state.resetId : String(($('authResetId') || {}).value || '').trim();
+    if (id.indexOf('@') >= 0 ? !isEmail(id) : !isMobile(normMobile(id))) { message('कृपया अपना पंजीकृत मोबाइल नंबर या ईमेल डालें।', true); return; }
+    if (id.indexOf('@') < 0) id = normMobile(id);
+    var btn = again ? 'authResetAgain' : 'authResetSend';
+    message('');
+    busy(btn, true, 'भेजा जा रहा है...');
+    api('reset-send', { id: id }).then(function (r) {
+      state.resetId = id;
+      ['authResetCode', 'authResetMpin', 'authResetMpin2'].forEach(function (x) { $(x).value = ''; });
+      $('authResetTo').textContent = r.to;
+      resetStep(true);
+      $('authResetCode').focus();
+      if (again) message('नया कोड भेज दिया गया है।', false);
+    }).catch(function (e) { message(errText(e), true); }).then(function () { busy(btn, false); });
+  }
+  function resetSave() {
+    if (state.busy) return;
+    var code = String(($('authResetCode') || {}).value || '').replace(/\D/g, ''), a = ($('authResetMpin') || {}).value || '', b = ($('authResetMpin2') || {}).value || '', id = state.resetId;
+    if (code.length !== 6) { message('कृपया ईमेल में आया 6 अंकों का कोड डालें।', true); return; }
+    if (!/^\d{4}$/.test(a)) { message('MPIN ठीक 4 अंकों का होना चाहिए।', true); return; }
+    if (weakMpin(a)) { message('यह MPIN बहुत आसान है (जैसे 1111 या 1234)। कृपया कोई दूसरा चुनें।', true); return; }
+    if (a !== b) { message('दोनों MPIN एक जैसे नहीं हैं। कृपया दोबारा डालें।', true); return; }
+    message('');
+    busy('authResetBtn', true, 'जांच हो रही है...');
+    var changed = false;
+    api('reset-verify', { id: id, code: code, mpin: a }).then(function (r) {
+      changed = true;
+      localStorage.removeItem(VAULT_KEY); // it opens with the forgotten MPIN only
+      return signInWithCustomToken(r.customToken, 'MPIN').then(function (s) { state.resetPin = a; return afterSignIn(s); });
+    }).catch(function (e) {
+      state.resetPin = '';
+      if (changed) { show('Login'); renderLogin(); }
+      message(changed ? 'नया MPIN बन गया, पर लॉगिन पूरा नहीं हुआ। नए MPIN से लॉगिन करें।' : errText(e), true);
+    }).then(function () { busy('authResetBtn', false); });
+  }
+  // Other ways in, for accounts that were made with them
+  function forgotOther() {
+    state.resetMpin = true;
+    show('Login');
+    applyCapabilities();
+    message('MPIN बदलने के लिए नीचे Google, ईमेल लिंक या पासकी से लॉगिन करें — फिर नया MPIN बनाएं।', false);
+    var alt = $('authAltMethods'); if (alt) alt.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   // ---------------------------------------------------------------- MPIN: device vault
@@ -458,6 +511,10 @@
         }
         return viaServer();
       });
+    }, function (err) {
+      // The MPIN may have been changed on another phone: the server knows the new one
+      if (!navigator.onLine || !err || err.code === 'NO_VAULT') throw err;
+      return viaServer().catch(function (e) { throw e && e.status ? e : err; });
     }) : viaServer();
 
     function viaServer() {
@@ -465,7 +522,7 @@
         if (!st.mpin) throw Object.assign(new Error(v ? 'SESSION_REVOKED' : 'NO_SERVER_MPIN'), { code: v ? 'SESSION_REVOKED' : 'NO_SERVER_MPIN' });
         return api('mpin-login', { id: id, mpin: pin });
       }).then(function (r) { return signInWithCustomToken(r.customToken, 'MPIN'); })
-        .then(function (s) { return afterSignIn(s); });
+        .then(function (s) { if (v) state.vaultPin = pin; return afterSignIn(s); });
     }
 
     viaVault.catch(function (e) {
@@ -682,11 +739,16 @@
 
   // ---------------------------------------------------------------- misc
   function forgotMpin() {
-    state.resetMpin = true;
-    show('Login');
-    applyCapabilities();
-    message('MPIN बदलने के लिए नीचे Google, ईमेल लिंक या पासकी से लॉगिन करें — फिर नया MPIN बनाएं।', false);
-    var alt = $('authAltMethods'); if (alt) alt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var typed = ($('authMpinId') || {}).value || '', v = readVault();
+    var other = isWebOrigin && !isWebView; // Google, email link and passkeys do not work inside the Android app
+    show('Reset');
+    resetStep(false);
+    if ($('authResetId')) $('authResetId').value = typed || (v && v.id) || '';
+    $('authResetOther').classList.toggle('hidden', !other);
+    loadStatus().then(function (st) {
+      if (st.emailOtp || !$('authScrReset') || $('authScrReset').classList.contains('hidden')) return;
+      if (other) forgotOther(); else message('ईमेल पर कोड भेजने की सेवा अभी चालू नहीं है।', true);
+    });
   }
 
   function useLegacyLogin() {
@@ -703,6 +765,9 @@
     switch (c) {
       case 'MPIN_WRONG': return 'MPIN गलत है।' + (d.left != null ? ' ' + d.left + ' प्रयास बाकी।' : ' मोबाइल नंबर/ईमेल और MPIN जांचें।');
       case 'MPIN_LOCKED': return 'कई बार गलत MPIN डाला गया। ' + mins + ' मिनट बाद प्रयास करें, या "MPIN भूल गए?" से नया बनाएं।';
+      case 'NO_RESET_EMAIL': return 'इस नंबर के खाते में ईमेल नहीं मिला, इसलिए कोड नहीं भेजा जा सका।';
+      case 'EMAIL_NOT_CONFIGURED': return 'ईमेल पर कोड भेजने की सेवा अभी चालू नहीं है।';
+      case 'NO_MPIN': return 'इस खाते में अभी MPIN नहीं है। पहले MPIN बनाएं।';
       case 'VAULT_WIPED': return 'कई बार गलत MPIN — इस फ़ोन से सहेजा MPIN हटा दिया गया है। कृपया मोबाइल नंबर/ईमेल व MPIN दोबारा डालें या दूसरे तरीके से लॉगिन करें।';
       case 'NO_SERVER_MPIN': return 'इस फ़ोन पर अभी MPIN सेट नहीं है। पहले Google से लॉगिन करें या नया खाता बनाएं।';
       case 'SESSION_REVOKED': return 'आपका लॉगिन सत्र समाप्त हो गया है। कृपया एक बार Google से लॉगिन करें (या "MPIN भूल गए?" दबाएं)।';
@@ -711,7 +776,7 @@
       case 'BAD_EMAIL': return 'ईमेल पता सही नहीं है — सुधारें या खाली छोड़ दें।';
       case 'SIGNUP_OFFLINE': return 'खाता बनाने की सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद प्रयास करें।';
       case 'WEAK_MPIN': return 'यह MPIN बहुत आसान है। कृपया कोई दूसरा 4 अंकों का MPIN चुनें।';
-      case 'MOBILE_TAKEN': return 'यह मोबाइल नंबर किसी दूसरे खाते से जुड़ा है। उसी खाते से लॉगिन करें।';
+      case 'MOBILE_TAKEN': return 'इस मोबाइल नंबर से खाता पहले से है। उसी के MPIN से लॉगिन करें। MPIN याद न हो तो "MPIN भूल गए?" दबाएं।';
       case 'EMAIL_TAKEN': return 'यह ईमेल किसी दूसरे खाते से जुड़ा है। उसी खाते से लॉगिन करें।';
       case 'WRONG_CODE': return 'कोड गलत है।' + (d.left != null ? ' ' + d.left + ' प्रयास बाकी।' : '');
       case 'CODE_EXPIRED': return 'कोड की समय-सीमा खत्म हो गई। "दोबारा भेजें" दबाएं।';
@@ -799,6 +864,7 @@
     startEmail: startEmail, sendEmailCode: sendEmailCode, verifyEmailCode: verifyEmailCode,
     startSignup: startSignup, signupContinue: signupContinue, signupWithGoogle: signupWithGoogle,
     detectLocation: detectLocation, lookupPincode: lookupPincode, saveDetails: saveDetails,
+    resetSend: resetSend, resetSave: resetSave, forgotOther: forgotOther, errText: errText, status: loadStatus,
     saveMpin: saveMpin, passkeyLogin: passkeyLogin, addPasskey: addPasskey, skipPasskey: skipPasskey,
     useLegacyLogin: useLegacyLogin, signOut: signOut, toggleIdKeyboard: toggleIdKeyboard, _state: state
   };

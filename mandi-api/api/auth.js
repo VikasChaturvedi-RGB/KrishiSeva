@@ -10,6 +10,8 @@
 //   mpin-has / mpin-set         → set or check the farmer's 4-digit MPIN (needs Firebase ID token)
 //   mpin-signup                 → new account from mobile + MPIN, email optional (no code)
 //   mpin-login                  → mobile number or email + MPIN (5 wrong tries → 15 min lock)
+//   reset-send / reset-verify   → forgotten MPIN: 6-digit code to the account's own email, then a new MPIN
+//   mail-add-send / mail-add-verify → add an email to an account made with a mobile number only (needs Firebase ID token)
 //   passkey-reg-options / passkey-reg-verify     → add a passkey (needs Firebase ID token)
 //   passkey-login-options / passkey-login-verify → sign in with a passkey
 //   backup-sync                 → store and return the farmer's expenses, scans, soil card (needs Firebase ID token)
@@ -58,7 +60,7 @@ const emailConfigured = () => !!((process.env.BREVO_API_KEY || process.env.RESEN
 const hmac = (s) => crypto.createHmac('sha256', secret()).update(String(s)).digest('hex');
 
 // Per-IP limits stop bots hammering login / sign-up. The IP is stored only as a keyed hash.
-const IP_LIMITS = { all: 60, 'mpin-signup': 5, 'email-send': 5 }; // per hour
+const IP_LIMITS = { all: 60, 'mpin-signup': 5, 'email-send': 5, 'reset-send': 20, 'mail-add-send': 10 }; // per hour
 const clientIp = (req) => String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
 async function ipLimit(a, req, action) {
   const hour = Math.floor(Date.now() / 3600000);
@@ -136,16 +138,16 @@ async function storeMpin(a, uid, mpin, keys) {
     });
     (old.ids || []).filter((k) => !keys.includes(k)).forEach((k) => t.delete(a.db.collection('authIds').doc(k)));
     refs.forEach((r) => t.set(r, { uid }));
-    t.set(mpinRef, { salt, hash, fails: 0, lockedUntil: 0, ids: keys, updatedAt: Date.now() });
+    t.set(mpinRef, { salt, hash, fails: 0, lockedUntil: 0, ids: keys, updatedAt: Date.now(), ...(old.mail ? { mail: old.mail } : {}) });
   });
 }
 
 // ---------- email ----------
 async function sendEmail(to, code) {
   const from = process.env.EMAIL_FROM;
-  const subject = `${code} — आपका मृदक (Mridak) लॉगिन कोड`;
-  const text = `आपका मृदक लॉगिन कोड: ${code}\nYour Mridak sign-in code: ${code}\n\nयह कोड 10 मिनट तक मान्य है। इसे किसी से साझा न करें।\nValid for 10 minutes. Do not share it with anyone.`;
-  const html = `<div style="font-family:sans-serif;font-size:16px;color:#1f2937"><p>आपका <b>मृदक (Mridak)</b> लॉगिन कोड / Your sign-in code:</p>` +
+  const subject = `${code} — आपका मृदक (Mridak) कोड`;
+  const text = `आपका मृदक कोड: ${code}\nYour Mridak code: ${code}\n\nयह कोड 10 मिनट तक मान्य है। इसे किसी से साझा न करें।\nValid for 10 minutes. Do not share it with anyone.`;
+  const html = `<div style="font-family:sans-serif;font-size:16px;color:#1f2937"><p>आपका <b>मृदक (Mridak)</b> कोड / Your code:</p>` +
     `<p style="font-size:32px;font-weight:700;letter-spacing:8px;color:#166534">${code}</p>` +
     `<p>यह कोड 10 मिनट तक मान्य है। इसे किसी से साझा न करें।<br>Valid for 10 minutes. Never share it.</p></div>`;
   let r;
@@ -169,6 +171,49 @@ async function sendEmail(to, code) {
   }
 }
 
+// ---------- emailed 6-digit codes ----------
+// slot says what the code is for, so a login code can never be used to change an MPIN
+async function issueCode(a, slot, email) {
+  const ref = a.db.collection('authEmailOtps').doc(hmac(slot));
+  const now = Date.now();
+  const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+  await a.db.runTransaction(async (t) => {
+    const d = (await t.get(ref)).data() || {};
+    if (d.sentAt && now - d.sentAt < OTP_RESEND_MS) fail(429, 'WAIT', { retryAfter: Math.ceil((OTP_RESEND_MS - (now - d.sentAt)) / 1000) });
+    const inWindow = d.windowStart && now - d.windowStart < 3600 * 1000;
+    const count = inWindow ? (d.windowCount || 0) : 0;
+    if (count >= OTP_PER_HOUR) fail(429, 'TOO_MANY', { retryAfter: Math.ceil((3600 * 1000 - (now - d.windowStart)) / 1000) });
+    t.set(ref, {
+      codeHash: hmac(`otp:${slot}:${email}:${code}`), exp: now + OTP_TTL_MS, tries: 0, sentAt: now,
+      windowStart: inWindow ? d.windowStart : now, windowCount: count + 1
+    });
+  });
+  await sendEmail(email, code);
+}
+async function checkCode(a, slot, email, code) {
+  const ref = a.db.collection('authEmailOtps').doc(hmac(slot));
+  const ok = await a.db.runTransaction(async (t) => {
+    const d = (await t.get(ref)).data();
+    if (!d || !d.codeHash || d.exp < Date.now()) fail(400, 'CODE_EXPIRED');
+    if (d.tries >= OTP_MAX_TRIES) fail(429, 'CODE_LOCKED');
+    const good = crypto.timingSafeEqual(Buffer.from(d.codeHash), Buffer.from(hmac(`otp:${slot}:${email}:${code}`)));
+    if (good) t.update(ref, { codeHash: FieldValue.delete(), exp: 0 });
+    else t.update(ref, { tries: (d.tries || 0) + 1 });
+    return { good, left: OTP_MAX_TRIES - (d.tries || 0) - 1 };
+  });
+  if (!ok.good) fail(400, 'WRONG_CODE', { left: ok.left });
+}
+const maskEmail = (e) => { const [n, d] = e.split('@'); return `${n.slice(0, 2)}•••@${d}`; };
+// The account behind a mobile number or email, and the email its codes go to
+async function accountFor(a, id) {
+  const idSnap = await a.db.collection('authIds').doc(idKey(id)).get();
+  if (!idSnap.exists) fail(404, 'NO_RESET_EMAIL');
+  const uid = idSnap.data().uid, ref = a.db.collection('authMpin').doc(uid), d = (await ref.get()).data();
+  const email = normEmail((d && d.mail) || (await a.auth.getUser(uid).catch(() => ({}))).email);
+  if (!d || !d.hash || !isEmail(email)) fail(404, 'NO_RESET_EMAIL'); // same answer for an unknown number
+  return { uid, ref, email };
+}
+
 // ---------- WebAuthn origin / RP ----------
 function rpFor(req) {
   const origin = req.headers.origin || '';
@@ -187,21 +232,7 @@ const actions = {
     if (!emailConfigured()) fail(503, 'EMAIL_NOT_CONFIGURED');
     const email = normEmail(req.body.email);
     if (!isEmail(email)) fail(400, 'BAD_EMAIL');
-    const ref = a.db.collection('authEmailOtps').doc(hmac('email:' + email));
-    const now = Date.now();
-    const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
-    await a.db.runTransaction(async (t) => {
-      const d = (await t.get(ref)).data() || {};
-      if (d.sentAt && now - d.sentAt < OTP_RESEND_MS) fail(429, 'WAIT', { retryAfter: Math.ceil((OTP_RESEND_MS - (now - d.sentAt)) / 1000) });
-      const inWindow = d.windowStart && now - d.windowStart < 3600 * 1000;
-      const count = inWindow ? (d.windowCount || 0) : 0;
-      if (count >= OTP_PER_HOUR) fail(429, 'TOO_MANY', { retryAfter: Math.ceil((3600 * 1000 - (now - d.windowStart)) / 1000) });
-      t.set(ref, {
-        codeHash: hmac(`otp:${email}:${code}`), exp: now + OTP_TTL_MS, tries: 0, sentAt: now,
-        windowStart: inWindow ? d.windowStart : now, windowCount: count + 1
-      });
-    });
-    await sendEmail(email, code);
+    await issueCode(a, 'email:' + email, email);
     return { sent: true, ttlSeconds: OTP_TTL_MS / 1000 };
   },
 
@@ -209,17 +240,7 @@ const actions = {
     const email = normEmail(req.body.email);
     const code = String(req.body.code || '').replace(/\D/g, '');
     if (!isEmail(email) || code.length !== 6) fail(400, 'BAD_CODE');
-    const ref = a.db.collection('authEmailOtps').doc(hmac('email:' + email));
-    const ok = await a.db.runTransaction(async (t) => {
-      const d = (await t.get(ref)).data();
-      if (!d || !d.codeHash || d.exp < Date.now()) fail(400, 'CODE_EXPIRED');
-      if (d.tries >= OTP_MAX_TRIES) fail(429, 'CODE_LOCKED');
-      const good = crypto.timingSafeEqual(Buffer.from(d.codeHash), Buffer.from(hmac(`otp:${email}:${code}`)));
-      if (good) t.update(ref, { codeHash: FieldValue.delete(), exp: 0 });
-      else t.update(ref, { tries: (d.tries || 0) + 1 });
-      return { good, left: OTP_MAX_TRIES - (d.tries || 0) - 1 };
-    });
-    if (!ok.good) fail(400, 'WRONG_CODE', { left: ok.left });
+    await checkCode(a, 'email:' + email, email, code);
     let user, isNew = false;
     try { user = await a.auth.getUserByEmail(email); } catch {
       user = await a.auth.createUser({ email, emailVerified: true }); isNew = true;
@@ -239,7 +260,8 @@ const actions = {
     const mpin = String(req.body.mpin || '');
     if (weakMpin(mpin)) fail(400, 'WEAK_MPIN');
     const mobile = normMobile(req.body.mobile);
-    const email = normEmail(req.body.email || u.email || '');
+    const had = (await a.db.collection('authMpin').doc(u.uid).get()).data() || {};
+    const email = normEmail(had.mail || req.body.email || u.email || '');
     if (!isMobile(mobile)) fail(400, 'BAD_MOBILE');
     const keys = [idKey(mobile)];
     if (email && isEmail(email)) keys.push(idKey(email));
@@ -281,21 +303,72 @@ const actions = {
     if (!idSnap.exists) fail(401, 'MPIN_WRONG', { left: null });
     const uid = idSnap.data().uid;
     const ref = a.db.collection('authMpin').doc(uid);
-    const d = (await ref.get()).data();
-    if (!d || !d.hash) fail(401, 'MPIN_WRONG', { left: null });
-    if (d.lockedUntil > Date.now()) fail(423, 'MPIN_LOCKED', { retryAfter: Math.ceil((d.lockedUntil - Date.now()) / 1000) });
+    // The try is counted before the MPIN is checked, in one step, so that many tries sent together cannot pass the limit
+    const d = await a.db.runTransaction(async (t) => {
+      const cur = (await t.get(ref)).data();
+      if (!cur || !cur.hash) fail(401, 'MPIN_WRONG', { left: null });
+      const now = Date.now();
+      if (cur.lockedUntil > now) fail(423, 'MPIN_LOCKED', { retryAfter: Math.ceil((cur.lockedUntil - now) / 1000) });
+      const tries = (cur.fails || 0) + 1;
+      t.update(ref, tries >= MPIN_MAX_FAILS ? { fails: 0, lockedUntil: now + MPIN_LOCK_MS } : { fails: tries });
+      return { ...cur, tries };
+    });
     const got = await scryptHash(mpin, d.salt);
     if (!crypto.timingSafeEqual(got, Buffer.from(d.hash, 'hex'))) {
-      const fails = (d.fails || 0) + 1;
-      if (fails >= MPIN_MAX_FAILS) {
-        await ref.update({ fails: 0, lockedUntil: Date.now() + MPIN_LOCK_MS });
-        fail(423, 'MPIN_LOCKED', { retryAfter: MPIN_LOCK_MS / 1000 });
-      }
-      await ref.update({ fails });
-      fail(401, 'MPIN_WRONG', { left: MPIN_MAX_FAILS - fails });
+      if (d.tries >= MPIN_MAX_FAILS) fail(423, 'MPIN_LOCKED', { retryAfter: MPIN_LOCK_MS / 1000 });
+      fail(401, 'MPIN_WRONG', { left: MPIN_MAX_FAILS - d.tries });
     }
-    if (d.fails) await ref.update({ fails: 0 });
+    await ref.update({ fails: 0, lockedUntil: 0 });
     return { customToken: await customToken(a, uid, 'MPIN') };
+  },
+
+  async 'reset-send'(req, a) {
+    if (!emailConfigured()) fail(503, 'EMAIL_NOT_CONFIGURED');
+    const acc = await accountFor(a, req.body.id);
+    await issueCode(a, 'reset:' + acc.uid, acc.email);
+    return { sent: true, to: maskEmail(acc.email) };
+  },
+
+  async 'reset-verify'(req, a) {
+    const code = String(req.body.code || '').replace(/\D/g, '');
+    const mpin = String(req.body.mpin || '');
+    if (weakMpin(mpin)) fail(400, 'WEAK_MPIN'); // before the code is used up
+    if (code.length !== 6) fail(400, 'BAD_CODE');
+    const acc = await accountFor(a, req.body.id);
+    await checkCode(a, 'reset:' + acc.uid, acc.email, code);
+    const salt = crypto.randomBytes(16).toString('hex');
+    await acc.ref.update({ salt, hash: (await scryptHash(mpin, salt)).toString('hex'), fails: 0, lockedUntil: 0, updatedAt: Date.now() });
+    return { customToken: await customToken(a, acc.uid, 'MPIN') };
+  },
+
+  async 'mail-add-send'(req, a) {
+    const u = await requireUser(req, a, true);
+    if (!emailConfigured()) fail(503, 'EMAIL_NOT_CONFIGURED');
+    const email = normEmail(req.body.email);
+    if (!isEmail(email)) fail(400, 'BAD_EMAIL');
+    const own = await a.db.collection('authIds').doc(idKey(email)).get();
+    if (own.exists && own.data().uid !== u.uid) fail(409, 'EMAIL_TAKEN');
+    await issueCode(a, 'mail:' + u.uid, email);
+    return { sent: true };
+  },
+
+  // Kept beside the MPIN, not on the Firebase user: changing that would sign the farmer out everywhere
+  async 'mail-add-verify'(req, a) {
+    const u = await requireUser(req, a, true);
+    const email = normEmail(req.body.email), code = String(req.body.code || '').replace(/\D/g, '');
+    if (!isEmail(email) || code.length !== 6) fail(400, 'BAD_CODE');
+    await checkCode(a, 'mail:' + u.uid, email, code);
+    const key = idKey(email), idRef = a.db.collection('authIds').doc(key), ref = a.db.collection('authMpin').doc(u.uid);
+    await a.db.runTransaction(async (t) => {
+      const own = await t.get(idRef), d = (await t.get(ref)).data();
+      if (!d || !d.hash) fail(409, 'NO_MPIN');
+      if (own.exists && own.data().uid !== u.uid) fail(409, 'EMAIL_TAKEN');
+      const old = (d.ids || []).filter((k) => k.startsWith('e:') && k !== key);
+      old.forEach((k) => t.delete(a.db.collection('authIds').doc(k)));
+      t.set(idRef, { uid: u.uid });
+      t.update(ref, { mail: email, ids: (d.ids || []).filter((k) => !k.startsWith('e:')).concat(key) });
+    });
+    return { added: true };
   },
 
   async 'passkey-reg-options'(req, a) {
@@ -386,6 +459,7 @@ const actions = {
     (mpin.ids || []).forEach((k) => batch.delete(db.collection('authIds').doc(k)));
     keys.docs.forEach((d) => batch.delete(d.ref));
     batch.delete(db.collection('authMpin').doc(uid));
+    ['reset:', 'mail:'].forEach((k) => batch.delete(db.collection('authEmailOtps').doc(hmac(k + uid))));
     await batch.commit();
     try { await a.auth.deleteUser(uid); } catch (e) { if (e.code !== 'auth/user-not-found') throw e; }
     return { deleted: true };

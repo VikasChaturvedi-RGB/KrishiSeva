@@ -79,7 +79,8 @@ window.KrishiB2C = {
     const say = (t, el) => { this.showToast(window.KrishiI18n ? window.KrishiI18n.t(t) : t); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     if (!chosenState) { say('पहले अपना राज्य चुनें या पिन कोड लिखें।', stateSel); return; }
     if (!this.selectedCrops.length) { say('कम से कम एक फसल चुनें।', document.querySelector('.b2c-crop-grid')); return; }
-    const area = Number(String((document.getElementById('guestArea') || {}).value || '').replace(',', '.'));
+    const areaBox = document.getElementById('guestArea'), area = window.mridakAcres(areaBox && areaBox.value);
+    if (area !== area) { say(window.MRIDAK_ACRES_HELP, areaBox); areaBox.focus({ preventScroll: true }); return; }
     const locFields = loc ? { district: loc.district || '', pincode: loc.pincode || '', locationSource: loc.source || '' } : {};
     const primaryCrop = this.selectedCrops[0] || (window.resolveMridakRegion ? window.resolveMridakRegion(chosenState).defaultCrop : 'WHEAT');
     const nowIso = new Date().toISOString();
@@ -95,7 +96,7 @@ window.KrishiB2C = {
       crops: this.selectedCrops,
       language: window.currentLanguage || 'hi',
       updatedAt: nowIso
-    }, locFields, area > 0 && area <= 1000 ? { areaAcres: area } : {});
+    }, locFields, area ? { areaAcres: area } : {});
 
     localStorage.setItem('krishi_farmer_profile_v2', JSON.stringify(updated));
     localStorage.setItem('krishi_b2c_onboarded_v1', 'true');

@@ -118,7 +118,7 @@
     if (grid && !$('guestArea')) {
       var land = document.createElement('div');
       land.className = 'guest-land';
-      land.innerHTML = '<label for="guestArea">3. कितने एकड़ में खेती है?</label><input id="guestArea" class="form-control" inputmode="decimal" maxlength="6" placeholder="जैसे 2.5">';
+      land.innerHTML = '<label for="guestArea">3. कितने एकड़ में खेती है?</label><input id="guestArea" class="form-control" inputmode="decimal" maxlength="14" placeholder="जैसे 2.5">';
       grid.insertAdjacentElement('afterend', land);
       var had = readProfile(); if (had.state && had.areaAcres) land.querySelector('input').value = had.areaAcres;
     }
@@ -127,6 +127,23 @@
     var p = readProfile();
     if (p.state && !/&/.test(p.state)) { sel.value = p.state; pending = { state: p.state, district: p.district || '', pincode: p.pincode || '', source: p.locationSource || '' }; locMsg((hi[p.state] || p.state) + (p.district ? ', ' + p.district : '')); }
   }
+
+  // The state was guessed from the PIN without internet: ask India Post once internet is there
+  function recheckPin() {
+    var p = readProfile();
+    if (p.locationSource !== 'OFFLINE_PREFIX' || !p.pincode || !navigator.onLine || isLoggedIn() || !window.KrishiLocation) return;
+    window.KrishiLocation.lookupPincode(p.pincode).then(function (loc) {
+      var now = readProfile();
+      if (loc.source !== 'INDIA_POST' || now.pincode !== p.pincode || now.locationSource !== 'OFFLINE_PREFIX') return;
+      localStorage.setItem('krishi_farmer_profile_v2', JSON.stringify(Object.assign(now, { state: loc.state, district: loc.district || '', locationSource: 'INDIA_POST' })));
+      if (pending && pending.pincode === p.pincode) pending = loc;
+      if (window.syncAllModulesToFarmerContext) window.syncAllModulesToFarmerContext();
+      paintHome();
+      if (window.KrishiWeather) window.KrishiWeather.refresh(true).catch(function () {}).then(function () { if (window.KrishiAlerts) window.KrishiAlerts.refresh(true); });
+    }, function () {});
+  }
+  window.addEventListener('online', function () { setTimeout(recheckPin, 2000); });
+  setTimeout(recheckPin, 5000);
 
   // Called by KrishiB2C.completeQuickOnboarding — the location chosen in the sheet
   function pendingLocation() { return pending; }

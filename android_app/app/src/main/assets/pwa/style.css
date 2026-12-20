@@ -5462,6 +5462,8 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 /* ---------- ई-मित्र, state guide, schemes, diary, account ---------- */
 #mitraAnswerText { font-size: var(--fs-body); line-height: 1.55; }
 .mt-line { display: block; margin: 0 0 6px; }
+.mt-urgent { display: block; padding: 12px; border: 2px solid #b91c1c; border-radius: 12px; background: #fef2f2; color: #450a0a; }
+.mt-call { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 6px 8px 0 0; padding: 0 18px; border-radius: 10px; background: #b91c1c; color: #fff; font-weight: 700; text-decoration: none; }
 .mt-note { display: block; margin-top: 8px; color: var(--ds-muted); }
 #mitraMoreBtn { margin-top: 10px; min-height: 44px; }
 .sg-pick { display: grid; gap: 4px; margin: 0 0 12px; font-weight: 700; color: var(--ds-ink); }
@@ -5481,6 +5483,10 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 .cloud-account-box { margin: 12px 0; padding: 12px; border: 1px solid var(--ds-line); border-radius: 12px; background: var(--ds-card); }
 
 /* ---------- मेरी खेती (my-farm.js) ---------- */
+#authResetId { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: var(--t-l); background: #fff; box-sizing: border-box; }
+.auth-step { display: flex; flex-direction: column; gap: 10px; } .auth-hint { color: var(--ds-muted); font-size: var(--t-m); text-align: left; }
+.mf-mail { display: grid; gap: 8px; } .mf-mail label { font-weight: 700; } .mf-mail input { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: var(--t-l); background: #fff; box-sizing: border-box; } .mf-mail .btn { min-height: 46px; } .mf-mail-msg.bad { color: #b91c1c; }
+.auth-code-help { margin: 12px 0; text-align: left; } .auth-code-help summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .mf-acc { display: grid; gap: 10px; margin: 0 0 12px; padding: 12px; border: 1px solid var(--ds-brand-line); border-radius: 12px; background: var(--ds-brand-soft); }
 .mf-acc b { color: var(--ds-ink); font-size: var(--t-l); } .mf-acc p { margin: 2px 0 0; font-size: var(--t-m); line-height: 1.45; color: var(--ds-text); }
 .mf-acc-btns { display: flex; flex-wrap: wrap; gap: 8px; } .mf-acc-btns .btn { flex: 1 1 130px; min-height: 46px; }

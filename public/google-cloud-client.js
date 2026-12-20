@@ -1391,6 +1391,12 @@ window.KrishiGoogleCloud = {
   },
 
   async saveFarmProfilePreference() {
+    const areaBox = document.getElementById('profileAreaInput'), typedArea = window.mridakAcres(areaBox && areaBox.value);
+    if (typedArea !== typedArea) {
+      if (window.KrishiB2C) window.KrishiB2C.showToast(window.KrishiI18n ? window.KrishiI18n.t(window.MRIDAK_ACRES_HELP) : window.MRIDAK_ACRES_HELP);
+      areaBox.focus();
+      return;
+    }
     const name = document.getElementById('nameInput')?.value?.trim() || 'किसान मित्र';
     const prevCtx = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : {};
     const newLoc = this.profilePendingLocation;
@@ -1399,7 +1405,7 @@ window.KrishiGoogleCloud = {
     const pincode = newLoc ? (newLoc.pincode || '') : (prevCtx.pincode || '');
     const locationSource = newLoc ? (newLoc.source === 'GPS' ? 'GPS' : 'PINCODE') : (prevCtx.locationSource || '');
     const crop = document.getElementById('profileCropSelect')?.value || window.resolveMridakRegion(state).defaultCrop;
-    const area = parseFloat(document.getElementById('profileAreaInput')?.value || '3.5');
+    const area = typedArea || prevCtx.areaAcres || 1;
     const unit = document.getElementById('profileUnitSelect')?.value || window.KRISHI_LAND_UNIT || 'ACRE';
 
     window.KRISHI_LAND_UNIT = unit;

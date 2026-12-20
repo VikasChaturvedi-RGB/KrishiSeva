@@ -131,6 +131,13 @@
   function note(t) { return '<p class="sc-note">' + esc(T(t)) + '</p>'; }
 
   // ------------------------------------------------------------------ account strip
+  // A redraw (backup finished, language changed) must not wipe an email or code being typed
+  function paintAccount(acc) {
+    var old = acc.querySelector('.mf-mail input'), typed = old && old.value, focused = old && document.activeElement === old;
+    acc.innerHTML = accountHtml();
+    var now = old && document.getElementById(old.id);
+    if (now) { now.value = typed; if (focused) now.focus(); }
+  }
   function accountHtml() {
     var s = session();
     if (!s) {
@@ -141,7 +148,43 @@
     var u = s.user || {}, st = window.KrishiBackup ? window.KrishiBackup.status() : 'local';
     var line = st === 'done' ? 'खर्च और उपज का बैकअप हो गया है।' : st === 'local' ? 'यह लॉगिन केवल इस फ़ोन पर है। बैकअप के लिए इंटरनेट चालू करके फिर से लॉगिन करें।' : 'बैकअप बाकी है। इंटरनेट मिलते ही अपने आप होगा।';
     return '<div class="mf-acc"><div><b data-no-i18n>' + esc(u.name || u.mobileMasked || T('किसान मित्र')) + '</b><p>' + esc(T(line)) + '</p></div>' +
-      '<div class="mf-acc-btns"><button type="button" class="btn btn-secondary" onclick="switchView(\'viewAuth\')">' + esc(T('खाता और खेत')) + '</button></div></div>';
+      '<div class="mf-acc-btns"><button type="button" class="btn btn-secondary" onclick="switchView(\'viewAuth\')">' + esc(T('खाता और खेत')) + '</button>' +
+      (st === 'local' || u.email || mailSaved(u.uid) ? '' : '<button type="button" class="btn btn-secondary" onclick="KrishiMyFarm.mail()">' + esc(T('ईमेल जोड़ें')) + '</button>') + '</div>' + mailHtml() + '</div>';
+  }
+
+  // Account made with a mobile number only: an email lets the farmer get a code when the MPIN is forgotten
+  var mail = null; // { step, to, msg, bad, busy }
+  function mailSaved(uid) { try { return localStorage.getItem('mridak_mail_' + uid) === '1'; } catch (e) { return false; } }
+  function mailHtml() {
+    if (!mail || !session()) { mail = null; return ''; }
+    var msg = mail.msg ? '<p class="mf-mail-msg' + (mail.bad ? ' bad' : '') + '" role="status">' + esc(T(mail.msg)) + '</p>' : '', off = mail.busy ? ' disabled' : '';
+    if (mail.step === 'done') return '<div class="mf-mail">' + msg + '</div>';
+    if (mail.step === 'code') return '<div class="mf-mail"><label for="mfMailCode"><span data-no-i18n>' + esc(mail.to) + '</span> ' + esc(T('पर आया 6 अंकों का कोड')) + '</label><input id="mfMailCode" class="form-control" inputmode="numeric" maxlength="6" autocomplete="one-time-code">' +
+      '<button type="button" class="btn btn-primary"' + off + ' onclick="KrishiMyFarm.mailVerify()">' + esc(T('ईमेल जोड़ें')) + '</button><button type="button" class="al-link" onclick="KrishiMyFarm.mail()">' + esc(T('ईमेल बदलें')) + '</button>' + msg + '</div>';
+    return '<div class="mf-mail"><label for="mfMailTo">' + esc(T('ईमेल लिखें। MPIN भूल गए तो कोड इसी पर आएगा।')) + '</label><input id="mfMailTo" class="form-control" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="naam@gmail.com" value="' + esc(mail.to || '') + '">' +
+      '<button type="button" class="btn btn-primary"' + off + ' onclick="KrishiMyFarm.mailSend()">' + esc(T('कोड भेजें')) + '</button>' + msg + '</div>';
+  }
+  function mailGo(action, body, next, after) {
+    mail.busy = true; mail.msg = ''; render();
+    window.KrishiBackup.call(action, body).then(function () { if (after) after(); mail = next; render(); }, function (e) {
+      if (!mail) return;
+      mail.busy = false; mail.bad = true;
+      mail.msg = e && e.code && e.code !== 'NO_TOKEN' ? window.KrishiAuth.errText(e) : 'इंटरनेट देखकर फिर कोशिश करें।'; render();
+    });
+  }
+  function openMail() { mail = { step: 'to', to: (mail && mail.to) || '' }; render(); var i = document.getElementById('mfMailTo'); if (i) i.focus(); }
+  function mailSend() {
+    if (!mail || mail.busy) return;
+    var to = document.getElementById('mfMailTo').value.trim().toLowerCase();
+    mail.to = to;
+    if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(to)) { mail.msg = 'ईमेल पता सही नहीं है।'; mail.bad = true; render(); return; }
+    mailGo('mail-add-send', { email: to }, { step: 'code', to: to });
+  }
+  function mailVerify() {
+    if (!mail || mail.busy) return;
+    var code = document.getElementById('mfMailCode').value.replace(/\D/g, ''), id = session().user.uid;
+    if (code.length !== 6) { mail.msg = 'कृपया ईमेल में आया 6 अंकों का कोड डालें।'; mail.bad = true; render(); return; }
+    mailGo('mail-add-verify', { email: mail.to, code: code }, { step: 'done', msg: 'ईमेल जुड़ गया। MPIN भूल गए तो कोड इसी पर आएगा।' }, function () { try { localStorage.setItem('mridak_mail_' + id, '1'); } catch (e) {} });
   }
 
   // ------------------------------------------------------------------ हिसाब
@@ -362,16 +405,16 @@
     var pane = $('myFarmPane'), acc = $('myFarmAccount');
     if (!pane || !acc) return;
     if (owner !== uid()) { owner = uid(); form.cost = form.yield = null; year = null; } // signed in or out: never carry one farmer's form to another
-    acc.innerHTML = accountHtml();
+    paintAccount(acc);
     pane.hidden = tab === 'spray';
     if (tab === 'spray') return;
     pane.innerHTML = tab === 'cost' ? costHtml() : tab === 'yield' ? yieldHtml() : sumHtml();
   }
   // Re-drawing must not wipe a half-filled form (language files and backups arrive at any moment)
-  function refresh() { if ($('myFarmPane') && !document.querySelector('#myFarmPane .sd-form')) render(); else if ($('myFarmAccount')) $('myFarmAccount').innerHTML = accountHtml(); }
+  function refresh() { if ($('myFarmPane') && !document.querySelector('#myFarmPane .sd-form')) render(); else if ($('myFarmAccount')) paintAccount($('myFarmAccount')); }
 
   window.KrishiMyFarm = {
-    setTab: setTab, render: render, refresh: refresh, add: add, edit: edit, remove: remove, calc: calc, saveCost: saveCost, saveYield: saveYield, share: share,
+    mail: openMail, mailSend: mailSend, mailVerify: mailVerify, setTab: setTab, render: render, refresh: refresh, add: add, edit: edit, remove: remove, calc: calc, saveCost: saveCost, saveYield: saveYield, share: share,
     close: function (w) { form[w] = null; render(); }, toggleAll: function (w) { all[w] = !all[w]; render(); }, setYear: function (y) { year = Number(y); render(); },
     signUp: function () { back(); window.KrishiGuest.signUp(); }, signIn: function () { back(); switchView('viewAuth'); },
     summary: summary, autoYear: autoYear

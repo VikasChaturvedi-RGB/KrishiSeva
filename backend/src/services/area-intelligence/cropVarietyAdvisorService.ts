@@ -243,7 +243,6 @@ export class CropVarietyAdvisorService {
         ranked.push(this.scoreCrop(entry, crop, season, {
           month, now, irrigation, soilType: soilTypeUsed, stateKey,
           sowNow, prepare, inField,
-          perennialSowingMonths: almanac.seasonWindows.PERENNIAL?.sowingMonths || [],
           market: (stateKey && almanac.marketSignals?.byState?.[stateKey]) || {}
         }));
       }
@@ -286,7 +285,7 @@ export class CropVarietyAdvisorService {
     entry: any,
     crop: any,
     season: SeasonCode,
-    ctx: { month: number; now: Date; irrigation: IrrigationAccess; soilType: string; stateKey: string | null; sowNow: SeasonCode[]; prepare: SeasonCode[]; inField: SeasonCode[]; perennialSowingMonths: number[]; market: Record<string, any> }
+    ctx: { month: number; now: Date; irrigation: IrrigationAccess; soilType: string; stateKey: string | null; sowNow: SeasonCode[]; prepare: SeasonCode[]; inField: SeasonCode[]; market: Record<string, any> }
   ): RankedCrop {
     let score = Number(entry.fitScore) || 60;
     const adjustmentsHi: string[] = [];
@@ -315,8 +314,9 @@ export class CropVarietyAdvisorService {
     // Timing relative to this month
     let timing: RankedCrop['timing'] = 'UPCOMING';
     if (season === 'PERENNIAL') {
-      timing = ctx.perennialSowingMonths.includes(ctx.month) ? 'SOW_NOW' : 'PREPARE_NOW';
+      timing = ownWindow(crop, ctx.month, ctx.now); // sugarcane and banana have their own months
       score -= 2; // multi-year commitment
+      if (timing === 'UPCOMING') { score -= 10; adjustmentsHi.push('इस फसल की बुवाई का समय अभी दूर है'); }
     } else if (ctx.sowNow.includes(season)) {
       timing = ownWindow(crop, ctx.month, ctx.now);
       if (timing !== 'SOW_NOW') {

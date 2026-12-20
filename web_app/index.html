@@ -451,6 +451,7 @@
                   </div>
                   <label for="authSignupEmail" class="login-field-label"><i class="fa-solid fa-envelope text-green"></i> ईमेल पता (वैकल्पिक)</label>
                   <input type="email" id="authSignupEmail" class="form-control" autocomplete="email" placeholder="naam@gmail.com" maxlength="120">
+                  <small class="auth-hint">MPIN भूल गए तो नया बनाने का कोड इसी ईमेल पर आएगा।</small>
                   <label for="authSignupMpin" class="login-field-label"><i class="fa-solid fa-lock text-green"></i> 4 अंकों का MPIN बनाएं</label>
                   <input type="password" id="authSignupMpin" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="• • • •"
                     oninput="this.value=this.value.replace(/\D/g,'').slice(0,4); if(this.value.length===4) document.getElementById('authSignupMpin2').focus()">
@@ -515,6 +516,35 @@
                   <button type="button" id="authSetMpinBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.saveMpin()">
                     <i class="fa-solid fa-lock"></i> <span>MPIN सहेजें</span>
                   </button>
+                </div>
+
+                <!-- Forgotten MPIN: code by email + new MPIN -->
+                <div id="authScrReset" class="auth-scr hidden">
+                  <h3 class="login-gate-heading">नया MPIN बनाएं</h3>
+                  <div id="authResetStep1" class="auth-step">
+                    <p class="auth-sub">आपके खाते के ईमेल पर 6 अंकों का कोड भेजा जाएगा।</p>
+                    <label for="authResetId" class="login-field-label">मोबाइल नंबर या ईमेल</label>
+                    <input type="text" id="authResetId" class="form-control" autocomplete="username" inputmode="email" maxlength="120" placeholder="98XXXXXXXX">
+                    <button type="button" id="authResetSend" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.resetSend()"><i class="fa-solid fa-paper-plane"></i> <span>कोड भेजें</span></button>
+                  </div>
+                  <div id="authResetStep2" class="auth-step hidden">
+                    <p class="auth-sub"><b id="authResetTo" data-no-i18n></b> <span>पर कोड भेजा गया है। स्पैम फ़ोल्डर भी देखें।</span></p>
+                    <label for="authResetCode" class="login-field-label">6 अंकों का कोड</label>
+                    <input type="text" id="authResetCode" class="form-control otp-code-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="• • • • • •" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)">
+                    <label for="authResetMpin" class="login-field-label">नया MPIN (4 अंक)</label>
+                    <input type="password" id="authResetMpin" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="• • • •" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+                    <label for="authResetMpin2" class="login-field-label">MPIN दोबारा डालें</label>
+                    <input type="password" id="authResetMpin2" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="• • • •" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+                    <button type="button" id="authResetBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.resetSave()"><i class="fa-solid fa-lock"></i> <span>MPIN बदलें</span></button>
+                    <button type="button" id="authResetAgain" class="auth-switch-link" onclick="KrishiAuth.resetSend(true)">दोबारा भेजें</button>
+                  </div>
+                  <details class="auth-code-help">
+                    <summary>खाते में ईमेल नहीं है?</summary>
+                    <p>जिस फ़ोन में आपका खाता अभी भी खुला है, उसमें "मेरी खेती" खोलें और "ईमेल जोड़ें" दबाएं। फिर यहाँ कोड आ जाएगा।</p>
+                    <p>ऐप बिना खाते के भी पूरा चलता है।</p>
+                    <button type="button" id="authResetOther" class="btn btn-secondary btn-block" onclick="KrishiAuth.forgotOther()">Google या ईमेल वाला खाता है</button>
+                  </details>
+                  <button type="button" class="auth-switch-link auth-back-link" onclick="KrishiAuth.show('Login')"><i class="fa-solid fa-arrow-left"></i> वापस</button>
                 </div>
 
                 <!-- Offer a passkey -->
@@ -728,7 +758,7 @@
                 </div>
                 <div class="form-group">
                   <label style="font-size:var(--t-xs); font-weight:700; color:#1e293b;">रकबा (एकड़ समतुल्य):</label>
-                  <input type="number" id="profileAreaInput" class="form-control" value="3.5" min="0.2" max="100" step="0.5">
+                  <input type="text" inputmode="decimal" maxlength="14" id="profileAreaInput" class="form-control" value="" placeholder="जैसे 2.5" aria-label="रकबा (एकड़)">
                 </div>
               </div>
 

@@ -1130,6 +1130,19 @@ function gp(key, fallback = '') {
 window.gp = gp;
 
 // Format acreage into farmer's chosen local land unit (Acre / Bigha / Hectare)
+// Typed farm size in acres → number, null when empty, NaN when it cannot be used ("12 बीघा", 0, -1).
+// Digits of every Indian script count; "2,5" is 2.5 and "1,200" is 1200.
+window.mridakAcres = function (typed) {
+  const t = String(typed == null ? '' : typed).replace(/[\u0966-\u096F\u09E6-\u09EF\u0A66-\u0A6F\u0AE6-\u0AEF\u0B66-\u0B6F\u0BE6-\u0BEF\u0C66-\u0C6F\u0CE6-\u0CEF\u0D66-\u0D6F]/g, (c) => (c.charCodeAt(0) & 0x7F) - 0x66)
+    .replace(/[\u0660-\u0669\u06F0-\u06F9\u1C50-\u1C59]/g, (c) => c.charCodeAt(0) & 0x0F).trim();
+  if (!t) return null;
+  const m = t.normalize('NFC').replace(/\u093C/g, '').replace(/ड़/g, 'ड').match(/^(\d{1,4}(?:,\d{3})?(?:[.,]\d{1,3})?|[.,]\d{1,3})\s*(?:एकड|acres?)?$/i);
+  if (!m) return NaN;
+  const n = Number(/^\d{1,3},\d{3}(\.|$)/.test(m[1]) ? m[1].replace(',', '') : m[1].replace(',', '.'));
+  return n >= 0.05 && n <= 1000 ? n : NaN;
+};
+window.MRIDAK_ACRES_HELP = 'ज़मीन एकड़ में, सिर्फ़ अंक में लिखें, जैसे 2.5 (1000 एकड़ तक)।';
+
 window.formatLandArea = function(acresValue) {
   let unit = window.KRISHI_LAND_UNIT || 'ACRE';
   if (unit === 'BIGHA' && !bighaPerAcre()) unit = 'ACRE'; // moved to a state that does not use bighas

@@ -177,5 +177,5 @@
   });
   window.addEventListener('online', function () { if (uid() && read(STATE, {}).dirty) setTimeout(sync, 3000); });
   window.addEventListener('load', function () { setTimeout(function () { var st = read(STATE, {}); if (uid() && (st.dirty || st.uid !== uid() || Date.now() - (st.at || 0) > 86400000)) sync(); paint(); }, 6000); });
-  window.KrishiBackup = { leave: leave, enter: enter, status: status, sync: sync, touch: touch, forget: forget, adoptGuest: adoptGuest, paint: paint, deleteAccount: deleteAccount };
+  window.KrishiBackup = { call: call, leave: leave, enter: enter, status: status, sync: sync, touch: touch, forget: forget, adoptGuest: adoptGuest, paint: paint, deleteAccount: deleteAccount };
 })();

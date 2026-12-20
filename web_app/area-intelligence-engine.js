@@ -311,8 +311,9 @@
 
     var timing = 'UPCOMING';
     if (season === 'PERENNIAL') {
-      timing = ctx.perennialSowingMonths.indexOf(ctx.month) >= 0 ? 'SOW_NOW' : 'PREPARE_NOW';
+      timing = ownWindow(crop, ctx.month, ctx.now); // sugarcane and banana have their own months
       score -= 2;
+      if (timing === 'UPCOMING') { score -= 10; adj.push('इस फसल की बुवाई का समय अभी दूर है'); }
     } else if (ctx.sowNow.indexOf(season) >= 0) {
       timing = ownWindow(crop, ctx.month, ctx.now);
       if (timing !== 'SOW_NOW') {
@@ -388,7 +389,6 @@
     var ctx = {
       month: month, irrigation: irrigation, soilType: soilTypeUsed, stateKey: stateKey,
       now: now, sowNow: sfm.sowNow, prepare: sfm.prepare, inField: sfm.inField,
-      perennialSowingMonths: (almanac.seasonWindows.PERENNIAL && almanac.seasonWindows.PERENNIAL.sowingMonths) || [],
       market: (stateKey && almanac.marketSignals && almanac.marketSignals.byState && almanac.marketSignals.byState[stateKey]) || {}
     };
     var ranked = [];

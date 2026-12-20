@@ -11,6 +11,9 @@
   var CACHE_KEY = 'mridak_live_weather_v2'; // v2 adds the hourly forecast
   var GEO_KEY = 'mridak_weather_geo_v2';
   var MAX_AGE_MS = 60 * 60 * 1000;
+  var SPRAY_AGE_MS = 3 * MAX_AGE_MS; // an older reading must not say "spray now"
+  var SHOW_AGE_MS = 6 * MAX_AGE_MS;  // an older reading is not shown at all
+  function usable(cached, place) { return !!(cached && cached.key === place.key && cached.w && Date.now() - cached.w.asOf < SHOW_AGE_MS); }
 
   function readJson(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -124,14 +127,14 @@
       setHtml('homeSprayBadge', '<i class="fa-solid fa-spray-can-sparkles"></i> ' + (isEn() ? 'Check weather before spraying →' : 'मौसम देखकर ही स्प्रे करें →'));
       return;
     }
-    window.KRISHI_LIVE_WEATHER = w;
-    var v = sprayVerdict(w);
-    var mins = Math.max(1, Math.round((Date.now() - w.asOf) / 60000));
+    var mins = Math.max(1, Math.round((Date.now() - w.asOf) / 60000)), old = Date.now() - w.asOf >= SPRAY_AGE_MS;
+    window.KRISHI_LIVE_WEATHER = old ? null : w;
+    var v = old ? { ok: true, text: isEn() ? 'Old reading. Check the weather before spraying' : 'यह पुराना मौसम है। स्प्रे से पहले मौसम देखें' } : sprayVerdict(w);
     setHtml('homeTempText', w.temp + '°C');
     setHtml('homeWeatherSub',
       (isEn() ? 'Humidity: ' : 'नमी: ') + w.humidity + '% | ' + (isEn() ? 'Wind: ' : 'हवा: ') + w.wind + ' km/h' +
       (w.rain6h !== null ? ' | ' + (isEn() ? 'Rain (6h): ' : 'बारिश (6 घं.): ') + w.rain6h + '%' : '') +
-      ' • <small>' + (w.place || '') + ', ' + mins + (isEn() ? ' min ago' : ' मिनट पहले') + '</small>');
+      ' • <small>' + (w.place || '') + ', ' + (mins < 90 ? mins + (isEn() ? ' min ago' : ' मिनट पहले') : Math.round(mins / 60) + (isEn() ? ' hours ago' : ' घंटे पहले')) + '</small>');
     setHtml('homeSprayBadge', '<i class="fa-solid fa-spray-can-sparkles"></i> <span>' + v.text + '</span> <span aria-hidden="true">&rarr;</span>');
     var badge = document.getElementById('homeSprayBadge');
     if (badge) badge.className = v.ok ? 'badge-risk-warning' : 'badge-risk-warning badge-risk-danger';
@@ -146,7 +149,7 @@
       return Promise.resolve(cached.w);
     }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      render(cached && cached.key === place.key ? cached.w : null);
+      render(usable(cached, place) ? cached.w : null);
       return Promise.resolve(null);
     }
     return geocode(place).then(fetchWeather).then(function (w) {
@@ -155,7 +158,7 @@
       return w;
     }).catch(function () {
       // Show the last real reading for this place if we have one, else say "unavailable"
-      render(cached && cached.key === place.key && Date.now() - cached.w.asOf < 6 * MAX_AGE_MS ? cached.w : null);
+      render(usable(cached, place) ? cached.w : null);
       return null;
     });
   }
@@ -170,9 +173,9 @@
   ];
   function spraySlots(w) {
     if (!w || !w.hourly || !w.hourly.length) return [];
-    var now = new Date();
-    var istHour = (now.getUTCHours() + 5.5) % 24;
-    var day = w.hourly[0].time.slice(0, 10);
+    if (Date.now() - (w.asOf || 0) >= SHOW_AGE_MS) return [];
+    var ist = new Date(Date.now() + 5.5 * 3600000), istHour = ist.getUTCHours() + ist.getUTCMinutes() / 60;
+    var day = ist.toISOString().slice(0, 10);
     if (istHour >= 18.5) {
       var next = w.hourly.find(function (h) { return h.time.slice(0, 10) > day; });
       if (next) day = next.time.slice(0, 10);
@@ -196,7 +199,9 @@
     }).filter(Boolean);
   }
 
-  window.KrishiWeather = { refresh: refresh, render: render, sprayVerdict: sprayVerdict, spraySlots: spraySlots };
+  // Position of the farm as it is set now (never the one left over from an earlier farm)
+  function geo() { try { return geocode(placeFor(window.getFarmerContext ? window.getFarmerContext() : {})); } catch (e) { return Promise.reject(e); } }
+  window.KrishiWeather = { geo: geo, refresh: refresh, render: render, sprayVerdict: sprayVerdict, spraySlots: spraySlots };
 
   function boot() {
     render(null); // never leave the static placeholder on screen

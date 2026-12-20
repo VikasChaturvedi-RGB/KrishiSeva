@@ -27,7 +27,8 @@ function t(name, fn) { fn(); passed++; console.log(`✅ ${name}`); }
 
 // --- pincode → state (offline table)
 t('pincode prefixes map to the right state', () => {
-  const cases = { 221005: 'Uttar Pradesh', 800001: 'Bihar', 834001: 'Jharkhand', 248001: 'Uttarakhand', 492001: 'Chhattisgarh', 403001: 'Goa', 600001: 'Tamil Nadu', 110001: 'Delhi', 452001: 'Madhya Pradesh' };
+  const cases = { 221005: 'Uttar Pradesh', 800001: 'Bihar', 834001: 'Jharkhand', 248001: 'Uttarakhand', 492001: 'Chhattisgarh', 403001: 'Goa', 600001: 'Tamil Nadu', 110001: 'Delhi', 452001: 'Madhya Pradesh',
+    244001: 'Uttar Pradesh', 244713: 'Uttarakhand', 246701: 'Uttar Pradesh', 246001: 'Uttarakhand', 247001: 'Uttar Pradesh', 247667: 'Uttarakhand', 262001: 'Uttar Pradesh', 262501: 'Uttarakhand', 821101: 'Bihar', 822101: 'Jharkhand', 605602: 'Tamil Nadu', 605001: 'Puducherry', 160017: 'Chandigarh', 160055: 'Punjab' };
   for (const [pin, st] of Object.entries(cases)) assert.equal(Loc.stateFromPincode(pin), st, pin);
   assert.equal(Loc.isValidPincode('012345'), false);
   assert.equal(Loc.isValidPincode('12345'), false);
@@ -471,6 +472,30 @@ t('ई-मित्र answers common questions from the crop guide', () => {
   for (const q of ['गाय दूध कम दे रही है', 'भैंस को बुखार है', 'ट्रैक्टर का लोन कैसे चुकाएं कल']) if (/गाय|भैंस/.test(q)) assert.equal(ask(q), null, q);
   assert.equal(window.KrishiMitra._crop('रोटी बनाना कैसे', almanac), null);
 });
+t('ई-मित्र puts danger first and never answers for another crop', () => {
+  const window = { addEventListener() {} };
+  new Function('window', 'document', fs.readFileSync(path.join(root, 'web_simulator/mitra.js'), 'utf8'))(window, {});
+  const { _urgent, _local } = window.KrishiMitra;
+  const cases = { 'बच्चे ने यूरिया खा लिया': 'POISON', 'भाई ने कीटनाशक पी लिया': 'POISON', 'सांप ने काट लिया खेत में': 'SNAKE', 'पानी में बिजली का तार गिर गया': 'POWER', 'गाय ने यूरिया खा लिया': 'ANIMAL', 'मैं मरना चाहता हूं': 'MIND', 'दवा छिड़कने के बाद चक्कर आ रहा है': 'HURT',
+    'दवा डाली फिर भी कीड़े पत्ती खा गए': '', 'गेहूं कब काटें': '', 'गेहूं में खाद कितनी': '', 'बिजली का बिल कैसे भरें': '' };
+  for (const [q, want] of Object.entries(cases)) assert.equal(_urgent(q), want, q);
+  const almanac = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/data/crop-variety-almanac.json'), 'utf8'));
+  const ask = (q) => _local(q, { crop: 'WHEAT', cropLabelHi: 'गेहूँ', areaAcres: 2 }, { almanac, soil: () => '', knowledge: {} });
+  assert.equal(ask('आम में खाद कितनी').kind, 'fertiliser');
+  assert.equal(ask('आलू में पानी कब देना है').kind, 'water');
+  assert.equal(ask('जोजोबा में खाद कितनी'), null);
+});
+
+t('sugarcane and banana are "sow now" only in their own months', () => {
+  const almanac = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/data/crop-variety-almanac.json'), 'utf8'));
+  const E = require(path.join(root, 'web_simulator/area-intelligence-engine.js'));
+  const when = (crop, state) => Array.from({ length: 12 }, (_, i) => i + 1).filter((m) => {
+    const r = E.recommendCrops(almanac, null, { state, month: m, irrigation: 'IRRIGATED', limit: 20 }, new Date(Date.UTC(2026, m - 1, 16)));
+    return (r.recommendations || r).some((x) => x.cropCode === crop && x.timing === 'SOW_NOW');
+  });
+  assert.deepEqual(when('SUGARCANE', 'Uttar Pradesh'), [2, 3, 9, 10]);
+});
+
 t('AI answers never carry a pesticide or an off-topic reply', () => {
   assert.equal(readQuestion({ q: '?' }), null);
   assert.equal(readQuestion({ q: 'क'.repeat(900), lang: 'xx' }).q.length, 400);
