@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T16:47:47.935Z",
+ "generatedAt": "2026-12-20T16:50:16.447Z",
  "count": 6507,
  "strings": [
   {
@@ -7909,14 +7909,6 @@
    "placeholders": 0,
    "files": [
     "app.js"
-   ]
-  },
-  {
-   "key": "v22unz",
-   "text": "आज क्या काम है?",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -28289,6 +28281,14 @@
    "placeholders": 0,
    "files": [
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "yw5fad",
+   "text": "नमस्ते! आज आपकी क्या मदद करें?",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {

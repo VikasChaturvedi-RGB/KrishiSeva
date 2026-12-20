@@ -1,6 +1,6 @@
 // ============================================================================
 // MRIDAK — FARM TECHNOLOGY BY CROP
-// Home: three picture tiles under "आज क्या काम है?" (machines, water, applying
+// Home: three picture tiles under "आज आपकी क्या मदद करें?" (machines, water, applying
 // fertilizer/spray) for one crop, with a picker for every crop. A tile opens
 // #viewFarmTech: name, picture, what it is for, how to use it, and the research
 // going on for that crop. Content: farm-tech-data.js; photo credits:

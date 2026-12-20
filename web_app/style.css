@@ -5506,3 +5506,5 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 .mf-cats li i { display: block; height: 6px; border-radius: 6px; background: var(--ds-brand); } .mf-cats li::after { content: ''; order: 1; flex-basis: 100%; height: 0; } .mf-cats li i { order: 2; }
 .mf-data { margin-top: 16px; } .mf-data summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--ds-brand); } .mf-danger { color: #b91c1c; }
 #myFarmPane .sd-top strong { flex: 0 0 auto; color: var(--ds-ink); } #myFarmPane .sd-form { scroll-margin-top: 80px; } #myFarmPane .sd-grid { align-items: end; } #myFarmPane .sd-row-actions button { min-height: 44px; }
+
+.hm-ask { text-wrap: balance; }

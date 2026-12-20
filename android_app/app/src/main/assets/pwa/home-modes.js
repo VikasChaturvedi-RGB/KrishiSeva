@@ -1,6 +1,6 @@
 // ============================================================================
 // MRIDAK — CONTENT-ADAPTIVE MODES
-// "आज क्या काम है?" → doctor | grow | sell | money. MODES is the content schema
+// "आज आपकी क्या मदद करें?" → doctor | grow | sell | money. MODES is the content schema
 // (labels, theme colour, which screens belong to it, how its Home panel is drawn).
 // The choice sets <html data-mode / data-home>; modes.css swaps colour, layout and
 // card anatomy; render() swaps the content — no page reload, nothing is refetched
