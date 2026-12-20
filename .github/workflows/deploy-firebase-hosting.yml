@@ -16,6 +16,9 @@ on:
       - 'backend/src/data/mandi/**'   # daily prices are read straight from GitHub; no redeploy needed
       - '**/*.md'
   workflow_dispatch:
+  schedule:                 # fresh mandi price pages at about 12:10 and 19:10 IST
+    - cron: '40 6 * * *'
+    - cron: '40 13 * * *'
 
 permissions:
   contents: read
@@ -46,6 +49,9 @@ jobs:
 
       - name: Pipeline tests (offline)
         run: npm run test:data
+
+      - name: Mandi price pages (Agmarknet)
+        run: node scripts/seo/build_mandi_pages.mjs --out=web_app
 
       - name: Check Firebase credentials
         id: creds
@@ -84,3 +90,9 @@ jobs:
             sleep 10
           done
           echo "::error::Live site still serves '$got', expected '$want'"; exit 1
+
+      # Bing, Yandex and others accept a note about new pages (Google reads the sitemaps instead)
+      - name: Tell search engines which pages changed (IndexNow)
+        if: steps.creds.outputs.ok == 'true'
+        continue-on-error: true
+        run: node scripts/seo/indexnow.mjs ${{ github.event_name == 'push' && '--all' || '' }}

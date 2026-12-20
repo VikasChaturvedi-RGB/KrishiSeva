@@ -20,6 +20,7 @@ import { mergeBackup, MAX } from '../mandi-api/lib/backup-core.js';
 import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+import * as mandi from './seo/build_mandi_pages.mjs';
 const require = createRequire(import.meta.url);
 const Loc = require(path.join(root, 'web_simulator/location-resolver.js'));
 let passed = 0;
@@ -494,6 +495,30 @@ t('sugarcane and banana are "sow now" only in their own months', () => {
     return (r.recommendations || r).some((x) => x.cropCode === crop && x.timing === 'SOW_NOW');
   });
   assert.deepEqual(when('SUGARCANE', 'Uttar Pradesh'), [2, 3, 9, 10]);
+});
+
+t('mandi pages: real prices only, old prices keep their date, pages never vanish', () => {
+  const catalog = [{ code: 'WHEAT', hi: 'गेहूँ', en: 'Wheat' }], slugs = { WHEAT: 'wheat' };
+  const row = (market, modal, arrivalDate) => ({ market, district: 'D<b>', variety: 'Other', arrivalDate, minInrPerQtl: modal - 100, modalInrPerQtl: modal, maxInrPerQtl: modal + 100 });
+  const feed = (date, ...xs) => ({ crops: { WHEAT: { medianModalInrPerQtl: 2500, marketsReporting: xs.length, markets: xs.map((x, i) => row('M' + i, x, date)) } } });
+  const store = {};
+  mandi.merge(store, 'Punjab', feed('2026-12-18', 2400, 2500, 2600), '2026-12-18');
+  mandi.merge(store, 'Punjab', feed('2026-12-20', 2500), '2026-12-20');
+  mandi.merge(store, 'Punjab', feed('2026-12-17', 9000), '2026-12-20'); // an older copy never replaces a newer one
+  mandi.merge(store, 'Punjab', feed('2027-05-01', 9000), '2026-12-20'); // nor a date in the future
+  assert.equal(store.Punjab.WHEAT.date, '2026-12-20');
+  assert.deepEqual(store.Punjab.WHEAT.days.map((d) => d[0]), ['2026-12-18', '2026-12-20']);
+  const now = mandi.buildPages(store, catalog, slugs, '2026-12-20');
+  const page = now.files.get('mandi/punjab/wheat.html');
+  assert.ok(page.includes('20 दिसंबर 2026') && page.includes('₹2,500') && !page.includes('9,000') && !page.includes('D<b>'));
+  assert.ok(now.files.has('mandi/index.html') && now.files.has('mandi/punjab/index.html'));
+  // The feed stops at 25 markets: the lowest of those is not the lowest price in the state
+  const big = feed('2026-12-20', 2400, 2500, 2600); big.crops.WHEAT.marketsReporting = 57;
+  const cutPage = mandi.buildPages(mandi.merge({}, 'Punjab', big, '2026-12-20'), catalog, slugs, '2026-12-20').files.get('mandi/punjab/wheat.html');
+  assert.ok(!cutPage.includes('सबसे कम') && cutPage.includes('57 मंडियों'));
+  const later = mandi.buildPages(store, catalog, slugs, '2027-01-20');
+  assert.match(later.files.get('mandi/punjab/wheat.html'), /यह भाव 20 दिसंबर 2026 का है/);
+  assert.equal(later.urls.length, 0);
 });
 
 t('AI answers never carry a pesticide or an off-topic reply', () => {

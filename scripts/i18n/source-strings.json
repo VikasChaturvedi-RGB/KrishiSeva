@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T16:55:45.853Z",
+ "generatedAt": "2026-12-20T17:04:37.882Z",
  "count": 6507,
  "strings": [
   {
@@ -7868,7 +7868,8 @@
    "text": "आज का मंडी भाव",
    "placeholders": 0,
    "files": [
-    "b2c-consumer.js"
+    "b2c-consumer.js",
+    "index.html"
    ]
   },
   {

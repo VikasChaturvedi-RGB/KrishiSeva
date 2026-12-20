@@ -20,10 +20,10 @@ Disallow: /
 
 User-agent: *
 Allow: /
-Disallow: /i18n/
 Disallow: /data/mandi/
 Allow: /privacy.html
 Allow: /.well-known/assetlinks.json
 Crawl-delay: 5
 
 Sitemap: https://mridak.com/sitemap.xml
+Sitemap: https://mridak.com/sitemap-mandi.xml

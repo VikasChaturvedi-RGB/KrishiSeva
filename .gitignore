@@ -36,6 +36,9 @@ scripts/i18n/work/
 /web_app/[a-z][a-z][a-z].html
 /public/[a-z][a-z].html
 /public/[a-z][a-z][a-z].html
+# Mandi price pages: made fresh by the deploy job
+/web_app/mandi/
+/web_app/sitemap-mandi.xml
 
 # Android signing key: never in git
 *.jks

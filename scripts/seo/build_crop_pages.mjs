@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CARDS } from '../share-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const web = path.join(root, 'web_simulator');
@@ -244,15 +245,20 @@ fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'index.html'), indexPage());
 for (const c of crops) fs.writeFileSync(path.join(outDir, c.slug + '.html'), cropPage(c));
 
+// Google understands two-letter language codes only
+const langs = Object.keys(CARDS).filter((l) => l.length === 2);
+const alternates = [['hi', '/'], ...langs.map((l) => [l, '/' + l]), ['x-default', '/']].map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${u}"/>`).join('');
 const urls = [
-  ['/', 'weekly', '1.0'], ['/crops', 'monthly', '0.9'],
+  ['/', 'weekly', '1.0'], ...langs.map((l) => ['/' + l, 'weekly', '0.7']), ['/crops', 'monthly', '0.9'],
   ...crops.map((c) => ['/crops/' + c.slug, 'monthly', '0.8']),
   ['/download', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3']
 ];
 fs.writeFileSync(path.join(web, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${reviewed}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${reviewed}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority>${u === '/' || langs.includes(u.slice(1)) ? alternates : ''}</url>`).join('\n')}
 </urlset>
 `);
+// The same addresses for scripts/seo/build_mandi_pages.mjs
+fs.writeFileSync(path.join(root, 'scripts/seo/crop-slugs.json'), JSON.stringify(Object.fromEntries(crops.map((c) => [c.code, c.slug]))) + '\n');
 const missing = CATALOG.filter((c) => !almanac.crops[c.code]).map((c) => c.code);
 console.log(`✓ crops/ (${crops.length} crop pages + index), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);
