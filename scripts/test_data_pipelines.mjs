@@ -559,12 +559,12 @@ t('regional crop guides: same doses, per acre, warnings kept, nothing left out',
   }
 });
 
-t('no language turns a dose per acre into a dose per hectare', () => {
+t('no language swaps acre and hectare, in either direction', () => {
   const { strings } = JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8'));
-  const ha = /हेक्ट|எக்டர்|எக்டேர்|ஹெக்ட|హెక్టా|ಹೆಕ್ಟ|ഹെക്ട|হেক্ট|ਹੈਕਟ|હેક્ટ|ହେକ୍ଟ|hectare/i;
+  const ha = /हेक्ट|हेक्‍ट|एक्टर|எக்ட|ஹெக்ட|హెక్టా|ಹೆಕ್ಟ|ഹെക്ട|হেক্ট|ਹੈਕਟ|હેક્ટ|ହେକ୍ଟ|hectare|\bha\b/i;
   for (const f of fs.readdirSync(path.join(root, 'web_simulator/i18n')).filter((x) => x.endsWith('.json'))) {
     const p = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/i18n', f), 'utf8')).strings;
-    for (const s of strings) if (p[s.key] && !ha.test(s.text)) assert.ok(!ha.test(p[s.key]), `${f}: ${s.text}`);
+    for (const s of strings) if (p[s.key]) assert.equal(ha.test(p[s.key]), ha.test(s.text), `${f}: ${s.text} → ${p[s.key]}`);
   }
 });
 
