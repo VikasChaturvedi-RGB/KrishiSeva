@@ -2,10 +2,13 @@
 // Crop guides in regional languages: /crops/<lang>/<slug>
 // The advice itself (doses, waits, warnings) comes from the app's language packs,
 // so the page and the app always say the same thing. This file holds the headings,
-// the crop list of each state, and that state's own sowing dates with their source
-// (the Hindi guides give north-Indian dates). No source for a date: no date.
+// each state's main crops (listed first; every other crop has a guide too), and that
+// state's own sowing dates with their source (the Hindi guides give north-Indian dates).
+// No source for a date: no date. `dates` = crops whose Hindi dates fit the state as well.
 // {C} crop, {E} English name, {S} state(s), {N} number
 // ============================================================================
+import fs from 'node:fs';
+
 const TNAU = (p) => ['TNAU', 'https://agritech.tnau.ac.in/' + p];
 const ANGRAU = ['ANGRAU RARS Tirupati 2016-17', 'https://rarstpt.org/files/rars/reports/Management%20practices%20for%202015-16.pdf'];
 const MPKV = ['MPKV Rahuri', 'https://mpkv.ac.in/Uploads/Research/09%20-%20Sugarcane_20241014054253.pdf'];
@@ -14,11 +17,13 @@ const IIGR = ['ICAR-IIGR Junagadh', 'https://icar-iigr.org.in/wp-content/uploads
 export const GUIDES = {
   mr: {
     brand: 'मृदक', states: ['Maharashtra'], home: '/mr', mandi: '/mandi/mr/maharashtra',
+    dates: ['SOYBEAN', 'ONION', 'PIGEONPEA', 'CHICKPEA', 'POMEGRANATE', 'TURMERIC'],
     crops: ['SOYBEAN', 'COTTON', 'ONION', 'SUGARCANE', 'PIGEONPEA', 'CHICKPEA', 'POMEGRANATE', 'TURMERIC'],
     sowing: { COTTON: ['कोरडवाहू: 15 जून – 5 जुलै'], SUGARCANE: ['आडसाली: 15 जुलै – 15 ऑगस्ट • पूर्वहंगामी: 15 ऑक्टोबर – 15 नोव्हेंबर • सुरू: 15 जानेवारी – 15 फेब्रुवारी', MPKV] },
     noRotation: ['SUGARCANE'],
     w: {
-      S: 'महाराष्ट्र', open: 'ॲप उघडा', all: 'सर्व पिके', iTitle: 'पिकांची माहिती मराठीत: पेरणी, खत, रोग | मृदक', iH: 'महाराष्ट्रातील प्रमुख पिके: संपूर्ण माहिती', iDesc: 'सोयाबीन, कापूस, कांदा, ऊस, तूर, हरभरा, डाळिंब आणि हळद: पेरणीची वेळ, वाण, खत, पाणी, रोग-कीड आणि तण नियंत्रण. मोफत, मराठीत.',
+      S: 'महाराष्ट्र', open: 'ॲप उघडा', all: 'सर्व पिके', iTitle: 'पिकांची माहिती मराठीत: वाण, खत, रोग | मृदक', iH: '{N} पिकांची माहिती: वाण, खत, रोग-कीड व तण नियंत्रण', iDesc: 'धान्य, कडधान्य, गळित धान्य, भाजीपाला, फळे, फुले आणि मसाले: {N} पिकांचे वाण, प्रति एकर खत, पाणी, रोग-कीड आणि तण नियंत्रण. मोफत, मराठीत.',
+      vars2: '{C} वाण (इतर राज्यांसाठी शिफारस)', vars2Note: 'महाराष्ट्रासाठी वेगळी शिफारस आमच्याकडे नाही. लागवडीपूर्वी KVK ला विचारा.', forStates: 'राज्ये', main: 'महाराष्ट्रातील प्रमुख पिके',
       title: '{C} लागवड: वाण, खत, रोग व फवारणी | मृदक', h: '{C} लागवड: पेरणी, वाण, खत, रोग-कीड व तण नियंत्रण', desc: '{C} ({E}) लागवडीची मराठीत माहिती: पेरणीची वेळ, सरकारी वाण, प्रति एकर खत, पाणी, रोग-कीड आणि तण नियंत्रण. मोफत.',
       lead: '{C} ({E}) पिकाची माहिती: पेरणीची वेळ, सरकारी संस्थांचे वाण, प्रति एकर खत, पाणी, रोग-कीड आणि तण नियंत्रण.',
       sow: 'पेरणी / लागवडीची वेळ', ask: 'तुमच्या भागातील योग्य तारीख KVK ला किंवा 1800-180-1551 वर विचारा.', src: 'स्रोत', dur: 'कालावधी', seed: 'बियाणे / रोपे (प्रति एकर)', ph: 'मातीचा pH', days: 'दिवस', months: 'महिने', yield: 'उत्पादन', qtl: 'क्विंटल/एकर',
@@ -27,11 +32,11 @@ export const GUIDES = {
       soil: 'माती परीक्षणानुसार खताचे प्रमाण कमी-जास्त करा.', foot: 'ही माहिती ICAR संस्था आणि राज्य कृषी विद्यापीठांच्या शिफारशींवर आधारित आहे. कोणत्याही खासगी कंपनीची जाहिरात नाही.', checked: 'शेवटची तपासणी', app: 'मृदक ॲप: हवामान, रोग-कीड सूचना आणि बाजारभाव (मोफत)', privacy: 'गोपनीयता धोरण',
       q1: '{C} पेरणीची / लागवडीची योग्य वेळ कोणती?', q2: '{C} पिकाला एकरी किती खत द्यावे?', q3: '{C} पिकाला पाणी केव्हा द्यावे?'
     },
-    seed: [['(bold seed), 1.5 inch deep on ridges', '(मोठे बियाणे)'], ['(nursery)', '(रोपवाटिका)'], ['(kharif)', '(खरीप)'], ['three-bud setts', 'तीन डोळ्यांच्या कांड्या'], ['qtl', 'क्विंटल'], ['(sole)', '(सलग पीक)'], ['(intercrop)', '(आंतरपीक)'], ['(desi)', '(देशी)'], ['(kabuli)', '(काबुली)'], ['plants per acre', 'रोपे'], ['rhizomes', 'कंद'], ['HDPS:', 'HDPS (दाट लागवड):']],
-    out: { dry: 'वाळलेले', green: 'हिरवे', fresh: 'ओले' }
+    groups: { CEREAL: 'धान्य', MILLET: 'भरडधान्य (श्री अन्न)', PULSE: 'कडधान्य', OILSEED: 'गळित धान्य', CASH: 'नगदी व धाग्याची पिके', VEGETABLE: 'भाजीपाला', SPICE: 'मसाले', FRUIT: 'फळे', PLANTATION: 'मळ्याची पिके', EXOTIC: 'परदेशी फळे', FLOWER: 'फुले' }
   },
   te: {
     brand: 'Mridak', states: ['Andhra Pradesh', 'Telangana'], home: '/te', mandi: '/mandi/te',
+    dates: ['TURMERIC', 'TOMATO'],
     crops: ['PADDY', 'COTTON', 'CHILLI', 'MAIZE', 'GROUNDNUT', 'PIGEONPEA', 'TURMERIC', 'TOMATO'],
     sowing: {
       PADDY: ['ఖరీఫ్: ఆగస్టు 15 లోపు • రబీ: నవంబర్ మొదటి పక్షం నుండి (దక్షిణ ఆంధ్ర మండలం)', ANGRAU], COTTON: ['ఖరీఫ్: జూన్ మధ్య నుండి, మంచి వర్షం పడిన తర్వాత; తెలంగాణలో జూలై 20 లోపు', ['PJTSAU (Telangana Today, 2024)', 'https://telanganatoday.com/pjtsau-suggests-farming-methods-for-six-crops-for-kharif-season']],
@@ -40,7 +45,8 @@ export const GUIDES = {
     },
     noRotation: ['PADDY'],
     w: {
-      S: 'ఆంధ్రప్రదేశ్, తెలంగాణ', open: 'యాప్ తెరవండి', all: 'అన్ని పంటలు', iTitle: 'పంటల సాగు సమాచారం తెలుగులో: విత్తనం, ఎరువు | Mridak', iH: 'ఆంధ్రప్రదేశ్, తెలంగాణ ప్రధాన పంటల సాగు సమాచారం', iDesc: 'వరి, పత్తి, మిర్చి, మొక్కజొన్న, వేరుశనగ, కంది, పసుపు, టమోటా: విత్తే సమయం, రకాలు, ఎరువులు, నీరు, తెగుళ్లు, కలుపు నివారణ. ఉచితం, తెలుగులో.',
+      S: 'ఆంధ్రప్రదేశ్, తెలంగాణ', open: 'యాప్ తెరవండి', all: 'అన్ని పంటలు', iTitle: 'పంటల సాగు సమాచారం తెలుగులో: రకాలు, ఎరువు | Mridak', iH: '{N} పంటల సాగు సమాచారం: రకాలు, ఎరువులు, తెగుళ్లు, కలుపు నివారణ', iDesc: 'ధాన్యాలు, పప్పులు, నూనెగింజలు, కూరగాయలు, పండ్లు, పూలు, సుగంధ ద్రవ్యాలు: {N} పంటల రకాలు, ఎకరాకు ఎరువులు, నీరు, తెగుళ్లు, కలుపు నివారణ. ఉచితం, తెలుగులో.',
+      vars2: '{C} రకాలు (ఇతర రాష్ట్రాలకు సిఫార్సు)', vars2Note: 'ఆంధ్రప్రదేశ్, తెలంగాణకు ప్రత్యేక సిఫార్సు మా వద్ద లేదు. సాగుకు ముందు KVK ని అడగండి.', forStates: 'రాష్ట్రాలు', main: 'ఆంధ్రప్రదేశ్, తెలంగాణ ప్రధాన పంటలు',
       title: '{C} సాగు: రకాలు, ఎరువులు, తెగుళ్లు | Mridak', h: '{C} సాగు: విత్తే సమయం, రకాలు, ఎరువులు, తెగుళ్లు, కలుపు నివారణ', desc: '{C} ({E}) సాగు సమాచారం తెలుగులో: విత్తే సమయం, ప్రభుత్వ రకాలు, ఎకరాకు ఎరువులు, నీరు, తెగుళ్లు-పురుగులు, కలుపు నివారణ. ఉచితం.',
       lead: '{C} ({E}) పంట సమాచారం: విత్తే సమయం, ప్రభుత్వ సంస్థల రకాలు, ఎకరాకు ఎరువులు, నీరు, తెగుళ్లు-పురుగులు, కలుపు నివారణ.',
       sow: 'విత్తే / నాటే సమయం', ask: 'మీ ప్రాంతానికి సరైన తేదీ కోసం KVK ని లేదా 1800-180-1551 ను అడగండి.', src: 'మూలం', dur: 'పంట కాలం', seed: 'విత్తనం / మొక్కలు (ఎకరాకు)', ph: 'నేల pH', days: 'రోజులు', months: 'నెలలు', yield: 'దిగుబడి', qtl: 'క్వింటాళ్లు/ఎకరం',
@@ -49,11 +55,11 @@ export const GUIDES = {
       soil: 'భూసార పరీక్ష ప్రకారం ఎరువుల మోతాదు తగ్గించండి లేదా పెంచండి.', foot: 'ఈ సమాచారం ICAR సంస్థలు, రాష్ట్ర వ్యవసాయ విశ్వవిద్యాలయాల సిఫార్సులపై ఆధారపడింది. ఏ ప్రైవేటు కంపెనీ ప్రచారం కాదు.', checked: 'చివరి పరిశీలన', app: 'Mridak యాప్: వాతావరణం, తెగుళ్ల హెచ్చరికలు, మార్కెట్ ధరలు (ఉచితం)', privacy: 'గోప్యతా విధానం',
       q1: '{C} విత్తడానికి / నాటడానికి సరైన సమయం ఏది?', q2: '{C} పంటకు ఎకరాకు ఎంత ఎరువు వేయాలి?', q3: '{C} పంటకు నీరు ఎప్పుడు పెట్టాలి?'
     },
-    seed: [['(nursery transplant)', '(నారు పోసి నాటడం)'], ['(DSR)', '(నేరుగా విత్తడం)'], ['HDPS:', 'HDPS (దగ్గరగా నాటడం):'], ['(nursery/tray)', '(నర్సరీ/ట్రే)'], ['(nursery)', '(నర్సరీ)'], ['kernels (bunch type)', 'గింజలు (గుత్తి రకం)'], ['(sole)', '(ఏక పంట)'], ['(intercrop)', '(అంతర పంట)'], ['rhizomes', 'దుంపలు']],
-    out: { dry: 'ఎండు', green: 'పచ్చి', fresh: 'పచ్చి' }
+    groups: { CEREAL: 'ధాన్యాలు', MILLET: 'చిరుధాన్యాలు', PULSE: 'పప్పుధాన్యాలు', OILSEED: 'నూనెగింజలు', CASH: 'వాణిజ్య, నార పంటలు', VEGETABLE: 'కూరగాయలు', SPICE: 'సుగంధ ద్రవ్యాలు', FRUIT: 'పండ్లు', PLANTATION: 'తోట పంటలు', EXOTIC: 'విదేశీ పండ్లు', FLOWER: 'పూలు' }
   },
   ta: {
     brand: 'Mridak', states: ['Tamil Nadu'], home: '/ta', mandi: '/mandi/ta/tamil-nadu',
+    dates: ['TAPIOCA', 'COCONUT'],
     crops: ['PADDY', 'BANANA', 'COCONUT', 'SUGARCANE', 'GROUNDNUT', 'TAPIOCA', 'TURMERIC', 'BLACKGRAM'],
     sowing: {
       PADDY: ['குறுவை: ஜூன் – ஜூலை • சம்பா: ஆகஸ்ட் • தாளடி / பிசானம்: செப்டம்பர் – அக்டோபர் • நவரை: டிசம்பர் – ஜனவரி', TNAU('agriculture/agri_seasonandvarieties_rice.html')],
@@ -64,7 +70,8 @@ export const GUIDES = {
     },
     noRotation: ['PADDY', 'SUGARCANE'],
     w: {
-      S: 'தமிழ்நாடு', open: 'செயலியைத் திறக்கவும்', all: 'அனைத்துப் பயிர்கள்', iTitle: 'பயிர் சாகுபடி தகவல் தமிழில்: விதைப்பு, உரம் | Mridak', iH: 'தமிழ்நாட்டின் முக்கியப் பயிர்கள்: சாகுபடி தகவல்', iDesc: 'நெல், வாழை, தென்னை, கரும்பு, நிலக்கடலை, மரவள்ளி, மஞ்சள், உளுந்து: விதைப்புக் காலம், ரகங்கள், உரம், நீர், நோய், களை கட்டுப்பாடு. இலவசம், தமிழில்.',
+      S: 'தமிழ்நாடு', open: 'செயலியைத் திறக்கவும்', all: 'அனைத்துப் பயிர்கள்', iTitle: 'பயிர் சாகுபடி தகவல் தமிழில்: ரகங்கள், உரம் | Mridak', iH: '{N} பயிர்களின் சாகுபடி தகவல்: ரகங்கள், உரம், நோய், களை கட்டுப்பாடு', iDesc: 'தானியங்கள், பயறுகள், எண்ணெய் வித்துகள், காய்கறிகள், பழங்கள், பூக்கள், மசாலாப் பயிர்கள்: {N} பயிர்களின் ரகங்கள், ஏக்கருக்கு உரம், நீர், நோய், களை கட்டுப்பாடு. இலவசம், தமிழில்.',
+      vars2: '{C} ரகங்கள் (பிற மாநிலங்களுக்குப் பரிந்துரை)', vars2Note: 'தமிழ்நாட்டிற்குத் தனிப் பரிந்துரை எங்களிடம் இல்லை. நடவுக்கு முன் KVK-யிடம் கேட்கவும்.', forStates: 'மாநிலங்கள்', main: 'தமிழ்நாட்டின் முக்கியப் பயிர்கள்',
       title: '{C} சாகுபடி: ரகங்கள், உரம், நோய் | Mridak', h: '{C} சாகுபடி: பருவம், ரகங்கள், உரம், நோய், பூச்சி மற்றும் களை கட்டுப்பாடு', desc: '{C} ({E}) சாகுபடி தகவல் தமிழில்: பருவம், அரசு ரகங்கள், ஏக்கருக்கு உரம், நீர், நோய்-பூச்சி மற்றும் களை கட்டுப்பாடு. இலவசம்.',
       lead: '{C} ({E}) பயிர் தகவல்: பருவம், அரசு நிறுவனங்களின் ரகங்கள், ஏக்கருக்கு உரம், நீர், நோய்-பூச்சி மற்றும் களை கட்டுப்பாடு.',
       sow: 'விதைப்பு / நடவுக் காலம்', ask: 'உங்கள் பகுதிக்கு ஏற்ற தேதியை KVK அல்லது 1800-180-1551 இல் கேட்கவும்.', src: 'ஆதாரம்', dur: 'பயிர் காலம்', seed: 'விதை / கன்றுகள் (ஏக்கருக்கு)', ph: 'மண்ணின் pH', days: 'நாட்கள்', months: 'மாதங்கள்', yield: 'மகசூல்', qtl: 'குவிண்டால்/ஏக்கர்',
@@ -73,10 +80,12 @@ export const GUIDES = {
       soil: 'மண் பரிசோதனையின்படி உர அளவைக் குறைக்கவும் அல்லது கூட்டவும்.', foot: 'இந்தத் தகவல் ICAR நிறுவனங்கள் மற்றும் மாநில வேளாண் பல்கலைக்கழகங்களின் பரிந்துரைகளை அடிப்படையாகக் கொண்டது. எந்தத் தனியார் நிறுவனத்தின் விளம்பரமும் இல்லை.', checked: 'கடைசி சரிபார்ப்பு', app: 'Mridak செயலி: வானிலை, நோய் எச்சரிக்கை, சந்தை விலை (இலவசம்)', privacy: 'தனியுரிமைக் கொள்கை',
       q1: '{C} விதைக்க / நட ஏற்ற காலம் எது?', q2: '{C} பயிருக்கு ஏக்கருக்கு எவ்வளவு உரம் இட வேண்டும்?', q3: '{C} பயிருக்கு எப்போது நீர் பாய்ச்ச வேண்டும்?'
     },
-    seed: [['(nursery transplant)', '(நாற்று நடவு)'], ['(DSR)', '(நேரடி விதைப்பு)'], ['tissue-culture plants', 'திசு வளர்ப்புக் கன்றுகள்'], ['seedlings per acre', 'கன்றுகள்'], ['three-bud setts', 'மூன்று பரு கரணைகள்'], ['qtl', 'குவிண்டால்'], ['kernels (bunch type)', 'பருப்பு (கொத்து ரகம்)'], ['stem cuttings', 'தண்டுக் குச்சிகள்'], ['rhizomes', 'கிழங்கு'], ['(kharif)', '(காரிப்)'], ['(summer)', '(கோடை)']],
-    out: { dry: 'உலர்ந்த', green: 'பச்சை', fresh: 'பச்சை' }
+    groups: { CEREAL: 'தானியங்கள்', MILLET: 'சிறுதானியங்கள்', PULSE: 'பயறு வகைகள்', OILSEED: 'எண்ணெய் வித்துகள்', CASH: 'பணப்பயிர்கள், நார்ப்பயிர்கள்', VEGETABLE: 'காய்கறிகள்', SPICE: 'மசாலாப் பயிர்கள்', FRUIT: 'பழங்கள்', PLANTATION: 'தோட்டப் பயிர்கள்', EXOTIC: 'அயல்நாட்டுப் பழங்கள்', FLOWER: 'பூக்கள்' }
   }
 };
+// A guide for every crop: the state's main crops first, then the rest
+const ALL = Object.keys(JSON.parse(fs.readFileSync(new URL('./crop-slugs.json', import.meta.url), 'utf8')));
+for (const g of Object.values(GUIDES)) { g.main = g.crops; g.crops = [...new Set([...g.main, ...ALL])]; }
 
 // Native digits become 0-9, so one page never mixes two kinds
 export const latin = (t) => String(t).replace(/[\u0966-\u096F\u0BE6-\u0BEF\u0C66-\u0C6F]/g, (d) => (d.charCodeAt(0) & 15) - 6);
@@ -91,6 +100,6 @@ export function safeText(hi, x) {
   if (list(hi, codes) !== list(x, codes)) return 'product codes differ';
   if (HECTARE.test(x) && !HECTARE.test(hi)) return 'hectare instead of acre';
   if (/एकड़/.test(hi) && !ACRE.test(x)) return 'acre is lost';
-  if (/KVK/.test(hi) && !/KVK/.test(x)) return 'the KVK warning is lost';
+  if (list(hi, /KVK/g) !== list(x, /KVK/g)) return 'a KVK warning is lost';
   return '';
 }

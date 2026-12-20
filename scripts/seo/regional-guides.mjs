@@ -1,5 +1,6 @@
 // Builds /crops/<lang> and /crops/<lang>/<slug> (called by build_crop_pages.mjs)
 import { GUIDES, latin, safeText } from './crop-lang.mjs';
+import { inWords } from './crop-units.mjs';
 
 const SITE = 'https://mridak.com';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9,12 +10,18 @@ const shortName = (s) => String(s || '').replace(/\s*[(/].*$/, '').trim();
 /** Which regional languages have a guide for this crop: [lang, url] */
 export const regionalLinks = (code, slug) => Object.keys(GUIDES).filter((l) => GUIDES[l].crops.includes(code)).map((l) => [l, `/crops/${l}/${slug}`]);
 
+// Advice that only holds for north India (wheat after rice, named northern varieties) is not shown
+const NORTH = /गेहूँ|गेहूं|सरसों|उ\.प्र|पंजाब|बिहार|PR |Pusa 44/;
+const shortOrFull = (list, full) => { const n = {}; list.forEach((c) => { const s = shortName(full(c)); n[s] = (n[s] || 0) + 1; }); return (c) => { const s = shortName(full(c)); return n[s] > 1 ? full(c) : s; }; };
+/** Crop name in this language, with the bracket only when two crops share the short name */
+export const cropNames = (crops, say) => shortOrFull(crops, (c) => String(say(c.hi) || say(c.a.cropNameHi) || '').trim());
+
 /** crops: [{code, hi, icon, slug, a}], packs: {lang: (hindiText) => translation}. Returns {files: Map(url → html), skipped: []} */
-export function buildRegional(crops, packs, { CSS, head, reviewed }) {
+export function buildRegional(crops, packs, { CSS, head, reviewed, figures, stateHi, machines }) {
   const by = Object.fromEntries(crops.map((c) => [c.code, c])), files = new Map(), skipped = [];
   for (const [l, g] of Object.entries(GUIDES)) {
     const w = g.w, say = packs[l], date = reviewed.split('-').reverse().join('-');
-    const name = (c) => shortName(say(c.hi) || say(c.a.cropNameHi));
+    const name = cropNames(crops, say);
     const list = g.crops.map((k) => by[k]).filter((c) => c && name(c));
     const shell = ({ url, title, desc, body, graph, links = [] }) => `<!DOCTYPE html>
 <html lang="${l}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>
@@ -34,6 +41,7 @@ ${body}
 
     for (const c of list) {
       const a = c.a, ag = a.agronomy || {}, C = name(c), url = `/crops/${l}/${c.slug}`, en = shortName(c.en), v = { C, E: en, S: w.S };
+      const inL = (hi) => { const x = inWords(l, hi); if (hi && !x) skipped.push(`${l} ${c.code}: figure: ${hi}`); return x; };
       // A text that is missing or not an exact match in its numbers is left out, never guessed
       const tr = (hi) => {
         if (!hi) return '';
@@ -41,18 +49,15 @@ ${body}
         if (bad) { skipped.push(`${l} ${c.code}: ${bad}: ${hi.slice(0, 60)}`); return ''; }
         return latin(x).trim();
       };
-      const seed = (() => {
-        let s = a.seedRatePerAcre || ''; for (const [x, y] of g.seed) s = s.split(x).join(y);
-        if (/[A-Za-z]{2,}/.test(s.replace(/\b(kg|cm|HDPS)\b/g, ''))) { skipped.push(`${l} ${c.code}: seed: ${s}`); return ''; }
-        return s.replace(/~/g, '');
-      })();
-      const own = g.sowing[c.code], sow = own ? own[0] : tr(a.sowingWindowHi), src = own && own[1];
-      const days = (d) => { const m = /^([\d.–-]+)( months)?$/.exec(d || ''); return m ? `${m[1]} ${m[2] ? w.months : w.days}` : ''; };
-      const qtl = (y) => { const m = /^([\d.–-]+)(?: \((dry|green|fresh)\))?$/.exec(y || ''); return m ? `${m[1]} ${w.qtl}${m[2] ? ` (${g.out[m[2]]})` : ''}` : ''; };
-      const vars = (a.varieties || []).filter((x) => (x.states || []).some((s) => g.states.includes(s) || s === 'All India'));
-      const npk = (ag.npkKgPerAcre || '').replace(/\s*\(.*$/, ''), npkOk = /^[\d.–-]+ : [\d.–-]+ : [\d.–-]+$/.test(npk) ? npk : '';
+      const seed = inL(figures.seed(a.seedRatePerAcre));
+      const own = g.sowing[c.code], sow = own ? own[0] : g.dates.includes(c.code) ? tr(a.sowingWindowHi) : '', src = own && own[1];
+      // No date we can stand behind: the page does not promise one (it is the first item of each list)
+      const say1 = (t) => (sow ? fill(t, v) : fill(t, v).replace(/: [^,:]+, /, ': '));
+      const card = (x, withStates) => { const meta = [x.releasedBy, inL(figures.days(x.durationDays)) && `${w.dur}: ${inL(figures.days(x.durationDays))}`, inL(figures.yield(x.yieldQtlPerAcre)) && `${w.yield}: ${inL(figures.yield(x.yieldQtlPerAcre))}`].filter(Boolean).join(' • '), n = tr(x.noteHi), st = withStates ? (x.states || []).map((s) => say(stateHi(s))).filter(Boolean).join(', ') : ''; return `<div class="v"><h3>${esc(x.name)}</h3><p class="ask">🏪 ${esc(w.shop)}: <b>${esc(x.name.split('(')[0].trim())}</b></p><p>${esc(meta)}</p>${n ? `<p>${esc(n)}</p>` : ''}${st ? `<p><b>${esc(w.forStates)}:</b> ${esc(st)}</p>` : ''}</div>`; };
+      const vars = (a.varieties || []).filter((x) => (x.states || []).some((s) => g.states.includes(s) || s === 'All India')), far = vars.length ? [] : a.varieties || [];
+      const npk = inL(ag.npkKgPerAcre), perAcre = /^[\d.–-]+ : /.test(ag.npkKgPerAcre || '');
       const fact = (k, x) => (x ? `<div class="fact"><b>${esc(k)}</b><span>${esc(x)}</span></div>` : '');
-      const fert = tr(ag.fertiliserPlanHi), micro = tr(ag.mineralsHi), water = tr(ag.waterHi), rot = g.noRotation.includes(c.code) ? '' : tr(a.rotationAdviceHi);
+      const fert = tr(ag.fertiliserPlanHi), micro = tr(ag.mineralsHi), water = tr(ag.waterHi), rot = g.noRotation.includes(c.code) || NORTH.test(a.rotationAdviceHi || '') ? '' : tr(a.rotationAdviceHi);
       const sick = (type) => (ag.keyDiseases || []).filter((d) => (d.type === 'pest') === type).map((d) => [tr(d.nameHi), tr(d.remedyHi)]).filter((d) => d[0] && d[1]);
       const block = (title, rows) => (rows.length ? `<h2>${esc(C)}: ${esc(title)}</h2><div class="card"><ul class="d">${rows.map((d) => `<li><b>${esc(d[0])}</b>: ${esc(d[1])}</li>`).join('')}</ul></div>` : '');
       const dis = sick(false), pests = sick(true), wc = ag.weedControl || {};
@@ -61,33 +66,33 @@ ${body}
       const note = tr(wc.noteHi);
       const faq = [sow && [fill(w.q1, v), `${sow}. ${w.ask}`], fert && [fill(w.q2, v), `${fert} ${w.soil}`], water && [fill(w.q3, v), water]].filter(Boolean);
       const links = [['hi', '/crops/' + c.slug], ...regionalLinks(c.code, c.slug), ['x-default', '/crops/' + c.slug]];
-      const others = list.filter((o) => o !== c);
+      const others = [...list.filter((o) => o !== c && o.group === c.group), ...list.filter((o) => o !== c && g.main.includes(o.code) && o.group !== c.group)].slice(0, 9);
       files.set(url, shell({
-        url, links, title: fill(w.title, v), desc: fill(w.desc, v),
-        graph: [{ '@type': 'Article', headline: fill(w.h, v), inLanguage: l + '-IN', about: { '@type': 'Thing', name: en, alternateName: C }, dateModified: reviewed, author: { '@type': 'Organization', name: 'Mridak', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Mridak', logo: { '@type': 'ImageObject', url: SITE + '/icons/icon-512.png' } }, mainEntityOfPage: SITE + url, image: SITE + '/icons/icon-512.png' },
+        url, links, title: fill(w.title, v), desc: say1(w.desc),
+        graph: [{ '@type': 'Article', headline: say1(w.h), inLanguage: l + '-IN', about: { '@type': 'Thing', name: en, alternateName: C }, dateModified: reviewed, author: { '@type': 'Organization', name: 'Mridak', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Mridak', logo: { '@type': 'ImageObject', url: SITE + '/icons/icon-512.png' } }, mainEntityOfPage: SITE + url, image: SITE + '/icons/icon-512.png' },
           crumbs([[g.brand, g.home], [w.all, '/crops/' + l], [C, url]]),
           { '@type': 'FAQPage', mainEntity: faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) }],
         body: `<nav class="crumbs"><a href="${g.home}">${g.brand}</a> › <a href="/crops/${l}">${esc(w.all)}</a> › ${esc(C)}</nav>
-<h1>${c.icon || '🌱'} ${esc(fill(w.h, v))}</h1><p class="lead">${esc(fill(w.lead, v))} <b>${esc(w.S)}</b></p>
-<div class="card"><p><b>${esc(w.sow)}:</b> ${esc(sow)}</p><p><small>${esc(w.ask)}${src ? ` ${esc(w.src)}: <a href="${esc(src[1])}" rel="nofollow">${esc(src[0])}</a>` : ''}</small></p></div>
+<h1>${c.icon || '🌱'} ${esc(say1(w.h))}</h1><p class="lead">${esc(say1(w.lead))} <b>${esc(w.S)}</b></p>
+<div class="card"><p><b>${esc(w.sow)}:</b> ${esc(sow || w.ask)}</p>${sow ? `<p><small>${esc(w.ask)}${src ? ` ${esc(w.src)}: <a href="${esc(src[1])}" rel="nofollow">${esc(src[0])}</a>` : ''}</small></p>` : ''}</div>
 <div class="facts">${fact(w.seed, seed)}${fact(w.ph, a.phRange)}</div>
-<div class="cta">${share(`${fill(w.h, v)}`, url)}<a class="alt" href="${g.home}#scan">${esc(w.scan)}</a><a class="alt" href="${g.home}#mandi">${esc(w.price)}</a></div>
-${vars.length ? `<h2>${esc(fill(w.vars, v))}</h2><div class="card">${vars.map((x) => { const meta = [x.releasedBy, days(x.durationDays) && `${w.dur}: ${days(x.durationDays)}`, qtl(x.yieldQtlPerAcre) && `${w.yield}: ${qtl(x.yieldQtlPerAcre)}`].filter(Boolean).join(' • '), n = tr(x.noteHi); return `<div class="v"><h3>${esc(x.name)}</h3><p class="ask">🏪 ${esc(w.shop)}: <b>${esc(x.name.split('(')[0].trim())}</b></p><p>${esc(meta)}</p>${n ? `<p>${esc(n)}</p>` : ''}</div>`; }).join('')}</div>` : ''}
-${fert ? `<h2>${esc(C)}: ${esc(w.fert)}</h2><div class="card">${npkOk ? `<p><b>${esc(w.npk)}:</b> ${esc(npkOk)}</p>` : ''}<p>${esc(fert)}</p>${micro ? `<p><b>${esc(w.micro)}:</b> ${esc(micro)}</p>` : ''}<p><small>${esc(w.soil)}</small></p></div>` : ''}
+<div class="cta">${share(say1(w.h), url)}<a class="alt" href="${g.home}#scan">${esc(w.scan)}</a><a class="alt" href="${g.home}#mandi">${esc(w.price)}</a></div>
+${vars.length ? `<h2>${esc(fill(w.vars, v))}</h2><div class="card">${vars.map((x) => card(x)).join('')}</div>` : ''}${far.length ? `<h2>${esc(fill(w.vars2, v))}</h2><p class="warn">${esc(w.vars2Note)}</p><div class="card">${far.map((x) => card(x, true)).join('')}</div>` : ''}
+${fert ? `<h2>${esc(C)}: ${esc(w.fert)}</h2><div class="card">${npk ? `<p><b>${esc(perAcre ? w.npk : 'N : P : K')}:</b> ${esc(npk)}</p>` : ''}<p>${esc(fert)}</p>${micro ? `<p><b>${esc(w.micro)}:</b> ${esc(micro)}</p>` : ''}<p><small>${esc(w.soil)}</small></p></div>` : ''}
 ${water ? `<h2>${esc(C)}: ${esc(w.water)}</h2><div class="card"><p>${esc(water)}</p></div>` : ''}
 ${block(w.dis, dis)}${block(w.pest, pests)}
 ${weeds || herbs.length || note ? `<h2>${esc(C)}: ${esc(w.weed)}</h2><div class="card">${weeds}${herbs.length ? `<h3>${esc(w.herb)}</h3><ul class="d">${herbs.map((h) => `<li><b>${esc(h[0])}</b>: ${esc(h[1])}<br><small>${esc(w.when)}: ${esc(h[2])} • ${esc(w.on)}: ${esc(h[3])}</small></li>`).join('')}</ul>` : ''}${note ? `<p>${esc(note)}</p>` : ''}</div>` : ''}
 <p class="warn">${esc(w.safe)}</p>
 ${rot ? `<h2>${esc(w.rot)}</h2><div class="card"><p>${esc(rot)}</p></div>` : ''}
 ${faq.map(([q, x]) => `<details><summary>${esc(q)}</summary><p>${esc(x)}</p></details>`).join('')}
-<h2>${esc(w.others)}</h2>${grid(others)}
+${machines(c, l)}<h2>${esc(w.others)}</h2>${grid(others)}
 <div class="cta"><a href="${g.home}">🌱 ${esc(w.app)}</a></div><p><a href="/crops/${c.slug}" hreflang="hi" lang="hi">${esc(c.hi)} की खेती (हिन्दी)</a></p>`
       }));
     }
     const url = '/crops/' + l;
-    files.set(url, shell({ url, title: w.iTitle, desc: w.iDesc, links: [['hi', '/crops'], ...Object.keys(GUIDES).map((x) => [x, '/crops/' + x]), ['x-default', '/crops']],
-      graph: [{ '@type': 'CollectionPage', name: w.iH, inLanguage: l + '-IN', url: SITE + url, dateModified: reviewed }, crumbs([[g.brand, g.home], [w.all, url]])],
-      body: `<nav class="crumbs"><a href="${g.home}">${g.brand}</a> › ${esc(w.all)}</nav><h1>🌾 ${esc(w.iH)}</h1><p class="lead">${esc(w.iDesc)}</p>${grid(list)}<div class="cta">${share(w.iH, url)}<a class="alt" href="${g.home}#mandi">${esc(w.price)}</a></div>` }));
+    files.set(url, shell({ url, title: w.iTitle, desc: fill(w.iDesc, { N: list.length }), links: [['hi', '/crops'], ...Object.keys(GUIDES).map((x) => [x, '/crops/' + x]), ['x-default', '/crops']],
+      graph: [{ '@type': 'CollectionPage', name: fill(w.iH, { N: list.length }), inLanguage: l + '-IN', url: SITE + url, dateModified: reviewed }, crumbs([[g.brand, g.home], [w.all, url]])],
+      body: `<nav class="crumbs"><a href="${g.home}">${g.brand}</a> › ${esc(w.all)}</nav><h1>🌾 ${esc(fill(w.iH, { N: list.length }))}</h1><p class="lead">${esc(fill(w.iDesc, { N: list.length }))}</p>${machines(null, l)}<h2>${esc(w.main)}</h2>${grid(list.filter((c) => g.main.includes(c.code)))}${Object.keys(g.groups).map((k) => `<h2>${esc(g.groups[k])}</h2>${grid(list.filter((c) => c.group === k))}`).join('')}<div class="cta">${share(fill(w.iH, { N: list.length }), url)}<a class="alt" href="${g.home}#mandi">${esc(w.price)}</a></div>` }));
   }
   return { files, skipped };
 }

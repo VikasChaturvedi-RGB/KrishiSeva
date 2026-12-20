@@ -22,6 +22,8 @@ import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mj
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 import * as mandi from './seo/build_mandi_pages.mjs';
 import { GUIDES, safeText } from './seo/crop-lang.mjs';
+import { inWords } from './seo/crop-units.mjs';
+import { MACHINE_WORDS, loadMachines } from './seo/machine-pages.mjs';
 import { LANG } from './seo/mandi-lang.mjs';
 const require = createRequire(import.meta.url);
 const Loc = require(path.join(root, 'web_simulator/location-resolver.js'));
@@ -548,15 +550,42 @@ t('regional crop guides: same doses, per acre, warnings kept, nothing left out',
   for (const bad of [ok.replace('ஏக்கர்', 'எக்டர்'), ok.replace('250', '25'), ok.replace('EC', 'SC'), ok.replace('KVK', ''), '']) assert.ok(safeText(hi, bad), bad);
   const A = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/data/crop-variety-almanac.json'), 'utf8')).crops;
   const key = new Map(JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8')).strings.map((s) => [s.text, s.key]));
+  const slugs = JSON.parse(fs.readFileSync(path.join(root, 'scripts/seo/crop-slugs.json'), 'utf8')), sc = {};
+  new Function('self', fs.readFileSync(path.join(root, 'web_simulator/crop-text-hi.js'), 'utf8'))(sc);
+  const figures = sc.KrishiCropText;
   const words = Object.keys(GUIDES.mr.w).sort().join();
   for (const [l, g] of Object.entries(GUIDES)) {
     const pack = JSON.parse(fs.readFileSync(path.join(root, `web_simulator/i18n/${l}.json`), 'utf8')).strings;
     assert.equal(Object.keys(g.w).sort().join(), words, l);
+    assert.deepEqual([...g.crops].sort(), Object.keys(A).sort(), l + ': a guide for every crop');
     for (const c of g.crops) {
+      assert.ok(fs.existsSync(path.join(root, `web_app/crops/${l}/${slugs[c]}.html`)), `${l} ${c}`);
+      for (const f of [figures.seed(A[c].seedRatePerAcre), A[c].agronomy.npkKgPerAcre, ...A[c].varieties.flatMap((v) => [figures.days(v.durationDays), figures.yield(v.yieldQtlPerAcre)])].filter(Boolean)) assert.equal((inWords(l, f).match(/\d+(\.\d+)?/g) || []).join(), (f.match(/\d+(\.\d+)?/g) || []).join(), `${l} ${c}: ${f}`);
       const ag = A[c].agronomy, wc = ag.weedControl || {};
       for (const x of [ag.fertiliserPlanHi, ag.mineralsHi, ag.waterHi, wc.cultureHi, wc.noteHi, ...(ag.keyDiseases || []).flatMap((d) => [d.nameHi, d.remedyHi]), ...(wc.herbicides || []).flatMap((h) => [h.product, h.dose, h.timeHi, h.targetHi])].filter(Boolean)) assert.equal(safeText(x, pack[key.get(x)]), '', `${l} ${c}: ${x}`);
     }
   }
+});
+
+t('machine pages: every machine and method, in every guide language, with warnings and photo credits', () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/crop-catalog-data.js'), 'utf8').match(/window\.MRIDAK_CROP_CATALOG = (\[.*?\]);/s)[1]);
+  const { items, photos } = loadMachines(path.join(root, 'web_simulator'), catalog);
+  const key = new Map(JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8')).strings.map((s) => [s.text, s.key]));
+  const words = Object.keys(MACHINE_WORDS.hi).sort().join(), dir = path.join(root, 'web_app/machines');
+  for (const [l, w] of Object.entries(MACHINE_WORDS)) {
+    assert.equal(Object.keys(w).sort().join(), words, l);
+    const pack = l === 'hi' ? null : JSON.parse(fs.readFileSync(path.join(root, `web_simulator/i18n/${l}.json`), 'utf8')).strings;
+    const at = path.join(dir, l === 'hi' ? '' : l), research = fs.readFileSync(path.join(at, 'research.html'), 'utf8');
+    for (const i of items) {
+      assert.ok(i.crops.size, i.id + ': no crop');
+      if (pack) for (const x of [i.hi, i.use, ...i.how, i.gain, i.care].filter(Boolean)) assert.equal(safeText(x, pack[key.get(x)]), '', `${l} ${i.id}: ${x}`);
+      const html = i.st === 'lab' ? research : fs.readFileSync(path.join(at, i.id + '.html'), 'utf8'), p = i.img && photos[i.img];
+      if (i.st === 'lab') assert.ok(html.includes(`id="${i.id}"`), l + i.id);
+      if (i.care) assert.ok(html.includes('⚠️'), l + i.id);
+      if (p && !p.draw) assert.ok(html.includes(p.by.replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/"/g, '&quot;')) && html.includes(p.lic), `${l} ${i.id}: photo credit`);
+    }
+  }
+  assert.ok(!/इस फसल/.test(fs.readFileSync(path.join(dir, 'drone.html'), 'utf8').match(/किस काम आता है<\/h2>.*?<\/div>/s)[0]));
 });
 
 t('no language swaps acre and hectare, in either direction', () => {

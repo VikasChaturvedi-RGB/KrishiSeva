@@ -3,6 +3,8 @@
 // Public crop pages for search engines (SEO / AEO)
 //   web_simulator/crops/index.html      — all 163 crops, grouped
 //   web_simulator/crops/<slug>.html     — one page per crop (served as /crops/<slug>)
+//   web_simulator/crops/<lang>/…        — the same guides in regional languages
+//   web_simulator/machines/…            — machines, irrigation and spraying methods
 //   web_simulator/sitemap.xml           — rewritten with every page
 // Source of truth: backend/src/data/crop-variety-almanac.json (refreshed monthly)
 // + web_simulator/crop-catalog-data.js (names, icons, groups).
@@ -15,7 +17,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CARDS } from '../share-pages.mjs';
-import { buildRegional, regionalLinks } from './regional-guides.mjs';
+import { buildRegional, cropNames, regionalLinks } from './regional-guides.mjs';
+import { buildMachines, loadMachines, machineBase, machineLinks, MACHINE_WORDS } from './machine-pages.mjs';
 import { GUIDES } from './crop-lang.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -134,6 +137,15 @@ const crops = CATALOG.filter((c) => almanac.crops[c.code]).map((c) => ({ ...c, s
 const seen = new Set();
 for (const c of crops) { if (seen.has(c.slug)) c.slug = c.slug + '-' + c.code.toLowerCase().replace(/_/g, '-'); seen.add(c.slug); }
 
+const M = loadMachines(web, CATALOG);
+// Links from a crop (or, with no crop, from an index page) to the machine pages
+function machinesBlock(c, l, say, name) {
+  const w = MACHINE_WORDS[l], all = `<a href="${machineBase(l)}">${esc(w.all)}</a>`;
+  if (!c) return `<p>🚜 ${all}</p>`;
+  const xs = machineLinks(M, c.code, l, say);
+  return xs.length ? `<h2>${esc(w.forCrop.replace('{C}', name))}</h2><div class="grid">${xs.map(([u, n, i]) => `<a href="${u}">${i} ${esc(n)}</a>`).join('')}</div><p>${all}</p>\n` : '';
+}
+
 function cropPage(c) {
   const a = c.a, ag = a.agronomy || {}, vars = a.varieties || [];
   const hi = a.cropNameHi || c.hi, en = a.cropNameEn || c.en;
@@ -215,7 +227,7 @@ ${a.rotationAdviceHi ? `<h2>फसल चक्र सलाह</h2><div class="
 ${faq.length ? `<h2>अक्सर पूछे जाने वाले सवाल</h2>${faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}` : ''}
 <p class="warn" style="background:var(--gw);border-color:#bbf7d0;color:var(--g2)">🏪 <b>बीज खरीदते समय:</b> ब्रांड कोई भी हो, बोरी के टैग पर किस्म का यही कोड छपा होना चाहिए। प्रमाणित बीज पर नीला टैग देखें, QR हो तो SATHI पोर्टल (seedtrace.gov.in) से जाँचें, और पक्का बिल लें। ऐप में “दुकानदार को दिखाएँ” कार्ड से नाम दिखाएँ या WhatsApp पर भेजें।</p>
 <div class="cta"><a href="/">🌱 मृदक ऐप — मौसम, रोग-कीट अलर्ट और छिड़काव डायरी (मुफ़्त, बिना लॉगिन)</a></div>
-${related.length ? `<h2>${esc(group.hi)} की अन्य फसलें</h2><div class="grid">${related.map((o) => `<a href="/crops/${o.slug}">${o.icon || '🌱'} ${esc(o.hi)}<small>${esc(o.en)}</small></a>`).join('')}</div>` : ''}`;
+${machinesBlock(c, 'hi', (x) => x, hi)}${related.length ? `<h2>${esc(group.hi)} की अन्य फसलें</h2><div class="grid">${related.map((o) => `<a href="/crops/${o.slug}">${o.icon || '🌱'} ${esc(o.hi)}<small>${esc(o.en)}</small></a>`).join('')}</div>` : ''}`;
 
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: `${hi} की खेती — उन्नत किस्में, बुवाई, खाद व रोग`, inLanguage: 'hi-IN', about: { '@type': 'Thing', name: en, alternateName: hi }, dateModified: reviewed, author: { '@type': 'Organization', name: 'Mridak (मृदक)', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Mridak (मृदक)', logo: { '@type': 'ImageObject', url: SITE + '/icons/icon-512.png' } }, mainEntityOfPage: SITE + '/crops/' + c.slug, image: SITE + '/icons/icon-512.png' },
@@ -227,14 +239,14 @@ ${related.length ? `<h2>${esc(group.hi)} की अन्य फसलें</h2
   return page({ urlPath: '/crops/' + c.slug, title, description, body: body.replace('<p class="lead">', () => other + '<p class="lead">'), jsonld, versions });
 }
 
-const LANG_NAME = { mr: 'मराठी', te: 'తెలుగు', ta: 'தமிழ்' };
+const LANG_NAME = { hi: 'हिन्दी', mr: 'मराठी', te: 'తెలుగు', ta: 'தமிழ்' };
 function indexPage() {
   const byGroup = Object.keys(GROUPS).map((g) => [g, crops.filter((c) => c.group === g)]).filter(([, l]) => l.length);
   const body = `<nav class="crumbs"><a href="/">मृदक</a> › फसलें</nav>
 <h1>🌾 ${crops.length} फसलों की खेती की जानकारी — उन्नत किस्में, बुवाई, खाद व रोग</h1>
 <p class="lead">अनाज, दलहन, तिलहन, सब्ज़ी, फल, फूल और मसाले — हर फसल के लिए सरकारी संस्थानों की उन्नत किस्में, बुवाई का सही समय, खाद की मात्रा, सिंचाई और प्रमुख रोग, हिन्दी में और निःशुल्क।</p>
 <p>${Object.keys(GUIDES).map((l) => `<a href="/crops/${l}" hreflang="${l}">${LANG_NAME[l]}</a>`).join(' • ')}</p>
-<div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
+${machinesBlock(null, 'hi')}<div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
 ${byGroup.map(([g, list]) => `<h2>${esc(GROUPS[g].hi)} <small style="color:var(--mute);font-weight:400">(${esc(GROUPS[g].en)})</small></h2><div class="grid">${list.map((c) => `<a href="/crops/${c.slug}">${c.icon || '🌱'} ${esc(c.hi)}<small>${esc(c.en)}</small></a>`).join('')}</div>`).join('\n')}`;
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', name: 'फसलों की खेती की जानकारी', inLanguage: 'hi-IN', url: SITE + '/crops', dateModified: reviewed },
@@ -251,16 +263,19 @@ fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'index.html'), indexPage());
 for (const c of crops) fs.writeFileSync(path.join(outDir, c.slug + '.html'), cropPage(c));
 
-// The same guides in regional languages, for each state's main crops
+// The same guides in regional languages
 const keyOf = new Map(JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8')).strings.map((s) => [s.text, s.key]));
 const packs = Object.fromEntries(Object.keys(GUIDES).map((l) => { const p = JSON.parse(fs.readFileSync(path.join(web, 'i18n', l + '.json'), 'utf8')).strings; return [l, (t) => p[keyOf.get(t)]]; }));
-const regional = buildRegional(crops, packs, { CSS, head: gtmHead, reviewed });
-for (const [u, html] of regional.files) {
-  const file = path.join(web, /^\/crops\/\w\w$/.test(u) ? u + '/index.html' : u + '.html');
+const names = { hi: (c) => c.hi, ...Object.fromEntries(Object.keys(GUIDES).map((l) => [l, cropNames(crops, packs[l])])) };
+const regional = buildRegional(crops, packs, { CSS, head: gtmHead, reviewed, figures: HI, stateHi, machines: (c, l) => machinesBlock(c, l, packs[l], c && names[l](c)) });
+const machines = buildMachines(M, crops, { says: packs, names, cropUrl: (l, c) => (l === 'hi' ? '/crops/' : `/crops/${l}/`) + c.slug, langName: LANG_NAME, CSS, head: gtmHead, reviewed });
+fs.rmSync(path.join(web, 'machines'), { recursive: true, force: true });
+for (const [u, html] of [...regional.files, ...machines.files]) {
+  const file = path.join(web, /^\/(crops|machines)\/\w\w$|^\/machines$/.test(u) ? u + '/index.html' : u + '.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
 }
-regional.skipped.forEach((s) => console.warn('⚠️ left out: ' + s));
+[...regional.skipped, ...machines.skipped].forEach((s) => console.warn('⚠️ left out: ' + s));
 
 // Google understands two-letter language codes only
 const langs = Object.keys(CARDS).filter((l) => l.length === 2);
@@ -269,6 +284,7 @@ const urls = [
   ['/', 'weekly', '1.0'], ...langs.map((l) => ['/' + l, 'weekly', '0.7']), ['/crops', 'monthly', '0.9'],
   ...crops.map((c) => ['/crops/' + c.slug, 'monthly', '0.8']),
   ...[...regional.files.keys()].map((u) => [u, 'monthly', '0.8']),
+  ...[...machines.files.keys()].map((u) => [u, 'monthly', '0.7']),
   ['/download', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3']
 ];
 fs.writeFileSync(path.join(web, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
@@ -279,4 +295,4 @@ ${urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${reviewed}</la
 // The same addresses for scripts/seo/build_mandi_pages.mjs
 fs.writeFileSync(path.join(root, 'scripts/seo/crop-slugs.json'), JSON.stringify(Object.fromEntries(crops.map((c) => [c.code, c.slug]))) + '\n');
 const missing = CATALOG.filter((c) => !almanac.crops[c.code]).map((c) => c.code);
-console.log(`✓ crops/ (${crops.length} crop pages + index, ${regional.files.size} regional), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);
+console.log(`✓ crops/ (${crops.length} crop pages + index, ${regional.files.size} regional), machines/ (${machines.files.size} pages), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);
