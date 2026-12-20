@@ -21,6 +21,7 @@ import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mj
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 import * as mandi from './seo/build_mandi_pages.mjs';
+import { LANG } from './seo/mandi-lang.mjs';
 const require = createRequire(import.meta.url);
 const Loc = require(path.join(root, 'web_simulator/location-resolver.js'));
 let passed = 0;
@@ -509,16 +510,45 @@ t('mandi pages: real prices only, old prices keep their date, pages never vanish
   assert.equal(store.Punjab.WHEAT.date, '2026-12-20');
   assert.deepEqual(store.Punjab.WHEAT.days.map((d) => d[0]), ['2026-12-18', '2026-12-20']);
   const now = mandi.buildPages(store, catalog, slugs, '2026-12-20');
-  const page = now.files.get('mandi/punjab/wheat.html');
+  const page = now.files.get('/mandi/punjab/wheat');
   assert.ok(page.includes('20 दिसंबर 2026') && page.includes('₹2,500') && !page.includes('9,000') && !page.includes('D<b>'));
-  assert.ok(now.files.has('mandi/index.html') && now.files.has('mandi/punjab/index.html'));
+  assert.ok(now.files.has('/mandi') && now.files.has('/mandi/punjab'));
   // The feed stops at 25 markets: the lowest of those is not the lowest price in the state
   const big = feed('2026-12-20', 2400, 2500, 2600); big.crops.WHEAT.marketsReporting = 57;
-  const cutPage = mandi.buildPages(mandi.merge({}, 'Punjab', big, '2026-12-20'), catalog, slugs, '2026-12-20').files.get('mandi/punjab/wheat.html');
+  const cutPage = mandi.buildPages(mandi.merge({}, 'Punjab', big, '2026-12-20'), catalog, slugs, '2026-12-20').files.get('/mandi/punjab/wheat');
   assert.ok(!cutPage.includes('सबसे कम') && cutPage.includes('57 मंडियों'));
   const later = mandi.buildPages(store, catalog, slugs, '2027-01-20');
-  assert.match(later.files.get('mandi/punjab/wheat.html'), /यह भाव 20 दिसंबर 2026 का है/);
+  assert.match(later.files.get('/mandi/punjab/wheat'), /यह भाव 20 दिसंबर 2026 का है/);
   assert.equal(later.urls.length, 0);
+  // Dry and green chilli share a crop: their prices never share one row of days
+  const f1 = feed('2026-12-18', 2400), f2 = feed('2026-12-20', 9000); f1.crops.WHEAT.markets[0].commodity = 'A'; f2.crops.WHEAT.markets[0].commodity = 'B';
+  assert.equal(mandi.merge(mandi.merge({}, 'Punjab', f1, '2026-12-20'), 'Punjab', f2, '2026-12-20').Punjab.WHEAT.days.length, 1);
+});
+
+t('mandi pages: every language has every sentence, with the same blanks to fill', () => {
+  const blanks = (x) => [...new Set(x.match(/\{\w\}/g) || [])].sort().join();
+  const onlyAll = ['state', 'crops_n', 'nTitle', 'nH', 'nAns', 'nList', 'nQ', 'iTitle', 'iDesc', 'iH', 'iIntro', 'pickState', 'pickCrop', 'allPrices'], onlyHi = ['guide', 'guides'];
+  for (const [l, w] of Object.entries(LANG)) for (const [k, v] of Object.entries(LANG.hi)) {
+    if (typeof v !== 'string' || onlyHi.includes(k) || (!w.all && onlyAll.includes(k))) continue;
+    assert.ok(w[k], `${l}: ${k} is missing`);
+    if (!['sDesc', 'sIntro', 'nTitle'].includes(k)) assert.equal(blanks(w[k]), blanks(v), `${l}: ${k}`);
+  }
+  const catalog = [{ code: 'WHEAT', hi: 'गेहूँ', en: 'Wheat' }], m = (x) => ({ market: x, district: 'D', variety: '', arrivalDate: '2026-12-20', minInrPerQtl: 2400, modalInrPerQtl: 2500, maxInrPerQtl: 2600 });
+  const store = mandi.merge({}, 'Punjab', { crops: { WHEAT: { medianModalInrPerQtl: 2500, marketsReporting: 3, markets: [m('a'), m('b'), m('c')] } } }, '2026-12-20');
+  const { files } = mandi.buildPages(store, catalog, { WHEAT: 'wheat' }, '2026-12-20', { pa: () => 'ਕਣਕ' });
+  assert.ok(files.get('/mandi/pa/punjab/wheat').includes('ਕਣਕ') && files.has('/mandi/en/punjab/wheat') && !files.has('/mandi/mr/punjab'));
+  for (const u of ['/mandi/punjab/wheat', '/mandi/en/punjab/wheat', '/mandi/pa/punjab/wheat']) for (const x of ['hi', 'en', 'pa']) assert.ok(files.get(u).includes(`hreflang="${x}"`), u + x);
+  assert.ok(!mandi.buildPages(store, catalog, { WHEAT: 'wheat' }, '2026-12-20').files.has('/mandi/pa/punjab'), 'no name for the crop: no page, never a wrong word');
+});
+
+t('no two common crops share a name in any language', () => {
+  const { strings } = JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8')), key = new Map(strings.map((s) => [s.text, s.key]));
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/crop-catalog-data.js'), 'utf8').match(/window\.MRIDAK_CROP_CATALOG = (\[.*?\]);/s)[1]);
+  const twins = new Set(['RASPBERRY', 'CAPE_GOOSEBERRY', 'MARIGOLD', 'CALENDULA']); // one word in Hindi too, told apart in brackets
+  for (const f of fs.readdirSync(path.join(root, 'web_simulator/i18n')).filter((x) => x.endsWith('.json'))) {
+    const pack = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/i18n', f), 'utf8')).strings, seen = {};
+    for (const c of catalog) { const n = (pack[key.get(c.hi)] || '').replace(/\s*[(/].*$/, '').trim(); if (!n || twins.has(c.code)) continue; assert.ok(!seen[n], `${f}: ${c.code} and ${seen[n]} are both "${n}"`); seen[n] = c.code; }
+  }
 });
 
 t('AI answers never carry a pesticide or an off-topic reply', () => {

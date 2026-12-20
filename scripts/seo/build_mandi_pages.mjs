@@ -5,6 +5,7 @@
 //   <out>/mandi/<state>/index.html         all crops of one state
 //   <out>/mandi/<crop>.html                one crop, every state
 //   <out>/mandi/<state>/<crop>.html        one crop in one state, market by market
+//   <out>/mandi/<language>/…              the same in English (all states) and in each state's own language
 //   <out>/mandi/history.json               daily state medians, read back by the next run
 //   <out>/sitemap-mandi.xml
 // Run by the deploy job AFTER "npm run build" (the prices change daily, so these pages
@@ -16,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { LANG } from './mandi-lang.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = 'https://mridak.com';
@@ -36,12 +38,14 @@ export const STATES = {
   Rajasthan: ['rajasthan', 'राजस्थान'], Sikkim: ['sikkim', 'सिक्किम'], 'Tamil Nadu': ['tamil-nadu', 'तमिलनाडु'], Telangana: ['telangana', 'तेलंगाना'],
   Tripura: ['tripura', 'त्रिपुरा'], 'Uttar Pradesh': ['uttar-pradesh', 'उत्तर प्रदेश'], Uttarakhand: ['uttarakhand', 'उत्तराखंड'], 'West Bengal': ['west-bengal', 'पश्चिम बंगाल']
 };
-const MONTHS = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const fmt = {};
+const dayIn = (l) => (iso) => (fmt[l] = fmt[l] || new Intl.DateTimeFormat(l + '-IN-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })).format(new Date(iso + 'T00:00:00Z')).replace(/(\p{L}\p{M}*),/u, '$1');
+const fill = (t, v) => t.replace(/\{(\w)\}/g, (_, k) => v[k]);
 const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const daysOld = (iso, today) => Math.round((Date.parse(today) - Date.parse(iso)) / 864e5);
 const mid = (xs) => { const a = [...xs].sort((x, y) => x - y), m = a.length >> 1; return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2); };
+const clean = (t) => String(t || '').replace(/\s*[(/].*$/, '').trim();
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 // ---------------------------------------------------------------- data
@@ -54,10 +58,12 @@ export function merge(store, state, feed, today) {
     const date = rows.reduce((a, m) => (m.arrivalDate > a ? m.arrivalDate : a), '');
     const old = mine[code];
     if (old && old.date > date) continue;
-    const days = ((old && old.days) || []).filter(([d]) => d !== date && daysOld(d, today) <= KEEP_DAYS);
+    // One crop can hold two products (dry and green chilli): never put their prices in one row of days
+    const com = (rows[0].commodity || '').trim();
+    const days = ((old && (!old.com || old.com === com) && old.days) || []).filter(([d]) => d !== date && daysOld(d, today) <= KEEP_DAYS);
     days.push([date, c.medianModalInrPerQtl]);
     mine[code] = {
-      date, median: c.medianModalInrPerQtl, count: Math.max(c.marketsReporting || 0, new Set(rows.map((m) => m.market)).size),
+      date, com, median: c.medianModalInrPerQtl, count: Math.max(c.marketsReporting || 0, new Set(rows.map((m) => m.market)).size),
       markets: rows.sort((a, b) => b.modalInrPerQtl - a.modalInrPerQtl).map((m) => [m.market.replace(/\s*\bapmc\b\.?/ig, '').trim() || m.market, m.district, m.variety, m.minInrPerQtl, m.modalInrPerQtl, m.maxInrPerQtl, m.arrivalDate]),
       days: days.sort((a, b) => (a[0] < b[0] ? -1 : 1))
     };
@@ -72,109 +78,129 @@ const CSS = `*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{mar
 header{background:#14532d;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}header a{color:#fff;text-decoration:none;font-weight:700}header .app{background:#fff;color:#14532d;padding:8px 14px;border-radius:99px;font-size:14px}
 main{max-width:760px;margin:0 auto;padding:16px}nav{font-size:14px;color:#475569}h1{font-size:25px;line-height:1.3;color:#0f172a;margin:6px 0 10px}h2{font-size:20px;line-height:1.35;color:#0f172a;margin:28px 0 10px}
 .ans{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px;font-size:17px;color:#14532d}.ans b{font-size:22px}.old{background:#fffbeb;border:1px solid #fcd34d;color:#78350f;border-radius:12px;padding:10px 12px}
-.t{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;text-align:left;border-top:1px solid #e2e8f0}tr:first-child th{border-top:0}th{color:#475569;font-size:13px}td.n,th.n{text-align:right;white-space:nowrap}td small{display:block;color:#64748b}
+.t{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;text-align:left;border-top:1px solid #e2e8f0}tr:first-child th{border-top:0}th{color:#475569;font-size:13px}td.n,th.n{text-align:right}td.n{white-space:nowrap}td small{display:block;color:#64748b;white-space:normal;overflow-wrap:anywhere}td:first-child{overflow-wrap:anywhere}@media(max-width:420px){th,td{padding:9px 6px}table{font-size:14px}th{font-size:12px}}
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.cta a{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:12px;background:#14532d;color:#fff}.cta a.alt{background:#fff;color:#14532d;border:2px solid #14532d}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.g a{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-decoration:none;color:#0f172a;font-weight:600}.g small{display:block;color:#64748b;font-weight:400}
 details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;color:#0f172a;cursor:pointer}footer{max-width:760px;margin:24px auto 0;padding:16px;font-size:13px;color:#475569;border-top:1px solid #e2e8f0}`;
 const GTM = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBCCK936"></script>`;
 
-function html({ url, title, desc, crumbs, body, faq = [], date, index = true }) {
-  const list = [['मृदक', '/'], ...crumbs];
+function html({ l, url, title, desc, crumbs, body, faq = [], date, versions }) {
+  const t = LANG[l], list = [[t.brand, t.home], ...crumbs];
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'WebPage', name: title, url: SITE + url, inLanguage: 'hi-IN', dateModified: date, publisher: { '@type': 'Organization', name: 'Mridak (मृदक)', url: SITE + '/' } },
+    { '@type': 'WebPage', name: title, url: SITE + url, inLanguage: l + '-IN', dateModified: date, publisher: { '@type': 'Organization', name: 'Mridak (मृदक)', url: SITE + '/' } },
     { '@type': 'BreadcrumbList', itemListElement: list.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
     ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])] };
+  const alt = versions.length > 1 ? versions.map(([x, u]) => `<link rel="alternate" hreflang="${x}" href="${SITE + u}">`).join('') : '';
+  const other = versions.filter(([x]) => x !== l);
   return `<!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="${l}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE + url}"><meta name="robots" content="${index ? 'index, follow, max-image-preview:large' : 'noindex, follow'}">
-<meta property="og:type" content="website"><meta property="og:url" content="${SITE + url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/icons/icon-512.png"><meta property="og:site_name" content="मृदक (Mridak)"><meta property="og:locale" content="hi_IN"><meta name="twitter:card" content="summary">
+<link rel="canonical" href="${SITE + url}">${alt}<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:url" content="${SITE + url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}/icons/icon-512.png"><meta property="og:site_name" content="मृदक (Mridak)"><meta property="og:locale" content="${t.locale}"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#14532d"><link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 ${GTM}
 <style>${CSS}</style><script type="application/ld+json">${json(ld)}</script></head>
-<body><header><a href="/">🌱 मृदक (Mridak)</a><a class="app" href="/#mandi">ऐप खोलें</a></header><main>
+<body><header><a href="${t.home}">🌱 ${l === 'hi' ? 'मृदक (Mridak)' : esc(t.brand)}</a><a class="app" href="${t.home}#mandi">${esc(t.app)}</a></header><main>
 <nav>${list.map(([n, u], i) => (i < list.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n))).join('')}</nav>
 ${body}
-${faq.length ? `<h2>अक्सर पूछे जाने वाले सवाल</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}` : ''}
-</main><footer><p>स्रोत: Agmarknet (data.gov.in), मंडियों द्वारा भेजे गए भाव, रुपये प्रति क्विंटल (100 kg)। बेचने से पहले अपनी मंडी से भाव पक्का करें। मृदक निःशुल्क है और फसल नहीं खरीदता-बेचता।</p>
-<p><a href="/">मृदक ऐप</a> • <a href="/mandi">सभी मंडी भाव</a> • <a href="/crops">फसलों की जानकारी</a> • <a href="/download">Android ऐप</a> • <a href="/privacy">गोपनीयता नीति</a></p></footer></body></html>
+${faq.length ? `<h2>${esc(t.faq)}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}` : ''}
+${other.length ? `<p>${esc(t.read)}: ${other.map(([x, u]) => `<a href="${u}" hreflang="${x}" lang="${x}">${LANG[x].name}</a>`).join(' • ')}</p>` : ''}
+</main><footer><p>${esc(t.foot)}</p>
+<p><a href="${t.home}">Mridak</a>${t.allPrices ? ` • <a href="${base(l)}">${esc(t.allPrices)}</a>` : ''}${t.guides ? ` • <a href="/crops">${esc(t.guides)}</a>` : ''} • <a href="/download">Android</a> • <a href="/privacy">${esc(t.privacy)}</a></p></footer></body></html>
 `;
 }
-const share = (text, url) => `<div class="cta"><a href="https://wa.me/?text=${encodeURIComponent(text + '\n' + SITE + url)}" rel="nofollow">WhatsApp पर भेजें</a><a class="alt" href="/#mandi">ऐप में अपनी मंडी देखें</a></div>`;
-const staleNote = (date, today) => (daysOld(date, today) > 3 ? `<p class="old">यह भाव ${day(date)} का है। उसके बाद मंडियों से नया भाव नहीं आया।</p>` : '');
+const base = (l) => (l === 'hi' ? '/mandi' : '/mandi/' + l);
 
-export function buildPages(store, catalog, cropSlugs, today) {
-  const files = new Map(), urls = [];
-  const add = (url, date, content) => { files.set(url === '/mandi' ? 'mandi/index.html' : /^\/mandi\/[^/]+$/.test(url) && STATE_SLUGS.has(url.slice(7)) ? url.slice(1) + '/index.html' : url.slice(1) + '.html', content); if (daysOld(date, today) <= FRESH_DAYS) urls.push([url, date]); };
-  const STATE_SLUGS = new Set(Object.values(STATES).map((s) => s[0]));
-  const cat = Object.fromEntries(catalog.map((c) => [c.code, c]));
-  const nm = (code) => ({ hi: cat[code].hi.replace(/\s*[(/].*$/, ''), en: cat[code].en.replace(/\s*[(/].*$/, ''), icon: cat[code].icon || '🌱', slug: cropSlugs[code] });
-  const byCrop = {}, states = [];
-  for (const [state, [slug, hi, en]] of Object.entries(STATES)) {
-    const rows = Object.entries(store[state] || {}).filter(([code, c]) => cat[code] && cropSlugs[code] && daysOld(c.date, today) <= DROP_DAYS);
-    if (!rows.length) continue;
-    rows.sort((a, b) => b[1].count - a[1].count || (a[0] < b[0] ? -1 : 1));
-    states.push({ state, slug, hi, en: en || state, rows, date: rows.reduce((a, [, c]) => (c.date > a ? c.date : a), '') });
-    for (const [code, c] of rows) (byCrop[code] = byCrop[code] || []).push({ slug, hi, en: en || state, c });
+// names: { <language>: (Hindi crop name) => name in that language }
+export function buildPages(store, catalog, cropSlugs, today, names = {}) {
+  const files = new Map(), urls = [], cat = Object.fromEntries(catalog.map((c) => [c.code, c]));
+  const cropName = (l, code) => (LANG[l].crops && LANG[l].crops[code]) || clean(l === 'hi' ? cat[code].hi : l === 'en' ? cat[code].en : names[l] && names[l](cat[code].hi));
+  const add = (url, date, content) => { files.set(url, content); if (daysOld(date, today) <= FRESH_DAYS) urls.push([url, date]); };
+
+  // What each language can show: its states, and in them the crops it has a name for
+  const sets = {};
+  for (const [l, t] of Object.entries(LANG)) {
+    const states = [], byCrop = {};
+    for (const [state, [slug, hi, en]] of Object.entries(STATES)) {
+      const name = t.all ? (l === 'hi' ? hi : en || state) : t.states[state];
+      if (!name) continue;
+      const rows = Object.entries(store[state] || {}).filter(([code, c]) => cat[code] && cropSlugs[code] && cropName(l, code) && daysOld(c.date, today) <= DROP_DAYS)
+        .sort((a, b) => b[1].count - a[1].count || (a[0] < b[0] ? -1 : 1));
+      if (!rows.length) continue;
+      states.push({ slug, name, en: en || state, rows, date: rows.reduce((a, [, c]) => (c.date > a ? c.date : a), '') });
+      for (const [code, c] of rows) (byCrop[code] = byCrop[code] || []).push({ slug, name, c });
+    }
+    sets[l] = { states, byCrop, national: new Set(t.all ? Object.keys(byCrop).filter((code) => byCrop[code].reduce((n, x) => n + x.c.count, 0) >= MIN_MARKETS) : []) };
   }
-  const allDate = states.reduce((a, s) => (s.date > a ? s.date : a), '');
-  const cropPages = Object.keys(byCrop).filter((code) => byCrop[code].reduce((n, x) => n + x.c.count, 0) >= MIN_MARKETS);
-  const cropSet = new Set(cropPages);
+  const langs = Object.keys(LANG);
+  const versions = (tail, has) => langs.filter((l) => has(sets[l])).map((l) => [l, base(l) + tail]);
 
-  for (const s of states) {
-    const url = `/mandi/${s.slug}`;
-    const link = (code, c) => (c.page ? `/mandi/${s.slug}/${nm(code).slug}` : cropSet.has(code) ? `/mandi/${nm(code).slug}` : `/crops/${nm(code).slug}`);
-    const top = s.rows.slice(0, 3).map(([code, c]) => `${nm(code).hi} ${rs(c.median)}`).join(', ');
-    const title = `${s.hi} मंडी भाव ${day(s.date)}: ${s.rows.length} फसलें | मृदक`;
-    add(url, s.date, html({ url, title, date: s.date, crumbs: [['मंडी भाव', '/mandi'], [s.hi, url]],
-      desc: `${s.hi} (${s.en}) की मंडियों के ताज़ा भाव, ${day(s.date)}: ${top} प्रति क्विंटल। ${s.rows.length} फसलें, मंडीवार न्यूनतम और अधिकतम भाव।`,
-      body: `<h1>${esc(s.hi)} मंडी भाव, ${day(s.date)}</h1><p>${esc(s.hi)} (${esc(s.en)}) की मंडियों से आए ${s.rows.length} फसलों के भाव, रुपये प्रति क्विंटल। फसल पर दबाकर मंडीवार भाव देखें।</p>${staleNote(s.date, today)}
-${share(`${s.hi} मंडी भाव, ${day(s.date)}: ${top} प्रति क्विंटल`, url)}
-<div class="t"><table><tr><th>फसल</th><th class="n">बीच का भाव</th><th class="n">सबसे ऊँचा भाव</th></tr>${s.rows.map(([code, c]) => `<tr><td><a href="${link(code, c)}">${nm(code).icon} ${esc(nm(code).hi)}</a><small>${c.count} मंडी • ${day(c.date)}</small></td><td class="n">${rs(c.median)}</td><td class="n">${rs(c.markets[0][4])}<small>${esc(c.markets[0][0])}</small></td></tr>`).join('')}</table></div>
-<h2>दूसरे राज्यों के मंडी भाव</h2><div class="g">${states.filter((o) => o !== s).map((o) => `<a href="/mandi/${o.slug}">${esc(o.hi)}<small>${esc(o.en)}</small></a>`).join('')}</div>` }));
+  for (const l of langs) {
+    const t = LANG[l], { states, byCrop, national } = sets[l], day = dayIn(l), root0 = base(l);
+    const nm = (code) => ({ name: cropName(l, code), en: clean(cat[code].en), icon: cat[code].icon || '🌱', slug: cropSlugs[code] });
+    const top0 = t.all ? [[t.mandi, root0]] : [];
+    const share = (text, url) => `<div class="cta"><a href="https://wa.me/?text=${encodeURIComponent(text + '\n' + SITE + url)}" rel="nofollow">${esc(t.share)}</a><a class="alt" href="${t.home}#mandi">${esc(t.see)}</a></div>`;
+    const staleNote = (date) => (daysOld(date, today) > 3 ? `<p class="old">${esc(fill(t.old, { D: day(date) }))}</p>` : '');
 
-    for (const [code, c] of s.rows) {
-      if (!c.page) continue;
-      const n = nm(code), u = `${url}/${n.slug}`, best = c.markets[0], low = c.markets[c.markets.length - 1];
-      // The feed lists at most 25 markets, highest first: then the lowest price is not known
-      const cut = new Set(c.markets.map((m) => m[0])).size < c.count;
-      const title = `${s.hi} ${n.hi} मंडी भाव ${day(c.date)}: ${rs(c.median)}/क्विंटल`;
-      const answer = `${day(c.date)} को ${s.hi} की ${c.count} मंडियों में ${n.hi} का बीच का भाव ${rs(c.median)} प्रति क्विंटल रहा। सबसे ऊँचा भाव ${best[0]} मंडी (${best[1]}) में ${rs(best[4])}${cut || low[4] === best[4] ? '' : ` और सबसे कम ${low[0]} में ${rs(low[4])}`} रहा।`;
-      const prev = c.days.length > 1 ? c.days[c.days.length - 2] : null;
-      const others = byCrop[code].filter((x) => x.slug !== s.slug && x.c.page).slice(0, 12);
-      add(u, c.date, html({ url: u, title, date: c.date, crumbs: [['मंडी भाव', '/mandi'], [s.hi, url], [n.hi, u]], desc: `${n.en} mandi bhav ${s.en}: ${answer}`.slice(0, 158),
-        faq: [[`${s.hi} में आज ${n.hi} का भाव क्या है?`, answer], [`${s.hi} में ${n.hi} का सबसे अच्छा भाव किस मंडी में है?`, `${day(best[6])} को ${best[0]} मंडी, ${best[1]} में ${rs(best[4])} प्रति क्विंटल। दूर की मंडी जाने से पहले भाड़ा और ख़र्च जोड़ लें।`]],
-        body: `<h1>${n.icon} ${esc(s.hi)} में ${esc(n.hi)} का मंडी भाव, ${day(c.date)}</h1>
-<p class="ans"><b>${rs(c.median)}</b> प्रति क्विंटल<br>${esc(answer)}${prev ? ` ${day(prev[0])} को बीच का भाव ${rs(prev[1])} था।` : ''}</p>${staleNote(c.date, today)}
-${share(`${s.hi} ${n.hi} मंडी भाव, ${day(c.date)}: ${rs(c.median)} प्रति क्विंटल। सबसे ऊँचा ${best[0]}: ${rs(best[4])}`, u)}
-<h2>${cut ? `${esc(n.hi)}: सबसे ऊँचे भाव वाली मंडियाँ` : `मंडीवार ${esc(n.hi)} भाव`} (₹ प्रति क्विंटल)</h2><div class="t"><table><tr><th>मंडी</th><th class="n">न्यूनतम</th><th class="n">आम भाव</th><th class="n">अधिकतम</th></tr>${c.markets.map((m) => `<tr><td>${esc(m[0])}<small>${esc(m[1])}${m[2] && m[2] !== 'Other' ? ' • ' + esc(m[2]) : ''} • ${day(m[6])}</small></td><td class="n">${rs(m[3])}</td><td class="n"><b>${rs(m[4])}</b></td><td class="n">${rs(m[5])}</td></tr>`).join('')}</table></div>
-${c.days.length > 2 ? `<h2>पिछले दिनों का भाव</h2><div class="t"><table><tr><th>तारीख</th><th class="n">बीच का भाव</th></tr>${[...c.days].reverse().map(([d, v]) => `<tr><td>${day(d)}</td><td class="n">${rs(v)}</td></tr>`).join('')}</table></div>` : ''}
-${others.length ? `<h2>दूसरे राज्यों में ${esc(n.hi)} का भाव</h2><div class="g">${others.map((x) => `<a href="/mandi/${x.slug}/${n.slug}">${esc(x.hi)}<small>${rs(x.c.median)} • ${day(x.c.date)}</small></a>`).join('')}</div>` : ''}
-<p><a href="${url}">${esc(s.hi)} की सभी फसलों के भाव</a> • <a href="/crops/${n.slug}">${esc(n.hi)} की खेती: किस्में, खाद, रोग</a></p>` }));
+    for (const s of states) {
+      const url = `${root0}/${s.slug}`, N = s.rows.length, D = day(s.date), v = { S: s.name, E: s.en, N, D, L: s.rows.slice(0, 3).map(([code, c]) => `${nm(code).name} ${rs(c.median)}`).join(', ') };
+      const cell = (code, c) => { const to = c.page ? `${url}/${nm(code).slug}` : national.has(code) ? `${root0}/${nm(code).slug}` : t.guides ? `/crops/${nm(code).slug}` : ''; return `${to ? `<a href="${to}">` : '<b>'}${nm(code).icon} ${esc(nm(code).name)}${to ? '</a>' : '</b>'}`; };
+      const near = states.filter((o) => o !== s);
+      add(url, s.date, html({ l, url, title: fill(t.sTitle, v), desc: fill(t.sDesc, v), date: s.date, crumbs: [...top0, [t.all ? s.name : fill(t.sH, v).split(',')[0], url]], versions: versions('/' + s.slug, (x) => x.states.some((o) => o.slug === s.slug)),
+        body: `<h1>${esc(fill(t.sH, v))}</h1><p>${esc(fill(t.sIntro, v))}</p>${staleNote(s.date)}
+${share(`${fill(t.sH, v)}: ${v.L} (${t.unit})`, url)}
+<div class="t"><table><tr><th>${esc(t.crop)}</th><th class="n">${esc(t.mid)}</th><th class="n">${esc(t.top)}</th></tr>${s.rows.map(([code, c]) => `<tr><td>${cell(code, c)}<small>${esc(fill(t.markets, { N: c.count }))} • ${day(c.date)}</small></td><td class="n">${rs(c.median)}</td><td class="n">${rs(c.markets[0][4])}<small>${esc(c.markets[0][0])}</small></td></tr>`).join('')}</table></div>
+${near.length ? `<h2>${esc(t.otherStates)}</h2><div class="g">${near.map((o) => `<a href="${root0}/${o.slug}">${esc(o.name)}<small>${esc(o.en)}</small></a>`).join('')}</div>` : ''}` }));
+
+      for (const [code, c] of s.rows) {
+        if (!c.page) continue;
+        const n = nm(code), tail = `/${s.slug}/${n.slug}`, u = root0 + tail, best = c.markets[0], low = c.markets[c.markets.length - 1];
+        // The feed lists at most 25 markets, highest first: then the lowest price is not known
+        const part = new Set(c.markets.map((m) => m[0])).size < c.count;
+        const w = { S: s.name, C: n.name, E: c.com, N: c.count, D: day(c.date), P: rs(c.median) };
+        const high = fill(t.high, { M: best[0], T: best[1], H: rs(best[4]) });
+        const answer = [fill(t.ans, w), high, part || low[4] === best[4] ? '' : fill(t.low, { M: low[0], H: rs(low[4]) })].filter(Boolean).join(' ');
+        const prev = c.days.length > 1 ? c.days[c.days.length - 2] : null;
+        const others = byCrop[code].filter((x) => x.slug !== s.slug && x.c.page).slice(0, 12);
+        add(u, c.date, html({ l, url: u, title: fill(t.cTitle, w), date: c.date, crumbs: [...top0, [s.name, url], [n.name, u]], desc: answer.slice(0, 158), versions: versions(tail, (x) => x.states.some((o) => o.slug === s.slug && o.rows.some(([k]) => k === code))),
+          faq: [[fill(t.q1, w), answer], [fill(t.q2, w), `${day(best[6])}: ${high} ${t.freight}`]],
+          body: `<h1>${n.icon} ${esc(fill(t.cH, w))}</h1>
+<p class="ans"><b>${rs(c.median)}</b> ${esc(t.unit)}<br>${esc(answer)}${prev ? ' ' + esc(fill(t.prev, { D: day(prev[0]), P: rs(prev[1]) })) : ''}${c.com ? `<br><small>${esc(fill(t.product, w))}</small>` : ''}</p>${staleNote(c.date)}
+${share(`${fill(t.cH, w)}: ${rs(c.median)} ${t.unit}. ${high}`, u)}
+<h2>${esc(fill(part ? t.listCut : t.list, w))}</h2><div class="t"><table><tr><th>${esc(t.market)}</th><th class="n">${esc(t.min)}</th><th class="n">${esc(t.usual)}</th><th class="n">${esc(t.max)}</th></tr>${c.markets.map((m) => `<tr><td>${esc(m[0])}<small>${esc(m[1])}${m[2] && m[2] !== 'Other' ? ' • ' + esc(m[2]) : ''} • ${day(m[6])}</small></td><td class="n">${rs(m[3])}</td><td class="n"><b>${rs(m[4])}</b></td><td class="n">${rs(m[5])}</td></tr>`).join('')}</table></div>
+${c.days.length > 2 ? `<h2>${esc(t.days)}</h2><div class="t"><table><tr><th>${esc(t.date)}</th><th class="n">${esc(t.mid)}</th></tr>${[...c.days].reverse().map(([d, x]) => `<tr><td>${day(d)}</td><td class="n">${rs(x)}</td></tr>`).join('')}</table></div>` : ''}
+${others.length ? `<h2>${esc(fill(t.others, w))}</h2><div class="g">${others.map((x) => `<a href="${root0}/${x.slug}/${n.slug}">${esc(x.name)}<small>${rs(x.c.median)} • ${day(x.c.date)}</small></a>`).join('')}</div>` : ''}
+<p><a href="${url}">${esc(fill(t.back, w))}</a>${t.guide ? ` • <a href="/crops/${n.slug}">${esc(fill(t.guide, w))}</a>` : ''}</p>` }));
+      }
+    }
+
+    for (const code of national) {
+      const n = nm(code), tail = '/' + n.slug, u = root0 + tail, list = byCrop[code].slice().sort((a, b) => b.c.count - a.c.count);
+      const date = list.reduce((a, x) => (x.c.date > a ? x.c.date : a), ''), recent = list.filter((x) => daysOld(x.c.date, date) <= 3);
+      const hi = recent.reduce((a, x) => (x.c.median > a.c.median ? x : a));
+      const w = { C: n.name, E: n.en, D: day(date), N: recent.length, P: rs(mid(recent.map((x) => x.c.median))), S: hi.name, H: rs(hi.c.median) };
+      const answer = recent.length > 1 ? fill(t.nAns, w) : fill(t.ans, { ...w, N: hi.c.count, P: rs(hi.c.median) });
+      add(u, date, html({ l, url: u, date, title: fill(t.nTitle, w), crumbs: [...top0, [n.name, u]], desc: answer.slice(0, 158), versions: versions(tail, (x) => x.national.has(code)), faq: [[fill(t.nQ, w), answer]],
+        body: `<h1>${n.icon} ${esc(fill(t.nH, w))}</h1><p class="ans">${esc(answer)}</p>${staleNote(date)}
+${share(answer, u)}
+<h2>${esc(fill(t.nList, w))}</h2><div class="t"><table><tr><th>${esc(t.state)}</th><th class="n">${esc(t.mid)}</th><th class="n">${esc(t.top)}</th></tr>${list.map((x) => `<tr><td><a href="${root0}/${x.slug}${x.c.page ? tail : ''}">${esc(x.name)}</a><small>${x.c.com && x.c.com !== n.en ? esc(x.c.com) + ' • ' : ''}${esc(fill(t.markets, { N: x.c.count }))} • ${day(x.c.date)}</small></td><td class="n"><b>${rs(x.c.median)}</b></td><td class="n">${rs(x.c.markets[0][4])}<small>${esc(x.c.markets[0][0])}</small></td></tr>`).join('')}</table></div>
+${t.guide ? `<p><a href="/crops/${n.slug}">${esc(fill(t.guide, w))}</a></p>` : ''}` }));
+    }
+
+    if (t.all && states.length) {
+      const date = states.reduce((a, s) => (s.date > a ? s.date : a), ''), w = { D: day(date), N: states.length };
+      const total = (code) => byCrop[code].reduce((n, x) => n + x.c.count, 0);
+      // The Hindi index also leads to every state page in that state's own language
+      const own = l === 'hi' ? langs.filter((x) => !LANG[x].all).flatMap((x) => sets[x].states.map((s) => `<a href="${base(x)}/${s.slug}" hreflang="${x}" lang="${x}">${esc(s.name)}<small>${LANG[x].name}</small></a>`)) : [];
+      add(root0, date, html({ l, url: root0, date, title: fill(t.iTitle, w), desc: fill(t.iDesc, w), crumbs: top0, versions: versions('', (x) => x.national.size > 0),
+        body: `<h1>${esc(fill(t.iH, w))}</h1><p>${esc(fill(t.iIntro, w))}</p>${share(fill(t.iH, w), root0)}
+<h2>${esc(t.pickState)}</h2><div class="g">${states.map((s) => `<a href="${root0}/${s.slug}">${esc(s.name)}<small>${esc(fill(t.crops_n, { N: s.rows.length }))}</small></a>`).join('')}</div>
+${own.length ? `<h2>${esc(t.read)}</h2><div class="g">${own.join('')}</div>` : ''}
+<h2>${esc(t.pickCrop)}</h2><div class="g">${[...national].sort((a, b) => total(b) - total(a)).map((code) => `<a href="${root0}/${nm(code).slug}">${nm(code).icon} ${esc(nm(code).name)}${l === 'en' ? '' : `<small>${esc(nm(code).en)}</small>`}</a>`).join('')}</div>` }));
     }
   }
-
-  for (const code of cropPages) {
-    const n = nm(code), u = `/mandi/${n.slug}`, list = byCrop[code].slice().sort((a, b) => b.c.count - a.c.count);
-    const date = list.reduce((a, x) => (x.c.date > a ? x.c.date : a), ''), total = list.reduce((t, x) => t + x.c.count, 0);
-    const recent = list.filter((x) => daysOld(x.c.date, date) <= 3);
-    const m = mid(recent.map((x) => x.c.median)), hi = recent.reduce((a, x) => (x.c.median > a.c.median ? x : a));
-    const answer = recent.length > 1 ? `${day(date)} तक ${recent.length} राज्यों में ${n.hi} का बीच का भाव ${rs(m)} प्रति क्विंटल रहा। राज्यों में सबसे ऊँचा ${hi.hi} में ${rs(hi.c.median)} रहा।` : `${day(hi.c.date)} को ${hi.hi} में ${n.hi} का बीच का भाव ${rs(hi.c.median)} प्रति क्विंटल रहा।`;
-    add(u, date, html({ url: u, date, title: `${n.hi} मंडी भाव ${day(date)} (${n.en} Price): राज्यवार | मृदक`, crumbs: [['मंडी भाव', '/mandi'], [n.hi, u]], desc: `${n.en} mandi bhav: ${answer} मंडीवार भाव मुफ़्त देखें।`.slice(0, 158),
-      faq: [[`आज ${n.hi} का मंडी भाव क्या है?`, answer]],
-      body: `<h1>${n.icon} ${esc(n.hi)} का मंडी भाव, ${day(date)}</h1><p class="ans">${esc(answer)}</p>${staleNote(date, today)}
-${share(`${n.hi} मंडी भाव: ${answer}`, u)}
-<h2>राज्यवार ${esc(n.hi)} भाव (₹ प्रति क्विंटल)</h2><div class="t"><table><tr><th>राज्य</th><th class="n">बीच का भाव</th><th class="n">सबसे ऊँचा भाव</th></tr>${list.map((x) => `<tr><td><a href="/mandi/${x.slug}${x.c.page ? '/' + n.slug : ''}">${esc(x.hi)}</a><small>${x.c.count} मंडी • ${day(x.c.date)}</small></td><td class="n"><b>${rs(x.c.median)}</b></td><td class="n">${rs(x.c.markets[0][4])}<small>${esc(x.c.markets[0][0])}</small></td></tr>`).join('')}</table></div>
-<p><a href="/crops/${n.slug}">${esc(n.hi)} की खेती: किस्में, खाद, रोग</a></p>` }));
-  }
-
-  if (states.length) add('/mandi', allDate, html({ url: '/mandi', date: allDate, title: `आज का मंडी भाव ${day(allDate)}: सभी राज्य और फसलें | मृदक`, crumbs: [['मंडी भाव', '/mandi']],
-    desc: `आज का मंडी भाव: ${states.length} राज्यों की मंडियों में गेहूँ, धान, सरसों, सोयाबीन, प्याज, आलू समेत ${Object.keys(byCrop).length} फसलों के ताज़ा भाव। मुफ़्त, बिना लॉगिन।`,
-    body: `<h1>आज का मंडी भाव, ${day(allDate)}</h1><p>${states.length} राज्यों की मंडियों से आए भाव, रुपये प्रति क्विंटल। अपना राज्य या फसल चुनें।</p>${share(`आज का मंडी भाव, ${day(allDate)}: अपने राज्य और फसल का भाव मुफ़्त देखें`, '/mandi')}
-<h2>राज्य चुनें</h2><div class="g">${states.map((s) => `<a href="/mandi/${s.slug}">${esc(s.hi)}<small>${s.rows.length} फसलें</small></a>`).join('')}</div>
-<h2>फसल चुनें</h2><div class="g">${cropPages.sort((a, b) => byCrop[b].reduce((t, x) => t + x.c.count, 0) - byCrop[a].reduce((t, x) => t + x.c.count, 0)).map((code) => `<a href="/mandi/${nm(code).slug}">${nm(code).icon} ${esc(nm(code).hi)}<small>${esc(nm(code).en)}</small></a>`).join('')}</div>` }));
-  return { files, urls, crops: cropPages.map((c) => cropSlugs[c]) };
+  return { files, urls, crops: [...sets.hi.national].map((c) => cropSlugs[c]) };
 }
 
 // ---------------------------------------------------------------- run
@@ -206,10 +232,14 @@ async function main() {
   }
   const catalog = JSON.parse(fs.readFileSync(path.join(root, 'web_simulator/crop-catalog-data.js'), 'utf8').match(/window\.MRIDAK_CROP_CATALOG = (\[.*?\]);/s)[1]);
   const slugs = JSON.parse(fs.readFileSync(path.join(root, 'scripts/seo/crop-slugs.json'), 'utf8'));
-  const { files, urls, crops } = buildPages(store, catalog, slugs, today);
+  const keys = new Map(JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8')).strings.map((s) => [s.text, s.key]));
+  const names = Object.fromEntries(Object.keys(LANG).filter((l) => !LANG[l].all).map((l) => { const pack = JSON.parse(fs.readFileSync(path.join(root, `web_simulator/i18n/${l}.json`), 'utf8')).strings; return [l, (hi) => pack[keys.get(hi)]]; }));
+  const { files, urls, crops } = buildPages(store, catalog, slugs, today, names);
   if (!files.size) throw new Error('no prices at all');
   fs.rmSync(path.join(out, 'mandi'), { recursive: true, force: true });
-  for (const [f, t] of files) { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); }
+  // A page with pages below it is written as <address>/index.html
+  const parents = new Set([...files.keys()].map((u) => path.posix.dirname(u)));
+  for (const [u, t] of files) { const p = path.join(out, u + (parents.has(u) ? '/index.html' : '.html')); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); }
   fs.writeFileSync(path.join(out, 'mandi/history.json'), JSON.stringify(store));
   fs.writeFileSync(path.join(out, 'sitemap-mandi.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   // Crop guides point at their own price page when there is one
