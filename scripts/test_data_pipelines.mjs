@@ -22,6 +22,7 @@ import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mj
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 import * as mandi from './seo/build_mandi_pages.mjs';
 import { GUIDES, safeText } from './seo/crop-lang.mjs';
+import { validTranslation } from './i18n/translate_packs.mjs';
 import { inWords } from './seo/crop-units.mjs';
 import { MACHINE_WORDS, loadMachines } from './seo/machine-pages.mjs';
 import { LANG } from './seo/mandi-lang.mjs';
@@ -581,6 +582,16 @@ t('regional crop guides: same doses, per acre, warnings kept, nothing left out',
   new Function('self', fs.readFileSync(path.join(root, 'web_simulator/crop-text-hi.js'), 'utf8'))(sc);
   const figures = sc.KrishiCropText;
   const words = Object.keys(GUIDES.mr.w).sort().join();
+  assert.equal(Object.keys(GUIDES).sort().join(), 'as,bn,gu,kn,ml,mr,or,pa,ta,te');
+  // "hectare" and "acre" are told apart in every guide language, and every script's digits are read
+  for (const [l, acre, ha] of [['gu', 'એકર', 'હેક્ટર'], ['kn', 'ಎಕರೆ', 'ಹೆಕ್ಟೇರ್'], ['bn', 'একর', 'হেক্টর'], ['pa', 'ਏਕੜ', 'ਹੈਕਟੇਅਰ'], ['ml', 'ഏക്കർ', 'ഹെക്ടർ'], ['or', 'ଏକର', 'ହେକ୍ଟର'], ['as', 'একৰ', 'হেক্টৰ']]) {
+    assert.equal(safeText('250 ml/एकड़', `250 ml/${acre}`), '', l);
+    assert.ok(safeText('250 ml/एकड़', `250 ml/${ha}`), l + ': hectare');
+    assert.ok(safeText('250 ml/एकड़', `25 ml/${acre}`), l + ': dose');
+  }
+  assert.equal(safeText('250 ml/एकड़', '২৫০ ml/একর'), '');
+  // Odia "certified" contains the letters of a land unit; it is not one
+  assert.ok(validTranslation('प्रमाणित बीज 10 kg/एकड़', 'ପ୍ରମାଣିତ ବିହନ 10 kg/ଏକର', 'or') && !validTranslation('10 kg/एकड़', '10 kg/ମାଣ', 'or'));
   for (const [l, g] of Object.entries(GUIDES)) {
     const pack = JSON.parse(fs.readFileSync(path.join(root, `web_simulator/i18n/${l}.json`), 'utf8')).strings;
     assert.equal(Object.keys(g.w).sort().join(), words, l);

@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { latin, safeText } from './crop-lang.mjs';
+import { MORE_MACHINE_WORDS } from './more-langs.mjs';
 
 const SITE = 'https://mridak.com';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -42,6 +43,7 @@ export const MACHINE_WORDS = {
     research: 'புதிய ஆராய்ச்சி: இன்னும் சந்தையில் இல்லை', rTitle: 'புதிய விவசாய இயந்திரங்கள்: ICAR ஆராய்ச்சி | Mridak', rDesc: 'அரசு நிறுவனங்களில் பரிசோதிக்கப்படும் {N} புதிய இயந்திரங்கள், முறைகள்: என்ன செய்கின்றன, சோதனையில் என்ன முடிவு கிடைத்தது, ஆதாரத்துடன்.', rNote: 'இவை அரசு நிறுவனங்களில் பரிசோதிக்கப்பட்டு வருகின்றன. உடனே வாங்க அவசரப்பட வேண்டாம்.', forCrop: '{C}: இயந்திரங்கள், பாசனம், தெளிப்பு', share: 'WhatsApp-இல் அனுப்பவும்', open: 'செயலியைத் திறக்கவும்', guides: 'அனைத்துப் பயிர்களின் தகவல்', ask: 'வாடகைக்கு எங்கே கிடைக்கும், எது சரியான இயந்திரம் என்பதை KVK அல்லது 1800-180-1551 இல் கேட்கவும்.', foot: 'இந்தத் தகவல் ICAR நிறுவனங்கள் மற்றும் அரசு விதிமுறைகளை அடிப்படையாகக் கொண்டது. எந்தத் தனியார் நிறுவனத்தின் விளம்பரமும் இல்லை.', privacy: 'தனியுரிமைக் கொள்கை'
   }
 };
+Object.assign(MACHINE_WORDS, MORE_MACHINE_WORDS);
 export const MACHINE_LANGS = Object.keys(MACHINE_WORDS);
 export const machineBase = (l) => (l === 'hi' ? '/machines' : '/machines/' + l);
 

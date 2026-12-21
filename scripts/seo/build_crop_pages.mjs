@@ -20,6 +20,7 @@ import { CARDS } from '../share-pages.mjs';
 import { buildRegional, cropNames, regionalLinks } from './regional-guides.mjs';
 import { buildMachines, loadMachines, machineBase, machineLinks, MACHINE_WORDS } from './machine-pages.mjs';
 import { GUIDES } from './crop-lang.mjs';
+import { MORE_LANG_NAMES } from './more-langs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const web = path.join(root, 'web_simulator');
@@ -239,7 +240,7 @@ ${machinesBlock(c, 'hi', (x) => x, hi)}${related.length ? `<h2>${esc(group.hi)} 
   return page({ urlPath: '/crops/' + c.slug, title, description, body: body.replace('<p class="lead">', () => other + '<p class="lead">'), jsonld, versions });
 }
 
-const LANG_NAME = { hi: 'हिन्दी', mr: 'मराठी', te: 'తెలుగు', ta: 'தமிழ்' };
+const LANG_NAME = { hi: 'हिन्दी', mr: 'मराठी', te: 'తెలుగు', ta: 'தமிழ்', ...MORE_LANG_NAMES };
 function indexPage() {
   const byGroup = Object.keys(GROUPS).map((g) => [g, crops.filter((c) => c.group === g)]).filter(([, l]) => l.length);
   const body = `<nav class="crumbs"><a href="/">मृदक</a> › फसलें</nav>

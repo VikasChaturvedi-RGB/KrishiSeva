@@ -66,7 +66,8 @@ export function looksHinglish(s) { return (String(s).match(HINGLISH) || []).leng
 const FOREIGN = /[\u0370-\u03FF\u0400-\u052F\u0590-\u05FF\u0E00-\u0E7F\u1100-\u11FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF\u00BF\uFFFD]/;
 const STRAY = /[԰-֏؀-ۿހ-޿඀-෿຀-࿿က-႟Ⴀ-ჿሀ-፿ក-៿　-〿＀-￯]|<bos>|<eos>|Translate to|\bI\d{3}_/;
 // Land units other than acre, per language. A dose "per acre" must never become "per bigha".
-const OTHER_LAND_UNIT = /बीघा|बिघा|बिगहा|रोपनी|कट्ठा|कनाल|गुंठ|डिसमिल|বিঘা|কাঠা|ਕਨਾਲ|ਵਿੱਘਾ|ਬਿੱਘਾ|વીઘા|ગુંઠા|గుంట|సెంటు|சென்ட்|ಗುಂಟೆ|സെന്റ്|ମାଣ|ଗୁଣ୍ଠ|\b(?:bigha|guntha|cent|kanal)s?\b/i;
+// ମାଣ (Odia unit) only at the start of a word: ପ୍ରମାଣିତ (certified) and ପରିମାଣ (amount) contain it.
+const OTHER_LAND_UNIT = /बीघा|बिघा|बिगहा|रोपनी|कट्ठा|कनाल|गुंठ|डिसमिल|বিঘা|কাঠা|ਕਨਾਲ|ਵਿੱਘਾ|ਬਿੱਘਾ|વીઘા|ગુંઠા|గుంట|సెంటు|சென்ட்|ಗುಂಟೆ|സെന്റ്|(?<![\u0B00-\u0B7F])ମାଣ|ଗୁଣ୍ଠ|\b(?:bigha|guntha|cent|kanal)s?\b/i;
 const DIGIT_SETS = ['०१२३४५६७८९', '০১২৩৪৫৬৭৮৯', '੦੧੨੩੪੫੬੭੮੯', '૦૧૨૩૪૫૬૭૮૯', '୦୧୨୩୪୫୬୭୮୯', '௦௧௨௩௪௫௬௭௮௯', '౦౧౨౩౪౫౬౭౮౯', '೦೧೨೩೪೫೬೭೮೯', '൦൧൨൩൪൫൬൭൮൯'];
 const asciiDigits = (s) => DIGIT_SETS.reduce((t, set) => t.replace(new RegExp(`[${set}]`, 'g'), (d) => set.indexOf(d)), String(s));
 // Every number of 2+ digits, and every number next to a unit, must survive translation
