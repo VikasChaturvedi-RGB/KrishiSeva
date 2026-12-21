@@ -77,12 +77,13 @@ jobs:
           npm run build
           git add scripts/i18n/source-strings.json web_simulator/i18n web_app/i18n public/i18n android_app/app/src/main/assets/pwa/i18n
           if git diff --cached --quiet; then echo "No translation changes."; exit 0; fi
+          # sw.js carries a hash of the packs: commit it too, or CI's reproducible-build check fails on the next push
+          git add web_simulator/sw.js web_app/sw.js public/sw.js android_app/app/src/main/assets/pwa/sw.js
           git commit -m "i18n: update language packs"
           # main may have moved during the long run (an app push changes the list of texts).
           # Keep this run's translations, rebuild the text list on top, and retry the push.
           for i in 1 2 3; do
-            # The build also restamps sw.js, which is not committed here (the deploy builds it again).
-            # Left over, it makes the rebase refuse to start.
+            # Drop anything the build left uncommitted, or the rebase refuses to start.
             git checkout -- .
             git fetch origin main
             if ! git rebase -X theirs origin/main; then
@@ -93,7 +94,7 @@ jobs:
             fi
             node scripts/i18n/extract_strings.mjs
             npm run build
-            git add scripts/i18n/source-strings.json web_simulator/i18n web_app/i18n public/i18n android_app/app/src/main/assets/pwa/i18n
+            git add scripts/i18n/source-strings.json web_simulator/i18n web_app/i18n public/i18n android_app/app/src/main/assets/pwa/i18n web_simulator/sw.js web_app/sw.js public/sw.js android_app/app/src/main/assets/pwa/sw.js
             git diff --cached --quiet || git commit --amend --no-edit
             if git push origin HEAD:main; then break; fi
             [ "$i" = 3 ] && { echo "::error::push failed 3 times"; exit 1; }
