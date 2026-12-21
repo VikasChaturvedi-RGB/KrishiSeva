@@ -28,6 +28,7 @@ export function parseDay(html) {
     const day = /Date:\s*(\d{4}-\d\d-\d\d)/.exec(a.balloonText || '');
     const labels = [...String(a.balloonText || '').matchAll(/<p>([^<]+)<\/p>/g)].map((x) => x[1].trim()).filter((x) => !/^Updated on/i.test(x));
     const kinds = [...new Set(labels.flatMap(kindOfLabel))];
+    if (day) out.day = Date.parse(day[1] + 'T08:30:00+05:30');
     if (!day || !kinds.length) continue;
     const color = String(a.color || '').toUpperCase();
     out.push({ d: [place[1], place[2]], kinds, level: color === '#FF0000' ? 3 : color === '#FFA500' ? 2 : 1, from: Date.parse(day[1] + 'T08:30:00+05:30') });
@@ -40,7 +41,12 @@ export function parseDay(html) {
 // to 18 hours (its warnings also end by themselves). store = Map(state → { at, rows })
 export function keepStates(store, days, now) {
   const on = new Set(days.flatMap((x) => [...x.states]));
-  for (const s of on) store.set(s, { at: now, rows: days.flat().filter((x) => x.d[1] === s) });
+  for (const s of on) {
+    const here = days.filter((x) => x.states.has(s)), read = new Set(here.map((x) => x.day));
+    // A day whose page did not open keeps its last rows, for the same 18 hours
+    const old = ((store.get(s) || {}).rows || []).filter((x) => !read.has(x.from) && now - x.at < 18 * 3600000 && x.from + DAY > now);
+    store.set(s, { at: now, rows: here.flatMap((x) => x.filter((r) => r.d[1] === s).map((r) => ({ ...r, at: now }))).concat(old) });
+  }
   for (const [s, v] of store) if (now - v.at > 18 * 3600000) store.delete(s);
   return [...store.values()].flatMap((v) => v.rows);
 }

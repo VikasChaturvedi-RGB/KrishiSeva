@@ -6,6 +6,7 @@
 // ============================================================================
 import { parseFeed, parseCap } from './warnings-core.js';
 import { parseDay, joinDays, keepStates } from './imd-core.js';
+import { loadMap, saveMap } from './imd-store.js';
 
 const BASE = 'https://sachet.ndma.gov.in/cap_public_website/';
 const LOOK_BACK_MS = 3 * 86400000; // a warning older than this has ended
@@ -21,20 +22,25 @@ async function get(url, ms) {
 const IMD_PAGE = 'https://mausam.imd.gov.in/responsive/districtWiseWarning.php?day=Day_';
 let imd = { at: 0, ok: false, warnings: [] }, imdBusy = null;
 const imdStates = new Map();
+let imdLoaded = null; // the last good map, saved outside: a new server instance starts without memory
 // IMD's site now and then answers with a broken page: ask once more before giving up on a day
 async function readDay(n) {
   try { return parseDay(await get(IMD_PAGE + n, 8000)); } catch { await new Promise((ok) => setTimeout(ok, 1500)); return parseDay(await get(IMD_PAGE + n, 8000)); }
 }
 function readImd(now) {
   if (now - imd.at < (imd.ok ? 30 : 10) * 60000) return Promise.resolve(imd);
-  imdBusy = imdBusy || Promise.allSettled([1, 2, 3, 4, 5].map(readDay)).then((r) => {
+  imdLoaded = imdLoaded || loadMap().then((m) => { for (const [s, v] of m) if (!imdStates.has(s)) imdStates.set(s, v); });
+  imdBusy = imdBusy || Promise.all([Promise.allSettled([1, 2, 3, 4, 5].map(readDay)), imdLoaded]).then(async ([r]) => {
     const days = r.filter((x) => x.status === 'fulfilled').map((x) => x.value), bad = r.find((x) => x.status === 'rejected');
     if (bad) console.error('imd', days.length + ' of 5 days read:', bad.reason && bad.reason.message);
-    // Nothing read: keep the last map, its warnings end by themselves
-    imd = { at: now, ok: !bad, warnings: days.length ? joinDays([keepStates(imdStates, days, now)]) : imd.warnings, read: days.length, states: imdStates.size };
+    // Nothing read: the last map stays, its warnings end by themselves
+    imd = { at: now, ok: !bad, warnings: joinDays([keepStates(imdStates, days, now)]), read: days.length, states: imdStates.size };
+    if (days.length) await saveMap([...imdStates]);
     return imd;
   }).finally(() => { imdBusy = null; });
-  return imdBusy;
+  // IMD slow or down must not hold up the answer: after 9 seconds go on with the last map
+  const last = imdLoaded.then(() => new Promise((ok) => setTimeout(ok, 9000))).then(() => ({ warnings: joinDays([keepStates(imdStates, [], now)]), read: 0, states: imdStates.size }));
+  return Promise.race([imdBusy, last]);
 }
 
 // → { warnings, failed, sources }: every warning of the last 3 days that could be read, ended ones too
@@ -43,7 +49,7 @@ export async function readWarnings(now, budgetMs) {
   const map = b.status === 'fulfilled' ? b.value : { warnings: [], read: 0 };
   if (a.status === 'rejected') {
     console.error('sachet', a.reason && a.reason.message);
-    if (!map.read) throw a.reason;
+    if (!map.states) throw a.reason;
   }
   const own = a.status === 'fulfilled' ? a.value : { warnings: [], failed: 1 };
   return { warnings: own.warnings.concat(map.warnings), failed: own.failed, sources: { sachet: a.status === 'fulfilled', imdDays: map.read || 0, imdStates: map.states || 0 } };

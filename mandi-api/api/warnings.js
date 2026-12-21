@@ -25,7 +25,7 @@ export default async function handler(req, res) {
     // The 10-minute GitHub schedule does the same, but can start late. Never sends twice.
     waitUntil(import('../lib/live-send.js').then((m) => m.runLive('app use')).catch((e) => console.error('live after warnings', e.code || '', e.message)));
     // A partial answer is kept only briefly, so the missing files are tried again soon
-    res.setHeader('Cache-Control', failed ? 'public, max-age=60, s-maxage=120' : 'public, max-age=300, s-maxage=300, stale-while-revalidate=300');
+    res.setHeader('Cache-Control', failed || !sources.imdDays ? 'public, max-age=60, s-maxage=120' : 'public, max-age=300, s-maxage=300, stale-while-revalidate=300');
     return res.status(200).json({ source: 'NDMA SACHET + IMD', sources, generatedAt: new Date(now).toISOString(), partial: failed > 0, warnings });
   } catch (e) {
     console.error('warnings', e.message);

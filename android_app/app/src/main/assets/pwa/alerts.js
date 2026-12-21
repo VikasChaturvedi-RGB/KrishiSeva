@@ -25,6 +25,7 @@
   var CACHE_KEY = 'mridak_alerts_cache_v2'; // v2: weather alerts carry cause, effect and loss
   var CHECK_KEY = 'mridak_weather_check_v1'; // what the last weather check found, for the status box
   var TOLD_KEY = 'mridak_weather_told_v1';   // weather dangers already shown on the phone or read here
+  var OFFICIAL_KEY = 'mridak_official_v1';   // this district's official warnings, kept while a source is down
   var GEO_KEY = 'mridak_weather_geo_v2';
   var NEWS_API = 'https://mandi-api-black.vercel.app/api/news';
   var TYPES = [
@@ -64,18 +65,24 @@
   // ------------------------------------------------------------------ sources
   // One slow source must not hold back the others: after this long it counts as "not answered"
   function within(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(function () { r(null); }, ms); })]); }
-  function getJson(url) { return within(fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }), 12000); }
-  function weatherSource(pr) {
+  function getJson(url, ms) { return within(fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }), ms || 12000); }
+  function weatherSource(pr, before) { // before = this farm's weather alerts already on the list
     if (!pr.farmSet) return Promise.resolve([]); // no farm chosen: nothing here would be about this farmer
     var R = window.MridakAlertRules;
     var ready = window.KrishiWeather ? window.KrishiWeather.geo() : Promise.resolve(null);
     return ready.catch(function () { return null; }).then(function (g) {
-      return Promise.all([g && g.lat ? getJson(R.forecastUrl(g.lat, g.lon)) : null, getJson(R.WARNINGS_URL)]);
+      return Promise.all([g && g.lat ? getJson(R.forecastUrl(g.lat, g.lon)) : null, getJson(R.WARNINGS_URL, 25000)]);
     }).then(function (x) {
       if (!x[0] && !x[1]) return null; // offline: keep the last known weather alerts
-      var farm = { crops: pr.allCrops, district: pr.district, stateEn: pr.stateEn }, w = x[1] && x[1].warnings, now = Date.now();
-      writeJson(CHECK_KEY, { at: now, farm: farmKey(pr), forecast: R.outlook(x[0], now), gotWarnings: !!w, official: R.official(farm, w, now) });
-      return R.build(farm, x[0], w, now);
+      var farm = { crops: pr.allCrops, district: pr.district, stateEn: pr.stateEn }, now = Date.now(), old = readJson(OFFICIAL_KEY, {}), key = farmKey(pr);
+      var o = R.keepOfficial(farm, old.farm === key ? old.list : [], x[1], now), w = o.warnings;
+      writeJson(OFFICIAL_KEY, { farm: key, list: o.saved });
+      writeJson(CHECK_KEY, { at: now, farm: key, forecast: R.outlook(x[0], now), gotWarnings: o.complete, official: R.official(farm, w, now) });
+      var list = R.build(farm, x[0], w, now), has = {};
+      if (x[0]) return list;
+      // the forecast did not answer: its dangers stay until their day has passed
+      list.forEach(function (a) { has[a.kind] = 1; });
+      return list.concat((before || []).filter(function (a) { return !a.official && !has[a.kind] && a.date >= today(); }));
     }).catch(function () { return null; });
   }
 
@@ -160,11 +167,16 @@
     var known = function (k) { return (!isLocal(k) || cache.farm === farmKey(pr)) && cache.parts[k] || []; }, parts = {};
     ['weather', 'feed', 'news', 'variety', 'outbreak'].forEach(function (k) { parts[k] = known(k); });
     assemble(parts, pr); // another farm's dangers leave the list at once
-    var weather = within(weatherSource(pr), 40000).then(function (w) { // the place, then the forecast
+    var weather = within(weatherSource(pr, parts.weather), 40000).then(function (w) { // the place, then the forecast
       if (w) { parts.weather = w; assemble(parts, pr); paint(); } // danger first, the rest when it comes
       return w;
     });
     state.loading = Promise.all([weather, within(feedSource(), 12000), within(newsSchemes(pr), 12000), within(varietySource(pr), 12000), within(outbreakSource(), 12000)]).then(function (r) {
+      // the news service lists only its newest stories: one the farmer has seen here stays its 30 days
+      if (r[2] && cache.farm === farmKey(pr)) {
+        var fresh = {}; r[2].forEach(function (it) { fresh[it.id] = 1; });
+        r[2] = r[2].concat(parts.news.filter(function (it) { return !fresh[it.id] && fitsFarmer(it, pr); })).slice(0, 15);
+      }
       ['weather', 'feed', 'news', 'variety', 'outbreak'].forEach(function (k, i) { if (r[i]) parts[k] = r[i]; });
       writeJson(CACHE_KEY, { at: Date.now(), farm: farmKey(pr), parts: parts });
       var all = assemble(parts, pr);
@@ -354,7 +366,7 @@
       if (n) body += p('आपकी फसल के लिए मौसम चेतावनी नीचे देखें।');
       else if (c.official.live.length) body += c.official.live.map(function (o) { return p(o.textHi); }).join('') + p('आपकी चुनी हुई फसलों पर इसका बड़ा असर नहीं दिखता।');
       else if (c.forecast) body += p('अगले 3 दिन आपकी फसल पर मौसम का कोई बड़ा खतरा नहीं दिखता।');
-      else body += p('आपके ज़िले में अभी कोई सरकारी मौसम चेतावनी नहीं है।');
+      else if (c.gotWarnings) body += p('आपके ज़िले में अभी कोई सरकारी मौसम चेतावनी नहीं है।');
       if (c.forecast) body += p('अगले 3 दिन: रात ' + c.forecast.min + '°C तक, दिन ' + c.forecast.max + '°C तक', 'al-mute');
       else body += p('मौसम का अनुमान अभी नहीं मिला।', 'al-mute');
       if (!n && !c.official.live.length) body += c.official.ended.map(function (o) {

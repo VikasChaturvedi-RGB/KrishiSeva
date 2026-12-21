@@ -254,6 +254,33 @@ t('a yellow storm or rain, and fog, from IMD is shown but not pushed; orange is 
   assert.equal(storm(O, 'Fog', 'Cold Day').find((x) => x.kinds[0] === 'coldday').sev, 'medium'); // the colour may be for the fog
 });
 
+t('a source that is down never clears an official warning; an answer without it, its end or 18 hours do', () => {
+  const HOUR = 3600000, farm = { crops: ['POTATO'], district: 'Koraput', stateEn: 'Odisha' }, d = [['Koraput', 'Odisha']];
+  const w = (id, src) => ({ id, src, kinds: ['frost'], sev: 'medium', from: '2026-12-18T03:00:00.000Z', to: '2026-12-20T03:00:00.000Z', d });
+  const ok = { sachet: true, imdDays: 5, imdStates: 30 }, ans = (warnings, o = {}) => ({ warnings, sources: { ...ok, ...o }, partial: !!o.partial });
+  const first = Rules.keepOfficial(farm, [], ans([w('imd-frost', 'imd'), w('77', 'state')]), NOW), ids = (r) => (r.warnings || []).map((x) => x.id).sort();
+  const next = (answer, h = 1) => Rules.keepOfficial(farm, first.saved, answer, NOW + h * HOUR);
+  assert.equal(first.complete, true);
+  assert.deepEqual(ids(next(null)), ['77', 'imd-frost']);
+  assert.deepEqual(ids(next(ans([], { imdDays: 0, imdStates: 0 }))), ['imd-frost']); // the answer of 21 Dec 2026
+  assert.deepEqual(ids(next(ans([], { partial: true }))), ['77']);
+  assert.deepEqual(ids(next(ans([]))), []); // withdrawn
+  assert.deepEqual(ids(next(null, 19)), []);
+  assert.equal(next(null, 19).warnings, null);
+  assert.deepEqual(ids(Rules.keepOfficial(farm, [{ w: w('77', 'state'), at: NOW + 47 * HOUR }], null, NOW + 48 * HOUR)), []); // ended
+  assert.equal(next(null).complete, false);
+  assert.equal(Rules.build(farm, null, next(null).warnings, NOW + HOUR)[0].official, true);
+});
+
+t('IMD: a day whose page did not open keeps its last rows, a read day replaces them', () => {
+  const HOUR = 3600000, store = new Map(), page = (day, set) => parseDay(imdPage(day, set));
+  keepStates(store, [page('2026-12-18', { 152: [Y, 'Frost'] }), page('2026-12-19', { 152: [Y, 'Frost'] })], NOW);
+  const back = new Map(JSON.parse(JSON.stringify([...store]))); // as saved for the next server instance
+  assert.equal(keepStates(back, [], NOW + HOUR).length, 2);
+  assert.deepEqual(keepStates(back, [page('2026-12-18', {})], NOW + HOUR).map((x) => x.from), [Date.parse('2026-12-19T08:30:00+05:30')]);
+  assert.equal(keepStates(back, [page('2026-12-18', {})], NOW + 19 * HOUR).length, 0);
+});
+
 t('a storm filed as "Moderate Rain" is found in its headline', () => {
   assert.deepEqual(kindsInText('Moderate Thunderstorm with moderate rainfall 5-15 mm/hour and gusty wind speed reaching 50 kmph'), ['storm']);
   assert.deepEqual(kindsInText('Light Thunderstorm with gusty wind 30 - 40 kmph'), []);

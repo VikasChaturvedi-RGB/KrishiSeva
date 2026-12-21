@@ -406,6 +406,19 @@
     Object.keys(live).forEach(function (k) { delete ended[k]; });
     return { live: list(live), ended: list(ended) };
   }
+  // A source that did not answer is not an "all clear". Official warnings of this district seen in the
+  // last 18 hours stay until they end by themselves, unless the source that gave them answers without them.
+  // saved = [{ w: warning, at: ms }], answer = /api/warnings or null → { warnings, saved, complete }
+  function keepOfficial(farm, saved, answer, now) {
+    var got = (answer && answer.warnings) || [], src = (answer && answer.sources) || {}, here = {};
+    var map = !!answer && src.imdStates > 0, feed = !!answer && src.sachet !== false && !answer.partial;
+    var mine = got.filter(function (w) { return Date.parse(w.to) > now && (w.d || []).some(function (p) { return samePlace(p, farm); }); })
+      .map(function (w) { here[w.id] = 1; return { w: w, at: now }; });
+    var kept = (saved || []).filter(function (x) {
+      return x && x.w && !here[x.w.id] && now - x.at < 18 * 3600000 && Date.parse(x.w.to) > now && !(/^imd-/.test(x.w.id) ? map : feed);
+    });
+    return { warnings: answer || kept.length ? got.concat(kept.map(function (x) { return x.w; })) : null, saved: mine.concat(kept), complete: map && feed };
+  }
   // Coldest night and warmest day until 3 days from now, or null
   function outlook(forecast, now) {
     var d = views(forecast).daily, today = indiaDay(now), last = addDays(today, AHEAD), lo = [], hi = [];
@@ -533,7 +546,7 @@
 
   root.MridakAlertRules = {
     topic: topic, live: live,
-    build: build, official: official, outlook: outlook, notification: notification, toTell: toTell, background: background, texts: texts, forecastUrl: forecastUrl,
+    build: build, keepOfficial: keepOfficial, official: official, outlook: outlook, notification: notification, toTell: toTell, background: background, texts: texts, forecastUrl: forecastUrl,
     fmtDay: fmtDay, fill: fill, LABEL: LABEL, CONF: CONF, WARNINGS_URL: 'https://mandi-api-black.vercel.app/api/warnings', placeKey: placeKey, samePlace: samePlace
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.MridakAlertRules;
