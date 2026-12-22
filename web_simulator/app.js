@@ -8,6 +8,15 @@ function languageFromAddress() {
   return m && (window.KRISHI_SUPPORTED_LANGUAGES || []).some((l) => l.code === m[1]) ? m[1] : null;
 }
 languageFromAddress.first = languageFromAddress();
+// The crop and machine guides linked at the foot of the page open in the language on screen, where there is one
+function syncGuideLinks(lang) {
+  const box = document.querySelector('.app-legal-links[data-guides]');
+  if (!box) return; // the page of one language (mridak.com/ta) already links to its own guides
+  const own = box.dataset.guides.split(' ').includes(lang) ? '/' + lang : '';
+  box.querySelectorAll('a').forEach((a) => {
+    a.setAttribute('href', a.getAttribute('href').replace(/\/(crops|machines)(\/[a-z]{2}(?=\/|$))?(?=\/|$)/, (m, kind) => '/' + kind + own));
+  });
+}
 window.mridakShareUrl = () => MRIDAK_SITE + (!window.currentLanguage || window.currentLanguage === 'hi' ? '' : '/' + window.currentLanguage);
 // Keep the address bar (and the link the browser's own Share button sends) in the language on screen
 function syncLanguageAddress(lang) {
@@ -1961,6 +1970,7 @@ function applyLanguageStrings(langCode) {
   const langMeta = (window.KRISHI_SUPPORTED_LANGUAGES || []).find(x => x.code === langCode);
   document.documentElement.lang = langCode;
   syncLanguageAddress(langCode);
+  syncGuideLinks(langCode);
   if (window.mridakLoadScriptFont) window.mridakLoadScriptFont(langCode);
   document.documentElement.dir = (langMeta && langMeta.rtl) ? 'rtl' : 'ltr';
 

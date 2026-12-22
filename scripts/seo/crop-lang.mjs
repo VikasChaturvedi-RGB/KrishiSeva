@@ -9,6 +9,7 @@
 // ============================================================================
 import fs from 'node:fs';
 import { MORE_GUIDES } from './more-langs.mjs';
+import { EN_GUIDE } from './english-guide.mjs';
 
 const TNAU = (p) => ['TNAU', 'https://agritech.tnau.ac.in/' + p];
 const ANGRAU = ['ANGRAU RARS Tirupati 2016-17', 'https://rarstpt.org/files/rars/reports/Management%20practices%20for%202015-16.pdf'];
@@ -84,7 +85,7 @@ export const GUIDES = {
     groups: { CEREAL: 'தானியங்கள்', MILLET: 'சிறுதானியங்கள்', PULSE: 'பயறு வகைகள்', OILSEED: 'எண்ணெய் வித்துகள்', CASH: 'பணப்பயிர்கள், நார்ப்பயிர்கள்', VEGETABLE: 'காய்கறிகள்', SPICE: 'மசாலாப் பயிர்கள்', FRUIT: 'பழங்கள்', PLANTATION: 'தோட்டப் பயிர்கள்', EXOTIC: 'அயல்நாட்டுப் பழங்கள்', FLOWER: 'பூக்கள்' }
   }
 };
-Object.assign(GUIDES, MORE_GUIDES);
+Object.assign(GUIDES, MORE_GUIDES, { en: EN_GUIDE });
 // A guide for every crop: the state's main crops first, then the rest
 const ALL = Object.keys(JSON.parse(fs.readFileSync(new URL('./crop-slugs.json', import.meta.url), 'utf8')));
 for (const g of Object.values(GUIDES)) { g.main = g.crops; g.crops = [...new Set([...g.main, ...ALL])]; }
@@ -93,7 +94,7 @@ for (const g of Object.values(GUIDES)) { g.main = g.crops; g.crops = [...new Set
 export const latin = (t) => String(t).replace(/[\u0966-\u096F\u09E6-\u09EF\u0A66-\u0A6F\u0AE6-\u0AEF\u0B66-\u0B6F\u0BE6-\u0BEF\u0C66-\u0C6F\u0CE6-\u0CEF\u0D66-\u0D6F]/g, (d) => (d.charCodeAt(0) & 15) - 6);
 const list = (t, re) => (latin(t).replace(/(\d),(?=\d{3})/g, '$1').match(re) || []).sort().join(' ');
 const HECTARE = /हेक्ट|எக்டர்|எக்டேர்|ஹெக்ட|హెక్టా|હેક્ટ|ಹೆಕ್ಟ|হেক্ট|ਹੈਕਟ|ਹੈਕਟੇ|ഹെക്ട|ഹെക്റ്റ|ହେକ୍ଟ|hectare|\/ha\b/i;
-const ACRE = /एकड़|एकर|ఎకర|ఎకరా|ஏக்கர்|ஏக்கரு|એકર|ಎಕರೆ|ಎಕರ|একর|একৰ|ਏਕੜ|ഏക്കർ|ഏക്കറ|ଏକର/;
+const ACRE = /एकड़|एकर|ఎకర|ఎకరా|ஏக்கர்|ஏக்கரு|એકર|ಎಕರೆ|ಎಕರ|একর|একৰ|ਏਕੜ|ഏക്കർ|ഏക്കറ|ଏକର|\bacres?\b/i;
 /** Is this translation safe to print? Same numbers, same product codes, per acre stays per acre, "ask KVK" is kept. */
 export function safeText(hi, x) {
   if (!x) return 'missing';

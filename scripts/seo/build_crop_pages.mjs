@@ -20,6 +20,7 @@ import { CARDS } from '../share-pages.mjs';
 import { buildRegional, cropNames, regionalLinks } from './regional-guides.mjs';
 import { buildMachines, loadMachines, machineBase, machineLinks, MACHINE_WORDS } from './machine-pages.mjs';
 import { GUIDES } from './crop-lang.mjs';
+import { englishName, midName } from './english-guide.mjs';
 import { MORE_LANG_NAMES } from './more-langs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -240,7 +241,7 @@ ${machinesBlock(c, 'hi', (x) => x, hi)}${related.length ? `<h2>${esc(group.hi)} 
   return page({ urlPath: '/crops/' + c.slug, title, description, body: body.replace('<p class="lead">', () => other + '<p class="lead">'), jsonld, versions });
 }
 
-const LANG_NAME = { hi: 'हिन्दी', mr: 'मराठी', te: 'తెలుగు', ta: 'தமிழ்', ...MORE_LANG_NAMES };
+const LANG_NAME = { hi: 'हिन्दी', mr: 'मराठी', te: 'తెలుగు', ta: 'தமிழ்', en: 'English', ...MORE_LANG_NAMES };
 function indexPage() {
   const byGroup = Object.keys(GROUPS).map((g) => [g, crops.filter((c) => c.group === g)]).filter(([, l]) => l.length);
   const body = `<nav class="crumbs"><a href="/">मृदक</a> › फसलें</nav>
@@ -267,8 +268,11 @@ for (const c of crops) fs.writeFileSync(path.join(outDir, c.slug + '.html'), cro
 // The same guides in regional languages
 const keyOf = new Map(JSON.parse(fs.readFileSync(path.join(root, 'scripts/i18n/source-strings.json'), 'utf8')).strings.map((s) => [s.text, s.key]));
 const packs = Object.fromEntries(Object.keys(GUIDES).map((l) => { const p = JSON.parse(fs.readFileSync(path.join(web, 'i18n', l + '.json'), 'utf8')).strings; return [l, (t) => p[keyOf.get(t)]]; }));
+// English names come from the catalog and the machine list, where they were written by hand
+const enNames = new Map([...crops.map((c) => [c.hi, englishName(c.code, c.en)]), ...M.items.map((i) => [i.hi, i.en])]), enPack = packs.en;
+packs.en = (t) => enNames.get(t) || enPack(t);
 const names = { hi: (c) => c.hi, ...Object.fromEntries(Object.keys(GUIDES).map((l) => [l, cropNames(crops, packs[l])])) };
-const regional = buildRegional(crops, packs, { CSS, head: gtmHead, reviewed, figures: HI, stateHi, machines: (c, l) => machinesBlock(c, l, packs[l], c && names[l](c)) });
+const regional = buildRegional(crops, packs, { CSS, head: gtmHead, reviewed, figures: HI, stateHi, machines: (c, l) => machinesBlock(c, l, packs[l], c && (l === 'en' ? midName(names[l](c)) : names[l](c))) });
 const machines = buildMachines(M, crops, { says: packs, names, cropUrl: (l, c) => (l === 'hi' ? '/crops/' : `/crops/${l}/`) + c.slug, langName: LANG_NAME, CSS, head: gtmHead, reviewed });
 fs.rmSync(path.join(web, 'machines'), { recursive: true, force: true });
 for (const [u, html] of [...regional.files, ...machines.files]) {

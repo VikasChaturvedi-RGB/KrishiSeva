@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { latin, safeText } from './crop-lang.mjs';
 import { MORE_MACHINE_WORDS } from './more-langs.mjs';
+import { EN_MACHINE } from './english-guide.mjs';
 
 const SITE = 'https://mridak.com';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,7 +44,7 @@ export const MACHINE_WORDS = {
     research: 'புதிய ஆராய்ச்சி: இன்னும் சந்தையில் இல்லை', rTitle: 'புதிய விவசாய இயந்திரங்கள்: ICAR ஆராய்ச்சி | Mridak', rDesc: 'அரசு நிறுவனங்களில் பரிசோதிக்கப்படும் {N} புதிய இயந்திரங்கள், முறைகள்: என்ன செய்கின்றன, சோதனையில் என்ன முடிவு கிடைத்தது, ஆதாரத்துடன்.', rNote: 'இவை அரசு நிறுவனங்களில் பரிசோதிக்கப்பட்டு வருகின்றன. உடனே வாங்க அவசரப்பட வேண்டாம்.', forCrop: '{C}: இயந்திரங்கள், பாசனம், தெளிப்பு', share: 'WhatsApp-இல் அனுப்பவும்', open: 'செயலியைத் திறக்கவும்', guides: 'அனைத்துப் பயிர்களின் தகவல்', ask: 'வாடகைக்கு எங்கே கிடைக்கும், எது சரியான இயந்திரம் என்பதை KVK அல்லது 1800-180-1551 இல் கேட்கவும்.', foot: 'இந்தத் தகவல் ICAR நிறுவனங்கள் மற்றும் அரசு விதிமுறைகளை அடிப்படையாகக் கொண்டது. எந்தத் தனியார் நிறுவனத்தின் விளம்பரமும் இல்லை.', privacy: 'தனியுரிமைக் கொள்கை'
   }
 };
-Object.assign(MACHINE_WORDS, MORE_MACHINE_WORDS);
+Object.assign(MACHINE_WORDS, MORE_MACHINE_WORDS, { en: EN_MACHINE });
 export const MACHINE_LANGS = Object.keys(MACHINE_WORDS);
 export const machineBase = (l) => (l === 'hi' ? '/machines' : '/machines/' + l);
 
@@ -112,7 +113,7 @@ ${body}
     const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
     const org = { '@type': 'Organization', name: 'Mridak', url: SITE + '/' };
     const share = (t, url) => `<a href="https://wa.me/?text=${encodeURIComponent(t + '\n' + SITE + url)}" rel="nofollow">${esc(w.share)}</a>`;
-    const grid = (xs) => `<div class="grid">${xs.map((i) => `<a href="${base}/${i.id}">${ICON[i.sec]} ${esc(tr(i.hi))}<small lang="en">${esc(i.en)}</small></a>`).join('')}</div>`;
+    const grid = (xs) => `<div class="grid">${xs.map((i) => `<a href="${base}/${i.id}">${ICON[i.sec]} ${esc(tr(i.hi))}${l === 'en' ? '' : `<small lang="en">${esc(i.en)}</small>`}</a>`).join('')}</div>`;
     const helpBox = (s) => `<div class="card"><p>${esc(tr(M.T.help[s].text))}</p>${M.T.help[s].src ? `<p><small>${source(M.T.help[s].src)}</small></p>` : ''}</div>`;
 
     for (const i of now) {
@@ -127,7 +128,7 @@ ${body}
           crumbs([[w.brand, w.home], [w.all, base], [n, url]]),
           { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }],
         body: `<nav class="crumbs"><a href="${w.home}">${w.brand}</a> › <a href="${base}">${esc(w.all)}</a> › ${esc(n)}</nav>
-<h1>${ICON[i.sec]} ${esc(n)} <small lang="en" style="font-size:.6em;color:var(--mute)">${esc(i.en)}</small></h1>
+<h1>${ICON[i.sec]} ${esc(n)}${l === 'en' ? '' : ` <small lang="en" style="font-size:.6em;color:var(--mute)">${esc(i.en)}</small>`}</h1>
 ${picture(i)}
 <h2>${esc(w.what)}</h2><div class="card"><p>${esc(use(i))}</p></div>
 <h2>${esc(w.how)}</h2><div class="card">${steps(i)}</div>
@@ -144,7 +145,7 @@ ${i.sec === 'a' ? `<h2>${esc(w.spray)}</h2>${helpBox('a')}` : i.sec === 'w' && !
     files.set(rUrl, shell({ url: rUrl, tail: '/research', title: w.rTitle, desc: fill(w.rDesc, { N: lab.length }), img: SITE + '/icons/icon-512.png',
       graph: [{ '@type': 'CollectionPage', name: w.research, inLanguage: l + '-IN', url: SITE + rUrl, dateModified: reviewed }, crumbs([[w.brand, w.home], [w.all, base], [w.research, rUrl]])],
       body: `<nav class="crumbs"><a href="${w.home}">${w.brand}</a> › <a href="${base}">${esc(w.all)}</a> › ${esc(w.research)}</nav><h1>🔬 ${esc(w.research)}</h1><p class="lead">${esc(fill(w.rDesc, { N: lab.length }))}</p><p class="warn">${esc(w.rNote)}</p>
-${Object.keys(M.T.sections).map((s) => `<h2>${secName(s)}</h2>${lab.filter((i) => i.sec === s).map((i) => `<div class="card" id="${i.id}"><h3>${esc(tr(i.hi))} <small lang="en">${esc(i.en)}</small></h3>${picture(i)}<p>${esc(use(i))}</p><p><b>${esc(w.works)}</b></p>${steps(i)}${i.gain && tr(i.gain) ? `<p><b>${esc(tr(i.gain))}</b></p>` : ''}${i.care && tr(i.care) ? `<p class="warn">⚠️ ${esc(tr(i.care))}</p>` : ''}${i.src ? `<p><small>${source(i.src)}</small></p>` : ''}</div>`).join('')}`).join('\n')}` }));
+${Object.keys(M.T.sections).map((s) => `<h2>${secName(s)}</h2>${lab.filter((i) => i.sec === s).map((i) => `<div class="card" id="${i.id}"><h3>${esc(tr(i.hi))}${l === 'en' ? '' : ` <small lang="en">${esc(i.en)}</small>`}</h3>${picture(i)}<p>${esc(use(i))}</p><p><b>${esc(w.works)}</b></p>${steps(i)}${i.gain && tr(i.gain) ? `<p><b>${esc(tr(i.gain))}</b></p>` : ''}${i.care && tr(i.care) ? `<p class="warn">⚠️ ${esc(tr(i.care))}</p>` : ''}${i.src ? `<p><small>${source(i.src)}</small></p>` : ''}</div>`).join('')}`).join('\n')}` }));
     files.set(base, shell({ url: base, tail: '', title: w.iTitle, desc: fill(w.iDesc, { N: M.items.length }), img: ogImage(now[0]),
       graph: [{ '@type': 'CollectionPage', name: w.iH, inLanguage: l + '-IN', url: SITE + base, dateModified: reviewed }, crumbs([[w.brand, w.home], [w.all, base]])],
       body: `<nav class="crumbs"><a href="${w.home}">${w.brand}</a> › ${esc(w.all)}</nav><h1>🚜 ${esc(w.iH)}</h1><p class="lead">${esc(fill(w.iDesc, { N: M.items.length }))}</p>

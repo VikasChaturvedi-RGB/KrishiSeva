@@ -1,7 +1,9 @@
 // Seed rate, days, yield and N:P:K figures in regional languages, word by word.
 // Source: crop-text-hi.js (the same Hindi figures the app shows). A figure with a
 // word that is not in this list is left out, never half translated.
-import { MORE_UNITS } from './more-units.mjs';
+import { MORE_UNITS as MORE } from './more-units.mjs';
+import { EN_UNITS } from './english-guide.mjs';
+const MORE_UNITS = { ...MORE, en: EN_UNITS };
 const ORDER = ['mr', 'te', 'ta', ...Object.keys(MORE_UNITS)];
 const WORDS = {
   'मोटा बीज': ['मोठे बियाणे', 'పెద్ద విత్తనం', 'பெரிய விதை'], 'समय पर बुवाई': ['वेळेवर पेरणी', 'సకాలంలో విత్తితే', 'சரியான கால விதைப்பு'], 'पछेती': ['उशिरा', 'ఆలస్యంగా', 'பின்பருவம்'], 'अगेती': ['लवकर', 'ముందస్తు', 'முன்பருவம்'], 'मध्यम': ['मध्यम', 'మధ్యస్థం', 'நடுத்தரம்'],

@@ -22,6 +22,7 @@ import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mj
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 import * as mandi from './seo/build_mandi_pages.mjs';
 import { GUIDES, safeText } from './seo/crop-lang.mjs';
+import { EN_SOWING, sowingRows } from './seo/english-guide.mjs';
 import { validTranslation } from './i18n/translate_packs.mjs';
 import { inWords } from './seo/crop-units.mjs';
 import { MACHINE_WORDS, loadMachines } from './seo/machine-pages.mjs';
@@ -582,9 +583,9 @@ t('regional crop guides: same doses, per acre, warnings kept, nothing left out',
   new Function('self', fs.readFileSync(path.join(root, 'web_simulator/crop-text-hi.js'), 'utf8'))(sc);
   const figures = sc.KrishiCropText;
   const words = Object.keys(GUIDES.mr.w).sort().join();
-  assert.equal(Object.keys(GUIDES).sort().join(), 'as,bn,gu,kn,ml,mr,or,pa,ta,te');
+  assert.equal(Object.keys(GUIDES).sort().join(), 'as,bn,en,gu,kn,ml,mr,or,pa,ta,te');
   // "hectare" and "acre" are told apart in every guide language, and every script's digits are read
-  for (const [l, acre, ha] of [['gu', 'એકર', 'હેક્ટર'], ['kn', 'ಎಕರೆ', 'ಹೆಕ್ಟೇರ್'], ['bn', 'একর', 'হেক্টর'], ['pa', 'ਏਕੜ', 'ਹੈਕਟੇਅਰ'], ['ml', 'ഏക്കർ', 'ഹെക്ടർ'], ['or', 'ଏକର', 'ହେକ୍ଟର'], ['as', 'একৰ', 'হেক্টৰ']]) {
+  for (const [l, acre, ha] of [['en', 'acre', 'hectare'], ['gu', 'એકર', 'હેક્ટર'], ['kn', 'ಎಕರೆ', 'ಹೆಕ್ಟೇರ್'], ['bn', 'একর', 'হেক্টর'], ['pa', 'ਏਕੜ', 'ਹੈਕਟੇਅਰ'], ['ml', 'ഏക്കർ', 'ഹെക്ടർ'], ['or', 'ଏକର', 'ହେକ୍ଟର'], ['as', 'একৰ', 'হেক্টৰ']]) {
     assert.equal(safeText('250 ml/एकड़', `250 ml/${acre}`), '', l);
     assert.ok(safeText('250 ml/एकड़', `250 ml/${ha}`), l + ': hectare');
     assert.ok(safeText('250 ml/एकड़', `25 ml/${acre}`), l + ': dose');
@@ -602,6 +603,36 @@ t('regional crop guides: same doses, per acre, warnings kept, nothing left out',
       const ag = A[c].agronomy, wc = ag.weedControl || {};
       for (const x of [ag.fertiliserPlanHi, ag.mineralsHi, ag.waterHi, wc.cultureHi, wc.noteHi, ...(ag.keyDiseases || []).flatMap((d) => [d.nameHi, d.remedyHi]), ...(wc.herbicides || []).flatMap((h) => [h.product, h.dose, h.timeHi, h.targetHi])].filter(Boolean)) assert.equal(safeText(x, pack[key.get(x)]), '', `${l} ${c}: ${x}`);
     }
+  }
+});
+
+t('English guides: every sowing time names its place, dates match their source, and nothing is called the best product', () => {
+  const A = JSON.parse(fs.readFileSync(path.join(root, 'backend/src/data/crop-variety-almanac.json'), 'utf8')).crops, slugs = JSON.parse(fs.readFileSync(path.join(root, 'scripts/seo/crop-slugs.json'), 'utf8'));
+  const nums = (s) => (s.match(/\d+/g) || []).join();
+  for (const [code, rows] of Object.entries(EN_SOWING)) for (const [l, , text, src] of rows) {
+    const own = GUIDES[l].sowing[code];
+    assert.equal(nums(text), nums(own[0]), code + l); assert.equal(src && src[1], own[1] && own[1][1], code + l);
+  }
+  for (const c of Object.keys(A)) {
+    const html = fs.readFileSync(path.join(root, `web_app/crops/en/${slugs[c]}.html`), 'utf8');
+    for (const r of sowingRows(c, A[c], GUIDES)) assert.ok(r.place, c);
+    for (const v of A[c].varieties) assert.ok(html.includes(v.name.replace(/&/g, '&amp;').replace(/'/g, '&#39;')), c + v.name);
+    assert.ok(/No single product or brand is best/.test(html) || !A[c].agronomy.fertiliserPlanHi, c);
+    assert.ok(!/undefined| per \?| per ,/.test(html), c);
+  }
+});
+
+t('the home page of each language links to its own crop, machine and price pages', () => {
+  const html = fs.readFileSync(path.join(root, 'web_simulator/index.html'), 'utf8');
+  assert.deepEqual(/data-guides="([^"]*)"/.exec(html)[1].split(' ').sort(), Object.keys(GUIDES).sort());
+  const foot = (page) => page.match(/<p class="app-legal-links".*?<\/p>/s)[0], file = (u) => ['.html', '/index.html'].some((x) => fs.existsSync(path.join(root, 'web_app', u + x)));
+  for (const l of ['hi', ...Object.keys(CARDS)]) {
+    const p = foot(l === 'hi' ? html : sharePage(html, l)), to = [...p.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
+    const own = GUIDES[l] ? '/' + l : '';
+    assert.ok(to.includes('/crops' + own) && to.includes('/machines' + own) && to.filter((u) => u.startsWith(`/crops${own}/`)).length >= 8, l);
+    assert.ok(to.includes(GUIDES[l] ? GUIDES[l].mandi : '/mandi'), l);
+    for (const u of to) if (!u.startsWith('/mandi')) assert.ok(file(u), l + u);
+    assert.ok(!/><\/a>|undefined/.test(p), l);
   }
 });
 

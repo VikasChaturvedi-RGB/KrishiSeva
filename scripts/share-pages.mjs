@@ -1,10 +1,28 @@
 // One copy of the app page per language (mridak.com/kn …). WhatsApp, Facebook and others read
 // the link preview from the page's head without running the app, and only once, when the link
-// is shared: so every language needs its own address. Only the head differs; the app is the same.
+// is shared: so every language needs its own address. Only the head and the guide links at the foot differ.
 // Words: scripts/share-cards.json. Written to the web outputs only (not git, not Android).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { GUIDES } from './seo/crop-lang.mjs';
+import { MACHINE_WORDS } from './seo/machine-pages.mjs';
+import { englishName } from './seo/english-guide.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
+let data; // read once, for all languages
+/** Links to this language's own price page, crop guides and machine pages, for people and for search engines */
+export function guideLinks(lang) {
+  const g = GUIDES[lang];
+  if (!g) return '';
+  data = data || { slugs: read('scripts/seo/crop-slugs.json'), crops: read('backend/src/data/crop-variety-almanac.json').crops, key: new Map(read('scripts/i18n/source-strings.json').strings.map((s) => [s.text, s.key])) };
+  const pack = read(`web_simulator/i18n/${lang}.json`).strings;
+  const name = (c) => (lang === 'en' ? englishName(c, c) : pack[data.key.get(data.crops[c].cropNameHi)] || '').replace(/\s*[(/].*$/, '').trim();
+  const links = [[g.mandi, g.w.price.replace(/^₹\s*/, '')], ['/crops/' + lang, g.w.all], ['/machines/' + lang, MACHINE_WORDS[lang].all], ...g.main.map((c) => [`/crops/${lang}/${data.slugs[c]}`, name(c)]), ['privacy.html', g.w.privacy]];
+  return `<p class="app-legal-links" data-no-i18n>${links.filter((x) => x[1]).map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join(' • ')}</p>`;
+}
 
 export const CARDS = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'share-cards.json'), 'utf8'));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -26,5 +44,8 @@ export function sharePage(html, lang) {
   meta('property', 'og:locale', locale);
   meta('name', 'twitter:title', title);
   swap(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
+  // A language with no guides of its own keeps the Hindi links
+  const links = guideLinks(lang);
+  if (links) swap(/<p class="app-legal-links"[^>]*>.*?<\/p>/, links);
   return html;
 }
