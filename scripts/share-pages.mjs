@@ -20,8 +20,11 @@ export function guideLinks(lang) {
   data = data || { slugs: read('scripts/seo/crop-slugs.json'), crops: read('backend/src/data/crop-variety-almanac.json').crops, key: new Map(read('scripts/i18n/source-strings.json').strings.map((s) => [s.text, s.key])) };
   const pack = read(`web_simulator/i18n/${lang}.json`).strings;
   const name = (c) => (lang === 'en' ? englishName(c, c) : pack[data.key.get(data.crops[c].cropNameHi)] || '').replace(/\s*[(/].*$/, '').trim();
-  const links = [[g.mandi, g.w.price.replace(/^₹\s*/, '')], ['/crops/' + lang, g.w.all], ['/machines/' + lang, MACHINE_WORDS[lang].all], ...g.main.map((c) => [`/crops/${lang}/${data.slugs[c]}`, name(c)]), ['privacy.html', g.w.privacy]];
-  return `<p class="app-legal-links" data-no-i18n>${links.filter((x) => x[1]).map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join(' • ')}</p>`;
+  const main = [[g.mandi, g.w.price.replace(/^₹\s*/, '')], ['/crops/' + lang, g.w.all], ['/machines/' + lang, MACHINE_WORDS[lang].all]];
+  const crops = g.main.map((c) => [`/crops/${lang}/${data.slugs[c]}`, name(c)]);
+  const a = (list) => list.filter((x) => x[1]).map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('');
+  // Same layout as the Hindi page: main sections as buttons, crops as chips (privacy links sit below, in .app-legal-meta)
+  return `<p class="app-legal-links" data-no-i18n><span class="fl-main">${a(main)}</span><span class="fl-crops">${a(crops)}</span></p>`;
 }
 
 export const CARDS = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'share-cards.json'), 'utf8'));

@@ -5300,8 +5300,17 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 .agri-disclaimer.is-compact { padding: 10px 12px; }
 .agri-disclaimer.is-compact .agri-disclaimer-en, .agri-disclaimer.is-compact .agri-disclaimer-help { font-size: var(--t-s); }
 .app-legal-footer { margin: 8px 14px 0; padding: 4px 0 12px; border-top: 1px solid #e5e7eb; }
-.app-legal-links { margin: 8px 0 0; font-size: var(--t-s); color: #6b7280; text-align: center; }
-.app-legal-links a { color: var(--ds-brand); font-weight: 700; }
+/* Footer links: main sections as buttons, crops as small chips, privacy in small text */
+.app-legal-links { margin: 14px 0 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.app-legal-links .fl-main { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.app-legal-links .fl-main a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; background: #ecfdf3; border: 1px solid #bbf7d0; color: var(--ds-brand); font-weight: 700; font-size: var(--t-s); text-decoration: none; text-align: center; line-height: 1.3; }
+.app-legal-links .fl-crops { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 560px; }
+.app-legal-links .fl-crops a { display: inline-flex; align-items: center; min-height: 32px; padding: 3px 12px; border-radius: 999px; background: #fff; border: 1px solid #e2e8f0; color: #334155; font-weight: 600; font-size: var(--t-xs); text-decoration: none; }
+.app-legal-links a:hover, .app-legal-links a:focus-visible { border-color: var(--ds-brand); }
+.app-legal-meta { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #e5e7eb; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; font-size: var(--t-xs); color: #6b7280; text-align: center; }
+.app-legal-meta a { color: var(--ds-brand); font-weight: 600; }
+.app-legal-meta .fl-tag { flex-basis: 100%; }
+.app-legal-links .fl-main a { font-size: var(--t-xs); padding: 6px 12px; }
 
 /* ===== Fertilizer awareness guide ===== */
 .fert-icon { background: #ecfeff; color: #0e7490; }

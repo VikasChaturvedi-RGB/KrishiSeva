@@ -59,7 +59,7 @@
     if (analyticsChoice()) return;
     if (document.querySelector('.phone-modal-overlay:not(.hidden)')) { setTimeout(askAnalytics, 5000); return; }
     var o = sheet('pcAnalytics', 'ऐप सुधारने में मदद करें?', 'fa-chart-simple',
-      '<p class="pc-p">' + esc(T('क्या हम गिन सकते हैं कि ऐप के कौन-से हिस्से ज़्यादा काम आते हैं? इसके लिए Google Analytics इस्तेमाल होता है।')) + '</p>' +
+      '<p class="pc-p">' + esc(T('ऐप को बेहतर बनाने के लिए हमें आपके उपयोग की जानकारी का विश्लेषण (Analytics) करने की अनुमति दें। इसके लिए Google Analytics इस्तेमाल होता है।')) + '</p>' +
       '<ul class="pc-list"><li>' + esc(T('आपका नाम, मोबाइल नंबर या खेत का पता नहीं भेजा जाता।')) + '</li>' +
       '<li>' + esc(T('विज्ञापन के लिए कभी इस्तेमाल नहीं होता।')) + '</li>' +
       '<li>' + esc(T('"नहीं" चुनने पर भी पूरा ऐप चलता है। ऐप के नीचे "गोपनीयता विकल्प" से कभी भी बदल सकते हैं।')) + '</li></ul>' +
