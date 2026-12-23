@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T02:22:02.228Z",
+ "generatedAt": "2026-12-23T00:41:18.143Z",
  "count": 6507,
  "strings": [
   {
@@ -19071,6 +19071,7 @@
     "app.js",
     "crop-catalog-data.js",
     "crop-variety-almanac.json",
+    "index.html",
     "personalise.js"
    ]
   },
@@ -33218,6 +33219,7 @@
     "app.js",
     "crop-catalog-data.js",
     "crop-variety-almanac.json",
+    "index.html",
     "personalise.js"
    ]
   },
@@ -49260,6 +49262,7 @@
     "crop-catalog-data.js",
     "crop-text-hi.js",
     "crop-variety-almanac.json",
+    "index.html",
     "personalise.js"
    ]
   },
