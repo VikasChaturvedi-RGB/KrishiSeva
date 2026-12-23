@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-23T00:41:18.143Z",
- "count": 6507,
+ "generatedAt": "2026-12-23T06:13:40.484Z",
+ "count": 6508,
  "strings": [
   {
    "key": "ftarqz",
@@ -30747,6 +30747,14 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "4llydm",
+   "text": "पशुपालन",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
