@@ -20,7 +20,7 @@ import { planWarnings, planOutbreaks, isTopic } from '../mandi-api/lib/live-core
 import LGD from '../mandi-api/lib/lgd-districts.js';
 import { readQuestion, cleanAnswer, namesChemical, buildPrompt } from '../mandi-api/lib/ask-core.js';
 import { mergeBackup, MAX } from '../mandi-api/lib/backup-core.js';
-import { validate as validateFeedback } from '../mandi-api/api/feedback.js';
+import { validate as validateFeedback } from '../mandi-api/lib/feedback-core.js';
 import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
