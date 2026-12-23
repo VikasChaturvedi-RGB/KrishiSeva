@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { CARDS } from '../share-pages.mjs';
 import { buildRegional, cropNames, regionalLinks } from './regional-guides.mjs';
 import { buildMachines, loadMachines, machineBase, machineLinks, MACHINE_WORDS } from './machine-pages.mjs';
+import { buildPashu } from './pashu-pages.mjs';
 import { GUIDES } from './crop-lang.mjs';
 import { englishName, midName } from './english-guide.mjs';
 import { MORE_LANG_NAMES } from './more-langs.mjs';
@@ -248,7 +249,7 @@ function indexPage() {
 <h1>🌾 ${crops.length} फसलों की खेती की जानकारी — उन्नत किस्में, बुवाई, खाद व रोग</h1>
 <p class="lead">अनाज, दलहन, तिलहन, सब्ज़ी, फल, फूल और मसाले — हर फसल के लिए सरकारी संस्थानों की उन्नत किस्में, बुवाई का सही समय, खाद की मात्रा, सिंचाई और प्रमुख रोग, हिन्दी में और निःशुल्क।</p>
 <p>${Object.keys(GUIDES).map((l) => `<a href="/crops/${l}" hreflang="${l}">${LANG_NAME[l]}</a>`).join(' • ')}</p>
-${machinesBlock(null, 'hi')}<div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
+${machinesBlock(null, 'hi')}<p>🐄 <a href="/pashu">पशुपालन: गाय, भैंस, बकरी, भेड़ और मुर्गी की जानकारी</a></p><div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
 ${byGroup.map(([g, list]) => `<h2>${esc(GROUPS[g].hi)} <small style="color:var(--mute);font-weight:400">(${esc(GROUPS[g].en)})</small></h2><div class="grid">${list.map((c) => `<a href="/crops/${c.slug}">${c.icon || '🌱'} ${esc(c.hi)}<small>${esc(c.en)}</small></a>`).join('')}</div>`).join('\n')}`;
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', name: 'फसलों की खेती की जानकारी', inLanguage: 'hi-IN', url: SITE + '/crops', dateModified: reviewed },
@@ -280,6 +281,14 @@ for (const [u, html] of [...regional.files, ...machines.files]) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
 }
+// Animal husbandry guides (Hindi)
+const pashu = buildPashu({ CSS, head: gtmHead });
+fs.rmSync(path.join(web, 'pashu'), { recursive: true, force: true });
+for (const [u, html] of pashu) {
+  const file = path.join(web, u === '/pashu' || /^\/pashu\/[a-z]+$/.test(u) ? u + '/index.html' : u + '.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
 [...regional.skipped, ...machines.skipped].forEach((s) => console.warn('⚠️ left out: ' + s));
 
 // Google understands two-letter language codes only
@@ -290,6 +299,7 @@ const urls = [
   ...crops.map((c) => ['/crops/' + c.slug, 'monthly', '0.8']),
   ...[...regional.files.keys()].map((u) => [u, 'monthly', '0.8']),
   ...[...machines.files.keys()].map((u) => [u, 'monthly', '0.7']),
+  ...[...pashu.keys()].map((u) => [u, 'monthly', u === '/pashu' ? '0.8' : '0.7']),
   ['/download', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3']
 ];
 fs.writeFileSync(path.join(web, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
@@ -300,4 +310,4 @@ ${urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${reviewed}</la
 // The same addresses for scripts/seo/build_mandi_pages.mjs
 fs.writeFileSync(path.join(root, 'scripts/seo/crop-slugs.json'), JSON.stringify(Object.fromEntries(crops.map((c) => [c.code, c.slug]))) + '\n');
 const missing = CATALOG.filter((c) => !almanac.crops[c.code]).map((c) => c.code);
-console.log(`✓ crops/ (${crops.length} crop pages + index, ${regional.files.size} regional), machines/ (${machines.files.size} pages), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);
+console.log(`✓ crops/ (${crops.length} crop pages + index, ${regional.files.size} regional), machines/ (${machines.files.size} pages), pashu/ (${pashu.size} pages), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);

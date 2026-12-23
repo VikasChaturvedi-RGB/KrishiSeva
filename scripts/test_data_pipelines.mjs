@@ -3,6 +3,9 @@
 //   node scripts/test_data_pipelines.mjs
 import { unapproved } from './data/merge_label_review.mjs';
 import assert from 'node:assert/strict';
+import * as PASHU from './seo/pashu-data.mjs';
+import * as PASHU_ID from './seo/pashu-breeds.mjs';
+import * as PASHU_PHOTOS from './seo/pashu-breed-photos.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -710,6 +713,52 @@ t('account backup keeps harvests and sales, and the newest edit wins', () => {
   b = mergeBackup(b, { expenses: [{ ...c, amountInr: 200, at: 2000 }] });
   b = mergeBackup(b, { expenses: [{ ...c, amountInr: 100, at: 1000 }] }); // a phone that was offline brings the old figure
   assert.deepEqual([b.expenses[0].amountInr, b.expenses[0].crop, b.expenses[0].yr, b.yields.length], [200, 'WHEAT', 2026, 2]);
+});
+
+// --- animal husbandry guides (scripts/seo/pashu-*.mjs)
+t('animal pages: every page built, sourced, linked, and with no medicine names or doses', () => {
+  const { ANIMALS, TOPICS, SRC } = PASHU;
+  const dir = path.join(root, 'web_app/pashu'), file = (u) => path.join(root, 'web_app', /^\/pashu(\/[a-z]+)?$/.test(u) ? u + '/index.html' : u + '.html');
+  const pages = ['/pashu', ...Object.keys(ANIMALS).flatMap((a) => ['/pashu/' + a, ...TOPICS.map(([k]) => `/pashu/${a}/${k}`)])];
+  assert.equal(pages.length, 46);
+  const used = new Set();
+  // Drugs the sources name for vets; a farmer page must never carry them, nor a dose
+  const DRUG = /penicillin|oxytetra|tetracycl|streptomycin|enrofloxacin|ivermectin|fenbendazole|albendazole|amprolium|toltrazuril|monensin|cypermethrin|borogluconate|पेनिसिलिन|आइवरमेक्टिन|एल्बेंडाज़ोल|फ़ेनबेंडाज़ोल|ऑक्सीटेट्रा/i;
+  const DOSE = /\d\s*(ml|mg|मि\.?\s?ली|मिली|मि\.?\s?ग्रा|मिलीग्राम|cc)\b|प्रति किलो (शरीर )?वज़न/i;
+  for (const u of pages) {
+    const html = fs.readFileSync(file(u), 'utf8'), text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
+    assert.ok(!DRUG.test(text), u + ' names a medicine: ' + (text.match(DRUG) || [])[0]);
+    assert.ok(!DOSE.test(text), u + ' gives a dose: ' + (text.match(DOSE) || [])[0]);
+    assert.ok(html.includes(`<link rel="canonical" href="https://mridak.com${u}">`), u);
+    if (/\/(vaccination|diseases|sick)$/.test(u)) assert.ok(text.includes('केवल पशु चिकित्सक तय करें'), u + ' lacks the vet warning');
+    if (/\/(feed|housing|vaccination|diseases|breeding|schemes|sick|breeds)$/.test(u)) assert.ok((html.match(/<h2>/g) || []).length <= (html.match(/class="src"/g) || []).length + 1, u + ' has a section without a source');
+    for (const [k, [, url]] of Object.entries(SRC)) if (html.includes(url.replace(/&/g, '&amp;'))) used.add(k);
+    for (const [, l] of html.matchAll(/href="(\/[^"#?]*)"/g)) {
+      if (/^\/(icons|privacy|mandi|download)?$|^\/icons\//.test(l)) continue;
+      const f = /^\/crops\/[a-z-]+$/.test(l) ? path.join(root, 'web_app', l + '.html') : l === '/crops' ? path.join(root, 'web_app/crops/index.html') : file(l);
+      assert.ok(fs.existsSync(f), `${u} links to missing ${l}`);
+    }
+  }
+  assert.deepEqual(Object.keys(SRC).filter((k) => !used.has(k)), [], 'sources never shown');
+  assert.ok(fs.readFileSync(path.join(root, 'web_app/sitemap.xml'), 'utf8').includes('https://mridak.com/pashu/goat/vaccination</loc>'));
+  assert.ok(!fs.existsSync(path.join(root, 'android_app/app/src/main/assets/pwa/pashu')), 'web-only pages went into the app');
+  // Breed identification: every description belongs to a listed breed, has a card on its page, and the page warns that looks are not proof.
+  for (const [a, list] of Object.entries(PASHU.BREEDS)) {
+    const html = fs.readFileSync(path.join(dir, a, 'breeds.html'), 'utf8');
+    const ids = { ...(PASHU_ID.ID_NDDB[a] || {}), ...(PASHU_ID.ID_AGRIS[a] || {}) };
+    const names = new Set(list.map((b) => b.en));
+    for (const [en, d] of Object.entries(ids)) {
+      assert.ok(names.has(en), `${a}: ${en} is described but not in the NBAGR list`);
+      assert.ok(d.col || d.mark, `${a}: ${en} has no colour or sign`);
+      const key = `${a}-${en.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')}`;
+      assert.ok(html.includes(`id="${key}"`) && html.includes(`href="#${key}"`), `${a}: ${en} card or link missing`);
+      if (PASHU_PHOTOS.BREED_PHOTOS[key]) assert.ok(fs.existsSync(path.join(root, 'web_app/images/pashu', key + '.webp')), key + ' photo missing');
+    }
+    assert.ok(Object.keys(ids).length >= 10, a + ' has too few described breeds');
+    assert.ok(html.includes('वंशावली') && html.includes('सरकारी पशु चिकित्सक'), a + ' breed page lacks the purity warning');
+  }
+  assert.ok(!fs.existsSync(path.join(root, 'android_app/app/src/main/assets/pwa/images/pashu')), 'breed photos went into the app');
+  assert.ok(fs.existsSync(dir));
 });
 
 // --- files the app needs without internet
