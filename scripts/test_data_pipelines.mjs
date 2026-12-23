@@ -794,6 +794,9 @@ t('DPDP: consent before statistics and accounts, rights, grievance and notice', 
   for (const w of ['90 दिन', 'डेटा संरक्षण बोर्ड', '72 घंटे', 'नॉमिनी', '18 वर्ष', 'सहमति वापस', 'version 2026-12-23']) assert.ok(notice.includes(w), 'notice lacks ' + w);
   const pc = read('web_simulator/privacy-center.js');
   assert.ok(pc.includes("VERSION = '2026-12-23'"), 'consent version differs from the notice');
+  // asked only while an account is being made, never on an ordinary sign-in or on opening the app
+  assert.ok(!/addEventListener\('load'[^\n]*afterSignIn/.test(pc), 'consent asked when the app opens');
+  assert.ok(/if \(isNew === true\) askAccountConsent\(\)/.test(pc) && hub.includes('afterSignIn(!!isNewUser)'), 'consent asked of existing accounts');
   assert.ok(fs.existsSync(path.join(W, 'privacy-center.js')));
 });
 

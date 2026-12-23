@@ -3,8 +3,8 @@
 //   • Usage statistics (Google Analytics) only after the farmer says yes; can be
 //     switched off any time (withdrawal as easy as giving consent).
 //   • Account consent: 18+ declaration and notice version, recorded on the
-//     server (mandi-api/api/auth.js privacy-set) with time; asked once per
-//     notice version after any sign-in.
+//     server (mandi-api/api/auth.js privacy-set) with time; asked only while
+//     an account is being registered, never on an ordinary sign-in.
 //   • Right of access: download everything stored for the account (account-data).
 //   • Nominee (Section 14): name, relation and mobile, stored with the account.
 //   • Grievance: opens the feedback screen as a "privacy" request with a reference number.
@@ -83,15 +83,15 @@
   function record() {
     return window.KrishiBackup.call('privacy-set', { consent: { version: VERSION, adult: true } }).then(function () { set(ACCOUNT + uid(), VERSION); paint(); });
   }
-  // Called by auth-hub.js after every sign-in
-  function afterSignIn() {
-    var u = uid();
+  // Called by auth-hub.js after a sign-in. Asked only when an account is being made:
+  // the sign-up tick box is recorded silently; a new account made another way
+  // (Google, email code) is asked once. Existing accounts are never asked here.
+  function afterSignIn(isNew) {
+    var u = uid(), ticked = get(PENDING) === '1';
+    set(PENDING, null);
     if (!u || !cloud() || get(ACCOUNT + u) === VERSION) return;
-    if (get(PENDING) === '1') { set(PENDING, null); record().catch(function () {}); return; }
-    window.KrishiBackup.call('privacy-get', {}).then(function (r) {
-      if (r.consent && r.consent.version === VERSION) { set(ACCOUNT + u, VERSION); return; }
-      askAccountConsent();
-    }).catch(function () {});
+    if (ticked) { record().catch(function () {}); return; }
+    if (isNew === true) askAccountConsent();
   }
   function askAccountConsent() {
     var o = sheet('pcConsent', 'आपके खाते के लिए सहमति', 'fa-user-shield', consentBody() +
@@ -197,7 +197,7 @@
   }
 
   applyAnalytics();
-  window.addEventListener('load', function () { paint(); setTimeout(askAnalytics, 8000); setTimeout(afterSignIn, 7000); });
+  window.addEventListener('load', function () { paint(); setTimeout(askAnalytics, 8000); });
   document.addEventListener('krishi:i18n', paint);
   window.KrishiPrivacy = {
     VERSION: VERSION, open: openChoices, afterSignIn: afterSignIn, askAccountConsent: askAccountConsent, setAnalytics: setAnalytics,
