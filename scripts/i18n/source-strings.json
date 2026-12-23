@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-23T06:13:40.484Z",
- "count": 6508,
+ "generatedAt": "2026-12-23T07:54:57.240Z",
+ "count": 6671,
  "strings": [
   {
    "key": "ftarqz",
@@ -49,6 +49,14 @@
    "placeholders": 0,
    "files": [
     "guest-mode.js"
+   ]
+  },
+  {
+   "key": "thmfqi",
+   "text": ", जवाब देंगे। जवाब से संतुष्ट न हों तो आप",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -108,6 +116,14 @@
    ]
   },
   {
+   "key": "e4r4td",
+   "text": "› हमारे बारे में",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "114bduw",
    "text": "\"Download anyway\" (डाउनलोड जारी रखें)",
    "placeholders": 0,
@@ -132,32 +148,56 @@
    ]
   },
   {
-   "key": "1fguje7",
-   "text": "\"खाता हमेशा के लिए हटाएं\" (Delete Account):",
+   "key": "wqtuop",
+   "text": "\"खेत बदलें\" से नाम, स्थान, फसलें और रकबा सुधारें; हिसाब की हर एंट्री बदली या हटाई जा सकती है।",
    "placeholders": 0,
    "files": [
     "privacy.html"
    ]
   },
   {
-   "key": "8pka4p",
-   "text": "\"डेटा डाउनलोड\" (Export My Data):",
+   "key": "1kp1so8",
+   "text": "\"डेटा डाउनलोड\" से फ़ोन का डेटा, और \"खाते का पूरा डेटा\" से खाते में रखी हर चीज़ (सहमति का रिकॉर्ड और नॉमिनी सहित) एक फ़ाइल में।",
    "placeholders": 0,
    "files": [
     "privacy.html"
    ]
   },
   {
-   "key": "fhfzu6",
-   "text": "\"डेटा हटाएं\" (Delete All My Data):",
+   "key": "ebt60i",
+   "text": "\"डेटा हटाएं\" फ़ोन का डेटा तुरंत मिटाता है; \"खाता हमेशा के लिए हटाएं\" लॉगिन, खेत विवरण, बैकअप, सहमति रिकॉर्ड और नॉमिनी मिटा देता है। आपके पुराने सुझाव संदेश रहते हैं, पर उनसे आपका नाम/संपर्क हटा दिया जाता है।",
    "placeholders": 0,
    "files": [
     "privacy.html"
    ]
   },
   {
-   "key": "1n6yj6f",
-   "text": "\"मेरा खेत\" (My Farm Profile)",
+   "key": "ib37ar",
+   "text": "\"नहीं\" चुनने पर भी पूरा ऐप चलता है। ऐप के नीचे \"गोपनीयता विकल्प\" से कभी भी बदल सकते हैं।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "4fg5ox",
+   "text": "\"नॉमिनी\" बटन से एक व्यक्ति जोड़ें, बदलें या हटाएं।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "1xhydei",
+   "text": "“मैं ज़मीन पर किसानों की परेशानियाँ देखता हूँ, ख़ासकर जानकारी और जागरूकता की कमी। मेरा इरादा बस किसानों की मदद करना है: तकनीक से यह कमी दूर हो, ताकि किसान सोच-समझकर फ़ैसले ले सकें।”",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
+   "key": "whwl3l",
+   "text": "\"शिकायत / मेरा डेटा\"",
    "placeholders": 0,
    "files": [
     "privacy.html"
@@ -169,6 +209,14 @@
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "1tevm4z",
+   "text": "\"सुझाव व प्रश्न\"",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -1160,6 +1208,14 @@
    ]
   },
   {
+   "key": "ix93fi",
+   "text": "⚠️ मृदक सलाह और जागरूकता के लिए है। दवा, इंजेक्शन और पशुओं के इलाज की मात्रा हम नहीं बताते; उसके लिए अपने कृषि विज्ञान केंद्र (KVK), किसान कॉल सेंटर",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "11pig3o",
    "text": "⚠️ सलाह लोड नहीं हुई (",
    "placeholders": 0,
@@ -1174,6 +1230,14 @@
    "files": [
     "index.html",
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "1o8qn44",
+   "text": "⛈️ मौसम चेतावनी",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -1209,6 +1273,14 @@
    ]
   },
   {
+   "key": "19vm3c4",
+   "text": "❓ प्रश्न पूछें",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1qolkbk",
    "text": "🌱 अभी बुवाई का समय",
    "placeholders": 0,
@@ -1222,6 +1294,14 @@
    "placeholders": 0,
    "files": [
     "personalise.js"
+   ]
+  },
+  {
+   "key": "1ydqpzd",
+   "text": "🌱 मृदक (Mridak)",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -1270,6 +1350,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "u123jn",
+   "text": "🌾 फसलों की जानकारी",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -1371,6 +1459,14 @@
    ]
   },
   {
+   "key": "h90g61",
+   "text": "🐄 पशुपालन",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "x4kp9b",
    "text": "👁️ पत्ती पर लक्षण:",
    "placeholders": 0,
@@ -1400,6 +1496,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "1ngv848",
+   "text": "💬 सुझाव दें",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -1505,6 +1609,14 @@
    "placeholders": 1,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1pla7mj",
+   "text": "📷 फोटो से रोग जाँच",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -1667,6 +1779,14 @@
    "placeholders": 0,
    "files": [
     "b2c-consumer.js"
+   ]
+  },
+  {
+   "key": "55mbv5",
+   "text": "🚜 खेती की मशीनें",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -1907,6 +2027,14 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "12agq0c",
+   "text": "₹ आज का मंडी भाव",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -3532,14 +3660,6 @@
    ]
   },
   {
-   "key": "oa8lgk",
-   "text": "3. अपना डेटा डाउनलोड या तुरंत हटाने का अधिकार (DPDP Data Export & Instant Deletion)",
-   "placeholders": 0,
-   "files": [
-    "privacy.html"
-   ]
-  },
-  {
    "key": "72m74q",
    "text": "3. कितने एकड़ में खेती है?",
    "placeholders": 0,
@@ -3553,6 +3673,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "kpox8d",
+   "text": "3. कौन-सा डेटा, किस काम के लिए (Itemised notice)",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -3854,6 +3982,14 @@
    ]
   },
   {
+   "key": "mu6fpm",
+   "text": "4. सहमति देना और वापस लेना (Consent & withdrawal)",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "cz55ql",
    "text": "4.5–6.0 (अधिकतर अम्लीय)",
    "placeholders": 0,
@@ -4062,6 +4198,14 @@
    ]
   },
   {
+   "key": "h1vg09",
+   "text": "5. आपके अधिकार (Your rights under the DPDP Act 2023)",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "1xuyx23",
    "text": "5.0–7.5 (लाल-लेटराइट व तराई अम्लीय)",
    "placeholders": 0,
@@ -4163,6 +4307,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "7nga43",
+   "text": "6. शिकायत निवारण (Grievance redressal)",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -4275,6 +4427,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "c7ysth",
+   "text": "7. डेटा कब तक रखा जाता है (Retention)",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -4471,6 +4631,14 @@
    ]
   },
   {
+   "key": "wiwalt",
+   "text": "8. सुरक्षा और डेटा लीक (Security & breach)",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "m7zs8n",
    "text": "80 : 80 : 80 (हर साल)",
    "placeholders": 0,
@@ -4516,6 +4684,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "vd7d4s",
+   "text": "90 दिन के भीतर",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -4824,8 +5000,8 @@
    ]
   },
   {
-   "key": "3paps4",
-   "text": "Effective Date / प्रभावी तिथि: November 26, 2026 • DPDP Act 2023 (India) & Google Play Data Safety Compliant",
+   "key": "l5e6ex",
+   "text": "Effective Date / प्रभावी तिथि: 23 December 2026 (version 2026-12-23) • DPDP Act 2023 (India) & Google Play Data Safety Compliant",
    "placeholders": 0,
    "files": [
     "privacy.html"
@@ -4920,6 +5096,14 @@
    ]
   },
   {
+   "key": "1pial1s",
+   "text": "Google Firebase / Cloud Firestore (मुंबई, भारत) — खाता और बैकअप; Vercel (मुंबई क्षेत्र) — लॉगिन, सुझाव और मंडी सर्वर; Google Gemini — फोटो जाँच और ई-मित्र के सवालों का जवाब (भारत के बाहर संसाधित हो सकता है; मृदक सहेजता नहीं); ईमेल भेजने की सेवा (Brevo या Resend) — ईमेल पर कोड भेजने के लिए (केवल ईमेल पता); Google Analytics — केवल आपकी अनुमति से।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "1usahry",
    "text": "Google या ईमेल वाला खाता है",
    "placeholders": 0,
@@ -4989,6 +5173,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "huj7gr",
+   "text": "ICAR के संस्थान, कृषि विज्ञान केंद्र (KVK), कृषि विश्वविद्यालय, NDDB, भारत मौसम विज्ञान विभाग (IMD) और भारत सरकार के विभाग।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -6822,14 +7014,6 @@
    ]
   },
   {
-   "key": "3l8dsn",
-   "text": "अपने खेत प्रोफाइल, जांच इतिहास व डायरी की JSON प्रति डाउनलोड कर सकते हैं।",
-   "placeholders": 0,
-   "files": [
-    "privacy.html"
-   ]
-  },
-  {
    "key": "ifanws",
    "text": "अपने फोन में सीधे यहाँ से डाउनलोड करें:",
    "placeholders": 0,
@@ -6928,6 +7112,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "355zi",
+   "text": "अभी का नॉमिनी:",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -7813,6 +8005,14 @@
    ]
   },
   {
+   "key": "1k45q9k",
+   "text": "आगे बढ़ने के लिए 18+ वाले बॉक्स पर निशान लगाएं। 18 से कम उम्र है तो माता-पिता के खाते से ऐप चलाएं।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "g9ku8c",
    "text": "आगे बढ़ें",
    "placeholders": 0,
@@ -8173,11 +8373,35 @@
    ]
   },
   {
+   "key": "1vtf0f6",
+   "text": "आपका डेटा नहीं बिकता।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
+   "key": "8zmla0",
+   "text": "आपका डेटा, आपका फ़ैसला। यहाँ कभी भी बदलें।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "z9jigx",
    "text": "आपका नाम (Full Name):",
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1f8ot96",
+   "text": "आपका नाम, मोबाइल नंबर या खेत का पता नहीं भेजा जाता।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -8234,6 +8458,14 @@
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "h80ak5",
+   "text": "आपका संदेश और (अगर दिया) संपर्क — जवाब देने के लिए।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -8358,6 +8590,14 @@
    ]
   },
   {
+   "key": "1vrp4az",
+   "text": "आपकी भाषा में।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "66jrzb",
    "text": "आपकी मिट्टी के अनुकूल",
    "placeholders": 0,
@@ -8371,6 +8611,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "i85f9n",
+   "text": "आपकी मृत्यु या असमर्थता की स्थिति में यह व्यक्ति आपके खाते का डेटा मांग या हटवा सकेगा। (DPDP अधिनियम, धारा 14)",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -8396,6 +8644,14 @@
    "files": [
     "auth-hub.js",
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "f0ukml",
+   "text": "आपकी शिकायत/अनुरोध दर्ज हो गया। संदर्भ संख्या:",
+   "placeholders": 0,
+   "files": [
+    "feedback.js"
    ]
   },
   {
@@ -8439,6 +8695,14 @@
    ]
   },
   {
+   "key": "1nvvu8o",
+   "text": "आपके खाते के लिए सहमति",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "epip6o",
    "text": "आपके खेत का मौसम जाँचा जा रहा है...",
    "placeholders": 0,
@@ -8476,6 +8740,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "ohzsph",
+   "text": "आपके ज़िले के लिए",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -8647,6 +8919,14 @@
    ]
   },
   {
+   "key": "k7i03a",
+   "text": "आपने किस तारीख़ को, सूचना के किस संस्करण पर सहमति दी और 18+ की घोषणा — यह साबित करने के लिए कि सहमति ली गई थी।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "1a2tfef",
    "text": "आपली भाषा निवडा / Select Language",
    "placeholders": 0,
@@ -8660,6 +8940,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "n6zl6u",
+   "text": "आपसे रिश्ता",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -9068,6 +9356,14 @@
    "placeholders": 0,
    "files": [
     "home-modes.js"
+   ]
+  },
+  {
+   "key": "1tmnqsm",
+   "text": "आसान भाषा में।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -9810,6 +10106,14 @@
    ]
   },
   {
+   "key": "ldcide",
+   "text": "ईमेल पर भेजे गए लॉगिन कोड 10 मिनट बाद काम नहीं करते।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "l4wehn",
    "text": "ईमेल बदलें",
    "placeholders": 0,
@@ -10375,6 +10679,30 @@
    ]
   },
   {
+   "key": "15yz1ql",
+   "text": "उपयोग आँकड़े",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1n54zew",
+   "text": "उपयोग आँकड़े \"गोपनीयता विकल्प\" में एक बटन से बंद होते हैं; खाते की सहमति वापस लेने के लिए \"खाता हमेशा के लिए हटाएं\" दबाएं। उसके बाद भी पूरा ऐप बिना खाते के चलता है।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "18iuj35",
+   "text": "उपयोग आँकड़े (Google Analytics):",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "1olvdwy",
    "text": "उबालकर ठंडा करने के बाद 48 घंटे",
    "placeholders": 0,
@@ -10807,14 +11135,6 @@
    ]
   },
   {
-   "key": "qrwk3i",
-   "text": "एक बटन दबाकर अपना पूरा स्थानीय एवं सत्र डेटा तुरंत स्थायी रूप से मिटा सकते हैं (कोई खाता या ईमेल आवश्यक नहीं है)।",
-   "placeholders": 0,
-   "files": [
-    "privacy.html"
-   ]
-  },
-  {
    "key": "qo2xzt",
    "text": "एक बार देना काफी होता है।",
    "placeholders": 0,
@@ -11152,6 +11472,14 @@
    ]
   },
   {
+   "key": "19u0iiq",
+   "text": "ऐप के नीचे \"गोपनीयता विकल्प\" में, और लॉगिन करने पर \"मेरा खेत\" (My Farm) → \"मेरा डेटा, मेरा अधिकार\" में:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "f8eiz6",
    "text": "ऐप के बारे में आपकी राय — क्या अच्छा लगा, क्या बेहतर हो सकता है?",
    "placeholders": 0,
@@ -11176,6 +11504,14 @@
    ]
   },
   {
+   "key": "ghfhz5",
+   "text": "ऐप खोलें",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "yicmel",
    "text": "ऐप बिना खाते के भी पूरा चलता है।",
    "placeholders": 0,
@@ -11192,11 +11528,19 @@
    ]
   },
   {
-   "key": "1n4v61x",
-   "text": "ऐप सुधार हेतु गुमनाम आंकड़े (Google Analytics 4 / Firebase Analytics) में IP अनाम रहता है (`anonymize_ip: true`), विज्ञापन सिग्नल पूर्णतः बंद रहते हैं (`allow_ad_personalization_signals: false`), और नाम या मोबाइल नंबर कभी नहीं भेजा जाता।",
+   "key": "cy9y8c",
+   "text": "ऐप सुधारने के लिए उपयोग आँकड़े",
    "placeholders": 0,
    "files": [
-    "privacy.html"
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "15qmoqg",
+   "text": "ऐप सुधारने में मदद करें?",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -11338,6 +11682,14 @@
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "av0313",
+   "text": "ओले, लू या भारी बारिश की ख़बर समय पर नहीं पहुँचती। मृदक आपके ज़िले की सरकारी चेतावनी फ़ोन पर भेजता है।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -13076,6 +13428,14 @@
    ]
   },
   {
+   "key": "sjjym0",
+   "text": "कितनी खाद, कौन-सी दवा, कब डालें, यह अक्सर दुकानदार या अंदाज़े से तय होता है। मृदक में हर फसल के लिए सरकारी संस्थानों की सलाह है।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "574r3s",
    "text": "कितने एकड़ से",
    "placeholders": 0,
@@ -13229,6 +13589,14 @@
    ]
   },
   {
+   "key": "14v73xv",
+   "text": "किसान की असली परेशानी: जानकारी की कमी",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1xxp6qp",
    "text": "किसान कॉल सेंटर (निःशुल्क):",
    "placeholders": 0,
@@ -13275,6 +13643,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "1mkwcbm",
+   "text": "किसान तक सही जानकारी पहुँचे, ताकि वह सोच-समझकर फ़ैसला ले सके।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -13412,6 +13788,14 @@
    ]
   },
   {
+   "key": "15ufc9y",
+   "text": "किसानों के लिए निःशुल्क खेती, मंडी भाव, मौसम चेतावनी और पशुपालन की जानकारी, 20 भाषाओं में।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "3kk56e",
    "text": "किसानों को वार्षिक वित्तीय सहायता व मृत्यु पर परिवार को सहायता।",
    "placeholders": 0,
@@ -13425,6 +13809,14 @@
    "placeholders": 0,
    "files": [
     "outbreak-radar.js"
+   ]
+  },
+  {
+   "key": "8ibf60",
+   "text": "किसी कंपनी या तीसरे पक्ष को कभी नहीं।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -13637,6 +14029,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "1x94vcu",
+   "text": "कुछ ग़लत या पुराना दिखे तो बताएँ; उसे जाँचकर सुधारा जाता है।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -13991,19 +14391,19 @@
    ]
   },
   {
+   "key": "1oupjvp",
+   "text": "कृषि विज्ञान में स्नातक",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1opw1mp",
    "text": "कृषि समाचार",
    "placeholders": 0,
    "files": [
     "index.html"
-   ]
-  },
-  {
-   "key": "1ws16xk",
-   "text": "कृषि सहायक (Krishi Sahayak) — गोपनीयता नीति एवं डेटा सुरक्षा",
-   "placeholders": 0,
-   "files": [
-    "privacy.html"
    ]
   },
   {
@@ -14360,6 +14760,14 @@
   {
    "key": "1tauztv",
    "text": "केवल अचानक बारिश/पाला और क्षेत्रीय रोग चेतावनी के लिए, जिसे आप कभी भी बंद कर सकते हैं। सूचना चालू करने पर आपका फ़ोन Google की मुफ़्त सेवा (Firebase Cloud Messaging) में केवल अपने ज़िले के चैनल से जुड़ता है। आपका नाम, मोबाइल नंबर और फसलें नहीं भेजी जातीं; कौन-सी चेतावनी आपकी फसल के लिए है, यह आपके फ़ोन पर ही तय होता है।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "1v4jxrv",
+   "text": "केवल आपकी अनुमति के बाद। ऐप पहली बार खोलने पर पूछा जाता है; \"नहीं\" चुनने पर भी पूरा ऐप चलता है, और ऐप के नीचे \"गोपनीयता विकल्प\" में कभी भी बंद कर सकते हैं। IP अनाम रहता है, विज्ञापन सिग्नल बंद रहते हैं, और नाम या मोबाइल नंबर कभी नहीं भेजा जाता। Android ऐप अपने आप कोई उपयोग आँकड़ा नहीं भेजता।",
    "placeholders": 0,
    "files": [
     "privacy.html"
@@ -14818,11 +15226,27 @@
    ]
   },
   {
+   "key": "1bgpw2n",
+   "text": "कोई शुल्क नहीं, कोई विज्ञापन नहीं।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1r5y74h",
    "text": "कोई समस्या",
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "1le46ze",
+   "text": "कोई सवाल हो, सुझाव हो या कोई ग़लती दिखे, तो ऐप के",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -15083,6 +15507,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1fa5oeb",
+   "text": "क्या हम गिन सकते हैं कि ऐप के कौन-से हिस्से ज़्यादा काम आते हैं? इसके लिए Google Analytics इस्तेमाल होता है।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -15763,6 +16195,14 @@
    ]
   },
   {
+   "key": "1lc86uz",
+   "text": "खर्च, उपज और बिक्री का हिसाब, जाँच के नतीजे (बिना फोटो), मृदा कार्ड",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "1ieyc63",
    "text": "खर्च, उपज, जाँच के नतीजे और मृदा कार्ड का बैकअप हो गया है।",
    "placeholders": 0,
@@ -15787,6 +16227,14 @@
    ]
   },
   {
+   "key": "qwru0h",
+   "text": "खाता और उसका डेटा हटाएं",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "16ry34z",
    "text": "खाता और उसका सारा डेटा हटा दिया गया है।",
    "placeholders": 0,
@@ -15800,6 +16248,14 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "5cbzoy",
+   "text": "खाता केवल 18 वर्ष या उससे अधिक आयु के लिए है। 18 से कम उम्र के लोग माता-पिता के खाते से या बिना खाते के ऐप चलाएं। हम बच्चों का व्यवहार ट्रैक नहीं करते और उन्हें कोई विज्ञापन नहीं दिखाते।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -15830,11 +16286,43 @@
    ]
   },
   {
+   "key": "o17q7y",
+   "text": "खाता बनाते समय आप 18+ होने और सहमति देने वाले बॉक्स पर स्वयं निशान लगाते हैं; आपने कब और सूचना के किस संस्करण पर सहमति दी, यह दर्ज होता है।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "j8owlj",
    "text": "खाता बनाने की सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद प्रयास करें।",
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "11yyutq",
+   "text": "खाता बनाने के लिए 18+ और सहमति वाले बॉक्स पर निशान लगाएं। 18 से कम उम्र है तो माता-पिता के खाते से ऐप चलाएं।",
+   "placeholders": 0,
+   "files": [
+    "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1yk6nq5",
+   "text": "खाता बनाने पर (आपकी सहमति से):",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "1r0gntc",
+   "text": "खाता बनाने पर ये बातें आपके खाते में रखी जाती हैं, ताकि नया फ़ोन लेने पर वापस मिलें:",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -15870,6 +16358,30 @@
    ]
   },
   {
+   "key": "1hq96yf",
+   "text": "खाते का डेटा तब तक, जब तक खाता है; खाता हटाते ही मिट जाता है।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "174mr1m",
+   "text": "खाते का डेटा देखने के लिए इंटरनेट चालू करके लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1dljggg",
+   "text": "खाते का पूरा डेटा",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "1s8usll",
    "text": "खाते में ईमेल नहीं है?",
    "placeholders": 0,
@@ -15894,6 +16406,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "hj4cku",
+   "text": "खाद और दवा का अंदाज़ा",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -16293,6 +16813,22 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "1c84p85",
+   "text": "खेत का राज्य, ज़िला, पिन कोड, फसलें और रकबा",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1dx22bc",
+   "text": "खेत का राज्य/ज़िला/पिन, फसलें, रकबा, खर्च-उपज का हिसाब, जाँच के नतीजे, मृदा कार्ड और छिड़काव डायरी — केवल आपके फ़ोन में, सलाह को आपके खेत के हिसाब से दिखाने के लिए।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -17296,6 +17832,14 @@
    ]
   },
   {
+   "key": "1khy2os",
+   "text": "ग़लती बताएँ, ठीक होगी।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1tg9eyd",
    "text": "गहरा भूरा-काला ऊपरी परत, पत्तियों से भरी; हल्दी घोल परीक्षण में रंग नहीं बदलता (अम्लीय)।",
    "placeholders": 0,
@@ -17390,6 +17934,14 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "1adgnp1",
+   "text": "गाय, भैंस, बकरी, भेड़, मुर्गी",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -18170,6 +18722,14 @@
    ]
   },
   {
+   "key": "1wduguf",
+   "text": "गोपनीयता नीति",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1qpek2r",
    "text": "गोपनीयता नीति (DPDP Act 2023)",
    "placeholders": 0,
@@ -18186,19 +18746,44 @@
    ]
   },
   {
-   "key": "ojaj6c",
-   "text": "गोपनीयता नीति एवं डेटा सुरक्षा — कृषि सहायक (Krishi Sahayak Privacy Policy)",
+   "key": "jyeg79",
+   "text": "गोपनीयता नीति एवं डेटा सुरक्षा (Privacy Policy)",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1q7o30a",
+   "text": "गोपनीयता विकल्प",
+   "placeholders": 0,
+   "files": [
+    "index.html",
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1qh0m1c",
+   "text": "गोपनीयता सूचना",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "12otyuw",
+   "text": "गोपनीयता सूचना एवं डेटा सुरक्षा — मृदक (Mridak Privacy Notice)",
    "placeholders": 0,
    "files": [
     "privacy.html"
    ]
   },
   {
-   "key": "jyeg79",
-   "text": "गोपनीयता नीति एवं डेटा सुरक्षा (Privacy Policy)",
+   "key": "lu3jjh",
+   "text": "गोपनीयता सूचना पढ़ें",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "privacy-center.js"
    ]
   },
   {
@@ -20066,6 +20651,14 @@
    ]
   },
   {
+   "key": "1b75tv5",
+   "text": "चुनकर भेजें (या \"मेरा खेत\" → \"शिकायत / डेटा अनुरोध\")। आपको एक संदर्भ संख्या मिलेगी। शिकायत",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "17gf1zb",
    "text": "चुनी गई तारीख कैलेंडर में मान्य नहीं है (जैसे 30/31 फरवरी)। कृपया सही तारीख चुनें।",
    "placeholders": 0,
@@ -21371,6 +21964,14 @@
    ]
   },
   {
+   "key": "qrd24t",
+   "text": "जवाब भेजने के लिए मोबाइल नंबर या ईमेल लिखें।",
+   "placeholders": 0,
+   "files": [
+    "feedback.js"
+   ]
+  },
+  {
    "key": "1cagoo1",
    "text": "जहाँ घास बहुत हो, पहले घास का इलाज करें।",
    "placeholders": 0,
@@ -21467,11 +22068,27 @@
    ]
   },
   {
+   "key": "1qc5w7c",
+   "text": "जानकारी कैसे तैयार होती है",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1sfa9x8",
    "text": "जानकारी जल्द जुड़ेगी — KVK से संपर्क करें।",
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "zgnvx2",
+   "text": "जानकारी पाने का अधिकार:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -22880,6 +23497,14 @@
    ]
   },
   {
+   "key": "1bwlz1e",
+   "text": "जैसे बेटा, पत्नी, भाई",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "1iwx9j8",
    "text": "जैसे: नीम तेल, यूरिया, डब्बे पर लिखा नाम",
    "placeholders": 0,
@@ -22990,6 +23615,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "7heoha",
+   "text": "ज़्यादातर पन्नों पर स्रोत और पिछली जाँच की तारीख़ लिखी है, ताकि आप ख़ुद भी देख सकें।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -24058,14 +24691,6 @@
    ]
   },
   {
-   "key": "g6q6f3",
-   "text": "डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम (DPDP Act 2023) और Google Play नीति के तहत आप किसी भी समय ऐप के",
-   "placeholders": 0,
-   "files": [
-    "privacy.html"
-   ]
-  },
-  {
    "key": "dewxhh",
    "text": "डी.ए.पी",
    "placeholders": 0,
@@ -24107,6 +24732,22 @@
    ]
   },
   {
+   "key": "1bjlapr",
+   "text": "डेटा HTTPS/TLS से भेजा जाता है, सर्वर पर एन्क्रिप्टेड रहता है, और हर खाते का डेटा केवल उसी खाते से खुलता है। अगर कभी डेटा लीक होता है, तो हम प्रभावित लोगों को बिना देर किए ऐप में और (अगर दिया) ईमेल से बताएंगे, और 72 घंटे के भीतर डेटा संरक्षण बोर्ड को पूरी रिपोर्ट देंगे।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "8jmvsh",
+   "text": "डेटा कौन संभालता है (Data Processors):",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "196f4lc",
    "text": "डेटा डाउनलोड",
    "placeholders": 0,
@@ -24121,6 +24762,22 @@
    "placeholders": 0,
    "files": [
     "b2c-consumer.js"
+   ]
+  },
+  {
+   "key": "1m3k7qs",
+   "text": "डेटा नहीं मिल सका। थोड़ी देर बाद फिर कोशिश करें।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1d95t8r",
+   "text": "डेटा संरक्षण बोर्ड (Data Protection Board of India)",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -24651,6 +25308,14 @@
    "placeholders": 0,
    "files": [
     "mandi-daily.js"
+   ]
+  },
+  {
+   "key": "h9xm1a",
+   "text": "तकनीक (AI सहित) की मदद से पन्ने तैयार और अनुवाद होते हैं, पर हर बात स्रोत से ही ली जाती है।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -26747,6 +27412,14 @@
    ]
   },
   {
+   "key": "1macixm",
+   "text": "देखते हैं। हम जल्द से जल्द, और",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "1bsgv5q",
    "text": "देर",
    "placeholders": 0,
@@ -27981,6 +28654,14 @@
    ]
   },
   {
+   "key": "mscidi",
+   "text": "न खाद, न बीज, न दवा। इसलिए किसी कंपनी का माल बेचने वाली सलाह नहीं।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "18pjxt1",
    "text": "नई (ऊपर की) पत्तियाँ समान रूप से पीली, सरसों/प्याज़ में कम पैदावार।",
    "placeholders": 0,
@@ -28685,6 +29366,14 @@
    ]
   },
   {
+   "key": "1l1302c",
+   "text": "नहीं",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "1yc78wk",
    "text": "नहीं मिला। कृपया दोबारा जांचें।",
    "placeholders": 0,
@@ -28817,6 +29506,22 @@
    ]
   },
   {
+   "key": "1ogoj3z",
+   "text": "नाम",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1i28iz9",
+   "text": "नाम और रिश्ता लिखें।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "1yzyy19",
    "text": "नाम लिखकर पूछें तो इलाज बताऊँगा।",
    "placeholders": 0,
@@ -28846,6 +29551,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "1m5si07",
+   "text": "नाम, रिश्ता और मोबाइल — आपकी मृत्यु या असमर्थता में आपके अधिकार उपयोग करने के लिए।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -29193,6 +29906,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1r1rbfk",
+   "text": "नीचे देखें।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -29564,6 +30285,70 @@
    ]
   },
   {
+   "key": "1b12aex",
+   "text": "नॉमिनी",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1xfb8be",
+   "text": "नॉमिनी (अगर जोड़ा):",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "u43rr9",
+   "text": "नॉमिनी (उत्तराधिकारी)",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "s5zyr4",
+   "text": "नॉमिनी का अधिकार:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "1tn3ahe",
+   "text": "नॉमिनी जोड़ने के लिए इंटरनेट चालू करके लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "a0c85p",
+   "text": "नॉमिनी सहेज लिया गया।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "j0h079",
+   "text": "नॉमिनी हटा दिया गया।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1n1ynkm",
+   "text": "नॉमिनी हटाएं",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "kd8mtt",
    "text": "नोट",
    "placeholders": 0,
@@ -29840,14 +30625,6 @@
    ]
   },
   {
-   "key": "1nesrho",
-   "text": "पटल में जाकर:",
-   "placeholders": 0,
-   "files": [
-    "privacy.html"
-   ]
-  },
-  {
    "key": "i0s66e",
    "text": "पठारी क्षेत्र में; अम्लीय मिट्टी हेतु चूना आवश्यक।",
    "placeholders": 0,
@@ -29861,6 +30638,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "199y9c8",
+   "text": "पढ़ ली है और खाते में अपना डेटा रखने के लिए सहमति देता/देती हूँ।",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -30023,6 +30808,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1gl89dy",
+   "text": "पत्ती की फोटो लें",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -30754,6 +31547,7 @@
    "text": "पशुपालन",
    "placeholders": 0,
    "files": [
+    "about.html",
     "index.html"
    ]
   },
@@ -32281,6 +33075,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "a8lgzj",
+   "text": "पूरी गोपनीयता सूचना पढ़ें",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -35195,6 +35997,14 @@
    ]
   },
   {
+   "key": "1y4vtou",
+   "text": "फसल बेचने से पहले पास की मंडियों का भाव जानना मुश्किल है। मृदक में रोज़ का सरकारी मंडी भाव है।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1640mfw",
    "text": "फसल बेचें",
    "placeholders": 0,
@@ -35281,6 +36091,22 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "10wcocp",
+   "text": "फसलें",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
+   "key": "epsmq3",
+   "text": "फसलों की पूरी जानकारी",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -35949,6 +36775,30 @@
    ]
   },
   {
+   "key": "130t8b9",
+   "text": "फ़ोन का डेटा डाउनलोड",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1x7zlo6",
+   "text": "फ़ोन का डेटा तब तक, जब तक आप उसे न हटाएं।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "11t11y6",
+   "text": "फ़ोन का डेटा हटाएं",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "1fpjgmw",
    "text": "फ़ोन की सेटिंग में इस ऐप/वेबसाइट की सूचनाएं बंद हैं — वहाँ से चालू करें।",
    "placeholders": 0,
@@ -36150,6 +37000,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "299bx",
+   "text": "बच्चे:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -36365,6 +37223,7 @@
    "text": "बंद करें",
    "placeholders": 0,
    "files": [
+    "privacy-center.js",
     "variety-finder.js"
    ]
   },
@@ -36680,6 +37539,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1ljjyuj",
+   "text": "बहुत-सी सरकारी मदद इसलिए छूट जाती है क्योंकि किसान को पता ही नहीं होता। मृदक उन्हें आसान भाषा में बताता है।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -37212,6 +38079,22 @@
    "placeholders": 0,
    "files": [
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "1hls5mw",
+   "text": "बिना खाते के भी पूरा ऐप चलता है; तब आपका डेटा सिर्फ़ इसी फ़ोन में रहेगा।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "izlogp",
+   "text": "बिना खाते के:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -38676,6 +39559,14 @@
    ]
   },
   {
+   "key": "11dzgwm",
+   "text": "बुवाई, किस्में, खाद, सिंचाई, रोग",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "lnoeq7",
    "text": "बुवाई/रोपाई",
    "placeholders": 0,
@@ -39781,6 +40672,14 @@
    ]
   },
   {
+   "key": "1pea2v5",
+   "text": "भाग में लिखें। मैं हर संदेश पढ़ता हूँ, और आपके सुझावों से ही मृदक बेहतर बनता है।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "c8ca4r",
    "text": "भाटा/मटासी — मैदान की ऊँची भूमि व बस्तर",
    "placeholders": 0,
@@ -39971,6 +40870,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1ydv89l",
+   "text": "भाषाओं में ऐप",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -40374,10 +41281,19 @@
    ]
   },
   {
+   "key": "1nh7qvq",
+   "text": "मंडी का भाव पता नहीं",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1q1zb6",
    "text": "मंडी भाव",
    "placeholders": 0,
    "files": [
+    "about.html",
     "app.js",
     "index.html",
     "mitra.js"
@@ -40828,6 +41744,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "1i2rl1i",
+   "text": "मशीनें और तरीक़े",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -42032,6 +42956,14 @@
    ]
   },
   {
+   "key": "1wpnhsk",
+   "text": "मुझसे बात करें",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1qukdst",
    "text": "मुट्ठी में गीली मिट्टी दबाएं — चमकदार लम्बा रिबन (5 cm+) बने और गर्मी में खेत में चौड़ी दरारें पड़ें तो यह काली कपास मिट्टी है।",
    "placeholders": 0,
@@ -42313,6 +43245,7 @@
    "text": "मृदक",
    "placeholders": 0,
    "files": [
+    "about.html",
     "app.js",
     "index.html"
    ]
@@ -42330,6 +43263,7 @@
    "text": "मृदक (Mridak)",
    "placeholders": 0,
    "files": [
+    "about.html",
     "app.js",
     "b2c-consumer.js",
     "index.html",
@@ -42361,11 +43295,35 @@
    ]
   },
   {
+   "key": "tgv05e",
+   "text": "मृदक (Mridak) — गोपनीयता सूचना एवं डेटा सुरक्षा",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "8tsirg",
    "text": "मृदक Android App (APK) — mridak.com | सीधे फोन में डाउनलोड करें (100% निःशुल्क)",
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "1p9ikem",
+   "text": "मृदक एक निःशुल्क सेवा है, जिसका एक ही मक़सद है:",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
+   "key": "1h6fttj",
+   "text": "मृदक ऐप",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -42398,6 +43356,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "mcxxxf",
+   "text": "मृदक में क्या मिलता है",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -42520,6 +43486,14 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "qs12jx",
+   "text": "में शिकायत कर सकते हैं।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -42762,6 +43736,22 @@
    "placeholders": 0,
    "files": [
     "guest-mode.js"
+   ]
+  },
+  {
+   "key": "14u90v6",
+   "text": "मेरी उम्र 18 वर्ष या उससे अधिक है, और मैं इसके लिए सहमति देता/देती हूँ।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "16eypgt",
+   "text": "मेरी उम्र 18 वर्ष या उससे अधिक है। मैंने",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -43455,7 +44445,8 @@
    "text": "मोबाइल नंबर",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "privacy-center.js"
    ]
   },
   {
@@ -43505,6 +44496,22 @@
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1gi1xg5",
+   "text": "मोबाइल नंबर, ईमेल (अगर दिया), नाम",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1i9r0e9",
+   "text": "मोबाइल नंबर, ईमेल (अगर दिया), नाम, ऊपर का खेत विवरण, और खर्च-उपज-बिक्री, जाँच के नतीजे (बिना फोटो) व मृदा कार्ड की प्रति — लॉगिन और नया फ़ोन लेने पर डेटा वापस देने के लिए। MPIN केवल एक-तरफ़ा कोड (hash) के रूप में रखा जाता है।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -43561,6 +44568,14 @@
    "placeholders": 0,
    "files": [
     "alerts.js"
+   ]
+  },
+  {
+   "key": "jbijg4",
+   "text": "मौसम की चेतावनी देर से",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -43869,6 +44884,14 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "t50app",
+   "text": "यह किसी को बेचा नहीं जाता। आप कभी भी डेटा डाउनलोड कर सकते हैं, सुधार सकते हैं या खाता हटाकर सहमति वापस ले सकते हैं।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -44217,6 +45240,14 @@
    ]
   },
   {
+   "key": "7pg0mu",
+   "text": "या सरकारी पशु चिकित्सक से मिलें।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1h4fkro",
    "text": "यूरिया",
    "placeholders": 0,
@@ -44392,6 +45423,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "ts4l2v",
+   "text": "योजनाओं की जानकारी नहीं",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -46959,6 +47998,14 @@
    ]
   },
   {
+   "key": "eeeuiz",
+   "text": "लॉग आउट करें (फ़ोन का डेटा रहेगा)",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "iqdzgp",
    "text": "लॉगआउट",
    "placeholders": 0,
@@ -46973,14 +48020,6 @@
    "placeholders": 0,
    "files": [
     "index.html"
-   ]
-  },
-  {
-   "key": "1czpd4n",
-   "text": "लॉगिन करने पर यह बटन भी दिखता है। इससे लॉगिन, खेत का विवरण और क्लाउड का पूरा बैकअप मिट जाता है।",
-   "placeholders": 0,
-   "files": [
-    "privacy.html"
    ]
   },
   {
@@ -47660,6 +48699,14 @@
    ]
   },
   {
+   "key": "yksj7h",
+   "text": "वि",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "y0mzxn",
    "text": "विकसित",
    "placeholders": 0,
@@ -47668,11 +48715,28 @@
    ]
   },
   {
+   "key": "1dao3uu",
+   "text": "विकास चतुर्वेदी",
+   "placeholders": 0,
+   "files": [
+    "about.html",
+    "privacy.html"
+   ]
+  },
+  {
    "key": "ykjot7",
    "text": "विक्रीसाठी पीक प्रमाण (Lot Size):",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "mcbbyo",
+   "text": "विज्ञापन के लिए कभी इस्तेमाल नहीं होता।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -48052,6 +49116,46 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1rj6wae",
+   "text": "शिकायत / डेटा अनुरोध",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1gcffpl",
+   "text": "शिकायत / मेरा डेटा",
+   "placeholders": 0,
+   "files": [
+    "feedback.js"
+   ]
+  },
+  {
+   "key": "1ckwewd",
+   "text": "शिकायत का अधिकार:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "hwy7jn",
+   "text": "शिकायत या डेटा से जुड़ा कोई भी अनुरोध ऐप में \"सुझाव दें\" →",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "bi954l",
+   "text": "शिकायत, या अपने डेटा के बारे में अनुरोध (देखना, सुधारना, हटाना) लिखें। जवाब के लिए नीचे मोबाइल या ईमेल ज़रूर दें।",
+   "placeholders": 0,
+   "files": [
+    "feedback.js"
    ]
   },
   {
@@ -49060,11 +50164,27 @@
    ]
   },
   {
+   "key": "1cxgfns",
+   "text": "सरकारी Agmarknet आँकड़े",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "d10akj",
    "text": "सरकारी MSP तुलना",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "8iznyt",
+   "text": "सरकारी और वैज्ञानिक स्रोत से।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -49670,11 +50790,59 @@
    ]
   },
   {
+   "key": "1tk2e4n",
+   "text": "सहमत नहीं हूँ",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "gzoqgl",
+   "text": "सहमत हूँ, आगे बढ़ें",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "1d5pi9z",
+   "text": "सहमति का रिकॉर्ड:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "10fxzu0",
+   "text": "सहमति नहीं दी",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "d540q4",
+   "text": "सहमति वापस लेना उतना ही आसान है:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "1ewi0u8",
    "text": "सहारा पेड़",
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "1a8h0fl",
+   "text": "सही 10 अंकों का मोबाइल नंबर डालें।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -49715,6 +50883,22 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "rsbg85",
+   "text": "सहेज नहीं सके। इंटरनेट देखकर फिर कोशिश करें।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
+   "key": "15rlrao",
+   "text": "सहेजें",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
    ]
   },
   {
@@ -50103,6 +51287,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "nlpo83",
+   "text": "सिंचाई, छिड़काव के तरीक़े",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -50560,6 +51752,14 @@
    ]
   },
   {
+   "key": "agzkhg",
+   "text": "सुझाव/शिकायत:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "1f62ipj",
    "text": "सुंदरबन (दक्षिण 24 परगना)",
    "placeholders": 0,
@@ -50581,6 +51781,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "iube00",
+   "text": "सुधार का अधिकार:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -51531,6 +52739,14 @@
    ]
   },
   {
+   "key": "1k9kknx",
+   "text": "स्रोत साथ में।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "2ydki5",
    "text": "स्वच्छ पौधे; कटे तनों के ट्रैप; ग्रसित पौधे नष्ट करें।",
    "placeholders": 0,
@@ -51612,12 +52828,28 @@
    ]
   },
   {
+   "key": "1ut2ist",
+   "text": "हटा नहीं सके। थोड़ी देर बाद फिर कोशिश करें।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "12lluik",
    "text": "हटाएं",
    "placeholders": 0,
    "files": [
     "my-farm.js",
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "15pb0c3",
+   "text": "हटाने का अधिकार:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -51629,6 +52861,14 @@
    ]
   },
   {
+   "key": "j97qdy",
+   "text": "हम कुछ नहीं बेचते।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1gg31pk",
    "text": "हम कोई खाद, बीज या दवाई नहीं बेचते!",
    "placeholders": 0,
@@ -51637,11 +52877,67 @@
    ]
   },
   {
+   "key": "wcnd02",
+   "text": "हम जल्द से जल्द, और 90 दिन के भीतर, जवाब देंगे।",
+   "placeholders": 0,
+   "files": [
+    "feedback.js"
+   ]
+  },
+  {
+   "key": "einibr",
+   "text": "हमारे बारे में",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
+   "key": "1ps1v3v",
+   "text": "हमारे बारे में — मृदक",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
+   "key": "wxeeu7",
+   "text": "हमारे बारे में — मृदक (Mridak) किसने और क्यों बनाया | About Mridak",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
+   "key": "9sod30",
+   "text": "हमारे सिद्धांत",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
    "key": "1tmkp2w",
    "text": "हमेशा पक्का बिल व लॉट नंबर (Lot No.) संभाल कर रखें",
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "apasqk",
+   "text": "हमेशा मुफ़्त, कोई विज्ञापन नहीं",
+   "placeholders": 0,
+   "files": [
+    "about.html"
+   ]
+  },
+  {
+   "key": "yxf9uy",
+   "text": "हमेशा मुफ़्त।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
@@ -52169,6 +53465,14 @@
    ]
   },
   {
+   "key": "b85wsz",
+   "text": "हाँ, अनुमति है",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "1i3b7aa",
    "text": "हाँ, एक बार खुलने के बाद ऐप खेत में बिना इंटरनेट भी चलता है; फोटो की रंग-आधारित जांच फ़ोन पर ही होती है। मंडी भाव और AI जांच के लिए इंटरनेट चाहिए।",
    "placeholders": 0,
@@ -52320,6 +53624,14 @@
     "app.js",
     "index.html",
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "59iq2y",
+   "text": "हिन्दी के साथ 20 भाषाओं में, आसान शब्दों में।",
+   "placeholders": 0,
+   "files": [
+    "about.html"
    ]
   },
   {
