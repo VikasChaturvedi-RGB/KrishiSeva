@@ -111,7 +111,7 @@ for (const t of targets) {
   fs.mkdirSync(dest, { recursive: true });
   fs.rmSync(path.join(dest, 'data', 'mandi'), { recursive: true, force: true }); // never keep a stale day's prices
   // The Android app opens the PWA itself; the public crop pages (SEO) and the owner's report stay web-only
-  const webOnly = t.startsWith('android_app') ? ['crops', 'machines', 'pashu', 'images/pashu', 'owner-report.html'] : [];
+  const webOnly = t.startsWith('android_app') ? ['crops', 'machines', 'pashu', 'images/pashu', 'about.html', 'owner-report.html'] : [];
   for (const d of webOnly) fs.rmSync(path.join(dest, d), { recursive: true, force: true });
   fs.cpSync(src, dest, { recursive: true, filter: (p) => !webOnly.some((d) => p === path.join(src, d) || p.startsWith(path.join(src, d) + path.sep)) });
 }

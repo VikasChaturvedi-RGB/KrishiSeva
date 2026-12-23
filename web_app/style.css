@@ -5508,3 +5508,26 @@ body[data-view="viewMitra"] .floating-voice-btn, body[data-view="viewAuth"] .flo
 #myFarmPane .sd-top strong { flex: 0 0 auto; color: var(--ds-ink); } #myFarmPane .sd-form { scroll-margin-top: 80px; } #myFarmPane .sd-grid { align-items: end; } #myFarmPane .sd-row-actions button { min-height: 44px; }
 
 .hm-ask { text-wrap: balance; }
+
+/* ---------- DPDP privacy choices (privacy-center.js) ---------- */
+.fb-types button:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 56px; flex-direction: row; justify-content: center; }
+.pc-body { padding: 4px 16px 18px; }
+.pc-p { font-size: var(--t-m); color: #334155; line-height: 1.55; margin: 0 0 10px; }
+.pc-list { margin: 0 0 12px; padding-left: 20px; font-size: var(--t-s); color: #475569; line-height: 1.55; }
+.pc-list li { margin-bottom: 4px; }
+.pc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+.pc-two .btn { min-height: 48px; font-weight: 700; }
+.pc-small { font-size: var(--t-xs); color: #64748b; text-align: center; margin: 10px 0 0; }
+.pc-small a, .pc-check a { color: var(--ds-brand); font-weight: 700; text-decoration: underline; }
+.pc-check { display: flex; gap: 10px; align-items: flex-start; font-size: var(--t-s); color: #334155; line-height: 1.5; margin: 10px 0; cursor: pointer; }
+.pc-check input { width: 22px; height: 22px; flex: 0 0 22px; margin-top: 1px; accent-color: var(--ds-brand); }
+.auth-consent { text-align: left; margin: 14px 0 4px; }
+.pc-msg { color: #b91c1c; font-size: var(--t-s); min-height: 1em; margin: 6px 0; }
+.pc-danger { color: #dc2626 !important; }
+.pc-sheet .form-control { margin-bottom: 8px; }
+.pc-sheet .btn-block + .btn-block { margin-top: 8px; }
+.pc-rights { margin-top: 10px; }
+.pc-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: var(--t-s); color: #334155; padding: 8px 0; border-top: 1px solid #e2e8f0; cursor: pointer; }
+.pc-toggle input { width: 22px; height: 22px; accent-color: var(--ds-brand); }
+.pc-rows { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pc-rows .btn { flex: 1 1 140px; font-size: var(--t-xs); }

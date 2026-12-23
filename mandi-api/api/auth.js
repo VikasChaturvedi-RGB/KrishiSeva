@@ -16,11 +16,13 @@
 //   passkey-login-options / passkey-login-verify → sign in with a passkey
 //   backup-sync                 → store and return the farmer's expenses, scans, soil card (needs Firebase ID token)
 //   account-delete              → erase the account and everything stored for it (needs Firebase ID token)
+//   privacy-get / privacy-set   → DPDP consent record (version, time, 18+), its withdrawal log, and the farmer's nominee (needs Firebase ID token)
+//   account-data                → DPDP right of access: everything stored for this account, in one file (needs Firebase ID token)
 //
 // Env: FIREBASE_SERVICE_ACCOUNT (JSON key), AUTH_SECRET (random, ≥32 chars),
 //      BREVO_API_KEY or RESEND_API_KEY, EMAIL_FROM ("Mridak <otp@mridak.com>").
 // Data lives in admin-only Firestore collections (client rules deny them):
-//   authMpin/{uid}, authIds/{hmac(id)}, authPasskeys/{credentialId}, authEmailOtps/{hmac(email)}, farmBackup/{uid}
+//   authMpin/{uid}, authIds/{hmac(id)}, authPasskeys/{credentialId}, authEmailOtps/{hmac(email)}, farmBackup/{uid}, privacy/{uid}
 // ============================================================================
 import crypto from 'node:crypto';
 import { initializeApp, cert, getApps } from 'firebase-admin/app';
@@ -443,6 +445,61 @@ const actions = {
     return { ok: true, data };
   },
 
+  // ---- DPDP Act 2023: consent record, nominee, right of access ----
+  async 'privacy-get'(req, a) {
+    const u = await requireUser(req, a, true);
+    const d = (await a.db.collection('privacy').doc(u.uid).get()).data() || {};
+    return { consent: d.consent || null, nominee: d.nominee || null, log: (d.log || []).slice(-10) };
+  },
+
+  // body: { consent: { version, adult: true } } and/or { nominee: { name, relation, mobile } | null }
+  async 'privacy-set'(req, a) {
+    const u = await requireUser(req, a, true);
+    const b = req.body, now = Date.now(), patch = {}, entries = [];
+    if (b.consent) {
+      const version = String(b.consent.version || '').slice(0, 20);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(version)) fail(400, 'BAD_VERSION');
+      if (b.consent.adult !== true) fail(400, 'ADULT_REQUIRED');
+      patch.consent = { version, adult: true, at: now };
+      entries.push({ what: 'consent', version, at: now });
+    }
+    if (b.nominee === null) { patch.nominee = null; entries.push({ what: 'nominee-removed', at: now }); }
+    else if (b.nominee) {
+      const name = String(b.nominee.name || '').trim().slice(0, 80), relation = String(b.nominee.relation || '').trim().slice(0, 40);
+      const mobile = normMobile(b.nominee.mobile);
+      if (name.length < 2 || !relation || !isMobile(mobile)) fail(400, 'BAD_NOMINEE');
+      patch.nominee = { name, relation, mobile, at: now };
+      entries.push({ what: 'nominee', at: now });
+    }
+    if (!entries.length) fail(400, 'NOTHING_TO_SAVE');
+    const ref = a.db.collection('privacy').doc(u.uid);
+    await ref.set({ ...patch, log: FieldValue.arrayUnion(...entries), updatedAt: now }, { merge: true });
+    return { ok: true };
+  },
+
+  // Everything kept for this account (MPIN and passkeys only as counts: they are one-way codes)
+  async 'account-data'(req, a) {
+    const u = await requireUser(req, a, true);
+    const db = a.db, uid = u.uid;
+    const farmerRef = db.collection('farmers').doc(uid);
+    const [farmer, backup, privacy, mpin, keys, notes, subs] = await Promise.all([
+      farmerRef.get(), db.collection('farmBackup').doc(uid).get(), db.collection('privacy').doc(uid).get(),
+      db.collection('authMpin').doc(uid).get(), db.collection('authPasskeys').where('uid', '==', uid).get(),
+      db.collection('feedback').where('uid', '==', uid).limit(400).get(), farmerRef.listCollections()
+    ]);
+    const children = {};
+    for (const c of subs) children[c.id] = (await c.limit(1000).get()).docs.map((d) => d.data());
+    let authUser = {};
+    try { const r = await a.auth.getUser(uid); authUser = { email: r.email || null, emailVerified: !!r.emailVerified, created: r.metadata.creationTime, lastSignIn: r.metadata.lastSignInTime }; } catch (e) { /* none */ }
+    return {
+      exportedAt: new Date().toISOString(), account: authUser,
+      profile: farmer.data() || null, profileRecords: children, farmBackup: backup.data() || null,
+      privacy: privacy.data() || null,
+      signIn: { mpinSet: mpin.exists, passkeys: keys.size },
+      messagesToMridak: notes.docs.map((d) => { const x = d.data(); return { type: x.type, message: x.message, at: x.createdAt && x.createdAt.toDate ? x.createdAt.toDate().toISOString() : null }; })
+    };
+  },
+
   // Cannot be undone. The sign-in itself goes last, so a failed run can simply be repeated.
   async 'account-delete'(req, a) {
     const u = await requireUser(req, a, true);
@@ -456,6 +513,7 @@ const actions = {
     await db.recursiveDelete(db.collection('farmers').doc(uid));
     const batch = db.batch();
     batch.delete(db.collection('farmBackup').doc(uid));
+    batch.delete(db.collection('privacy').doc(uid));
     (mpin.ids || []).forEach((k) => batch.delete(db.collection('authIds').doc(k)));
     keys.docs.forEach((d) => batch.delete(d.ref));
     batch.delete(db.collection('authMpin').doc(uid));

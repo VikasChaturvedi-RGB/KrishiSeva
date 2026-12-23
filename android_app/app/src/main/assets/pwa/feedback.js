@@ -14,17 +14,20 @@
     { id: 'feedback', icon: 'fa-comment-dots', label: 'सुझाव / राय' },
     { id: 'question', icon: 'fa-circle-question', label: 'प्रश्न पूछें' },
     { id: 'feature', icon: 'fa-lightbulb', label: 'नई सुविधा चाहिए' },
-    { id: 'problem', icon: 'fa-triangle-exclamation', label: 'कोई समस्या' }
+    { id: 'problem', icon: 'fa-triangle-exclamation', label: 'कोई समस्या' },
+    { id: 'privacy', icon: 'fa-scale-balanced', label: 'शिकायत / मेरा डेटा' }
   ];
   var HINT = {
     feedback: 'ऐप के बारे में आपकी राय — क्या अच्छा लगा, क्या बेहतर हो सकता है?',
     question: 'खेती या ऐप से जुड़ा अपना प्रश्न लिखें। जवाब चाहिए तो नीचे मोबाइल/ईमेल लिखें।',
     feature: 'कौन-सी नई सुविधा या जानकारी चाहिए? जितना विस्तार से लिखेंगे, उतना अच्छा।',
-    problem: 'क्या गड़बड़ हुई? किस पेज पर, और क्या करते समय?'
+    problem: 'क्या गड़बड़ हुई? किस पेज पर, और क्या करते समय?',
+    privacy: 'शिकायत, या अपने डेटा के बारे में अनुरोध (देखना, सुधारना, हटाना) लिखें। जवाब के लिए नीचे मोबाइल या ईमेल ज़रूर दें।'
   };
   var state = { type: 'feedback', rating: 0, sending: false };
 
   function $(id) { return document.getElementById(id); }
+  function T(t) { return window.KrishiI18n && window.KrishiI18n.t ? window.KrishiI18n.t(t) : t; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   function readQueue() { try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; } }
@@ -85,6 +88,7 @@
       lang: c.lang, state: c.state, district: c.district, crop: c.crop,
       screen: state.fromScreen || null, appVersion: 'pwa'
     };
+    if (state.type === 'privacy' && !item.contact) { message('जवाब भेजने के लिए मोबाइल नंबर या ईमेल लिखें।'); return; }
     if (window.KrishiAnalytics) window.KrishiAnalytics.trackEvent('feedback_sent', { feedback_type: state.type, has_rating: item.rating ? 'yes' : 'no' });
     var done = function (txt) {
       $('fbText').value = ''; if ($('fbContact')) $('fbContact').value = '';
@@ -97,7 +101,11 @@
     }
     state.sending = true;
     var btn = $('fbSend'); if (btn) btn.disabled = true;
-    post(item).then(function () {
+    post(item).then(function (r) {
+      if (state.type === 'privacy' && r && r.id) {
+        done('<i class="fa-solid fa-circle-check"></i> ' + esc(T('आपकी शिकायत/अनुरोध दर्ज हो गया। संदर्भ संख्या:')) + ' <b>' + esc(r.id.slice(0, 8).toUpperCase()) + '</b>. ' + esc(T('हम जल्द से जल्द, और 90 दिन के भीतर, जवाब देंगे।')));
+        return;
+      }
       done('<i class="fa-solid fa-circle-check"></i> धन्यवाद! आपका संदेश हमें मिल गया है। हम हर संदेश पढ़ते हैं।');
     }, function (e) {
       if (e.code === 'TOO_MANY') { message('आपने अभी बहुत संदेश भेजे हैं — कृपया एक घंटे बाद दोबारा भेजें।'); return; }

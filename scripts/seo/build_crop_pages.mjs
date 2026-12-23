@@ -91,7 +91,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 footer{max-width:760px;margin:24px auto 0;padding:16px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 @media(max-width:420px){h1{font-size:22px}.facts{grid-template-columns:1fr}}`;
 
-const gtmHead = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
+const gtmHead = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:(function(){try{return localStorage.getItem('mridak_analytics_consent_v1')==='yes'?'granted':'denied'}catch(e){return 'denied'}})()});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=${GTM}"></script>`;
 
 function page({ urlPath, title, description, body, jsonld, ogType = 'article', versions = [] }) {
@@ -127,7 +127,7 @@ ${body}
 </main>
 <footer>
 <p>जानकारी ICAR संस्थानों, राज्य कृषि विश्वविद्यालयों व केंद्रीय/राज्य किस्म विमोचन समितियों की सिफ़ारिशों पर आधारित है; किसी निजी ब्रांड का प्रचार नहीं। अंतिम समीक्षा: ${hiMonth(reviewed)}। अपने क्षेत्र के लिए नज़दीकी KVK या किसान कॉल सेंटर <b>1800-180-1551</b> से पुष्टि करें।</p>
-<p><a href="/">मृदक ऐप</a> • <a href="/crops">सभी फसलें</a> • <a href="/download">Android ऐप</a> • <a href="/privacy">गोपनीयता नीति</a></p>
+<p><a href="/">मृदक ऐप</a> • <a href="/crops">सभी फसलें</a> • <a href="/download">Android ऐप</a> • <a href="/about">हमारे बारे में</a> • <a href="/privacy">गोपनीयता नीति</a></p>
 </footer>
 </body>
 </html>
@@ -276,6 +276,13 @@ const names = { hi: (c) => c.hi, ...Object.fromEntries(Object.keys(GUIDES).map((
 const regional = buildRegional(crops, packs, { CSS, head: gtmHead, reviewed, figures: HI, stateHi, machines: (c, l) => machinesBlock(c, l, packs[l], c && (l === 'en' ? midName(names[l](c)) : names[l](c))) });
 const machines = buildMachines(M, crops, { says: packs, names, cropUrl: (l, c) => (l === 'hi' ? '/crops/' : `/crops/${l}/`) + c.slug, langName: LANG_NAME, CSS, head: gtmHead, reviewed });
 fs.rmSync(path.join(web, 'machines'), { recursive: true, force: true });
+// Short machine pages stay for people (crop guides link to them) but are kept out of Google:
+// thousands of near-template pages on a new site look like mass-made content (Google's "scaled content" rule).
+const THIN_WORDS = 250;
+const mainWords = (html) => { const m = html.match(/<main[^>]*>([\s\S]*)<\/main>/); return (m ? m[1] : html).replace(/<(script|style|nav|header|footer)[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').split(/\s+/).filter(Boolean).length; };
+const hub = (u) => /^\/machines(\/\w\w)?$|\/research$/.test(u);
+const thin = new Set([...machines.files].filter(([u, html]) => !hub(u) && mainWords(html) < THIN_WORDS).map(([u]) => u));
+for (const u of thin) machines.files.set(u, machines.files.get(u).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">'));
 for (const [u, html] of [...regional.files, ...machines.files]) {
   const file = path.join(web, /^\/(crops|machines)\/\w\w$|^\/machines$/.test(u) ? u + '/index.html' : u + '.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -298,9 +305,9 @@ const urls = [
   ['/', 'weekly', '1.0'], ...langs.map((l) => ['/' + l, 'weekly', '0.7']), ['/crops', 'monthly', '0.9'],
   ...crops.map((c) => ['/crops/' + c.slug, 'monthly', '0.8']),
   ...[...regional.files.keys()].map((u) => [u, 'monthly', '0.8']),
-  ...[...machines.files.keys()].map((u) => [u, 'monthly', '0.7']),
+  ...[...machines.files.keys()].filter((u) => !thin.has(u)).map((u) => [u, 'monthly', '0.7']),
   ...[...pashu.keys()].map((u) => [u, 'monthly', u === '/pashu' ? '0.8' : '0.7']),
-  ['/download', 'monthly', '0.6'], ['/privacy', 'yearly', '0.3']
+  ['/download', 'monthly', '0.6'], ['/about', 'yearly', '0.5'], ['/privacy', 'yearly', '0.3']
 ];
 fs.writeFileSync(path.join(web, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -310,4 +317,4 @@ ${urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${reviewed}</la
 // The same addresses for scripts/seo/build_mandi_pages.mjs
 fs.writeFileSync(path.join(root, 'scripts/seo/crop-slugs.json'), JSON.stringify(Object.fromEntries(crops.map((c) => [c.code, c.slug]))) + '\n');
 const missing = CATALOG.filter((c) => !almanac.crops[c.code]).map((c) => c.code);
-console.log(`✓ crops/ (${crops.length} crop pages + index, ${regional.files.size} regional), machines/ (${machines.files.size} pages), pashu/ (${pashu.size} pages), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);
+console.log(`✓ crops/ (${crops.length} crop pages + index, ${regional.files.size} regional), machines/ (${machines.files.size} pages, ${thin.size} short ones kept out of Google), pashu/ (${pashu.size} pages), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);

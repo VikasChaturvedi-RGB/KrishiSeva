@@ -225,6 +225,7 @@
     g.finishLogin({ isNewUser: !!isNewUser, method: s.method, token: s.idToken, firebaseIdToken: s.idToken, firebaseRefreshToken: s.refreshToken, user: u }, u.crop);
     state.resetMpin = false; state.pendingSignup = null; state.pendingLocation = null;
     setTimeout(function () { show('Login'); renderLogin(); applyCapabilities(); }, 300);
+    setTimeout(function () { if (window.KrishiPrivacy) window.KrishiPrivacy.afterSignIn(); }, 1500);
   }
 
   // ---------------------------------------------------------------- details (first sign-in)
@@ -643,6 +644,7 @@
     if (!/^\d{4}$/.test(pin)) { message('MPIN ठीक 4 अंकों का होना चाहिए।', true); return; }
     if (weakMpin(pin)) { message('यह MPIN बहुत आसान है (जैसे 1111 या 1234)। कृपया कोई दूसरा चुनें।', true); return; }
     if (pin !== pin2) { message('दोनों MPIN एक जैसे नहीं हैं। कृपया दोबारा डालें।', true); return; }
+    if (!consentTicked()) return;
     state.pendingSignup = { mobile: mobile, email: email };
     busy('authSignupBtn', true, 'खाता बन रहा है...');
     loadStatus().then(function (st) {
@@ -658,7 +660,15 @@
     }).catch(function (e) { message(errText(e), true); })
       .then(function () { busy('authSignupBtn', false); });
   }
+  // DPDP: 18+ and consent before an account is made (recorded after sign-in by privacy-center.js)
+  function consentTicked() {
+    var ok = !!($('authSignupConsent') || {}).checked;
+    if (!ok) message('खाता बनाने के लिए 18+ और सहमति वाले बॉक्स पर निशान लगाएं। 18 से कम उम्र है तो माता-पिता के खाते से ऐप चलाएं।', true);
+    if (window.KrishiPrivacy) window.KrishiPrivacy.signupConsent(ok);
+    return ok;
+  }
   function signupWithGoogle() {
+    if (!consentTicked()) return;
     var mobile = normMobile(($('authSignupMobile') || {}).value);
     if (isMobile(mobile)) state.pendingSignup = { mobile: mobile };
     oauth('google');

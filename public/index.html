@@ -20,7 +20,8 @@
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
-      analytics_storage: 'granted'
+      // DPDP: usage statistics only after the farmer says yes (privacy-center.js)
+      analytics_storage: (function () { try { return localStorage.getItem('mridak_analytics_consent_v1') === 'yes' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })()
     });
     window.dataLayer.push({
       'gtm.start': new Date().getTime(),
@@ -458,6 +459,8 @@
                   <label for="authSignupMpin2" class="login-field-label">MPIN दोबारा डालें</label>
                   <input type="password" id="authSignupMpin2" class="form-control auth-pin-input" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="• • • •"
                     oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">
+                  <label class="pc-check auth-consent"><input type="checkbox" id="authSignupConsent">
+                    <span>मेरी उम्र 18 वर्ष या उससे अधिक है। मैंने <a href="privacy.html">गोपनीयता सूचना</a> पढ़ ली है और खाते में अपना डेटा रखने के लिए सहमति देता/देती हूँ।</span></label>
                   <button type="button" id="authSignupBtn" class="btn btn-primary btn-block login-submit-btn" onclick="KrishiAuth.signupContinue()">
                     <i class="fa-solid fa-user-plus"></i> <span>खाता बनाएं</span>
                   </button>
@@ -692,6 +695,8 @@
                 <div style="margin-top:6px;">
                   <a href="privacy.html" style="color:var(--ds-brand); font-weight:700; text-decoration:underline;">गोपनीयता नीति (DPDP Act 2023)</a>
                   •
+                  <a href="#privacy" onclick="event.preventDefault(); KrishiPrivacy.open()" style="color:var(--ds-brand); font-weight:700; text-decoration:underline;">गोपनीयता विकल्प</a>
+                  •
                   <a href="/download" style="color:var(--ds-brand); font-weight:700; text-decoration:underline;">Android APK डाउनलोड</a>
                 </div>
               </div>
@@ -798,6 +803,7 @@
                     <i class="fa-solid fa-trash-can"></i> <span data-translatable="true">डेटा हटाएं</span>
                   </button>
                 </div>
+                <div id="pcRights" class="pc-rights"></div>
                 <div id="cloudAccountBox" class="cloud-account-box" hidden>
                   <p id="cloudBackupLine"></p>
                   <button type="button" id="cloudDeleteBtn" class="btn btn-link" onclick="KrishiBackup.deleteAccount()">खाता हमेशा के लिए हटाएं</button>
@@ -1973,7 +1979,7 @@
           <footer id="appLegalFooter" class="app-legal-footer">
             <div class="app-settings"><button type="button" onclick="window.cycleFontScale()">अक्षर का आकार: <b id="fontScaleBtnLabel">अ+</b></button><button type="button" onclick="window.cycleLandUnit()">ज़मीन की इकाई: <b id="landUnitBtnLabel">एकड़</b></button></div>
             <p class="app-feedback-cta"><button type="button" onclick="KrishiFeedback.open('feedback')"><i class="fa-solid fa-comment-dots"></i> सुझाव दें</button><button type="button" onclick="KrishiFeedback.open('question')"><i class="fa-solid fa-circle-question"></i> प्रश्न पूछें</button><button type="button" onclick="KrishiFeedback.open('feature')"><i class="fa-solid fa-lightbulb"></i> नई सुविधा माँगें</button></p>
-            <p class="app-legal-links" data-guides="mr te ta gu kn bn pa ml or as en"><a href="/mandi">आज का मंडी भाव</a> • <a href="/crops">163 फसलों की खेती की जानकारी</a> • <a href="/machines">खेती की मशीनें</a> • <a href="/pashu">पशुपालन</a> • <a href="/crops/wheat">गेहूँ</a> • <a href="/crops/paddy">धान</a> • <a href="/crops/indian-mustard">सरसों</a> • <a href="/crops/chickpea">चना</a> • <a href="/crops/soybean">सोयाबीन</a> • <a href="/crops/sugarcane">गन्ना</a> • <a href="/crops/potato">आलू</a> • <a href="/crops/onion">प्याज</a> • <a href="privacy.html">गोपनीयता नीति (DPDP Act 2023)</a> • मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी</p>
+            <p class="app-legal-links" data-guides="mr te ta gu kn bn pa ml or as en"><a href="/mandi">आज का मंडी भाव</a> • <a href="/crops">163 फसलों की खेती की जानकारी</a> • <a href="/machines">खेती की मशीनें</a> • <a href="/pashu">पशुपालन</a> • <a href="/crops/wheat">गेहूँ</a> • <a href="/crops/paddy">धान</a> • <a href="/crops/indian-mustard">सरसों</a> • <a href="/crops/chickpea">चना</a> • <a href="/crops/soybean">सोयाबीन</a> • <a href="/crops/sugarcane">गन्ना</a> • <a href="/crops/potato">आलू</a> • <a href="/crops/onion">प्याज</a> • <a href="privacy.html">गोपनीयता नीति (DPDP Act 2023)</a> • <a href="#privacy" onclick="event.preventDefault(); KrishiPrivacy.open()">गोपनीयता विकल्प</a> • मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी</p>
           </footer>
 
         </main>
@@ -2041,6 +2047,7 @@
   <script src="agri-news.js"></script>
   <script src="personalise.js"></script>
   <script src="feedback.js"></script>
+  <script src="privacy-center.js"></script>
   <script src="alerts-rules.js"></script>
   <script src="outbreak-radar.js"></script>
   <script src="spray-diary.js"></script>

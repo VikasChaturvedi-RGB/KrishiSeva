@@ -8,6 +8,7 @@ const SITE = 'https://mridak.com';
 export const PASHU_REVIEWED = '2026-12-22';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ORDER = ['cow', 'buffalo', 'goat', 'sheep', 'poultry'];
+const EN = { cow: 'Cow', buffalo: 'Buffalo', goat: 'Goat', sheep: 'Sheep', poultry: 'Backyard poultry' };
 const topic = Object.fromEntries(TOPICS.map(([k, hi, icon]) => [k, { hi, icon }]));
 const short = (a) => ANIMALS[a].short || ANIMALS[a].hi;
 const VET_BOX = '⚠️ यह पन्ना पहचान और बचाव के लिए है, इलाज के लिए नहीं। दवा, इंजेक्शन और उनकी मात्रा केवल पशु चिकित्सक तय करें। इलाज के बाद दूध, मांस या अंडा कितने दिन न बेचें, यह भी उन्हीं से पूछें।';
@@ -68,7 +69,7 @@ __HEAD__
 <h1>${h1}</h1>
 ${body}
 </main><footer><p>यह जानकारी ICAR संस्थानों (IVRI, CIRG, DPR, CARI, NBAGR), राष्ट्रीय डेयरी विकास बोर्ड (NDDB), तमिलनाडु कृषि विश्वविद्यालय और भारत सरकार के दस्तावेज़ों से ली गई है; हर खंड के नीचे स्रोत दिया है। दवा और इलाज के लिए पशु चिकित्सक से मिलें। अंतिम समीक्षा: दिसंबर 2026।</p>
-<p><a href="/">मृदक ऐप</a> • <a href="/pashu">पशुपालन</a> • <a href="/crops">फसलें</a> • <a href="/mandi">मंडी भाव</a> • <a href="/privacy">गोपनीयता नीति</a></p></footer>
+<p><a href="/">मृदक ऐप</a> • <a href="/pashu">पशुपालन</a> • <a href="/crops">फसलें</a> • <a href="/mandi">मंडी भाव</a> • <a href="/about">हमारे बारे में</a> • <a href="/privacy">गोपनीयता नीति</a></p></footer>
 </body></html>
 `;
 }
@@ -118,7 +119,10 @@ export function buildPashu({ CSS, head }) {
     h1: `🐾 ${esc(iTitle)}`, crumbs: [['मृदक', '/'], ['पशुपालन', '/pashu']],
     graph: [{ '@type': 'CollectionPage', name: iTitle, inLanguage: 'hi-IN', url: SITE + '/pashu', dateModified: PASHU_REVIEWED }],
     body: `<p class="lead">हर पशु के लिए 8 विषय: नस्लें, आहार, आवास, टीके, रोग, प्रजनन, योजनाएँ, और पशु बीमार हो तो आज क्या करें। हर बात के नीचे उसका सरकारी स्रोत दिया है।</p>
-${ORDER.map((a) => `<h2>${ANIMALS[a].icon} <a href="/pashu/${a}">${esc(ANIMALS[a].hi)}</a></h2><div class="tags">${TOPICS.map(([k, hi]) => `<a href="/pashu/${a}/${k}">${esc(hi)}</a>`).join('')}</div>`).join('\n')}
+<h2>पशु चुनें</h2><div class="grid">${ORDER.map((a) => `<a href="/pashu/${a}">${ANIMALS[a].icon} ${esc(ANIMALS[a].hi)}<small>${EN[a]}</small></a>`).join('')}</div>
+<h2>पशु बीमार है?</h2><div class="grid">${ORDER.map((a) => `<a href="/pashu/${a}/sick">${ANIMALS[a].icon} ${esc(short(a))} बीमार हो तो<small>आज क्या करें, कब डॉक्टर बुलाएँ</small></a>`).join('')}</div>
+<h2>टीकाकरण कैलेंडर</h2><div class="grid">${ORDER.map((a) => `<a href="/pashu/${a}/vaccination">${ANIMALS[a].icon} ${esc(short(a))} के टीके<small>कौन सा टीका, किस उम्र में</small></a>`).join('')}</div>
+<div class="cta"><a href="/">📱 मृदक ऐप खोलें</a><a class="alt" href="/#question">❓ प्रश्न पूछें</a></div>
 <p class="warn">${esc(VET_BOX)}</p>
 ${section(ANIMALS.cow.sick.at(-1))}`
   });

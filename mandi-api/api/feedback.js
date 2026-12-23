@@ -19,7 +19,7 @@ const ALLOWED_ORIGINS = [
   'https://mridak.com', 'https://www.mridak.com', 'https://kris-seva.web.app', 'https://kris-seva.firebaseapp.com',
   'https://appassets.androidplatform.net', 'http://localhost:4173', 'http://localhost:5000'
 ];
-const TYPES = ['feedback', 'question', 'feature', 'problem', 'helpful']; // helpful = 👍/👎 under an advice
+const TYPES = ['feedback', 'question', 'feature', 'problem', 'privacy', 'helpful']; // privacy = DPDP grievance or data request // helpful = 👍/👎 under an advice
 const PER_HOUR = 6, VOTES_PER_HOUR = 20;
 
 let ready = null;

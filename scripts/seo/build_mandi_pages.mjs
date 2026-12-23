@@ -83,7 +83,7 @@ main{max-width:760px;margin:0 auto;padding:16px}nav{font-size:14px;color:#475569
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.cta a{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:12px;background:#14532d;color:#fff}.cta a.alt{background:#fff;color:#14532d;border:2px solid #14532d}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.g a{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-decoration:none;color:#0f172a;font-weight:600}.g small{display:block;color:#64748b;font-weight:400}
 details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;color:#0f172a;cursor:pointer}footer{max-width:760px;margin:24px auto 0;padding:16px;font-size:13px;color:#475569;border-top:1px solid #e2e8f0}`;
-const GTM = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
+const GTM = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:(function(){try{return localStorage.getItem('mridak_analytics_consent_v1')==='yes'?'granted':'denied'}catch(e){return 'denied'}})()});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBCCK936"></script>`;
 
 function html({ l, url, title, desc, crumbs, body, faq = [], date, versions }) {

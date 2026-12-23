@@ -20,6 +20,7 @@ import { planWarnings, planOutbreaks, isTopic } from '../mandi-api/lib/live-core
 import LGD from '../mandi-api/lib/lgd-districts.js';
 import { readQuestion, cleanAnswer, namesChemical, buildPrompt } from '../mandi-api/lib/ask-core.js';
 import { mergeBackup, MAX } from '../mandi-api/lib/backup-core.js';
+import { validate as validateFeedback } from '../mandi-api/api/feedback.js';
 import { vetCandidates, varietyKey, hostOf } from './research_variety_updates.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -759,6 +760,41 @@ t('animal pages: every page built, sourced, linked, and with no medicine names o
   }
   assert.ok(!fs.existsSync(path.join(root, 'android_app/app/src/main/assets/pwa/images/pashu')), 'breed photos went into the app');
   assert.ok(fs.existsSync(dir));
+});
+
+// --- DPDP Act 2023 / Rules 2025
+t('DPDP: consent before statistics and accounts, rights, grievance and notice', () => {
+  const W = path.join(root, 'web_simulator'), read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+  // usage statistics are off until the farmer says yes, on every page that loads Google's tag
+  const pages = ['web_app/index.html', 'web_app/crops/coconut.html', 'web_app/pashu/index.html', 'web_app/machines/index.html'];
+  const mandiSrc = read('scripts/seo/build_mandi_pages.mjs'); // price pages are built by the daily job
+  assert.ok(!/analytics_storage:'granted'/.test(mandiSrc) && mandiSrc.includes('mridak_analytics_consent_v1'), 'price pages turn statistics on without consent');
+  for (const p of pages) {
+    const h = read(p);
+    if (!h.includes('googletagmanager')) continue;
+    assert.ok(!/analytics_storage\s*:\s*'granted'/.test(h), p + ' turns statistics on without consent');
+    assert.ok(h.includes('mridak_analytics_consent_v1'), p + ' ignores the farmer\'s choice');
+  }
+  // sign-up asks for 18+ and consent, and the check runs before any account is made
+  const idx = read('web_simulator/index.html'), hub = read('web_simulator/auth-hub.js');
+  assert.ok(/id="authSignupConsent"/.test(idx) && idx.includes('18 वर्ष'), 'sign-up has no consent box');
+  const cont = hub.slice(hub.indexOf('function signupContinue'), hub.indexOf('function signupWithGoogle'));
+  assert.ok(cont.indexOf('consentTicked()') > 0 && cont.indexOf('consentTicked()') < cont.indexOf("api('mpin-signup'"), 'account made before consent');
+  assert.ok(/function signupWithGoogle\(\) \{\s*if \(!consentTicked\(\)\) return;/.test(hub), 'Google sign-up skips consent');
+  // server: consent needs 18+, data access, nominee, and deletion erases the consent record
+  const auth = read('mandi-api/api/auth.js');
+  for (const a of ["'privacy-get'", "'privacy-set'", "'account-data'", 'ADULT_REQUIRED', 'BAD_NOMINEE']) assert.ok(auth.includes(a), a);
+  const del = auth.slice(auth.indexOf("async 'account-delete'"));
+  assert.ok(del.includes("collection('privacy').doc(uid)"), 'deleting the account keeps the consent record');
+  // grievance requests are accepted by the server
+  assert.equal(validateFeedback({ type: 'privacy', message: 'मेरा डेटा हटाएं कृपया' }).doc.type, 'privacy');
+  assert.ok(read('web_simulator/feedback.js').includes("id: 'privacy'"));
+  // the notice names the rights, the grievance time, the Board and breach reporting
+  const notice = read('web_simulator/privacy.html');
+  for (const w of ['90 दिन', 'डेटा संरक्षण बोर्ड', '72 घंटे', 'नॉमिनी', '18 वर्ष', 'सहमति वापस', 'version 2026-12-23']) assert.ok(notice.includes(w), 'notice lacks ' + w);
+  const pc = read('web_simulator/privacy-center.js');
+  assert.ok(pc.includes("VERSION = '2026-12-23'"), 'consent version differs from the notice');
+  assert.ok(fs.existsSync(path.join(W, 'privacy-center.js')));
 });
 
 // --- files the app needs without internet

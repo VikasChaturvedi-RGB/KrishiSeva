@@ -1607,7 +1607,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadDiagnosisHistory();
 
   // Login is optional: everyone starts on Home (guest-mode.js offers a free account, never forces it).
-  // PWA deep-link shortcuts: #scan, #diy, #mitra, #mandi
+  // PWA deep-link shortcuts: #scan, #diy, #mitra, #mandi, #feedback, #question (the About page links to the last two)
   {
     const hash = (window.location.hash || '').toLowerCase();
     // First history entry = Home with a clean URL, so Back from a deep link lands on Home and a reload doesn't jump
@@ -1616,6 +1616,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (hash === '#diy') switchView('viewClinic');
     else if (hash === '#mitra') openEcosystemView('viewMitra', document.getElementById('navMitra'));
     else if (hash === '#mandi') openEcosystemView('viewMandi', document.getElementById('navMandi'));
+    else if ((hash === '#feedback' || hash === '#question') && window.KrishiFeedback) { switchView('viewHome', false); window.KrishiFeedback.open(hash.slice(1)); }
     else switchView('viewHome', false);
   }
 });

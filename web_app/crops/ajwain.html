@@ -31,7 +31,7 @@
 <meta name="theme-color" content="#14532d">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:(function(){try{return localStorage.getItem('mridak_analytics_consent_v1')==='yes'?'granted':'denied'}catch(e){return 'denied'}})()});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBCCK936"></script>
 <style>:root{--g:#14532d;--g2:#166534;--gw:#f0fdf4;--ink:#0f172a;--body:#334155;--mute:#64748b;--line:#e2e8f0;--amber:#b45309;--aw:#fffbeb}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -78,7 +78,7 @@ footer{max-width:760px;margin:24px auto 0;padding:16px;font-size:13px;color:var(
 </main>
 <footer>
 <p>जानकारी ICAR संस्थानों, राज्य कृषि विश्वविद्यालयों व केंद्रीय/राज्य किस्म विमोचन समितियों की सिफ़ारिशों पर आधारित है; किसी निजी ब्रांड का प्रचार नहीं। अंतिम समीक्षा: 1 दिसंबर 2026। अपने क्षेत्र के लिए नज़दीकी KVK या किसान कॉल सेंटर <b>1800-180-1551</b> से पुष्टि करें।</p>
-<p><a href="/">मृदक ऐप</a> • <a href="/crops">सभी फसलें</a> • <a href="/download">Android ऐप</a> • <a href="/privacy">गोपनीयता नीति</a></p>
+<p><a href="/">मृदक ऐप</a> • <a href="/crops">सभी फसलें</a> • <a href="/download">Android ऐप</a> • <a href="/about">हमारे बारे में</a> • <a href="/privacy">गोपनीयता नीति</a></p>
 </footer>
 </body>
 </html>
