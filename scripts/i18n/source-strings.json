@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-23T07:54:57.240Z",
- "count": 6671,
+ "generatedAt": "2026-12-25T00:35:13.593Z",
+ "count": 6670,
  "strings": [
   {
    "key": "ftarqz",
@@ -1036,14 +1036,6 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
-   ]
-  },
-  {
-   "key": "18n8ort",
-   "text": "• मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी",
-   "placeholders": 0,
-   "files": [
-    "index.html"
    ]
   },
   {
@@ -2826,19 +2818,12 @@
    ]
   },
   {
-   "key": "1yoyuev",
-   "text": "163 फसलों की खेती की जानकारी",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "x5fkx7",
    "text": "163 फसलों की जानकारी",
    "placeholders": 0,
    "files": [
-    "404.html"
+    "404.html",
+    "index.html"
    ]
   },
   {
@@ -11504,6 +11489,14 @@
    ]
   },
   {
+   "key": "pgz2qf",
+   "text": "ऐप को बेहतर बनाने के लिए हमें आपके उपयोग की जानकारी का विश्लेषण (Analytics) करने की अनुमति दें। इसके लिए Google Analytics इस्तेमाल होता है।",
+   "placeholders": 0,
+   "files": [
+    "privacy-center.js"
+   ]
+  },
+  {
    "key": "ghfhz5",
    "text": "ऐप खोलें",
    "placeholders": 0,
@@ -15510,14 +15503,6 @@
    ]
   },
   {
-   "key": "1fa5oeb",
-   "text": "क्या हम गिन सकते हैं कि ऐप के कौन-से हिस्से ज़्यादा काम आते हैं? इसके लिए Google Analytics इस्तेमाल होता है।",
-   "placeholders": 0,
-   "files": [
-    "privacy-center.js"
-   ]
-  },
-  {
    "key": "b1z2mq",
    "text": "क्यारी",
    "placeholders": 0,
@@ -18726,7 +18711,8 @@
    "text": "गोपनीयता नीति",
    "placeholders": 0,
    "files": [
-    "about.html"
+    "about.html",
+    "index.html"
    ]
   },
   {
@@ -43273,6 +43259,14 @@
   {
    "key": "13y9c5q",
    "text": "मृदक (Mridak) — किसान मार्गदर्शक",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "1nv411r",
+   "text": "मृदक (Mridak) — किसानों के लिए निःशुल्क जानकारी",
    "placeholders": 0,
    "files": [
     "index.html"
