@@ -164,7 +164,7 @@ ${near.length ? `<h2>${esc(t.otherStates)}</h2><div class="g">${near.map((o) => 
         const answer = [fill(t.ans, w), high, part || low[4] === best[4] ? '' : fill(t.low, { M: low[0], H: rs(low[4]) })].filter(Boolean).join(' ');
         const prev = c.days.length > 1 ? c.days[c.days.length - 2] : null;
         const others = byCrop[code].filter((x) => x.slug !== s.slug && x.c.page).slice(0, 12);
-        add(u, c.date, html({ l, url: u, title: fill(t.cTitle, w), date: c.date, crumbs: [...top0, [s.name, url], [n.name, u]], desc: answer.slice(0, 158), versions: versions(tail, (x) => x.states.some((o) => o.slug === s.slug && o.rows.some(([k]) => k === code))),
+        add(u, c.date, html({ l, url: u, title: `${c.date === today ? t.todayW : t.latestW} ${fill(t.cTitle, w)}`, date: c.date, crumbs: [...top0, [s.name, url], [n.name, u]], desc: answer.slice(0, 158), versions: versions(tail, (x) => x.states.some((o) => o.slug === s.slug && o.rows.some(([k]) => k === code))),
           faq: [[fill(t.q1, w), answer], [fill(t.q2, w), `${day(best[6])}: ${high} ${t.freight}`]],
           body: `<h1>${n.icon} ${esc(fill(t.cH, w))}</h1>
 <p class="ans"><b>${rs(c.median)}</b> ${esc(t.unit)}<br>${esc(answer)}${prev ? ' ' + esc(fill(t.prev, { D: day(prev[0]), P: rs(prev[1]) })) : ''}${c.com ? `<br><small>${esc(fill(t.product, w))}</small>` : ''}</p>${staleNote(c.date)}

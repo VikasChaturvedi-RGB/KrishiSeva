@@ -163,7 +163,8 @@ function cropPage(c) {
 
   // Google shows about 60 characters of a title and 155 of a description
   const shortHi = hi.replace(/\s*[(/].*$/, ''), shortEn = en.replace(/\s*[(/].*$/, '');
-  const title = `${shortHi} की खेती (${shortEn}): किस्में, खाद, रोग | मृदक`;
+  // "बुवाई का समय" matches searches like "<crop> season" / "कब लगाएं"; only where the page gives the months
+  const title = `${shortHi} की खेती (${shortEn}): ${a.sowingWindowHi ? 'बुवाई का समय, ' : ''}किस्में, खाद, रोग | मृदक`;
   const cut = (t, n) => (t.length <= n ? t : t.slice(0, n).replace(/[\s,;:–-]+\S*$/, '') + '…');
   const description = cut(`${hi}: ${a.sowingWindowHi ? 'बुवाई ' + a.sowingWindowHi.split('•')[0].replace(/\(.*$/, '').trim() + '। ' : ''}${vars.length} सरकारी किस्में, प्रति एकड़ खाद, सिंचाई, रोग-कीट और खरपतवार का इलाज। मुफ़्त, हिन्दी में।`, 155);
 
