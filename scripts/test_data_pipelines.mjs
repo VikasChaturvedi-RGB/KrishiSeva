@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Offline tests for the data pipelines (no network, no keys):
 //   node scripts/test_data_pipelines.mjs
+import { mspOn, MSP } from './seo/msp.mjs';
 import { unapproved } from './data/merge_label_review.mjs';
 import assert from 'node:assert/strict';
 import * as PASHU from './seo/pashu-data.mjs';
@@ -561,6 +562,16 @@ t('mandi pages: real prices only, old prices keep their date, pages never vanish
   assert.equal(mandi.merge(mandi.merge({}, 'Punjab', f1, '2026-12-20'), 'Punjab', f2, '2026-12-20').Punjab.WHEAT.days.length, 1);
 });
 
+t('mandi pages: MSP only from the official table, for the right product and season', () => {
+  assert.deepEqual(mspOn('WHEAT', 'Wheat', '2026-12-26').now.p, [2585]);
+  assert.deepEqual(mspOn('WHEAT', 'Wheat', '2026-12-26').next, { from: '2027-04-01', p: [2610] });
+  assert.deepEqual(mspOn('PADDY', 'Paddy(Dhan)(Common)', '2026-12-26').now.p, [2441, 2461]);
+  assert.equal(mspOn('PADDY', 'Paddy(Dhan)(Basmati)', '2026-12-26'), null, 'no MSP for basmati');
+  assert.equal(mspOn('CHICKPEA', 'Bengal Gram Dal (Chana Dal)', '2026-12-26'), null, 'no MSP for dal');
+  assert.equal(mspOn('COTTON', 'Cotton', '2027-10-05'), null, 'no MSP after the season ends');
+  assert.equal(mspOn('ONION', 'Onion', '2026-12-26'), null);
+  assert.equal(Object.keys(MSP).length, 20);
+});
 t('mandi pages: every language has every sentence, with the same blanks to fill', () => {
   const blanks = (x) => [...new Set(x.match(/\{\w\}/g) || [])].sort().join();
   const onlyAll = ['state', 'crops_n', 'nTitle', 'nH', 'nAns', 'nList', 'nQ', 'iTitle', 'iDesc', 'iH', 'iIntro', 'pickState', 'pickCrop', 'allPrices'], onlyHi = ['guide', 'guides'];

@@ -19,6 +19,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LANG } from './mandi-lang.mjs';
 import { GUIDES } from './crop-lang.mjs';
+import { mspOn } from './msp.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = 'https://mridak.com';
@@ -42,6 +43,10 @@ export const STATES = {
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = {};
 const dayIn = (l) => (iso) => (fmt[l] = fmt[l] || new Intl.DateTimeFormat(l + '-IN-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })).format(new Date(iso + 'T00:00:00Z')).replace(/(\p{L}\p{M}*),/u, '$1');
+const sfmt = {};
+const shortIn = (l) => (iso) => (sfmt[l] = sfmt[l] || new Intl.DateTimeFormat(l + '-IN-u-nu-latn', { day: 'numeric', month: 'short', timeZone: 'UTC' })).format(new Date(iso + 'T00:00:00Z'));
+// Sold by count or bunch in some markets: a price per kg would mislead
+const NO_KG = new Set(['COCONUT', 'ROSE']);
 const fill = (t, v) => t.replace(/\{(\w)\}/g, (_, k) => v[k]);
 const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const daysOld = (iso, today) => Math.round((Date.parse(today) - Date.parse(iso)) / 864e5);
@@ -82,7 +87,11 @@ main{max-width:760px;margin:0 auto;padding:16px}nav{font-size:14px;color:#475569
 .t{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;text-align:left;border-top:1px solid #e2e8f0}tr:first-child th{border-top:0}th{color:#475569;font-size:13px}td.n,th.n{text-align:right}td.n{white-space:nowrap}td small{display:block;color:#64748b;white-space:normal;overflow-wrap:anywhere}td:first-child{overflow-wrap:anywhere}@media(max-width:420px){th,td{padding:9px 6px}table{font-size:14px}th{font-size:12px}}
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.cta a{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:12px;background:#14532d;color:#fff}.cta a.alt{background:#fff;color:#14532d;border:2px solid #14532d}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.g a{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;text-decoration:none;color:#0f172a;font-weight:600}.g small{display:block;color:#64748b;font-weight:400}
-details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;color:#0f172a;cursor:pointer}footer{max-width:760px;margin:24px auto 0;padding:16px;font-size:13px;color:#475569;border-top:1px solid #e2e8f0}`;
+details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;color:#0f172a;cursor:pointer}.hero{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:14px;color:#14532d}.hero .big{font-size:34px;line-height:1.1}.hero .kg{display:inline-block;margin-top:4px;background:#fff;border:1px solid #bbf7d0;border-radius:99px;padding:2px 10px;font-weight:700}.hero .src{display:block;margin-top:10px;color:#475569}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:12px}.chip{background:#fff;border-radius:12px;padding:8px 10px;border:1px solid #e2e8f0;border-top:4px solid #94a3b8}.chip b{display:block;font-size:15px;color:#0f172a}.chip small{color:#475569;font-size:12px}.chip.up{border-top-color:#16a34a}.chip.up b{color:#15803d}.chip.dn{border-top-color:#dc2626}.chip.dn b{color:#b91c1c}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 10px 8px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}.bars i{display:block;width:100%;max-width:38px;background:linear-gradient(#22c55e,#15803d);border-radius:6px 6px 2px 2px}.bars div:last-child i{background:linear-gradient(#f59e0b,#b45309)}.bars span{font-size:10px;color:#334155;white-space:nowrap}.bars small{font-size:10px;color:#64748b;white-space:nowrap;margin-top:4px}
+.mk{background:#fff;border:1px solid #e2e8f0;border-radius:12px}.mk div{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr) 96px;gap:8px;align-items:center;padding:9px 10px;border-top:1px solid #e2e8f0}.mk>div:first-child{border-top:0}.mk details{border:0;border-top:1px solid #e2e8f0;border-radius:0;margin:0;padding:0}.mk summary{padding:10px;text-align:center;color:#166534}.mk p{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.3}.mk small{display:block;color:#64748b;font-size:12px}.mk .n{text-align:right}.bar{display:block;height:10px;background:#f1f5f9;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e;border-radius:99px}
+.tr{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #16a34a;border-radius:12px;padding:10px 12px;margin:12px 0}footer{max-width:760px;margin:24px auto 0;padding:16px;font-size:13px;color:#475569;border-top:1px solid #e2e8f0}`;
 const GTM = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:(function(){try{return localStorage.getItem('mridak_analytics_consent_v1')==='yes'?'granted':'denied'}catch(e){return 'denied'}})()});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBCCK936"></script>`;
 
@@ -139,6 +148,7 @@ export function buildPages(store, catalog, cropSlugs, today, names = {}) {
 
   for (const l of langs) {
     const t = LANG[l], { states, byCrop, national } = sets[l], day = dayIn(l), root0 = base(l);
+    const short = shortIn(l);
     const nm = (code) => ({ name: cropName(l, code), en: clean(cat[code].en), icon: cat[code].icon || '🌱', slug: cropSlugs[code] });
     const top0 = t.all ? [[t.mandi, root0]] : [];
     const share = (text, url) => `<div class="cta"><a href="https://wa.me/?text=${encodeURIComponent(text + '\n' + SITE + url)}" rel="nofollow">${esc(t.share)}</a><a class="alt" href="${t.home}#mandi">${esc(t.see)}</a></div>`;
@@ -164,15 +174,48 @@ ${near.length ? `<h2>${esc(t.otherStates)}</h2><div class="g">${near.map((o) => 
         const answer = [fill(t.ans, w), high, part || low[4] === best[4] ? '' : fill(t.low, { M: low[0], H: rs(low[4]) })].filter(Boolean).join(' ');
         const prev = c.days.length > 1 ? c.days[c.days.length - 2] : null;
         const others = byCrop[code].filter((x) => x.slug !== s.slug && x.c.page).slice(0, 12);
+        // Trend over the days we keep: first day against today, and the range between
+        const first = c.days.length > 2 && daysOld(c.days[0][0], c.date) >= 2 ? c.days[0] : null;
+        const change = first ? c.median - first[1] : 0, pct = first ? Math.round((Math.abs(change) / first[1]) * 100) : 0;
+        const trend = first ? fill(pct < 3 ? t.tSame : change > 0 ? t.tUp : t.tDown, { D: day(first[0]), P: rs(first[1]), H: `${rs(Math.abs(change))} (${pct}%)` }) : '';
+        const meds = c.days.map(([, m]) => m), range = first ? fill(t.tRange, { N: c.days.length, L: rs(Math.min(...meds)), H: rs(Math.max(...meds)) }) : '';
+        // Today against the government MSP (official PIB figures, scripts/seo/msp.mjs)
+        const ms = mspOn(code, c.com, c.date), mp = ms && ms.now.p;
+        const mspTxt = ms ? (mp.length > 1 ? fill(t.mspEq.split(/(?<=\{P\}[।.])/)[0], { Y: ms.now.label, P: mp.map(rs).join(' – ') })
+          : fill(Math.abs(c.median - mp[0]) / mp[0] < 0.02 ? t.mspEq : c.median > mp[0] ? t.mspUp : t.mspDown, { Y: ms.now.label, P: rs(mp[0]), H: `${rs(Math.abs(c.median - mp[0]))} (${Math.round((Math.abs(c.median - mp[0]) / mp[0]) * 100)}%)` }))
+          + (ms.next ? ' ' + fill(t.mspNext, { D: day(ms.next.from), P: ms.next.p.map(rs).join(' – ') }) : '') : '';
+        // This state against the middle of all states with fresh prices (Hindi pages list every state)
+        const allSt = (sets.hi.byCrop[code] || []).filter((x) => x.c.com === c.com && Math.abs(daysOld(x.c.date, c.date)) <= 3);
+        const nat = allSt.length >= 3 ? mid(allSt.map((x) => x.c.median)) : 0, nd = c.median - nat, np = nat ? Math.round((Math.abs(nd) / nat) * 100) : 0;
+        const natTxt = nat ? fill(np < 3 ? t.natEq : nd > 0 ? t.natUp : t.natDown, { S: s.name, P: rs(nat), N: allSt.length, H: `${rs(Math.abs(nd))} (${np}%)` }) : '';
+        const gap = !part && low !== best && best[4] > low[4] ? fill(t.gap, { H: rs(best[4] - low[4]), N: Math.round(((best[4] - low[4]) / low[4]) * 100) }) : '';
+        // What the page shows: numbers and pictures; the sentences go into the questions below
+        const kg = NO_KG.has(code) ? '' : `<span class="kg">₹${(c.median / 100).toLocaleString('en-IN', { maximumFractionDigits: 1 })} ${esc(t.perKg)}</span>`;
+        const chip = (dir, top, sub) => `<span class="chip ${dir}"><b>${top}</b><small>${sub}</small></span>`;
+        const arrow = (d, p) => (p < 3 ? '≈' : d > 0 ? '▲' : '▼'), cls = (d, p) => (p < 3 ? 'eq' : d > 0 ? 'up' : 'dn');
+        const chips = [
+          first ? chip(cls(change, pct), `${arrow(change, pct)} ${pct}%`, `${short(first[0])} → ${short(c.date)}`) : '',
+          ms ? (mp.length > 1 ? chip('eq', `MSP ${mp.map(rs).join('–')}`, ms.now.label)
+            : chip(cls(c.median - mp[0], Math.abs(c.median - mp[0]) / mp[0] < 0.02 ? 0 : 9), `MSP ${rs(mp[0])}`, `${arrow(c.median - mp[0], Math.abs(c.median - mp[0]) / mp[0] < 0.02 ? 0 : 9)} ${rs(Math.abs(c.median - mp[0]))} • ${ms.now.label}`)) : '',
+          nat ? chip(cls(nd, np), `${esc(t.kIndia)} ${rs(nat)}`, `${arrow(nd, np)} ${rs(Math.abs(nd))} (${np}%)`) : ''].filter(Boolean).join('');
+        // Bars run from a little under the lowest price, so differences between markets show
+        const top = Math.max(...c.markets.map((m) => m[4])), floor = Math.min(...c.markets.map((m) => m[4])) * 0.8;
+        const row = (m) => `<div><p><b>${esc(m[0])}</b><small>${esc(m[1])}${m[2] && m[2] !== 'Other' && m[2] !== c.com ? ' • ' + esc(m[2]) : ''}${m[6] !== c.date ? ' • ' + short(m[6]) : ''}</small></p><span class="bar"><i style="width:${top > floor ? Math.max(6, Math.round(((m[4] - floor) / (top - floor)) * 100)) : 60}%"></i></span><p class="n"><b>${rs(m[4])}</b><small>${m[3] !== m[5] ? `${rs(m[3])}–${rs(m[5])}` : ''}</small></p></div>`;
+        const lo = Math.min(...meds) * 0.85, hiD = Math.max(...meds);
+        const chart = c.days.length > 2 ? `<div class="bars" aria-hidden="true">${c.days.map(([d, v]) => `<div><span>${Math.round(v).toLocaleString('en-IN')}</span><i style="height:${hiD > lo ? Math.round(15 + (85 * (v - lo)) / (hiD - lo)) : 60}%"></i><small>${short(d)}</small></div>`).join('')}</div>` : '';
+        const guide = t.guide ? `<a href="/crops/${n.slug}">${esc(fill(t.guide, w))}</a>` : GUIDES[l] && GUIDES[l].crops.includes(code) ? `<a href="/crops/${l}/${n.slug}">${esc(fill(GUIDES[l].w.more, w))}</a>` : '';
         add(u, c.date, html({ l, url: u, title: `${c.date === today ? t.todayW : t.latestW} ${fill(t.cTitle, w)}`, date: c.date, crumbs: [...top0, [s.name, url], [n.name, u]], desc: answer.slice(0, 158), versions: versions(tail, (x) => x.states.some((o) => o.slug === s.slug && o.rows.some(([k]) => k === code))),
-          faq: [[fill(t.q1, w), answer], [fill(t.q2, w), `${day(best[6])}: ${high} ${t.freight}`]],
+          faq: [[fill(t.q1, w), `${answer}${prev ? ' ' + fill(t.prev, { D: day(prev[0]), P: rs(prev[1]) }) : ''}${natTxt ? ' ' + natTxt : ''}`],
+            ...(trend ? [[fill(t.q3, w), `${trend} ${range}`]] : []),
+            ...(ms ? [[fill(t.q4, w), `${mspTxt} ${t.mspNote}`]] : []),
+            [fill(t.q2, w), `${day(best[6])}: ${high}${gap ? ' ' + gap : ''} ${t.freight}`]],
           body: `<h1>${n.icon} ${esc(fill(t.cH, w))}</h1>
-<p class="ans"><b>${rs(c.median)}</b> ${esc(t.unit)}<br>${esc(answer)}${prev ? ' ' + esc(fill(t.prev, { D: day(prev[0]), P: rs(prev[1]) })) : ''}${c.com ? `<br><small>${esc(fill(t.product, w))}</small>` : ''}</p>${staleNote(c.date)}
+<div class="hero"><div><b class="big">${rs(c.median)}</b> <span>${esc(t.unit)}</span></div>${kg}${chips ? `<div class="chips">${chips}</div>` : ''}<small class="src">${esc(fill(t.markets, { N: c.count }))} • ${day(c.date)}${c.com ? ' • ' + esc(c.com) : ''}</small></div>${staleNote(c.date)}
+${chart ? `<h2>${esc(t.days)}</h2>${chart}` : ''}
+<h2>${esc(fill(part ? t.listCut : t.list, w))}</h2><div class="mk">${c.markets.slice(0, 10).map(row).join('')}${c.markets.length > 10 ? `<details><summary>+${c.markets.length - 10}</summary>${c.markets.slice(10).map(row).join('')}</details>` : ''}</div>
 ${share(`${fill(t.cH, w)}: ${rs(c.median)} ${t.unit}. ${high}`, u)}
-<h2>${esc(fill(part ? t.listCut : t.list, w))}</h2><div class="t"><table><tr><th>${esc(t.market)}</th><th class="n">${esc(t.min)}</th><th class="n">${esc(t.usual)}</th><th class="n">${esc(t.max)}</th></tr>${c.markets.map((m) => `<tr><td>${esc(m[0])}<small>${esc(m[1])}${m[2] && m[2] !== 'Other' ? ' • ' + esc(m[2]) : ''} • ${day(m[6])}</small></td><td class="n">${rs(m[3])}</td><td class="n"><b>${rs(m[4])}</b></td><td class="n">${rs(m[5])}</td></tr>`).join('')}</table></div>
-${c.days.length > 2 ? `<h2>${esc(t.days)}</h2><div class="t"><table><tr><th>${esc(t.date)}</th><th class="n">${esc(t.mid)}</th></tr>${[...c.days].reverse().map(([d, x]) => `<tr><td>${day(d)}</td><td class="n">${rs(x)}</td></tr>`).join('')}</table></div>` : ''}
-${others.length ? `<h2>${esc(fill(t.others, w))}</h2><div class="g">${others.map((x) => `<a href="${root0}/${x.slug}/${n.slug}">${esc(x.name)}<small>${rs(x.c.median)} • ${day(x.c.date)}</small></a>`).join('')}</div>` : ''}
-<p><a href="${url}">${esc(fill(t.back, w))}</a>${t.guide ? ` • <a href="/crops/${n.slug}">${esc(fill(t.guide, w))}</a>` : GUIDES[l] && GUIDES[l].crops.includes(code) ? ` • <a href="/crops/${l}/${n.slug}">${esc(fill(GUIDES[l].w.more, w))}</a>` : ''}</p>` }));
+${others.length ? `<h2>${esc(fill(t.others, w))}</h2><div class="g">${others.map((x) => `<a href="${root0}/${x.slug}/${n.slug}">${esc(x.name)}<small>${rs(x.c.median)} • ${short(x.c.date)}</small></a>`).join('')}</div>` : ''}
+<p><a href="${url}">${esc(fill(t.back, w))}</a>${guide ? ' • ' + guide : ''}</p>` }));
       }
     }
 
