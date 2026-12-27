@@ -19,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LANG } from './mandi-lang.mjs';
 import { GUIDES } from './crop-lang.mjs';
-import { mspOn } from './msp.mjs';
+import { mspOn, MSP, MSP_SOURCE } from './msp.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE = 'https://mridak.com';
@@ -285,6 +285,8 @@ async function main() {
   const parents = new Set([...files.keys()].map((u) => path.posix.dirname(u)));
   for (const [u, t] of files) { const p = path.join(out, u + (parents.has(u) ? '/index.html' : '.html')); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); }
   fs.writeFileSync(path.join(out, 'mandi/history.json'), JSON.stringify(store));
+  // The app reads the same MSP table (regexes as text)
+  fs.writeFileSync(path.join(out, 'mandi/msp.json'), JSON.stringify({ source: MSP_SOURCE, crops: Object.fromEntries(Object.entries(MSP).map(([k, v]) => [k, { com: v.com.source, seasons: v.seasons }])) }));
   fs.writeFileSync(path.join(out, 'sitemap-mandi.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   // Crop guides point at their own price page when there is one
   const has = new Set(crops); let linked = 0;

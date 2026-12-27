@@ -18,6 +18,13 @@
   // CDN-cached for 6 h. data.gov.in refuses US servers, so this must run in India.
   var LIVE_API = window.KRISHI_MANDI_API || 'https://mandi-api-black.vercel.app/api/mandi?state=';
 
+  // Our site's own daily file (built by the price-pages job): every state, last 14 days. It fills
+  // in when today's feed is still thin (early morning) and gives the trend, chart and all-India price.
+  var SITE = /(^|\.)mridak\.com$/.test(location.hostname) ? '' : 'https://mridak.com';
+  var HIST = null, MSPS = null;
+  function loadHist() { if (!HIST) HIST = fetchJson(SITE + '/mandi/history.json', 10000).catch(function () { HIST = null; return null; }); return HIST; }
+  function loadMsp() { if (!MSPS) MSPS = fetchJson(SITE + '/mandi/msp.json', 8000).catch(function () { MSPS = null; return null; }); return MSPS; }
+
   function fetchJson(url, ms) {
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
@@ -53,6 +60,48 @@
     });
   }
 
+  // history.json entry for one state → the same { meta, crops } shape as the live feed
+  function fromHist(store, state) {
+    var s = store && store[state];
+    if (!s) return null;
+    var crops = {}, asOf = '';
+    Object.keys(s).forEach(function (code) {
+      var v = s[code];
+      if (!v || !v.markets || daysOld(v.date) > 60) return;
+      crops[code] = {
+        markets: v.markets.map(function (m) { return { market: m[0], district: m[1], variety: m[2], minInrPerQtl: m[3], modalInrPerQtl: m[4], maxInrPerQtl: m[5], arrivalDate: m[6] }; }),
+        latestArrivalDate: v.date, days: v.days || [], median: v.median, count: v.count, com: v.com
+      };
+      if (v.date > asOf) asOf = v.date;
+    });
+    return Object.keys(crops).length ? { meta: { asOf: asOf, state: state }, crops: crops } : null;
+  }
+  function names(list) { var o = {}; list.forEach(function (m) { o[m.market] = 1; }); return o; }
+  // Live feed + our daily file: a fuller newer day wins; a thin newer day only adds its markets
+  function combine(live, hist) {
+    if (!live) return hist; if (!hist) return live;
+    var crops = {};
+    Object.keys(hist.crops).forEach(function (k) { crops[k] = Object.assign({}, hist.crops[k]); });
+    Object.keys(live.crops || {}).forEach(function (code) {
+      var L = live.crops[code], H = crops[code], lm = (L.markets || []).filter(function (m) { return m.modalInrPerQtl > 0; });
+      if (!lm.length) return;
+      var n = Object.keys(names(lm)).length, ld = L.latestArrivalDate || lm[0].arrivalDate;
+      var med = L.medianModalInrPerQtl || lm[0].modalInrPerQtl;
+      if (!H) { crops[code] = { markets: lm, latestArrivalDate: ld, days: [[ld, med]], median: med, count: L.marketsReporting || n }; return; }
+      if (ld <= H.latestArrivalDate) return;
+      if (n >= 3) {
+        crops[code] = Object.assign({}, H, { markets: lm, latestArrivalDate: ld, median: med, count: L.marketsReporting || n,
+          days: (H.days || []).filter(function (d) { return d[0] !== ld; }).concat([[ld, med]]) });
+      } else {
+        var seen = names(lm);
+        crops[code] = Object.assign({}, H, { markets: lm.concat(H.markets.filter(function (m) { return !seen[m.market]; }))
+          .sort(function (a, b) { return b.modalInrPerQtl - a.modalInrPerQtl; }) });
+      }
+    });
+    var asOf = [hist.meta.asOf, live.meta && live.meta.asOf].sort().pop();
+    return { meta: { asOf: asOf, state: hist.meta.state }, crops: crops };
+  }
+
   // state → { meta, crops } or null when we have no daily file for that state
   var MISS = {}; // key → time of last "no file" answer, so filter taps don't refetch 404s
   function load(state) {
@@ -71,10 +120,11 @@
       return (location.protocol === 'file:' ? loadViaScript(key) : fetchJson('data/mandi/' + key + '.json', 5000)
         .catch(function () { return loadViaScript(key); })).catch(function () { return null; });
     };
-    return Promise.all([live, remote]).then(function (r) {
-      return r[0] || r[1] ? r : local().then(function (l) { return [null, null, l]; });
+    return Promise.all([live, remote, loadHist()]).then(function (r) {
+      var h = fromHist(r[2], state);
+      return r[0] || r[1] || h ? [r[0], r[1], null, h] : local().then(function (l) { return [null, null, l, null]; });
     }).then(function (r) {
-      var d = newer(newer(r[0], r[1]), r[2]);
+      var d = combine(newer(newer(r[0], r[1]), r[2]), r[3]);
       if (d) cache[key] = d; else MISS[key] = Date.now();
       return d;
     });
@@ -178,6 +228,7 @@
     var bestBanner = document.getElementById('mandiBestNetBanner');
     var note = document.getElementById('mandiFreshnessNote');
     if (!listEl || !data) return false;
+    extras(function () { if (document.getElementById('mandiCardsList')) render(data, opts); });
     var list = rows(data, opts.crop, opts.district);
     if (!list.length) {
       if (!data || !data.crops || !Object.keys(data.crops).length) return false;
@@ -187,69 +238,123 @@
     }
 
     var asOf = data.meta && data.meta.asOf;
-    var age = daysOld(asOf);
-    if (note) {
-      note.style.display = '';
-      var stale = age > 3;
-      note.style.background = stale ? '#fef3c7' : '#ecfdf5';
-      note.style.borderColor = stale ? '#fcd34d' : '#86efac';
-      note.style.color = stale ? '#78350f' : '#14532d';
-      note.innerHTML = '<i class="fa-solid fa-' + (stale ? 'circle-info' : 'circle-check') + '"></i> ' + (isEn()
-        ? 'Agmarknet mandi prices (data.gov.in), reported up to <strong>' + fmtDate(asOf) + '</strong>' + (stale ? ' — not updated for ' + age + ' days; confirm before selling.' : '. Updated daily.')
-        : 'एगमार्कनेट मंडी भाव (data.gov.in), <strong>' + fmtDate(asOf) + '</strong> तक की आवक' + (stale ? ' — ' + age + ' दिन से अपडेट नहीं; बेचने से पहले पुष्टि करें।' : '। रोज़ अपडेट।'));
-    }
-
+    if (note) note.style.display = 'none';
     var qty = Math.max(1, Number(opts.lotQtl || 25));
     var dLower = String(opts.district || '').toLowerCase();
-    if (bestBanner) {
-      // Compare markets for one crop only: the chosen crop, or the farmer's own crop on "All"
-      var focus = opts.crop && opts.crop !== 'ALL' ? opts.crop : opts.farmerCrop;
-      var best = focus ? bestFor(data, focus, opts.district) : null;
-      if (best) {
-        var inDistrict = dLower && String(best.district).toLowerCase() === dLower;
-        bestBanner.style.display = '';
-        bestBanner.innerHTML = (isEn() ? 'Highest ' + esc(cropLabel(best.crop)) + ' rate' : esc(cropLabel(best.crop)) + ' का सबसे ऊँचा भाव') +
-          (inDistrict ? (isEn() ? ' in your district: ' : ' (आपका जिला): ') : ': ') +
-          '<strong>' + esc(best.market) + ' — ' + inr(best.modalInrPerQtl) + '/' + (isEn() ? 'qtl' : 'क्विं') + '</strong> ' +
-          '<small>(' + fmtDate(best.arrivalDate) + (isEn() ? '; freight not included)' : '; भाड़ा शामिल नहीं)') + '</small>';
-      } else {
-        bestBanner.style.display = 'none';
-      }
+    var focus = opts.crop && opts.crop !== 'ALL' ? opts.crop : '';
+    var c = focus && data.crops && data.crops[focus];
+    if (bestBanner) bestBanner.style.display = 'none';
+
+    // "All crops": one tile per crop, farmer's crop first — tap opens that crop
+    if (!c) {
+      var codes = Object.keys(data.crops || {}).filter(function (k) { var x = data.crops[k]; return x && x.markets && x.markets.length; });
+      codes.sort(function (p, q) { return (q === opts.farmerCrop) - (p === opts.farmerCrop) || ((data.crops[q].count || 0) - (data.crops[p].count || 0)); });
+      listEl.innerHTML = '<div class="md-wrap"><p class="md-src">' + (isEn() ? 'Agmarknet (data.gov.in), up to ' : 'एगमार्कनेट (data.gov.in), ') + fmtDate(asOf) + (isEn() ? '' : ' तक') + '</p>' +
+        '<div class="md-tiles">' + codes.map(function (k) {
+          var x = data.crops[k], tr = trendOf(x);
+          return '<button type="button" class="md-tile" onclick="KrishiMandiDaily.pick(\'' + k + '\')">' +
+            '<b>' + esc(cropLabel(k)) + '</b><strong>' + inr(medianOf(x)) + '</strong><small>' + (isEn() ? 'per qtl' : 'प्रति क्विं') + ' • ' + fmtDate(x.latestArrivalDate) + '</small>' +
+            (tr ? '<span class="md-tr ' + tr.cls + '">' + tr.arrow + ' ' + tr.pct + '%</span>' : '') + '</button>';
+        }).join('') + '</div></div>';
+      return true;
     }
 
-    // Where today's usual price sits between the lowest and highest price
-    function rangeBar(r) {
-      var lo = Number(r.minInrPerQtl), hi = Number(r.maxInrPerQtl), mo = Number(r.modalInrPerQtl);
-      if (!(lo > 0) || !(hi >= lo)) return '';
-      var pct = hi > lo ? Math.max(0, Math.min(100, (mo - lo) / (hi - lo) * 100)) : 50;
-      return '<div class="mandi-range"><div class="mandi-range-track" aria-hidden="true"><span class="mandi-range-dot" style="left:' + pct.toFixed(0) + '%"></span></div>' +
-        '<div class="mandi-range-ends"><span>' + (isEn() ? 'Lowest ' : 'सबसे कम ') + inr(lo) + '</span><span>' + (isEn() ? 'Highest ' : 'सबसे ज़्यादा ') + inr(hi) + '</span></div></div>';
+    var med = medianOf(c), mk = c.markets.slice().sort(function (p, q) {
+      var pd = dLower && String(p.district).toLowerCase() === dLower ? 1 : 0, qd = dLower && String(q.district).toLowerCase() === dLower ? 1 : 0;
+      return qd - pd || q.modalInrPerQtl - p.modalInrPerQtl;
+    });
+    var tr = trendOf(c), ms = mspFor(focus, c), nat = indiaFor(focus, c);
+    var today = new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
+    var chip = function (cls, top, sub) { return '<span class="md-chip ' + cls + '"><b>' + top + '</b><small>' + sub + '</small></span>'; };
+    var chips = [
+      tr ? chip(tr.cls, tr.arrow + ' ' + tr.pct + '%', fmtDate(tr.from) + ' → ' + fmtDate(c.latestArrivalDate)) : '',
+      ms ? (ms.p.length > 1 ? chip('eq', 'MSP ' + ms.p.map(inr).join('–'), ms.label)
+        : chip(cmp(med, ms.p[0], 2).cls, 'MSP ' + inr(ms.p[0]), cmp(med, ms.p[0], 2).arrow + ' ' + inr(Math.abs(med - ms.p[0])) + ' • ' + ms.label)) : '',
+      nat ? chip(cmp(med, nat.p, 3).cls, (isEn() ? 'All India ' : 'पूरा भारत ') + inr(nat.p), cmp(med, nat.p, 3).arrow + ' ' + inr(Math.abs(med - nat.p)) + ' • ' + nat.n + (isEn() ? ' states' : ' राज्य')) : ''
+    ].join('');
+    var best = mk.slice().sort(function (p, q) { return q.modalInrPerQtl - p.modalInrPerQtl; })[0];
+    var hero = '<div class="md-hero">' +
+      '<div class="md-price"><strong>' + inr(med) + '</strong> <span>' + (isEn() ? 'per quintal' : 'प्रति क्विंटल') + '</span></div>' +
+      '<span class="md-kg">₹' + (med / 100).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + (isEn() ? ' per kg' : ' प्रति किलो') + '</span>' +
+      (chips ? '<div class="md-chips">' + chips + '</div>' : '') +
+      '<div class="md-lot"><span>' + qty + (isEn() ? ' qtl' : ' क्विं') + ' × ' + inr(med) + '</span><b>≈ ' + inr(med * qty) + '</b>' +
+      (best && best.modalInrPerQtl > med ? '<small>' + (isEn() ? 'Best market, ' : 'सबसे ऊँची मंडी, ') + esc(clean(best.market)) + ': ' + inr(best.modalInrPerQtl * qty) + '</small>' : '') +
+      '<small>' + (isEn() ? 'Freight & hamali extra' : 'भाड़ा व हमाली अलग') + '</small></div>' +
+      '<p class="md-src">' + (c.count || mk.length) + (isEn() ? ' markets • ' : ' मंडी • ') + fmtDate(c.latestArrivalDate) + ' • Agmarknet' +
+      (c.latestArrivalDate < today && daysOld(c.latestArrivalDate) >= 1 ? '<br>' + (isEn() ? 'Today\u2019s prices are not in yet.' : 'आज का भाव अभी नहीं आया।') : '') + '</p>' +
+      (ms ? '<p class="md-note">' + (isEn() ? 'Government buying at MSP is not available in every state or for every crop.' : 'MSP पर सरकारी खरीद हर राज्य और हर फसल में नहीं होती।') + '</p>' : '') +
+      '</div>';
+
+    var days = (c.days || []).slice(-10), chart = '';
+    if (days.length > 2) {
+      var vals = days.map(function (d) { return d[1]; }), lo = Math.min.apply(null, vals) * 0.85, hi = Math.max.apply(null, vals);
+      chart = '<h3 class="md-h">' + (isEn() ? 'Earlier days' : 'पिछले दिनों का भाव') + '</h3><div class="md-bars" aria-hidden="true">' + days.map(function (d) {
+        return '<div><span>' + Math.round(d[1]).toLocaleString('en-IN') + '</span><i style="height:' + (hi > lo ? Math.round(15 + 85 * (d[1] - lo) / (hi - lo)) : 60) + '%"></i><small>' + fmtDate(d[0]) + '</small></div>';
+      }).join('') + '</div>';
     }
 
-    listEl.innerHTML = list.map(function (r) {
-      var mine = dLower && String(r.district).toLowerCase() === dLower;
-      return '' +
-        '<div class="mandi-item-card' + (mine ? ' is-mine' : '') + '">' +
-        '  <div class="mandi-top-row">' +
-        '    <div>' +
-        '      <div class="mandi-title">' + esc(String(r.market).replace(/\bapmc\b/i, 'APMC')) + (mine ? ' <span class="mandi-mine-tag">' + (isEn() ? 'your district' : 'आपका जिला') + '</span>' : '') + '</div>' +
-        '      <div class="mandi-sub"><span><i class="fa-solid fa-wheat-awn"></i> ' + esc(cropLabel(r.crop)) + (r.variety && r.variety !== 'Other' ? ' (' + esc(r.variety) + ')' : '') +
-        '</span><span><i class="fa-solid fa-location-dot"></i> ' + esc(r.district) + '</span><span><i class="fa-regular fa-calendar"></i> ' + fmtDate(r.arrivalDate) + '</span></div>' +
-        '    </div>' +
-        '    <div>' +
-        '      <div class="mandi-price-val">' + inr(r.modalInrPerQtl) + '<small>/' + (isEn() ? 'qtl' : 'क्विं') + '</small></div>' +
-        '    </div>' +
-        '  </div>' +
-        rangeBar(r) +
-        '  <div class="mandi-metrics-row">' +
-        '    <div class="mandi-metric-box"><span>' + (isEn() ? 'Lot value (' : 'लॉट मूल्य (') + qty + (isEn() ? ' qtl, modal)' : ' क्विं, मॉडल भाव)') + '</span>' +
-        '      <strong class="text-green">' + inr(Math.round(r.modalInrPerQtl * qty)) + '</strong></div>' +
-        '    <div class="mandi-metric-box"><span>' + (isEn() ? 'Freight & hamali' : 'भाड़ा व हमाली') + '</span>' +
-        '      <strong>' + (isEn() ? 'extra — ask locally' : 'अलग — स्थानीय पूछें') + '</strong></div>' +
-        '  </div>' +
-        '</div>';
-    }).join('');
+    var top = Math.max.apply(null, mk.map(function (m) { return m.modalInrPerQtl; })), floor = Math.min.apply(null, mk.map(function (m) { return m.modalInrPerQtl; })) * 0.8;
+    var row = function (m) {
+      var mine = dLower && String(m.district).toLowerCase() === dLower;
+      return '<div class="md-row' + (mine ? ' is-mine' : '') + '"><p><b>' + esc(clean(m.market)) + '</b><small>' + esc(m.district) + (mine ? ' • ' + (isEn() ? 'your district' : 'आपका जिला') : '') +
+        (m.arrivalDate !== c.latestArrivalDate ? ' • ' + fmtDate(m.arrivalDate) : '') + '</small></p>' +
+        '<span class="md-bar"><i style="width:' + (top > floor ? Math.max(6, Math.round(100 * (m.modalInrPerQtl - floor) / (top - floor))) : 60) + '%"></i></span>' +
+        '<p class="md-n"><b>' + inr(m.modalInrPerQtl) + '</b><small>' + (m.minInrPerQtl && m.maxInrPerQtl && m.minInrPerQtl !== m.maxInrPerQtl ? inr(m.minInrPerQtl) + '–' + inr(m.maxInrPerQtl) : '') + '</small></p></div>';
+    };
+    var listHtml = '<h3 class="md-h">' + (isEn() ? 'Price by market (₹ per quintal)' : 'मंडीवार भाव (₹ प्रति क्विंटल)') + '</h3><div class="md-list">' +
+      mk.slice(0, 8).map(row).join('') + (mk.length > 8 ? '<details><summary>+' + (mk.length - 8) + '</summary>' + mk.slice(8).map(row).join('') + '</details>' : '') + '</div>';
+    listEl.innerHTML = '<div class="md-wrap">' + hero + chart + listHtml + '</div>';
     return true;
+  }
+
+  function clean(n) { return String(n || '').replace(/\s*\bapmc\b\.?/ig, '').trim() || n; }
+  function medianOf(c) {
+    if (c.median) return c.median;
+    var a = c.markets.map(function (m) { return m.modalInrPerQtl; }).sort(function (p, q) { return p - q; }), h = a.length >> 1;
+    return a.length % 2 ? a[h] : Math.round((a[h - 1] + a[h]) / 2);
+  }
+  function cmp(v, ref, tol) {
+    var p = Math.round(Math.abs(v - ref) / ref * 100);
+    return p < tol ? { cls: 'eq', arrow: '≈', pct: p } : v > ref ? { cls: 'up', arrow: '▲', pct: p } : { cls: 'dn', arrow: '▼', pct: p };
+  }
+  // First kept day against the latest, when they are at least 2 days apart
+  function trendOf(c) {
+    var d = c.days || [];
+    if (d.length < 3) return null;
+    var first = d[0], last = d[d.length - 1];
+    if ((Date.parse(last[0]) - Date.parse(first[0])) / 864e5 < 2) return null;
+    var r = cmp(last[1], first[1], 3);
+    return { cls: r.cls, arrow: r.arrow, pct: r.pct, from: first[0] };
+  }
+  // MSP from the official PIB table (mridak.com/mandi/msp.json), only for the matching product and season
+  var MSP_T = null;
+  function mspFor(code, c) {
+    var m = MSP_T && MSP_T.crops && MSP_T.crops[code], date = c.latestArrivalDate;
+    if (!m || !c.com || !new RegExp(m.com).test(c.com)) return null;
+    for (var i = 0; i < m.seasons.length; i++) if (m.seasons[i].from <= date && date <= m.seasons[i].to) return m.seasons[i];
+    return null;
+  }
+  var HIST_T = null;
+  function indiaFor(code, c) {
+    if (!HIST_T) return null;
+    var meds = [];
+    Object.keys(HIST_T).forEach(function (st) {
+      var v = HIST_T[st] && HIST_T[st][code];
+      if (v && v.com === c.com && Math.abs(Date.parse(v.date) - Date.parse(c.latestArrivalDate)) <= 3 * 864e5) meds.push(v.median);
+    });
+    if (meds.length < 3) return null;
+    meds.sort(function (p, q) { return p - q; });
+    var h = meds.length >> 1;
+    return { p: meds.length % 2 ? meds[h] : Math.round((meds[h - 1] + meds[h]) / 2), n: meds.length };
+  }
+  // Fetch the two extras once; draw again when they arrive
+  function extras(redraw) {
+    if (MSP_T && HIST_T) return;
+    Promise.all([loadMsp(), loadHist()]).then(function (r) {
+      var changed = (!MSP_T && r[0]) || (!HIST_T && r[1]);
+      MSP_T = MSP_T || r[0]; HIST_T = HIST_T || r[1];
+      if (changed && redraw) redraw();
+    });
   }
 
   // Honest empty state: no invented prices, just where to check today's rate.
@@ -282,6 +387,12 @@
 
   window.KrishiMandiDaily = {
     load: load, loadForContext: loadForContext, peek: peek, bestFor: bestFor,
+    pick: function (code) {
+      var chip = null;
+      document.querySelectorAll('#mandiCropBar .crop-chip').forEach(function (b) { if ((b.getAttribute('onclick') || '').indexOf("'" + code + "'") >= 0) chip = b; });
+      if (typeof window.filterMandiByCrop === 'function') window.filterMandiByCrop(code, chip);
+      var bar = document.getElementById('mandiCropBar'); if (bar) bar.scrollIntoView({ block: 'nearest' });
+    },
     render: render, renderUnavailable: renderUnavailable, slug: slug, fmtDate: fmtDate, cropLabel: cropLabel,
     statesForContext: statesForContext, _rows: rows
   };
