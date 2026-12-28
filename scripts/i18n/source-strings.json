@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-28T00:10:04.617Z",
- "count": 6670,
+ "generatedAt": "2026-12-28T07:22:39.483Z",
+ "count": 6848,
  "strings": [
   {
    "key": "ftarqz",
@@ -52,6 +52,38 @@
    ]
   },
   {
+   "key": "cbjzj0",
+   "text": "— आज का भाव",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "yeangn",
+   "text": "— आपका ज़िला",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "14ah60a",
+   "text": "— इस फसल का भाव दर्ज नहीं",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1sv9hw0",
+   "text": ", अति-सघन",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "thmfqi",
    "text": ", जवाब देंगे। जवाब से संतुष्ट न हों तो आप",
    "placeholders": 0,
@@ -65,6 +97,46 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "1g87924",
+   "text": "; टिशू कल्चर पौध से",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1jl4let",
+   "text": "; पट्टे का किराया और घटाएँ",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "12fv21g",
+   "text": "; पॉलीहाउस में पौध व खेती ₹",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "a5ul3x",
+   "text": "; शुरुआती सालों का ख़र्च अलग से जोड़ें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1b3g5fp",
+   "text": "; सघन बाग",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -236,6 +308,30 @@
    ]
   },
   {
+   "key": "158xx6q",
+   "text": "(आपके राज्य के लिए)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1xhlnha",
+   "text": "(इसी वर्ग का मानक)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1a2rpqv",
+   "text": "(एगमार्कनेट, data.gov.in)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "ghfwd9",
    "text": "(ऑफ़लाइन कॉपी)",
    "placeholders": 0,
@@ -313,6 +409,30 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "419vvj",
+   "text": "(दूसरे राज्यों के लिए जारी — KVK से पूछें)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "pigy6w",
+   "text": "(दूसरे राज्यों के लिए जारी)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "5r4ydn",
+   "text": "(देश का औसत भाव",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -870,6 +990,22 @@
    ]
   },
   {
+   "key": "t1mgkl",
+   "text": "/m² अलग",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "7h1bvj",
+   "text": "/एकड़",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1p5txaa",
    "text": "/एकड़)",
    "placeholders": 0,
@@ -883,6 +1019,38 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "15ak9sv",
+   "text": "/क्विंटल",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1wc1smz",
+   "text": "/क्विंटल —",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1hyl7xb",
+   "text": "/क्विंटल (",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "93ouos",
+   "text": "/क्विंटल × उपज; परिवार की मज़दूरी का मूल्य शामिल, ज़मीन का किराया व ब्याज अलग",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -958,6 +1126,14 @@
    ]
   },
   {
+   "key": "1h6v3q6",
+   "text": "• आज का भाव है; कटाई के महीने में भाव अलग होगा",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "cc6ncx",
    "text": "• किस पर:",
    "placeholders": 0,
@@ -995,7 +1171,8 @@
    "text": "• पानी:",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "modern-agri.js"
    ]
   },
   {
@@ -1007,11 +1184,43 @@
    ]
   },
   {
+   "key": "r997cs",
+   "text": "• पूँजी:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "fcqpmb",
    "text": "• फसल बीमा: नुकसान के 72 घंटे के भीतर 14447 पर बताएं।",
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "1nxriux",
+   "text": "• बुवाई:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1p12bp9",
+   "text": "• मज़दूर:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "16947ca",
+   "text": "• मंडी भाव: एगमार्कनेट, data.gov.in • किस्में: ICAR व राज्य कृषि विश्वविद्यालय (मृदक फसल सूची)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -1451,6 +1660,14 @@
    ]
   },
   {
+   "key": "12mxo0",
+   "text": "💧 कम पानी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1jm7m",
    "text": "💧 तुरंत (पर्णीय):",
    "placeholders": 0,
@@ -1464,6 +1681,22 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "jgxkaq",
+   "text": "💧💧 मध्यम पानी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1igt9l5",
+   "text": "💧💧💧 ज़्यादा पानी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -2062,6 +2295,30 @@
    ]
   },
   {
+   "key": "w4gggg",
+   "text": "₹5 लाख से ज़्यादा",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "2y6io9",
+   "text": "₹50,000 – 5 लाख",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1wmwpfw",
+   "text": "₹50,000 तक",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "ft6okj",
    "text": "₹6,000 हर साल",
    "placeholders": 0,
@@ -2358,6 +2615,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "uuw1yu",
+   "text": "1. किसान व खेत",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -3059,6 +3324,14 @@
    ]
   },
   {
+   "key": "afr566",
+   "text": "2. मंडी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "972kpu",
    "text": "2. रंग व धब्बे मापना",
    "placeholders": 0,
@@ -3653,6 +3926,14 @@
    ]
   },
   {
+   "key": "a3hh4f",
+   "text": "3. फसल योजना",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "119e399",
    "text": "3. रंग न बदले तो अम्लीय/सामान्य — पुष्टि हेतु मृदा प्रयोगशाला में pH जांच कराएं।",
    "placeholders": 0,
@@ -3926,6 +4207,14 @@
    ]
   },
   {
+   "key": "lh4s4o",
+   "text": "4. अनुमानित लागत व आमदनी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "18bxyst",
    "text": "4. खरपतवार, रोग व कीट निगरानी",
    "placeholders": 0,
@@ -4159,6 +4448,14 @@
    ]
   },
   {
+   "key": "p21taj",
+   "text": "5. आधुनिक तकनीकें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "h1vg09",
    "text": "5. आपके अधिकार (Your rights under the DPDP Act 2023)",
    "placeholders": 0,
@@ -4235,7 +4532,8 @@
    "text": "6 अंकों का सही पिन कोड लिखें।",
    "placeholders": 0,
    "files": [
-    "guest-mode.js"
+    "guest-mode.js",
+    "modern-agri.js"
    ]
   },
   {
@@ -4268,6 +4566,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "i1tp10",
+   "text": "6. आगे क्या करें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -4830,6 +5136,22 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "1flndov",
+   "text": "CACP उत्पादन लागत",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "bnjht6",
+   "text": "CACP लागत ₹",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -5422,6 +5744,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "jt8drt",
+   "text": "KVK या राज्य कृषि/बागवानी विभाग से लागत पूछें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -6689,7 +7019,16 @@
    "text": "अनुदान",
    "placeholders": 0,
    "files": [
-    "mitra.js"
+    "mitra.js",
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1ibpt3d",
+   "text": "अनुदान:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -6706,6 +7045,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1er0x94",
+   "text": "अनुमानित कुल आमदनी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -6846,6 +7193,14 @@
    ]
   },
   {
+   "key": "t90xly",
+   "text": "अपनी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "lf6yai",
    "text": "अपनी आवाज में हिंदी या अंग्रेजी में खेती का कोई भी सवाल पूछें",
    "placeholders": 0,
@@ -6859,6 +7214,22 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "3no98s",
+   "text": "अपनी ज़मीन",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "2kz1x0",
+   "text": "अपनी ज़मीन, पानी और पूँजी के हिसाब से सबसे सही फसल, तकनीक, लागत व कमाई — सरकारी मानकों से",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -7756,6 +8127,14 @@
    ]
   },
   {
+   "key": "f8jril",
+   "text": "अवधि:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "nx5qfb",
    "text": "अवशिष्ट नमी पर भी उपज; नाइट्रोजन स्थिरीकरण का लाभ।",
    "placeholders": 0,
@@ -8066,6 +8445,14 @@
    ]
   },
   {
+   "key": "dqbfjw",
+   "text": "आज के भाव पर लागत से कम आमदनी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1ff4ue3",
    "text": "आज के मंडी भाव अभी उपलब्ध नहीं हैं।",
    "placeholders": 0,
@@ -8120,6 +8507,14 @@
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "ekjont",
+   "text": "आज़माई हुई",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -8235,6 +8630,31 @@
    ]
   },
   {
+   "key": "1liuu5u",
+   "text": "आधुनिक खेती",
+   "placeholders": 0,
+   "files": [
+    "index.html",
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "11tisx",
+   "text": "आधुनिक तकनीक जो इसमें काम आएगी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "lqsunc",
+   "text": "आधुनिक तकनीकें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "kvcp97",
    "text": "आंध्र प्रदेश",
    "placeholders": 0,
@@ -8259,6 +8679,14 @@
    "files": [
     "google-cloud-client.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "1hixmo9",
+   "text": "आने वाले मौसम में बुवाई का समय",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -8322,6 +8750,7 @@
    "text": "आपका ज़िला",
    "placeholders": 0,
    "files": [
+    "modern-agri.js",
     "outbreak-radar.js"
    ]
   },
@@ -8390,6 +8819,14 @@
    ]
   },
   {
+   "key": "w5jy1k",
+   "text": "आपका पिन कोड",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1xaff75",
    "text": "आपका मृदा कार्ड अभी ऐप में नहीं है।",
    "placeholders": 0,
@@ -8411,6 +8848,14 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "7n6uc7",
+   "text": "आपका लक्ष्य",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -8443,6 +8888,14 @@
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "1gzccrq",
+   "text": "आपकी चुनी मंडी में बिकती है",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -8567,6 +9020,14 @@
    ]
   },
   {
+   "key": "13z8ar9",
+   "text": "आपकी मंडी:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "66jrzb",
    "text": "आपकी मिट्टी के अनुकूल",
    "placeholders": 0,
@@ -8621,6 +9082,14 @@
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "1aqmpxc",
+   "text": "आपके इलाके की मंडी का भाव अभी दर्ज नहीं। राज्य/देश के औसत भाव से योजना बनेगी।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -8696,6 +9165,14 @@
    ]
   },
   {
+   "key": "308chm",
+   "text": "आपके खेत के लिए फसलें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "etluzp",
    "text": "आपके खेत हेतु सुधार योजना",
    "placeholders": 0,
@@ -8709,6 +9186,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "12ourzl",
+   "text": "आपके ज़िले की स्थिति नहीं मिली, इसलिए दूरी नहीं दिखा सकते।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -8776,6 +9261,30 @@
    ]
   },
   {
+   "key": "ffky3u",
+   "text": "आपके पास की मंडियाँ",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "nrz7az",
+   "text": "आपके बजट में",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1ixdut7",
+   "text": "आपके मज़दूरों से संभव",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "k7r8vm",
    "text": "आपके मृदा कार्ड में जिंक पर्याप्त है। जिंक सल्फेट की ज़रूरत नहीं।",
    "placeholders": 0,
@@ -8816,6 +9325,14 @@
    ]
   },
   {
+   "key": "40p0ot",
+   "text": "आपके राज्य की सुझाई फसलों में",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1awj1cw",
    "text": "आपके राज्य की सूची में नहीं",
    "placeholders": 0,
@@ -8832,11 +9349,27 @@
    ]
   },
   {
+   "key": "1nwngs2",
+   "text": "आपके राज्य के लिए अलग से किस्म नहीं मिली — KVK से पूछें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1jt6gfn",
    "text": "आपके राज्य के लिए किस्में",
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "18n2onq",
+   "text": "आपके राज्य के लिए किस्में जारी हैं",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -9014,6 +9547,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "gbs06h",
+   "text": "आमदनी − CACP लागत",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -9529,6 +10070,14 @@
    ]
   },
   {
+   "key": "x1yilx",
+   "text": "इलाका नहीं मिला — इंटरनेट जाँचें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1m9vrym",
    "text": "इलाज",
    "placeholders": 0,
@@ -9777,6 +10326,14 @@
    ]
   },
   {
+   "key": "zh1wf3",
+   "text": "इस मंडी का भाव देश के औसत से बहुत ऊँचा है (खुदरा/किसान बाज़ार हो सकता है); आमदनी देश के औसत भाव",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "6c19rm",
    "text": "इस महीने आपकी फसल किस अवस्था में है, बुवाई का समय, बीज दर व खाद (N:P:K) — एक नज़र में।",
    "placeholders": 0,
@@ -9846,6 +10403,14 @@
    "placeholders": 0,
    "files": [
     "state-guide.js"
+   ]
+  },
+  {
+   "key": "18mv7fo",
+   "text": "इस रिपोर्ट के साथ अपने KVK या ज़िला बागवानी/कृषि अधिकारी से मिलें; अनुदान का आवेदन वहीं से।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -9938,11 +10503,27 @@
    ]
   },
   {
+   "key": "8623mq",
+   "text": "इसमें ज़्यादा मज़दूर लगते हैं",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "6jdwim",
    "text": "इसी कार्ड से खाद की बोरियाँ गिनें",
    "placeholders": 0,
    "files": [
     "soil-card.js"
+   ]
+  },
+  {
+   "key": "uo0gog",
+   "text": "इसे आपके पानी से ज़्यादा पानी चाहिए; ड्रिप/तालाब से ही संभव",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -10612,6 +11193,7 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js",
+    "modern-agri.js",
     "my-farm.js"
    ]
   },
@@ -10621,6 +11203,14 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "fhtlk9",
+   "text": "उपज × भाव",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -10640,11 +11230,35 @@
    ]
   },
   {
+   "key": "1pbxjss",
+   "text": "उपयुक्त",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "i5di56",
+   "text": "उपयुक्त मिट्टी:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1h93otd",
    "text": "उपयुक्त सरकारी/ICAR किस्में",
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "14n0qso",
+   "text": "उपयुक्तता:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -11225,6 +11839,7 @@
     "guidance-modules.js",
     "index.html",
     "locales22.js#hi",
+    "modern-agri.js",
     "my-farm.js",
     "spray-diary.js"
    ]
@@ -11691,6 +12306,14 @@
    "placeholders": 0,
    "files": [
     "variety-finder.js"
+   ]
+  },
+  {
+   "key": "cqarfd",
+   "text": "और मंडियाँ",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -12796,6 +13419,14 @@
    ]
   },
   {
+   "key": "88324k",
+   "text": "करोड़",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "btodhx",
    "text": "कर्नाटक",
    "placeholders": 0,
@@ -13373,6 +14004,14 @@
    ]
   },
   {
+   "key": "iyw570",
+   "text": "कितना पैसा लगा सकते हैं?",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "97p8xx",
    "text": "कितना बीज",
    "placeholders": 0,
@@ -13413,6 +14052,14 @@
    ]
   },
   {
+   "key": "1lziohe",
+   "text": "किन फसलों में",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1texspt",
    "text": "किनारा झुलसना पोटाश कमी है, रोग नहीं — फफूंदनाशक न डालें।",
    "placeholders": 0,
@@ -13434,6 +14081,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "6f4f0a",
+   "text": "किमी सीधी दूरी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -13466,6 +14121,14 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "lhqg0t",
+   "text": "किस तरह की खेती?",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -13587,6 +14250,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "x64bnv",
+   "text": "किसान कॉल सेंटर: 1800-180-1551 (मुफ़्त)।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -13867,6 +14538,7 @@
    "text": "किस्में",
    "placeholders": 0,
    "files": [
+    "modern-agri.js",
     "personalise.js"
    ]
   },
@@ -14017,6 +14689,22 @@
    ]
   },
   {
+   "key": "15qkdpa",
+   "text": "कुछ मज़दूर",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "l4d475",
+   "text": "कुछ मज़दूर मिल जाते हैं",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "ysqcf9",
    "text": "कुछ ही दिनों में पूरा खेत सूख सकता है। आलू छोटे रहेंगे और सड़ेंगे।",
    "placeholders": 0,
@@ -14072,6 +14760,14 @@
    "placeholders": 4,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1rh33w0",
+   "text": "कुल आमदनी (अनुमान)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -14759,6 +15455,14 @@
    ]
   },
   {
+   "key": "4ac1u6",
+   "text": "केवल परिवार",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1bjg2a4",
    "text": "केवल पीला/भूरा रतुआ (Rust पाउडर) दिखने पर ही प्रोपिकोनाजोल 25% EC @ 1 मिली/लीटर प्रयोग करें; सामान्य पीलापन में कीटनाशक कदापि न डालें।",
    "placeholders": 0,
@@ -14780,6 +15484,14 @@
    "placeholders": 0,
    "files": [
     "ai-diagnosis-pipeline.js"
+   ]
+  },
+  {
+   "key": "17wo40l",
+   "text": "केवल बारिश",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -15017,6 +15729,14 @@
    ]
   },
   {
+   "key": "1g2g3wf",
+   "text": "कैसे करें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1kire3m",
    "text": "कैसे काम करता है",
    "placeholders": 0,
@@ -15184,6 +15904,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "7f6tz",
+   "text": "कोई भी फसल खोजें…",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "12twof3",
+   "text": "कोई मंडी नहीं चुनी गई।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -15632,6 +16368,14 @@
    ]
   },
   {
+   "key": "uh71y1",
+   "text": "क्विं/एकड़",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1aovgg1",
    "text": "क्विक विल्ट (फाइटोफ्थोरा जड़ सड़न)",
    "placeholders": 0,
@@ -15654,6 +16398,7 @@
    "files": [
     "app.js",
     "crop-text-hi.js",
+    "modern-agri.js",
     "my-farm.js"
    ]
   },
@@ -15663,6 +16408,14 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "9ul95s",
+   "text": "क्विंटल/एकड़ (उन्नत किस्मों की)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -15920,12 +16673,21 @@
    ]
   },
   {
+   "key": "bvar36",
+   "text": "खरीदार/मंडी से भाव पहले पूछें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "xq2ly6",
    "text": "खरीफ",
    "placeholders": 0,
    "files": [
     "area-intelligence.js",
     "crop-text-hi.js",
+    "modern-agri.js",
     "personalise.js"
    ]
   },
@@ -16809,6 +17571,14 @@
    ]
   },
   {
+   "key": "1vem7vs",
+   "text": "खेत की फसल",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "75j0jf",
    "text": "खेत की फोटो तारीख के साथ रखें।",
    "placeholders": 0,
@@ -17026,6 +17796,14 @@
    ]
   },
   {
+   "key": "y2w79c",
+   "text": "खेती का ख़र्च",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1x1497x",
    "text": "खेती की तकनीक",
    "placeholders": 0,
@@ -17088,6 +17866,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech.js"
+   ]
+  },
+  {
+   "key": "ntaupl",
+   "text": "खोलें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -19279,6 +20065,14 @@
    "placeholders": 0,
    "files": [
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "oy2hqi",
+   "text": "घरेलू व जैविक उपाय",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -21509,6 +22303,14 @@
    ]
   },
   {
+   "key": "1fmgr01",
+   "text": "ज़मीन",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "i4sviv",
    "text": "ज़मीन का किराया",
    "placeholders": 0,
@@ -21554,6 +22356,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "uzxexd",
+   "text": "ज़मीन:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -21926,6 +22736,14 @@
    ]
   },
   {
+   "key": "13jpys5",
+   "text": "जहाँ आप आसानी से उपज भेज सकें, वे मंडियाँ चुनें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1cagoo1",
    "text": "जहाँ घास बहुत हो, पहले घास का इलाज करें।",
    "placeholders": 0,
@@ -21998,6 +22816,14 @@
    ]
   },
   {
+   "key": "a8q0ey",
+   "text": "जाँचा",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1od0uh2",
    "text": "जाँचा गया",
    "placeholders": 0,
@@ -22038,11 +22864,27 @@
    ]
   },
   {
+   "key": "bai8it",
+   "text": "जानकारी नहीं खुली। इंटरनेट जाँचकर दोबारा खोलें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "zgnvx2",
    "text": "जानकारी पाने का अधिकार:",
    "placeholders": 0,
    "files": [
     "privacy.html"
+   ]
+  },
+  {
+   "key": "gmtgv4",
+   "text": "जानकारी लोड हो रही है…",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -22061,6 +22903,14 @@
    "files": [
     "area-intelligence.js",
     "personalise.js"
+   ]
+  },
+  {
+   "key": "rnp944",
+   "text": "ज़ायद",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -23451,6 +24301,14 @@
    ]
   },
   {
+   "key": "1kd5y0h",
+   "text": "जैसे 276303",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1bwlz1e",
    "text": "जैसे बेटा, पत्नी, भाई",
    "placeholders": 0,
@@ -23521,6 +24379,14 @@
    "placeholders": 0,
    "files": [
     "state-guide.js"
+   ]
+  },
+  {
+   "key": "n8zhcr",
+   "text": "ज़्यादा कमाई (ज़्यादा जोखिम)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -26075,6 +26941,14 @@
    ]
   },
   {
+   "key": "109qjq2",
+   "text": "तेज़ी से बढ़ रही",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "f5ibba",
    "text": "तेल अधिक।",
    "placeholders": 0,
@@ -26661,6 +27535,14 @@
    ]
   },
   {
+   "key": "1q6ydqb",
+   "text": "दर्ज नहीं",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "z6s1eg",
    "text": "दर्ज नहीं हुआ है।",
    "placeholders": 0,
@@ -27149,6 +28031,7 @@
    "files": [
     "crop-text-hi.js",
     "index.html",
+    "modern-agri.js",
     "variety-finder.js"
    ]
   },
@@ -27350,6 +28233,14 @@
    ]
   },
   {
+   "key": "loxwyo",
+   "text": "दूरी ज़िला मुख्यालय से सीधी दूरी (लगभग) है; सड़क से ज़्यादा होगी।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1gdy4no",
    "text": "दूसरी फसल जांचें (Retake)",
    "placeholders": 0,
@@ -27451,6 +28342,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1sre7nr",
+   "text": "देश का औसत:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -28608,6 +29507,14 @@
    ]
   },
   {
+   "key": "1vl5knh",
+   "text": "नई",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "18pjxt1",
    "text": "नई (ऊपर की) पत्तियाँ समान रूप से पीली, सरसों/प्याज़ में कम पैदावार।",
    "placeholders": 0,
@@ -29009,6 +29916,14 @@
    ]
   },
   {
+   "key": "1tphmbb",
+   "text": "नमूना • SAMPLE",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1wb0vxq",
    "text": "नमूना नजदीकी KVK / जिला मृदा परीक्षण प्रयोगशाला में दें या किसान कॉल सेंटर 1800-180-1551 पर पता पूछें।",
    "placeholders": 0,
@@ -29022,6 +29937,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "h3wd98",
+   "text": "नमूना रिपोर्ट • बनाई गई",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -29046,6 +29969,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1sey276",
+   "text": "नया",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -30175,14 +31106,6 @@
    ]
   },
   {
-   "key": "2mmoz2",
-   "text": "नुस्खे",
-   "placeholders": 0,
-   "files": [
-    "index.html"
-   ]
-  },
-  {
    "key": "1tbj6a2",
    "text": "नेटवर्क न होने से केवल राज्य पता चला — जिला बाद में प्रोफ़ाइल में जुड़ जाएगा।",
    "placeholders": 0,
@@ -30416,6 +31339,14 @@
    ]
   },
   {
+   "key": "jq0vvk",
+   "text": "पक्की, कम जोखिम वाली आमदनी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "bqbif0",
    "text": "पक्के निदान के बिना कीटनाशक/फफूंदनाशक पर पैसा खर्च न करें। निःशुल्क KVK हेल्पलाइन 1800-180-1551।",
    "placeholders": 0,
@@ -30568,6 +31499,22 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "ykoyjk",
+   "text": "पट्टे की",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "ittmj1",
+   "text": "पट्टे/किराये की",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -31990,6 +32937,14 @@
    ]
   },
   {
+   "key": "11d10ae",
+   "text": "पात्रता • आवेदन",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
    "key": "12l0r9j",
    "text": "पात्रता और आवेदन की जगह देखें",
    "placeholders": 0,
@@ -32075,6 +33030,30 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "ix0puh",
+   "text": "पानी कितना है?",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1jwvxzm",
+   "text": "पानी की ज़रूरत आपके पानी से पूरी होती है",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "s97uc6",
+   "text": "पानी की ज़रूरत:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -32228,6 +33207,22 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "1f98uv",
+   "text": "पास की मंडियों में भाव दर्ज नहीं — बेचने की जगह पहले तय करें",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1d6ovbh",
+   "text": "पास की मंडी खोजें और योजना बनाएँ",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -32421,6 +33416,14 @@
    "placeholders": 0,
    "files": [
     "guest-mode.js"
+   ]
+  },
+  {
+   "key": "1yw1ijx",
+   "text": "पिन से इलाका खोज रहे हैं…",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -32952,6 +33955,14 @@
    ]
   },
   {
+   "key": "glbj88",
+   "text": "पूँजी के लिए किसान क्रेडिट कार्ड (KCC) या बैंक से बात करें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1plapu0",
    "text": "पूरा इलाज देखें",
    "placeholders": 0,
@@ -32988,7 +33999,8 @@
    "text": "पूरा भारत",
    "placeholders": 0,
    "files": [
-    "mandi-daily.js"
+    "mandi-daily.js",
+    "modern-agri.js"
    ]
   },
   {
@@ -33037,6 +34049,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "v7tum1",
+   "text": "पूरी खेती गाइड",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -33197,6 +34217,14 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "1rxpzbt",
+   "text": "पूरे साल पक्का पानी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -34130,6 +35158,22 @@
    "placeholders": 0,
    "files": [
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "1kz4s8m",
+   "text": "प्रति एकड़",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "16dtdm6",
+   "text": "प्रति एकड़ (किस्म के अनुसार)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -35191,6 +36235,14 @@
    ]
   },
   {
+   "key": "przwvc",
+   "text": "प्रोजेक्ट रिपोर्ट (PDF)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1evftwb",
    "text": "प्रोटीन गुणवत्ता उच्च — पशु आहार व घरेलू पोषण दोनों हेतु उत्तम।",
    "placeholders": 0,
@@ -35758,6 +36810,14 @@
    ]
   },
   {
+   "key": "1jhfdol",
+   "text": "फसल का भाव",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "12v363v",
    "text": "फसल का रोग फोटो से कैसे पहचानें?",
    "placeholders": 0,
@@ -36081,11 +37141,35 @@
    ]
   },
   {
+   "key": "do79h4",
+   "text": "फसलें आपके पानी, मज़दूर, पूँजी, मंडी और मौसम के हिसाब से क्रम में। किसी पर टैप करें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "9c43hl",
+   "text": "फसलें भी दिखाएँ",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "epsmq3",
    "text": "फसलों की पूरी जानकारी",
    "placeholders": 0,
    "files": [
     "about.html"
+   ]
+  },
+  {
+   "key": "465e5d",
+   "text": "फसलों के भाव",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -36205,7 +37289,8 @@
    "text": "फूल",
    "placeholders": 0,
    "files": [
-    "crop-catalog-data.js"
+    "crop-catalog-data.js",
+    "modern-agri.js"
    ]
   },
   {
@@ -37432,6 +38517,14 @@
    ]
   },
   {
+   "key": "h928aw",
+   "text": "बहुत उपयुक्त",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1c3lkym",
    "text": "बहुत कम",
    "placeholders": 0,
@@ -37505,6 +38598,14 @@
    ]
   },
   {
+   "key": "1uv8nue",
+   "text": "बहुत पानी चाहिए — आपके पास केवल बारिश का पानी है",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1bds4av",
    "text": "बहुत मीठा।",
    "placeholders": 0,
@@ -37526,6 +38627,30 @@
    "placeholders": 0,
    "files": [
     "about.html"
+   ]
+  },
+  {
+   "key": "1dk8g0d",
+   "text": "बहुवर्षीय",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1qebv4u",
+   "text": "बहुवर्षीय फसल: पूरी उपज कुछ साल बाद",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "o7ey6i",
+   "text": "बाकी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -38729,6 +39854,30 @@
    ]
   },
   {
+   "key": "th5cyg",
+   "text": "बीज/पौध केवल सरकारी संस्था या प्रमाणित नर्सरी से लें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1abr1lb",
+   "text": "बीज/पौध दर:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "42kbua",
+   "text": "बीज/पौध प्रति एकड़",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1c4sjoo",
    "text": "बीजामृत + ट्राइकोडर्मा घरेलू बीजोपचार विधि",
    "placeholders": 0,
@@ -39623,6 +40772,14 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "1ym4ewe",
+   "text": "बेचने के लिए मंडी या ख़रीदार पहले तय करें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -40627,6 +41784,22 @@
    ]
   },
   {
+   "key": "1c4co90",
+   "text": "भरपूर",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "dzcjaq",
+   "text": "भरपूर मज़दूर",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "url0wm",
    "text": "भरूच-सूरत-आनंद पट्टी; ड्रिप फर्टिगेशन अनिवार्य।",
    "placeholders": 0,
@@ -40791,7 +41964,8 @@
    "text": "भाव",
    "placeholders": 0,
    "files": [
-    "mitra.js"
+    "mitra.js",
+    "modern-agri.js"
    ]
   },
   {
@@ -40817,6 +41991,14 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "d4cpen",
+   "text": "भाव: एगमार्कनेट (data.gov.in) — वही ताज़ा भाव जो मंडी स्क्रीन पर हैं।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -41226,6 +42408,14 @@
    ]
   },
   {
+   "key": "1og63y7",
+   "text": "मज़दूर",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "evhd0t",
    "text": "मज़दूरी",
    "placeholders": 0,
@@ -41324,6 +42514,14 @@
    "placeholders": 0,
    "files": [
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "16k3ax",
+   "text": "मंडी सर्वर से आज के ताज़ा भाव देख रहे हैं…",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -42567,6 +43765,14 @@
    ]
   },
   {
+   "key": "t5awhp",
+   "text": "मिट्टी व पानी की जाँच कराएँ (सॉयल हेल्थ कार्ड)।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1uoh5zc",
    "text": "मिट्टी वाला ग्रेड बुवाई पर; छिड़काव वाला बढ़वार की अवस्था में।",
    "placeholders": 0,
@@ -43346,6 +44552,14 @@
    ]
   },
   {
+   "key": "1tww4rk",
+   "text": "मृदक परियोजना रिपोर्ट:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "5iw0e6",
    "text": "मृदक मुफ़्त है, सबके काम आएगा",
    "placeholders": 0,
@@ -43819,6 +45033,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "8m41i2",
+   "text": "मेरी सहेजी योजनाएँ",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -44655,6 +45877,14 @@
    ]
   },
   {
+   "key": "12or4jd",
+   "text": "मौसम:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "z9k9tq",
    "text": "मौसम: तारीख और चेतावनी मौसम विभाग (IMD) और NDMA से, फिर ECMWF, GFS और ICON मॉडल से मिलान। मेल न हो तो \"संभावना\" लिखा आता है • झुलसा: नमी और ठंड के घंटों की गिनती (CPRI मॉडल) • रोग-कीट: किसानों की फोटो जाँच (ज़िला स्तर, बिना नाम) • योजनाएं: कृषि समाचार स्रोत • किस्में: ICAR/कृषि विश्वविद्यालय। आधिकारिक चेतावनी हेतु मेघदूत/मौसम ऐप व KVK 1800-180-1551 देखें।",
    "placeholders": 0,
@@ -45010,6 +46240,14 @@
    ]
   },
   {
+   "key": "k5eakw",
+   "text": "यह पिन कोड नहीं मिला। दोबारा जाँचें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1ju8x15",
    "text": "यह पुराना मौसम है। स्प्रे से पहले मौसम देखें",
    "placeholders": 0,
@@ -45176,6 +46414,14 @@
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "10o0rjj",
+   "text": "यह सरकारी मानकों और मंडी भाव पर आधारित अनुमान है, मुनाफ़े की गारंटी नहीं। पैसा लगाने या कर्ज़ लेने से पहले KVK, बागवानी/कृषि विभाग और बैंक से जाँच करें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -45364,6 +46610,14 @@
    ]
   },
   {
+   "key": "1q9i5dh",
+   "text": "ये अनुमान सरकारी मानकों व मंडी भाव पर आधारित हैं, मुनाफ़े की गारंटी नहीं। पैसा लगाने से पहले KVK, बागवानी विभाग व बैंक से जाँच करें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "zrnjxb",
    "text": "ये कागज़ तैयार रखें",
    "placeholders": 0,
@@ -45392,7 +46646,6 @@
    "text": "योजना",
    "placeholders": 0,
    "files": [
-    "index.html",
     "mitra.js"
    ]
   },
@@ -45402,6 +46655,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1nths34",
+   "text": "योजना में भाव:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -45633,6 +46894,7 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js",
+    "modern-agri.js",
     "personalise.js"
    ]
   },
@@ -45947,6 +47209,14 @@
    ]
   },
   {
+   "key": "kgxnf2",
+   "text": "राज्य का औसत:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1oktbja",
    "text": "राज्य की चालू योजना, अनुदान व आवेदन की सही जानकारी ज़िला कृषि कार्यालय, नज़दीकी CSC या किसान कॉल सेंटर 1800-180-1551 से लें।",
    "placeholders": 0,
@@ -46236,6 +47506,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "ccgbgp",
+   "text": "रिपोर्ट बनाने का हिस्सा अभी लोड नहीं हुआ।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "i30lbo",
+   "text": "रिपोर्ट सहेजने के लिए ऐप अपडेट करें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -47576,7 +48862,32 @@
    "text": "लाख",
    "placeholders": 0,
    "files": [
-    "crop-text-hi.js"
+    "crop-text-hi.js",
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "p5aigy",
+   "text": "लागत",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "4nwqf6",
+   "text": "लागत व अनुदान: MIDH 2025, PMKSY-PDMC 2023, PMMSY, SMAM, PM-KUSUM व ICAR — हर महीने स्रोत दोबारा जाँचे जाते हैं। अनुदान राज्य के अनुसार बदलता है; आवेदन से पहले ज़िला बागवानी/कृषि अधिकारी से पुष्टि करें।",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1re2pew",
+   "text": "लागत:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -49203,6 +50514,14 @@
    ]
   },
   {
+   "key": "1t9zjzz",
+   "text": "शुद्ध बचत (अनुमान)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "vk1msg",
    "text": "शुद्ध हाथ में राशि",
    "placeholders": 0,
@@ -49236,11 +50555,27 @@
    ]
   },
   {
+   "key": "pse0tc",
+   "text": "शुरुआती पूँजी आपके बजट से ज़्यादा",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1uuo8hu",
    "text": "शुरुआती रोगी पौधे उखाड़कर गड्ढे में दबाएं; 15 पीले चिपचिपे ट्रैप/एकड़ फसल से 6 इंच ऊपर लगाएं।",
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1d6ug3j",
+   "text": "शुरुआती लागत का सरकारी मानक",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -49903,6 +51238,14 @@
    ]
   },
   {
+   "key": "1xdcyn4",
+   "text": "सब्ज़ी, फल, मसाले",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1ynpbhc",
    "text": "सब्सिडी",
    "placeholders": 0,
@@ -49934,7 +51277,8 @@
    "files": [
     "agri-news.js",
     "alerts.js",
-    "fertilizer-guide.js"
+    "fertilizer-guide.js",
+    "modern-agri.js"
    ]
   },
   {
@@ -50175,6 +51519,14 @@
    ]
   },
   {
+   "key": "sz0pw0",
+   "text": "सरकारी आँकड़ा नहीं",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "8iznyt",
    "text": "सरकारी और वैज्ञानिक स्रोत से।",
    "placeholders": 0,
@@ -50350,6 +51702,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "175t28r",
+   "text": "सरकारी समर्थन मूल्य (MSP) वाली फसल",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -50644,6 +52004,14 @@
    "files": [
     "app.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "1lxw1wi",
+   "text": "सलाहकार / योजना",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -51102,6 +52470,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "buluaj",
+   "text": "सावधानी",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -51579,6 +52955,14 @@
    ]
   },
   {
+   "key": "gwogxr",
+   "text": "सीमित (कुछ सिंचाई)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1jdysdc",
    "text": "सीमित क्षेत्र; तोरिया जल्दी पकती है।",
    "placeholders": 0,
@@ -51592,6 +52976,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1id30i9",
+   "text": "सीमित सिंचाई",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -52071,6 +53463,14 @@
    ]
   },
   {
+   "key": "do9kqn",
+   "text": "से जोड़ी गई",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1scwlsc",
    "text": "से मिलती है।",
    "placeholders": 0,
@@ -52190,6 +53590,14 @@
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1rj8xbj",
+   "text": "सोच-समझकर",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -52604,6 +54012,14 @@
    ]
   },
   {
+   "key": "18yly0v",
+   "text": "स्थान:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "j61k9x",
    "text": "स्थापना तक हर सप्ताह; फिर सूखा सह लेता है। फूल पर अधिक सिंचाई से फूल झड़ते हैं।",
    "placeholders": 0,
@@ -52722,7 +54138,8 @@
    "text": "स्रोत",
    "placeholders": 0,
    "files": [
-    "alerts-rules.js"
+    "alerts-rules.js",
+    "modern-agri.js"
    ]
   },
   {
@@ -52734,11 +54151,27 @@
    ]
   },
   {
+   "key": "1phuc4p",
+   "text": "स्रोत बदला — आँकड़े दोबारा जाँचे जा रहे हैं",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
+   ]
+  },
+  {
    "key": "1k9kknx",
    "text": "स्रोत साथ में।",
    "placeholders": 0,
    "files": [
     "about.html"
+   ]
+  },
+  {
+   "key": "ctsxfh",
+   "text": "स्रोत:",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -52828,6 +54261,14 @@
    "placeholders": 0,
    "files": [
     "privacy-center.js"
+   ]
+  },
+  {
+   "key": "13fknlh",
+   "text": "हटाएँ",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
