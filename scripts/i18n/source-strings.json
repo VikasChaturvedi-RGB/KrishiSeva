@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T23:55:05.652Z",
+ "generatedAt": "2026-12-28T00:10:04.617Z",
  "count": 6670,
  "strings": [
   {
@@ -68,14 +68,6 @@
    ]
   },
   {
-   "key": "zlx7xp",
-   "text": "; भाड़ा शामिल नहीं)",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
-   ]
-  },
-  {
    "key": "1vka77l",
    "text": ".* (पी|निगल) (लि|ली|गय|गई|चुक)",
    "placeholders": 0,
@@ -89,14 +81,6 @@
    "placeholders": 0,
    "files": [
     "state-guide.js"
-   ]
-  },
-  {
-   "key": "18ahqmk",
-   "text": "। रोज़ अपडेट।",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
    ]
   },
   {
@@ -249,14 +233,6 @@
    "placeholders": 0,
    "files": [
     "index.html"
-   ]
-  },
-  {
-   "key": "1yiwnfq",
-   "text": "(आपका जिला):",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
    ]
   },
   {
@@ -5673,6 +5649,14 @@
    ]
   },
   {
+   "key": "1s42xp",
+   "text": "MSP पर सरकारी खरीद हर राज्य और हर फसल में नहीं होती।",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
    "key": "1fiky4r",
    "text": "Muzaffarnagar Naveen Gur & Cane e-NAM (उ.प्र.)",
    "placeholders": 0,
@@ -7641,14 +7625,6 @@
    ]
   },
   {
-   "key": "5fjspq",
-   "text": "अलग — स्थानीय पूछें",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
-   ]
-  },
-  {
    "key": "10t81t9",
    "text": "अलग-अलग धब्बे",
    "placeholders": 0,
@@ -8046,6 +8022,14 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "ve21pg",
+   "text": "आज का भाव अभी नहीं आया।",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
    ]
   },
   {
@@ -11294,19 +11278,19 @@
    ]
   },
   {
+   "key": "15nzziv",
+   "text": "एगमार्कनेट (data.gov.in),",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
    "key": "1m1dwwk",
    "text": "एगमार्कनेट पर आवक दर्ज होते ही यहाँ दिखेगा। तब तक दूसरी फसलों व मंडियों के भाव देखें।",
    "placeholders": 0,
    "files": [
     "home-modes.js"
-   ]
-  },
-  {
-   "key": "2trxpw",
-   "text": "एगमार्कनेट मंडी भाव (data.gov.in),",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
    ]
   },
   {
@@ -12994,14 +12978,6 @@
   {
    "key": "d9ayu8",
    "text": "का भाव",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
-   ]
-  },
-  {
-   "key": "fdg8z6",
-   "text": "का सबसे ऊँचा भाव",
    "placeholders": 0,
    "files": [
     "mandi-daily.js"
@@ -15652,14 +15628,6 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "mandi-daily.js"
-   ]
-  },
-  {
-   "key": "10thpk2",
-   "text": "क्विं, मॉडल भाव)",
-   "placeholders": 0,
-   "files": [
     "mandi-daily.js"
    ]
   },
@@ -25273,19 +25241,19 @@
    ]
   },
   {
+   "key": "67meaa",
+   "text": "तक",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
    "key": "1yqfsau",
    "text": "तक अनुदान",
    "placeholders": 0,
    "files": [
     "home-modes.js"
-   ]
-  },
-  {
-   "key": "lbw7b3",
-   "text": "तक की आवक",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
    ]
   },
   {
@@ -27231,14 +27199,6 @@
    "placeholders": 1,
    "files": [
     "alerts-rules.js"
-   ]
-  },
-  {
-   "key": "l7vsvz",
-   "text": "दिन से अपडेट नहीं; बेचने से पहले पुष्टि करें।",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
    ]
   },
   {
@@ -32375,6 +32335,14 @@
    ]
   },
   {
+   "key": "125djpd",
+   "text": "पिछले दिनों का भाव",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
    "key": "1g5524q",
    "text": "पिन",
    "placeholders": 0,
@@ -33013,6 +32981,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1de31bu",
+   "text": "पूरा भारत",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
    ]
   },
   {
@@ -34213,10 +34189,27 @@
    ]
   },
   {
+   "key": "6k2us4",
+   "text": "प्रति किलो",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
+   "key": "cs7ckd",
+   "text": "प्रति क्विं",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
    "key": "151yuv0",
    "text": "प्रति क्विंटल",
    "placeholders": 0,
    "files": [
+    "mandi-daily.js",
     "my-farm.js"
    ]
   },
@@ -40698,8 +40691,8 @@
    ]
   },
   {
-   "key": "kb1j3h",
-   "text": "भाड़ा व हमाली",
+   "key": "s7cj7l",
+   "text": "भाड़ा व हमाली अलग",
    "placeholders": 0,
    "files": [
     "mandi-daily.js"
@@ -41267,6 +41260,14 @@
    ]
   },
   {
+   "key": "4mazm6",
+   "text": "मंडी •",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
    "key": "1nh7qvq",
    "text": "मंडी का भाव पता नहीं",
    "placeholders": 0,
@@ -41323,6 +41324,14 @@
    "placeholders": 0,
    "files": [
     "locales22.js#hi"
+   ]
+  },
+  {
+   "key": "1o3yaw",
+   "text": "मंडीवार भाव (₹ प्रति क्विंटल)",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
    ]
   },
   {
@@ -45914,6 +45923,14 @@
    ]
   },
   {
+   "key": "mox9kt",
+   "text": "राज्य",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
    "key": "nieuac",
    "text": "राज्य अनुसार भिन्न",
    "placeholders": 0,
@@ -48100,14 +48117,6 @@
    ]
   },
   {
-   "key": "1u7we83",
-   "text": "लॉट मूल्य (",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
-   ]
-  },
-  {
    "key": "palypd",
    "text": "लॉट:",
    "placeholders": 0,
@@ -49718,19 +49727,19 @@
    ]
   },
   {
+   "key": "xrnu28",
+   "text": "सबसे ऊँची मंडी,",
+   "placeholders": 0,
+   "files": [
+    "mandi-daily.js"
+   ]
+  },
+  {
    "key": "180gg4j",
    "text": "सबसे कठोर दलहन — ढलान व खराब ज़मीन पर; मिट्टी कटाव रोकती है।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "gx8wf",
-   "text": "सबसे कम",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
    ]
   },
   {
@@ -49779,14 +49788,6 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
-   ]
-  },
-  {
-   "key": "9jhcwa",
-   "text": "सबसे ज़्यादा",
-   "placeholders": 0,
-   "files": [
-    "mandi-daily.js"
    ]
   },
   {
