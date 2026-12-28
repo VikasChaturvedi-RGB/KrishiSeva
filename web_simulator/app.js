@@ -1617,6 +1617,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (hash === '#mitra') openEcosystemView('viewMitra', document.getElementById('navMitra'));
     else if (hash === '#mandi') openEcosystemView('viewMandi', document.getElementById('navMandi'));
     else if (hash === '#modern') switchView('viewModern');
+    else if (hash === '#soil-gap') switchView('viewSoilGap');
     else if ((hash === '#feedback' || hash === '#question') && window.KrishiFeedback) { switchView('viewHome', false); window.KrishiFeedback.open(hash.slice(1)); }
     else switchView('viewHome', false);
   }
@@ -1776,6 +1777,8 @@ function switchView(viewId, pushHistory = true) {
     const navCalendar = document.getElementById('navCalendar');
     if (navCalendar) navCalendar.classList.add('active');
     loadSprayWeatherAndCalendar();
+  } else if (viewId === 'viewSoilGap') {
+    if (window.KrishiSoilGap) window.KrishiSoilGap.render();
   } else if (viewId === 'viewModern') {
     const navModern = document.getElementById('navModern');
     if (navModern) navModern.classList.add('active');

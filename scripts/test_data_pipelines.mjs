@@ -3,6 +3,8 @@
 //   node scripts/test_data_pipelines.mjs
 import { mspOn, MSP } from './seo/msp.mjs';
 import { build as buildModern, parseYield } from './modern/build_modern_data.mjs';
+import { build as buildSoil } from './soil/build_soil_data.mjs';
+import vm from 'node:vm';
 import { unapproved } from './data/merge_label_review.mjs';
 import assert from 'node:assert/strict';
 import * as PASHU from './seo/pashu-data.mjs';
@@ -876,6 +878,68 @@ t('modern farming planner data: all crops, sourced costs, honest units', () => {
   assert.ok(js.includes("watermark: en ? 'SAMPLE' : 'नमूना • SAMPLE'") && read('web_simulator/file-save.js').includes('opts.watermark'));
   // the monthly job re-checks the sources
   assert.ok(read('.github/workflows/monthly-crop-data-refresh.yml').includes('scripts/modern/check_sources.mjs'));
+});
+
+t('fertilizer gap calculator: government soil records + ICAR-IISS district doses, honest maths', () => {
+  const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+  const d = buildSoil();
+  const all = Object.values(d.st).flatMap((s) => Object.values(s));
+  assert.ok(all.length >= 735, 'districts ' + all.length);
+  // ICAR-IISS Annexure 1, checked against the printed page
+  assert.deepEqual(d.st['Uttar Pradesh'].Aligarh.g.wheat, [100, 70, 50]);
+  assert.deepEqual(d.st['Uttar Pradesh'].Aligarh.u, [158.8, 53, 6.5]);
+  assert.deepEqual(d.ear['Uttar Pradesh'].wheat, [120, 60, 40]);
+  for (const r of all) for (const v of Object.values(r.g || {})) assert.ok(v.length === 3 && v.every((x) => x >= 0 && x <= 400), JSON.stringify(v));
+  // Soil Health Card shares add up to 100 and carry a sample count and cycle
+  const shc = all.filter((r) => r.s);
+  for (const r of shc) {
+    assert.ok(r.s.samples > 0 && /^\d{4}-\d{2}$/.test(r.s.cycle), 'shc sample/cycle');
+    for (const k of ['n', 'p', 'k']) if (r.s[k]) assert.ok(Math.abs(r.s[k].reduce((a, b) => a + b, 0) - 100) <= 2, k + ' shares');
+    for (const k of ['s', 'zn', 'fe', 'mn', 'cu', 'b']) if (r.s[k] != null) assert.ok(r.s[k] >= 0 && r.s[k] <= 100);
+  }
+  assert.ok(d.meta.shc.url && d.meta.iiss.url && d.meta.prices.url, 'every figure has a source');
+  // The app's maths, run in a sandbox
+  const win = { KrishiI18n: null, currentLanguage: 'hi', localStorage: { getItem: () => null, setItem() {} }, addEventListener() {} };
+  const ctx = vm.createContext({ window: win, document: { addEventListener() {}, getElementById: () => null }, localStorage: win.localStorage, fetch: () => Promise.reject(new Error('no')), Promise, Math, Number, String, JSON, Object, Array, isFinite, Date });
+  vm.runInContext(read('web_simulator/soil-gap.js'), ctx);
+  const G = win.KrishiSoilGap._test;
+  assert.equal(JSON.stringify(G.parseAcre('48 : 24 : 16').v), JSON.stringify([48, 24, 16]));
+  assert.equal(JSON.stringify(G.parseAcre('40–60 : 20–30 : 20–30').v), JSON.stringify([50, 25, 25]));
+  assert.equal(G.parseAcre('प्रति पेड़, हर साल: 1 kg N : 0.5 kg P : 1 kg K'), null);
+  const alm = JSON.parse(read('backend/src/data/crop-variety-almanac.json'));
+  Object.assign(G.S, { data: d, alm, res: { state: 'Uttar Pradesh', d: { name: 'Aligarh', r: d.st['Uttar Pradesh'].Aligarh } } });
+  G.S.form = { pin: '202001', crop: 'WHEAT', acres: '1', season: '', fym: 0 };
+  let o = G.compute();
+  assert.equal(o.src, 'iiss');
+  assert.ok(Math.abs(o.need[0] - 100 / 2.471) < 0.01 && Math.abs(o.need[1] - 70 / 2.471) < 0.01);
+  assert.ok(Math.abs(o.opt1.dap - o.need[1] / 0.46) < 0.01 && o.opt1.urea >= 0 && Math.abs(o.opt2.ssp - o.need[1] / 0.16) < 0.01);
+  // N from DAP is counted before urea
+  assert.ok(Math.abs(o.opt1.urea - (o.need[0] - o.opt1.dap * 0.18) / 0.46) < 0.01);
+  // Manure lowers the dose by ICAR-IISS first-season figures, never below zero
+  G.S.form.fym = 6; o = G.compute();
+  assert.ok(Math.abs(o.need[2] - Math.max(0, 50 / 2.471 - 6 * 2.75)) < 0.01);
+  // Soil card: moves the district dose only where the card differs from the district's most common class
+  G.S.res.d.r = { ...d.st['Uttar Pradesh'].Aligarh, s: { n: [90, 8, 2], p: [5, 45, 50], k: [70, 25, 5], samples: 1000, cycle: '2025-26' } };
+  win.KrishiSoilCard = { level: (k) => ({ n: 'low', p: 'high', kk: 'ok' })[k], npkFactor: () => 1, get: () => ({ v: { n: 200 } }) };
+  G.S.form.fym = 0; o = G.compute();
+  assert.equal(JSON.stringify(o.card.f), JSON.stringify([1, 1, 0.75])); // N low like the district; P high like the district; K medium above a mostly-low district
+  // Per-tree crops get no bag maths
+  G.S.form.crop = 'MANGO'; delete win.KrishiSoilCard; o = G.compute();
+  assert.equal(o.src, null);
+  // Wired in: tile, screen, offline list, monthly refresh
+  const html = read('web_simulator/index.html');
+  assert.ok(html.includes('id="viewSoilGap"') && html.includes('KrishiSoilGap.open()') && html.includes('src="soil-gap.js"'));
+  assert.ok(read('web_simulator/sw.js').includes("'./soil-gap.js'"));
+  assert.ok(read('.github/workflows/monthly-crop-data-refresh.yml').includes('scripts/soil/fetch_shc.mjs'));
+  // Public page for Google: in the sitemap, sourced, links to the calculator, linked from crop guides
+  const pg = read('web_simulator/khad-calculator.html');
+  assert.ok(read('web_simulator/sitemap.xml').includes('https://mridak.com/khad-calculator</loc>'));
+  assert.ok(pg.includes('href="/#soil-gap"') && pg.includes('iiss.res.in') && pg.includes('soilhealth.dac.gov.in') && !/NaN|undefined/.test(pg));
+  assert.ok(read('web_simulator/crops/wheat.html').includes('href="/khad-calculator"'));
+  // One PIN code across the app: every screen that asks for it saves it and starts from it
+  assert.ok(read('web_simulator/location-resolver.js').includes("PIN_KEY = 'mridak_pin_v1'"));
+  for (const f of ['modern-agri.js', 'soil-gap.js', 'area-intelligence.js', 'guest-mode.js', 'auth-hub.js']) assert.ok(read('web_simulator/' + f).includes('setPin('), f + ' must save the shared PIN');
+  for (const f of ['modern-agri.js', 'soil-gap.js', 'area-intelligence.js']) assert.ok(read('web_simulator/' + f).includes('getPin()'), f + ' must start from the shared PIN');
 });
 
 console.log(`\n🎉 ${passed} data-pipeline tests passed`);

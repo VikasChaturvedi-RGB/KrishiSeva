@@ -52,6 +52,13 @@ jobs:
             node scripts/refresh_crop_variety_almanac.mjs
           fi
 
+      # Soil Health Card district results for the खाद की कमी calculator. Slow on purpose (~40 min,
+      # one request at a time); keeps last month's file if the government server is down.
+      - name: Refresh Soil Health Card district results
+        continue-on-error: true
+        timeout-minutes: 90
+        run: node scripts/soil/fetch_shc.mjs
+
       - name: Re-check the official sources behind the Modern Agriculture figures
         continue-on-error: true
         run: node scripts/modern/check_sources.mjs
@@ -67,7 +74,7 @@ jobs:
         run: |
           git config user.name "krishi-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add backend/src/data web_simulator web_app public android_app/app/src/main/assets/pwa scripts/modern/source-checks.json
+          git add backend/src/data web_simulator web_app public android_app/app/src/main/assets/pwa scripts/modern/source-checks.json scripts/soil/shc-district.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No dataset changes this month."

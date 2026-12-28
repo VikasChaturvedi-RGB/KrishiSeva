@@ -95,7 +95,7 @@
     var pin = ($('guestPin') || {}).value || '';
     if (!window.KrishiLocation || !window.KrishiLocation.isValidPincode(pin)) { locMsg('6 अंकों का सही पिन कोड लिखें।', true); return; }
     locMsg('पिन कोड से क्षेत्र खोजा जा रहा है...');
-    window.KrishiLocation.lookupPincode(pin).then(function (loc) { $('guestLocOut').className = 'guest-loc-out'; setLoc(loc); track('guest_location', { source: 'pincode' }); }, function () { pending = null; var s = $('b2cOnboardState'); if (s) s.value = ''; locMsg('यह पिन कोड नहीं मिला — दोबारा देखें या राज्य चुनें।', true); });
+    window.KrishiLocation.lookupPincode(pin).then(function (loc) { if (window.KrishiLocation.setPin) window.KrishiLocation.setPin(pin, loc); $('guestLocOut').className = 'guest-loc-out'; setLoc(loc); track('guest_location', { source: 'pincode' }); }, function () { pending = null; var s = $('b2cOnboardState'); if (s) s.value = ''; locMsg('यह पिन कोड नहीं मिला — दोबारा देखें या राज्य चुनें।', true); });
   }
 
   // Replace the old region list in the onboarding sheet with: GPS • PIN • exact state list

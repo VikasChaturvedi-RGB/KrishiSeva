@@ -19,7 +19,7 @@
   var DISCLAIMER_EN = 'Content is for general educational awareness only and does not constitute certified agronomic or legal advice. ' +
     'Consult your local Krishi Vigyan Kendra (KVK) or State Agriculture Officer before applying any chemical inputs.';
   // Screens that give technical / input advice
-  var TECH_VIEWS = ['viewFertGuide', 'viewFarmTech', 'viewRecommendation', 'viewClinic', 'viewCalendar', 'viewSoilAtlas', 'viewCropFit', 'viewStateMatrix', 'viewMitra'];
+  var TECH_VIEWS = ['viewFertGuide', 'viewSoilGap', 'viewFarmTech', 'viewRecommendation', 'viewClinic', 'viewCalendar', 'viewSoilAtlas', 'viewCropFit', 'viewStateMatrix', 'viewMitra'];
 
   function disclaimerHtml(compact) {
     var body = '<p class="agri-disclaimer-hi">' + DISCLAIMER_HI + '</p>' +
@@ -423,6 +423,7 @@
           return '<div class="fg-tip"><i class="fa-solid ' + t.icon + '"></i><div><strong>' + esc(t.title) + '</strong><p>' + esc(t.text) + '</p></div></div>';
         }).join('') + '</div>' +
         '<div class="fg-actions">' +
+        '<button type="button" class="btn btn-primary" onclick="KrishiSoilGap.open()"><i class="fa-solid fa-flask-vial"></i> खाद की कमी कैलकुलेटर</button>' +
         '<button type="button" class="btn btn-secondary" onclick="openEcosystemView(\'viewCalendar\')"><i class="fa-solid fa-calculator"></i> खाद बोरी गणक</button>' +
         '<button type="button" class="btn btn-secondary" onclick="switchView(\'viewSoilAtlas\')"><i class="fa-solid fa-mountain-sun"></i> मेरी मिट्टी की कमियाँ</button>' +
         '</div>' +

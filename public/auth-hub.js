@@ -277,6 +277,7 @@
     ready.then(function () {
       var loc = state.pendingLocation;
       if (!loc || !loc.state) { message('कृपया GPS से लोकेशन लें या अपने खेत का 6 अंकों का पिन कोड डालें।', true); return; }
+      if (loc.pincode && window.KrishiLocation.setPin) window.KrishiLocation.setPin(loc.pincode, loc);
       busy('authDetBtn', true, 'खाता बन रहा है...');
       var s = state.signedIn;
       var reg = window.resolveMridakRegion ? window.resolveMridakRegion(loc.state) : { defaultCrop: 'WHEAT' };

@@ -21,6 +21,7 @@ import { buildRegional, cropNames, regionalLinks } from './regional-guides.mjs';
 import { buildMachines, loadMachines, machineBase, machineLinks, MACHINE_WORDS } from './machine-pages.mjs';
 import { buildPashu } from './pashu-pages.mjs';
 import { buildModernPages, techniquesFor, techUrl, MODERN_BASE } from './modern-pages.mjs';
+import { buildSoilGapPage, SOIL_URL } from './soil-gap-page.mjs';
 import { GUIDES } from './crop-lang.mjs';
 import { englishName, midName } from './english-guide.mjs';
 import { MORE_LANG_NAMES } from './more-langs.mjs';
@@ -231,7 +232,7 @@ function cropPage(c) {
 <div class="facts">${facts}</div>
 <div class="cta"><a href="/#scan">📷 ${esc(hi)} की पत्ती की फोटो से रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव देखें</a></div>
 ${vars.length ? `<h2>${esc(hi)} की उन्नत किस्में</h2><div class="card">${varHtml}</div>` : ''}
-${ag.npkKgPerAcre || ag.fertiliserPlanHi ? `<h2>${esc(hi)} में खाद व पोषण</h2><div class="card">${ag.npkKgPerAcre ? `<p><b>N : P : K${perAcre ? ' (kg/एकड़)' : ''}:</b> ${esc(ag.npkKgPerAcre)}</p>` : ''}${ag.fertiliserPlanHi ? `<p>${esc(ag.fertiliserPlanHi)}</p>` : ''}${ag.mineralsHi ? `<p><b>सूक्ष्म पोषक:</b> ${esc(ag.mineralsHi)}</p>` : ''}</div>` : ''}
+${ag.npkKgPerAcre || ag.fertiliserPlanHi ? `<h2>${esc(hi)} में खाद व पोषण</h2><div class="card">${ag.npkKgPerAcre ? `<p><b>N : P : K${perAcre ? ' (kg/एकड़)' : ''}:</b> ${esc(ag.npkKgPerAcre)}</p>` : ''}${ag.fertiliserPlanHi ? `<p>${esc(ag.fertiliserPlanHi)}</p>` : ''}${ag.mineralsHi ? `<p><b>सूक्ष्म पोषक:</b> ${esc(ag.mineralsHi)}</p>` : ''}${perAcre ? `<p>🧪 <a href="${SOIL_URL}">अपने ज़िले की मिट्टी के हिसाब से मात्रा और बोरियाँ देखें — खाद कैलकुलेटर</a></p>` : ''}</div>` : ''}
 ${ag.waterHi ? `<h2>${esc(hi)} में सिंचाई</h2><div class="card"><p>${esc(ag.waterHi)}</p></div>` : ''}
 ${disHtml}
 ${a.rotationAdviceHi ? `<h2>फसल चक्र सलाह</h2><div class="card"><p>${esc(a.rotationAdviceHi)}</p></div>` : ''}
@@ -257,7 +258,7 @@ function indexPage() {
 <h1>🌾 ${crops.length} फसलों की खेती की जानकारी — उन्नत किस्में, बुवाई, खाद व रोग</h1>
 <p class="lead">अनाज, दलहन, तिलहन, सब्ज़ी, फल, फूल और मसाले — हर फसल के लिए सरकारी संस्थानों की उन्नत किस्में, बुवाई का सही समय, खाद की मात्रा, सिंचाई और प्रमुख रोग, हिन्दी में और निःशुल्क।</p>
 <p>${Object.keys(GUIDES).map((l) => `<a href="/crops/${l}" hreflang="${l}">${LANG_NAME[l]}</a>`).join(' • ')}</p>
-${machinesBlock(null, 'hi')}<p>🐄 <a href="/pashu">पशुपालन: गाय, भैंस, बकरी, भेड़ और मुर्गी की जानकारी</a></p><p>🚀 <a href="${MODERN_BASE}">आधुनिक खेती: पॉलीहाउस, ड्रिप, ड्रोन, मशरूम व मछली पालन — लागत और सब्सिडी</a></p><div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
+${machinesBlock(null, 'hi')}<p>🐄 <a href="/pashu">पशुपालन: गाय, भैंस, बकरी, भेड़ और मुर्गी की जानकारी</a></p><p>🧪 <a href="${SOIL_URL}">खाद की मात्रा कैलकुलेटर: ज़िले की मिट्टी जाँच से</a></p><p>🚀 <a href="${MODERN_BASE}">आधुनिक खेती: पॉलीहाउस, ड्रिप, ड्रोन, मशरूम व मछली पालन — लागत और सब्सिडी</a></p><div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
 ${byGroup.map(([g, list]) => `<h2>${esc(GROUPS[g].hi)} <small style="color:var(--mute);font-weight:400">(${esc(GROUPS[g].en)})</small></h2><div class="grid">${list.map((c) => `<a href="/crops/${c.slug}">${c.icon || '🌱'} ${esc(c.hi)}<small>${esc(c.en)}</small></a>`).join('')}</div>`).join('\n')}`;
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', name: 'फसलों की खेती की जानकारी', inLanguage: 'hi-IN', url: SITE + '/crops', dateModified: reviewed },
@@ -312,6 +313,9 @@ for (const [u, html] of modern) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
 }
+// खाद की मात्रा कैलकुलेटर public page (Hindi)
+const soilPage = buildSoilGapPage({ CSS, head: gtmHead });
+fs.writeFileSync(path.join(web, SOIL_URL.slice(1) + '.html'), soilPage.html);
 [...regional.skipped, ...machines.skipped].forEach((s) => console.warn('⚠️ left out: ' + s));
 
 // Google understands two-letter language codes only
@@ -324,6 +328,7 @@ const urls = [
   ...[...machines.files.keys()].filter((u) => !thin.has(u)).map((u) => [u, 'monthly', '0.7']),
   ...[...pashu.keys()].map((u) => [u, 'monthly', u === '/pashu' ? '0.8' : '0.7']),
   ...[...modern].filter(([, html]) => !html.includes('content="noindex')).map(([u]) => [u, 'monthly', u === MODERN_BASE ? '0.8' : '0.7']),
+  [SOIL_URL, 'monthly', '0.8'],
   ['/download', 'monthly', '0.6'], ['/about', 'yearly', '0.5'], ['/privacy', 'yearly', '0.3']
 ];
 fs.writeFileSync(path.join(web, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

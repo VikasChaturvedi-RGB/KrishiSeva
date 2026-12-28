@@ -64,6 +64,15 @@ for (const ds of DATASETS) {
   console.log(`✓ data/modern-agri.json (${Object.keys(data.crops).length} crops, ${data.techniques.length} techniques)`);
 }
 
+// 1a3. Fertilizer gap calculator data (Soil Health Card district results + ICAR-IISS district doses)
+{
+  const { build } = await import('./soil/build_soil_data.mjs');
+  const { unmatched, ...data } = build();
+  fs.writeFileSync(path.join(dataOut, 'soil-gap.json'), JSON.stringify(data));
+  const n = Object.values(data.st).reduce((a, s) => a + Object.keys(s).length, 0);
+  console.log(`✓ data/soil-gap.json (${n} districts, Soil Health Card ${data.meta.shc.districts})`);
+}
+
 // 1b. Daily mandi prices (scripts/refresh_mandi_prices.mjs) — one file per state,
 //     fetched on demand by the app (not precached: they change every day).
 const mandiSrc = path.join(dataSrc, 'mandi');

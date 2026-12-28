@@ -192,7 +192,33 @@
     return parts.join(', ');
   }
 
+  // One PIN code for the whole app: whichever screen the farmer typed it on last, every other
+  // screen starts from it until they change it. { pin, state, district, at }
+  var PIN_KEY = 'mridak_pin_v1';
+  function readKey(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function getPin() {
+    var p = readKey(PIN_KEY);
+    if (p && isValidPincode(p.pin)) return p;
+    var a = readKey('krishi_area_ctx_v1'), f = readKey('krishi_farmer_profile_v2');
+    var pin = (a && a.pincode) || (f && f.pincode) || '';
+    return isValidPincode(pin) ? { pin: String(pin), state: (a && a.state) || (f && f.state) || '', district: (a && a.district) || (f && f.district) || '' } : null;
+  }
+  function setPin(pin, loc) {
+    pin = String(pin || '').trim();
+    if (!isValidPincode(pin)) return;
+    var old = readKey(PIN_KEY) || {};
+    var rec = { pin: pin, state: (loc && loc.state) || (old.pin === pin ? old.state : '') || stateFromPincode(pin) || '', district: (loc && loc.district) || (old.pin === pin ? old.district : '') || '', at: Date.now() };
+    try { localStorage.setItem(PIN_KEY, JSON.stringify(rec)); } catch (e) { /* private mode */ }
+    if (old.pin !== pin) { try { window.dispatchEvent(new CustomEvent('krishi:pin', { detail: rec })); } catch (e) { /* old browser */ } }
+    // a PIN without its district yet: look it up once so every screen shows the same place
+    if (!rec.district && !loc && typeof fetch === 'function') {
+      lookupPincode(pin).then(function (l) { var cur = readKey(PIN_KEY); if (cur && cur.pin === pin && l) setPin(pin, l); }).catch(function () { /* offline */ });
+    }
+  }
+
   return {
+    getPin: getPin,
+    setPin: setPin,
     isValidPincode: isValidPincode,
     stateFromPincode: stateFromPincode,
     lookupPincode: lookupPincode,

@@ -105,6 +105,7 @@
       (c.date ? '<p class="eco-desc-text"><span>कार्ड की तारीख</span>: <b data-no-i18n>' + esc(c.date.split('-').reverse().join('-')) + '</b></p>' : '') +
       '<ul class="sc-list">' + rows + '</ul>' +
       '<button type="button" class="btn btn-primary btn-block" onclick="openFertilizerCalculator()"><i class="fa-solid fa-calculator"></i> <span>इसी कार्ड से खाद की बोरियाँ गिनें</span></button>' +
+      '<button type="button" class="btn btn-secondary btn-block" onclick="KrishiSoilGap.open()"><i class="fa-solid fa-flask-vial"></i> <span>ज़िले की मिट्टी के साथ खाद की कमी देखें</span></button>' +
       '<div class="sc-actions"><button type="button" class="btn btn-secondary" onclick="KrishiSoilCard.edit()">बदलें</button><button type="button" class="btn btn-link" onclick="KrishiSoilCard.remove()">कार्ड हटाएं</button></div>' +
       '<p class="sc-note">ये सीमाएँ भारत सरकार के मृदा स्वास्थ्य कार्ड की हैं। कार्ड पर आपकी फसल की सिफारिश छपी हो तो उसी को मानें।</p></div>';
   }

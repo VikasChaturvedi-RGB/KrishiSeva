@@ -329,7 +329,8 @@
     if (ts.length) h += '<h4>' + L('आधुनिक तकनीक जो इसमें काम आएगी', 'Modern techniques for this crop') + '</h4><div class="mg-tchips">' +
       ts.slice(0, 6).map(function (t) { return '<button type="button" class="mg-tchip ' + t.level + '" onclick="KrishiModern.tech(\'' + t.id + '\')">' + t.icon + ' ' + esc(isEn() ? t.en : t.hi) + '</button>'; }).join('') + '</div>';
     h += '<div class="mg-acts"><button type="button" class="mg-go" onclick="KrishiModern.report(\'' + p.code + '\')"><i class="fa-solid fa-file-pdf"></i> ' + L('प्रोजेक्ट रिपोर्ट (PDF)', 'Project report (PDF)') + '</button>' +
-      '<a class="mg-link" href="' + SITE + '/crops/' + esc(c.slug) + '" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> ' + L('पूरी खेती गाइड', 'Full crop guide') + '</a></div>';
+      '<a class="mg-link" href="' + SITE + '/crops/' + esc(c.slug) + '" target="_blank" rel="noopener"><i class="fa-solid fa-book-open"></i> ' + L('पूरी खेती गाइड', 'Full crop guide') + '</a>' +
+      (window.KrishiSoilGap ? '<button type="button" class="mg-link" onclick="KrishiSoilGap.open(\'' + p.code + '\',\'' + esc(S.form.pin || '') + '\')"><i class="fa-solid fa-flask-vial"></i> ' + L('खाद की मात्रा (ज़िले की मिट्टी से)', 'Fertilizer dose (district soil)') + '</button>' : '') + '</div>';
     h += '<p class="mg-note">' + L('ये अनुमान सरकारी मानकों व मंडी भाव पर आधारित हैं, मुनाफ़े की गारंटी नहीं। पैसा लगाने से पहले KVK, बागवानी विभाग व बैंक से जाँच करें।', 'Estimates from official norms and market prices, not a promise of profit. Check with the KVK, horticulture department and bank before investing.') + '</p>';
     return h + '</div>';
   }
@@ -448,7 +449,8 @@
     if (S._pre) return; S._pre = true;
     try {
       var ctx = window.getFarmerContext ? window.getFarmerContext() : null;
-      if (ctx && /^\d{6}$/.test(ctx.pincode || '')) S.form.pin = ctx.pincode;
+      var sp = window.KrishiLocation && window.KrishiLocation.getPin ? window.KrishiLocation.getPin() : null;
+      if (sp) S.form.pin = sp.pin; else if (ctx && /^\d{6}$/.test(ctx.pincode || '')) S.form.pin = ctx.pincode;
       if (ctx && ctx.areaAcres) S.form.acres = String(ctx.areaAcres);
     } catch (e) { /* no profile */ }
   }
@@ -483,6 +485,7 @@
     S.msg = L('पिन से इलाका खोज रहे हैं…', 'Finding your area…'); render();
     var KL = window.KrishiLocation;
     (KL && KL.lookupPincode ? KL.lookupPincode(pin) : Promise.reject(new Error('NO_RESOLVER'))).then(function (loc) {
+      if (KL.setPin) KL.setPin(pin, loc);
       S.msg = ''; S.loc = loc; S._mi = null;
       S.markets = nearestMarkets(loc); S.chosen = {};
       S.markets.list.slice(0, 2).forEach(function (x) { S.chosen[x.m.id] = 1; });
@@ -507,6 +510,11 @@
       render();
     });
   }
+  // PIN changed on another screen → start from it here too
+  window.addEventListener('krishi:pin', function (e) {
+    var p = e && e.detail && e.detail.pin; if (!p || p === S.form.pin) return;
+    S.form.pin = p; S.loc = null; S._mi = null;
+  });
   window.KrishiModern = {
     open: function () { prefill(); render(); },
     tab: function (t) { S.tab = t; S.open = null; render(); },

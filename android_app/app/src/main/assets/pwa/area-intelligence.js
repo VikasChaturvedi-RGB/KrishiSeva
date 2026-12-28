@@ -68,6 +68,8 @@
   function getContext() {
     var profile = readJson('krishi_farmer_profile_v2') || {};
     var ctx = readJson(CTX_KEY) || {};
+    var sp = window.KrishiLocation && window.KrishiLocation.getPin ? window.KrishiLocation.getPin() : null;
+    if (sp && sp.pin !== ctx.pincode) ctx = Object.assign({}, ctx, { pincode: sp.pin, district: sp.district || '', state: sp.state ? stateFromRegionLabel(sp.state) : ctx.state });
     var fc = null;
     try { fc = typeof window.getFarmerContext === 'function' ? window.getFarmerContext() : null; } catch (e) { fc = null; }
     return {
@@ -541,10 +543,12 @@
       var state = window.KrishiAreaEngine ? window.KrishiAreaEngine.normaliseStateName(r.state) : r.state;
       var known = STATES.some(function (s) { return s[0] === state; });
       saveContext({ pincode: pin, state: known ? state : 'Other', district: r.district || '' });
+      if (window.KrishiLocation && window.KrishiLocation.setPin) window.KrishiLocation.setPin(pin, r);
       track('area_pincode_resolved', { state_known: known ? 'yes' : 'no' });
       if (prefix === 'cf') renderCropFit(); else renderSoilAtlas();
     }).catch(function () {
       saveContext({ pincode: pin });
+      if (window.KrishiLocation && window.KrishiLocation.setPin) window.KrishiLocation.setPin(pin);
       alert('यह पिन कोड नहीं मिला। कृपया पिन कोड दोबारा जांचें।');
     });
   }
