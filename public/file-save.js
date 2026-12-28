@@ -55,9 +55,19 @@
 
   // blocks: {t:'h1'|'h2'|'p'|'small', s:text} | {t:'img', el:HTMLImageElement} | {t:'line'}
   var W = 1240, H = 1754, M = 90, STYLE = { h1: [46, 700, '#14532d', 18], h2: [34, 700, '#14532d', 12], p: [30, 400, '#1f2937', 16], small: [24, 400, '#4b5563', 10] };
-  function makePdf(blocks) {
-    var pages = [], cv, g, y;
-    function page() { cv = document.createElement('canvas'); cv.width = W; cv.height = H; g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.textBaseline = 'top'; y = M; }
+  // opts.watermark: faint diagonal text drawn under every page (e.g. "नमूना • SAMPLE")
+  function makePdf(blocks, opts) {
+    var pages = [], cv, g, y, wm = opts && opts.watermark;
+    function page() {
+      cv = document.createElement('canvas'); cv.width = W; cv.height = H; g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+      if (wm) {
+        g.save(); g.translate(W / 2, H / 2); g.rotate(-Math.PI / 5); g.fillStyle = 'rgba(220, 38, 38, 0.09)';
+        g.font = '700 120px "Noto Sans Devanagari", "Noto Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        for (var r = -3; r <= 3; r++) g.fillText(wm, 0, r * 300);
+        g.restore();
+      }
+      g.textBaseline = 'top'; y = M;
+    }
     function done() { pages.push({ w: W, h: H, jpeg: jpegBytes(cv) }); }
     function room(h) { if (y + h > H - M) { done(); page(); } }
     page();

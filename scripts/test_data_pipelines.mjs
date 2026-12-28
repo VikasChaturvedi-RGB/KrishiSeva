@@ -2,6 +2,7 @@
 // Offline tests for the data pipelines (no network, no keys):
 //   node scripts/test_data_pipelines.mjs
 import { mspOn, MSP } from './seo/msp.mjs';
+import { build as buildModern, parseYield } from './modern/build_modern_data.mjs';
 import { unapproved } from './data/merge_label_review.mjs';
 import assert from 'node:assert/strict';
 import * as PASHU from './seo/pashu-data.mjs';
@@ -815,6 +816,43 @@ t('DPDP: consent before statistics and accounts, rights, grievance and notice', 
 t('every script of the page is in the offline list', () => {
   const W = path.join(root, 'web_simulator'), html = fs.readFileSync(path.join(W, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(W, 'sw.js'), 'utf8');
   for (const [, f] of html.matchAll(/<script[^>]+src="([^":?]+\.js)/g)) assert.ok(sw.includes(`'./${f}'`), f);
+});
+
+// --- आधुनिक खेती: every crop is planned, and no money figure is without an official source
+t('modern farming planner data: all crops, sourced costs, honest units', () => {
+  const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+  const d = buildModern();
+  const catalog = fs.readFileSync(path.join(root, 'web_simulator/crop-catalog-data.js'), 'utf8');
+  const n = (catalog.match(/"code":/g) || []).length;
+  assert.equal(Object.keys(d.crops).length, n, 'every crop Mridak shows is in the planner');
+  for (const [code, c] of Object.entries(d.crops)) {
+    if (c.cost) {
+      assert.ok(d.sources[c.cost.src], code + ': cost without a source');
+      if (c.cost.basis === 'CACP') assert.ok(c.cost.perQtl > 0, code);
+      else assert.ok(c.cost.perAcre > 0, code);
+    }
+    for (const r of Object.values(c.yields || {})) assert.ok(r[0] > 0 && r[1] >= r[0], code + ' yield range');
+    assert.ok(fs.existsSync(path.join(root, 'web_simulator/crops', c.slug + '.html')), code + ': no crop guide at /crops/' + c.slug);
+  }
+  // other units never become quintals
+  assert.equal(parseYield('80–100 nuts/palm/year'), null);
+  assert.equal(parseYield('2–3 (fibre)'), null);
+  assert.deepEqual(parseYield('50–60 (green pods)'), { kind: 'fresh', r: [50, 60] });
+  for (const tq of d.techniques) {
+    assert.ok(d.cats.some((c) => c.id === tq.cat), tq.id + ' category');
+    for (const k of tq.src || []) assert.ok(d.sources[k], tq.id + ': unknown source ' + k);
+    if (tq.cost && tq.cost.min != null) assert.ok((tq.src || []).length, tq.id + ': cost without a source');
+    if (tq.level === 'caution') assert.ok(tq.watch, tq.id + ': risky method without a warning');
+  }
+  // bottom bar has the new section; schemes moved into "सभी सुविधाएं"; the report carries the SAMPLE mark
+  const html = read('web_simulator/index.html'), js = read('web_simulator/modern-agri.js');
+  assert.ok(/id="navModern"[^>]*viewModern/.test(html) && !/id="navSchemes"/.test(html));
+  const tools = html.slice(html.indexOf('सभी सुविधाएं'), html.indexOf('सभी सुविधाएं') + 4000);
+  assert.ok(tools.includes("openEcosystemView('viewSchemes')"), 'schemes tile missing from सभी सुविधाएं');
+  assert.ok(tools.includes("switchView('viewClinic')") && !/id="navClinic"/.test(html), 'remedies belong in सभी सुविधाएं, not the bottom bar');
+  assert.ok(js.includes("watermark: en ? 'SAMPLE' : 'नमूना • SAMPLE'") && read('web_simulator/file-save.js').includes('opts.watermark'));
+  // the monthly job re-checks the sources
+  assert.ok(read('.github/workflows/monthly-crop-data-refresh.yml').includes('scripts/modern/check_sources.mjs'));
 });
 
 console.log(`\n🎉 ${passed} data-pipeline tests passed`);

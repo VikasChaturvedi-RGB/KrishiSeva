@@ -56,6 +56,14 @@ for (const ds of DATASETS) {
   console.log('✓ data/home-watch.json');
 }
 
+// 1a2. Modern agriculture planner data (all crops + techniques + official cost norms)
+{
+  const { build } = await import('./modern/build_modern_data.mjs');
+  const data = build();
+  fs.writeFileSync(path.join(dataOut, 'modern-agri.json'), JSON.stringify(data));
+  console.log(`✓ data/modern-agri.json (${Object.keys(data.crops).length} crops, ${data.techniques.length} techniques)`);
+}
+
 // 1b. Daily mandi prices (scripts/refresh_mandi_prices.mjs) — one file per state,
 //     fetched on demand by the app (not precached: they change every day).
 const mandiSrc = path.join(dataSrc, 'mandi');

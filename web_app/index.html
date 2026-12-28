@@ -947,6 +947,16 @@
                   <span class="tile-title">मेरी खेती</span>
                   <span class="tile-sub">डायरी • खर्च • उपज</span>
                 </button>
+                <button type="button" class="quick-tile" onclick="switchView('viewClinic')">
+                  <span class="tile-icon crop-icon"><i class="fa-solid fa-seedling"></i></span>
+                  <span class="tile-title">घरेलू नुस्खे</span>
+                  <span class="tile-sub">घरेलू व जैविक उपाय</span>
+                </button>
+                <button type="button" class="quick-tile" onclick="openEcosystemView('viewSchemes')">
+                  <span class="tile-icon cal-icon"><i class="fa-solid fa-landmark-dome"></i></span>
+                  <span class="tile-title">सरकारी योजनाएं</span>
+                  <span class="tile-sub">पात्रता • आवेदन</span>
+                </button>
                 <button type="button" class="quick-tile" onclick="openEcosystemView('viewCalendar')">
                   <span class="tile-icon cal-icon"><i class="fa-solid fa-calendar-check"></i></span>
                   <span class="tile-title" id="homeTileCal">खाद व मौसम</span>
@@ -1643,6 +1653,18 @@
           <!-- ================================================================ -->
           <!-- Screen 12: Sarkari Yojana, KCC 4% Credit & PMFBY 72h Claim Hub -->
           <!-- ================================================================ -->
+          <section id="viewModern" class="screen-view">
+            <div class="ecosystem-screen-card">
+              <div class="view-sub-header">
+                <button class="btn-back-pill" onclick="navigateToHome()">
+                  <i class="fa-solid fa-house"></i> <span>होम</span>
+                </button>
+                <span class="sub-header-title">आधुनिक खेती</span>
+              </div>
+              <div id="modernRoot" class="mg-root"></div>
+            </div>
+          </section>
+
           <section id="viewSchemes" class="screen-view">
             <div class="ecosystem-screen-card">
               <div class="view-sub-header">
@@ -1995,17 +2017,13 @@
             <i class="fa-solid fa-camera"></i>
             <span id="navLabelCamera">जांच</span>
           </button>
-          <button class="nav-item" id="navClinic" onclick="switchNav('viewClinic', this)">
-            <i class="fa-solid fa-seedling"></i>
-            <span id="navLabelClinic">नुस्खे</span>
-          </button>
           <button class="nav-item" id="navMandi" onclick="openEcosystemView('viewMandi', this)">
             <i class="fa-solid fa-indian-rupee-sign"></i>
             <span id="navLabelMandi">मंडी</span>
           </button>
-          <button class="nav-item" id="navSchemes" onclick="openEcosystemView('viewSchemes', this)">
-            <i class="fa-solid fa-landmark-dome"></i>
-            <span id="navLabelSchemes">योजना</span>
+          <button class="nav-item" id="navModern" onclick="switchNav('viewModern', this)">
+            <i class="fa-solid fa-microchip"></i>
+            <span id="navLabelModern">आधुनिक खेती</span>
           </button>
           <button class="nav-item" id="navMyFarm" onclick="openDiaryTab('sum')">
             <i class="fa-solid fa-book-open"></i>
@@ -2040,6 +2058,7 @@
   <script src="guest-mode.js"></script>
   <script src="weather-live.js"></script>
   <script src="mandi-daily.js"></script>
+  <script src="modern-agri.js" defer></script>
   <script src="leaf-vision-engine.js"></script>
   <script src="ai-diagnosis-pipeline.js"></script>
   <script src="area-intelligence-engine.js"></script>

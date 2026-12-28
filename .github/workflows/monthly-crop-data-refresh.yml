@@ -52,6 +52,10 @@ jobs:
             node scripts/refresh_crop_variety_almanac.mjs
           fi
 
+      - name: Re-check the official sources behind the Modern Agriculture figures
+        continue-on-error: true
+        run: node scripts/modern/check_sources.mjs
+
       - name: Publish datasets into the PWA bundle
         run: npm run build
 
@@ -63,7 +67,7 @@ jobs:
         run: |
           git config user.name "krishi-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add backend/src/data web_simulator web_app public android_app/app/src/main/assets/pwa
+          git add backend/src/data web_simulator web_app public android_app/app/src/main/assets/pwa scripts/modern/source-checks.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No dataset changes this month."

@@ -1775,6 +1775,10 @@ function switchView(viewId, pushHistory = true) {
     const navCalendar = document.getElementById('navCalendar');
     if (navCalendar) navCalendar.classList.add('active');
     loadSprayWeatherAndCalendar();
+  } else if (viewId === 'viewModern') {
+    const navModern = document.getElementById('navModern');
+    if (navModern) navModern.classList.add('active');
+    if (window.KrishiModern) window.KrishiModern.open();
   } else if (viewId === 'viewSchemes') {
     const navSchemes = document.getElementById('navSchemes');
     if (navSchemes) navSchemes.classList.add('active');
