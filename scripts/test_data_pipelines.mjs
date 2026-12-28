@@ -819,6 +819,29 @@ t('every script of the page is in the offline list', () => {
 });
 
 // --- आधुनिक खेती: every crop is planned, and no money figure is without an official source
+t('modern farming public pages: one per technique, sourced, in the sitemap, linked from crop guides', () => {
+  const web = path.join(root, 'web_simulator'), dir = path.join(web, 'modern-farming');
+  const map = fs.readFileSync(path.join(web, 'sitemap.xml'), 'utf8');
+  const pages = fs.readdirSync(dir).filter((f) => f.endsWith('.html') && f !== 'index.html');
+  assert.equal(pages.length, 31, 'one page per technique');
+  assert.ok(map.includes('https://mridak.com/modern-farming</loc>'), 'hub missing from sitemap');
+  let hidden = 0;
+  for (const p of pages) {
+    const html = fs.readFileSync(path.join(dir, p), 'utf8');
+    if (html.includes('content="noindex')) { hidden++; assert.ok(!map.includes(`/modern-farming/${p.replace('.html', '')}</loc>`), p + ' is hidden but in the sitemap'); continue; }
+    assert.ok(map.includes(`/modern-farming/${p.replace('.html', '')}</loc>`), p + ' missing from sitemap');
+    assert.ok(/<meta name="robots" content="index, follow/.test(html), p + ' must be indexable');
+    assert.ok(/class="src"><small>स्रोत: <a href="https:/.test(html), p + ' has no source');
+    assert.ok(html.includes('"@type":"FAQPage"') && html.includes('href="/#modern"'), p + ' needs FAQ data and the planner link');
+    assert.ok(!/\bNaN\b|undefined|₹-/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), p + ' shows a broken number');
+  }
+  assert.ok(hidden <= 1, 'only an unsourced technique may be hidden from Google');
+  const poly = fs.readFileSync(path.join(dir, 'polyhouse.html'), 'utf8');
+  assert.ok(poly.includes('₹9.5 लाख–₹12 लाख') && poly.includes('₹4.75 लाख–₹6 लाख'), 'polyhouse worked example must follow the MIDH norm ₹950–1,200/m² at 50%');
+  assert.ok(fs.readFileSync(path.join(web, 'crops/tomato.html'), 'utf8').includes('href="/modern-farming/polyhouse"'), 'crop guide must link its techniques');
+  assert.ok(fs.readFileSync(path.join(web, 'app.js'), 'utf8').includes("hash === '#modern'"), '#modern must open the planner');
+});
+
 t('modern farming planner data: all crops, sourced costs, honest units', () => {
   const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
   const d = buildModern();

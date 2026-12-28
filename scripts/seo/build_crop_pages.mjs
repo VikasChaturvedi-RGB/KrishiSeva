@@ -20,6 +20,7 @@ import { CARDS } from '../share-pages.mjs';
 import { buildRegional, cropNames, regionalLinks } from './regional-guides.mjs';
 import { buildMachines, loadMachines, machineBase, machineLinks, MACHINE_WORDS } from './machine-pages.mjs';
 import { buildPashu } from './pashu-pages.mjs';
+import { buildModernPages, techniquesFor, techUrl, MODERN_BASE } from './modern-pages.mjs';
 import { GUIDES } from './crop-lang.mjs';
 import { englishName, midName } from './english-guide.mjs';
 import { MORE_LANG_NAMES } from './more-langs.mjs';
@@ -142,6 +143,12 @@ for (const c of crops) { if (seen.has(c.slug)) c.slug = c.slug + '-' + c.code.to
 
 const M = loadMachines(web, CATALOG);
 // Links from a crop (or, with no crop, from an index page) to the machine pages
+// आधुनिक खेती: the techniques that suit this crop, linking to their public cost/subsidy pages
+function modernBlock(c, name) {
+  const ts = techniquesFor(c.code, c.group, 4);
+  if (!ts.length) return '';
+  return `<h2>🚀 ${esc(name)} में आधुनिक तकनीक</h2><div class="grid">${ts.map((t) => `<a href="${techUrl(t)}">${t.icon} ${esc(t.hi)}<small>लागत, अनुदान, तरीका</small></a>`).join('')}</div><p><a href="${MODERN_BASE}">सभी आधुनिक तकनीकें</a> • <a href="/#modern">अपने खेत की योजना व प्रोजेक्ट रिपोर्ट बनाएँ</a></p>`;
+}
 function machinesBlock(c, l, say, name) {
   const w = MACHINE_WORDS[l], all = `<a href="${machineBase(l)}">${esc(w.all)}</a>`;
   if (!c) return `<p>🚜 ${all}</p>`;
@@ -231,7 +238,7 @@ ${a.rotationAdviceHi ? `<h2>फसल चक्र सलाह</h2><div class="
 ${faq.length ? `<h2>अक्सर पूछे जाने वाले सवाल</h2>${faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}` : ''}
 <p class="warn" style="background:var(--gw);border-color:#bbf7d0;color:var(--g2)">🏪 <b>बीज खरीदते समय:</b> ब्रांड कोई भी हो, बोरी के टैग पर किस्म का यही कोड छपा होना चाहिए। प्रमाणित बीज पर नीला टैग देखें, QR हो तो SATHI पोर्टल (seedtrace.gov.in) से जाँचें, और पक्का बिल लें। ऐप में “दुकानदार को दिखाएँ” कार्ड से नाम दिखाएँ या WhatsApp पर भेजें।</p>
 <div class="cta"><a href="/">🌱 मृदक ऐप — मौसम, रोग-कीट अलर्ट और छिड़काव डायरी (मुफ़्त, बिना लॉगिन)</a></div>
-${machinesBlock(c, 'hi', (x) => x, hi)}${related.length ? `<h2>${esc(group.hi)} की अन्य फसलें</h2><div class="grid">${related.map((o) => `<a href="/crops/${o.slug}">${o.icon || '🌱'} ${esc(o.hi)}<small>${esc(o.en)}</small></a>`).join('')}</div>` : ''}`;
+${machinesBlock(c, 'hi', (x) => x, hi)}${modernBlock(c, hi)}${related.length ? `<h2>${esc(group.hi)} की अन्य फसलें</h2><div class="grid">${related.map((o) => `<a href="/crops/${o.slug}">${o.icon || '🌱'} ${esc(o.hi)}<small>${esc(o.en)}</small></a>`).join('')}</div>` : ''}`;
 
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: `${hi} की खेती — उन्नत किस्में, बुवाई, खाद व रोग`, inLanguage: 'hi-IN', about: { '@type': 'Thing', name: en, alternateName: hi }, dateModified: reviewed, author: { '@type': 'Organization', name: 'Mridak (मृदक)', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Mridak (मृदक)', logo: { '@type': 'ImageObject', url: SITE + '/icons/icon-512.png' } }, mainEntityOfPage: SITE + '/crops/' + c.slug, image: SITE + '/icons/icon-512.png' },
@@ -250,7 +257,7 @@ function indexPage() {
 <h1>🌾 ${crops.length} फसलों की खेती की जानकारी — उन्नत किस्में, बुवाई, खाद व रोग</h1>
 <p class="lead">अनाज, दलहन, तिलहन, सब्ज़ी, फल, फूल और मसाले — हर फसल के लिए सरकारी संस्थानों की उन्नत किस्में, बुवाई का सही समय, खाद की मात्रा, सिंचाई और प्रमुख रोग, हिन्दी में और निःशुल्क।</p>
 <p>${Object.keys(GUIDES).map((l) => `<a href="/crops/${l}" hreflang="${l}">${LANG_NAME[l]}</a>`).join(' • ')}</p>
-${machinesBlock(null, 'hi')}<p>🐄 <a href="/pashu">पशुपालन: गाय, भैंस, बकरी, भेड़ और मुर्गी की जानकारी</a></p><div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
+${machinesBlock(null, 'hi')}<p>🐄 <a href="/pashu">पशुपालन: गाय, भैंस, बकरी, भेड़ और मुर्गी की जानकारी</a></p><p>🚀 <a href="${MODERN_BASE}">आधुनिक खेती: पॉलीहाउस, ड्रिप, ड्रोन, मशरूम व मछली पालन — लागत और सब्सिडी</a></p><div class="cta"><a href="/#scan">📷 फोटो से फसल रोग जाँचें</a><a class="alt" href="/#mandi">₹ आज का मंडी भाव</a></div>
 ${byGroup.map(([g, list]) => `<h2>${esc(GROUPS[g].hi)} <small style="color:var(--mute);font-weight:400">(${esc(GROUPS[g].en)})</small></h2><div class="grid">${list.map((c) => `<a href="/crops/${c.slug}">${c.icon || '🌱'} ${esc(c.hi)}<small>${esc(c.en)}</small></a>`).join('')}</div>`).join('\n')}`;
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', name: 'फसलों की खेती की जानकारी', inLanguage: 'hi-IN', url: SITE + '/crops', dateModified: reviewed },
@@ -297,6 +304,14 @@ for (const [u, html] of pashu) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
 }
+// आधुनिक खेती technique pages (Hindi)
+const modern = buildModernPages({ CSS, head: gtmHead, crops });
+fs.rmSync(path.join(web, MODERN_BASE.slice(1)), { recursive: true, force: true });
+for (const [u, html] of modern) {
+  const file = path.join(web, u === MODERN_BASE ? u + '/index.html' : u + '.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
 [...regional.skipped, ...machines.skipped].forEach((s) => console.warn('⚠️ left out: ' + s));
 
 // Google understands two-letter language codes only
@@ -308,6 +323,7 @@ const urls = [
   ...[...regional.files.keys()].map((u) => [u, 'monthly', '0.8']),
   ...[...machines.files.keys()].filter((u) => !thin.has(u)).map((u) => [u, 'monthly', '0.7']),
   ...[...pashu.keys()].map((u) => [u, 'monthly', u === '/pashu' ? '0.8' : '0.7']),
+  ...[...modern].filter(([, html]) => !html.includes('content="noindex')).map(([u]) => [u, 'monthly', u === MODERN_BASE ? '0.8' : '0.7']),
   ['/download', 'monthly', '0.6'], ['/about', 'yearly', '0.5'], ['/privacy', 'yearly', '0.3']
 ];
 fs.writeFileSync(path.join(web, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
@@ -318,4 +334,4 @@ ${urls.map(([u, f, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${reviewed}</la
 // The same addresses for scripts/seo/build_mandi_pages.mjs
 fs.writeFileSync(path.join(root, 'scripts/seo/crop-slugs.json'), JSON.stringify(Object.fromEntries(crops.map((c) => [c.code, c.slug]))) + '\n');
 const missing = CATALOG.filter((c) => !almanac.crops[c.code]).map((c) => c.code);
-console.log(`✓ crops/ (${crops.length} crop pages + index, ${regional.files.size} regional), machines/ (${machines.files.size} pages, ${thin.size} short ones kept out of Google), pashu/ (${pashu.size} pages), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);
+console.log(`✓ crops/ (${crops.length} crop pages + index, ${regional.files.size} regional), machines/ (${machines.files.size} pages, ${thin.size} short ones kept out of Google), pashu/ (${pashu.size} pages), modern-farming/ (${modern.size} pages), sitemap.xml (${urls.length} URLs)${missing.length ? ' — not in almanac: ' + missing.join(', ') : ''}`);
