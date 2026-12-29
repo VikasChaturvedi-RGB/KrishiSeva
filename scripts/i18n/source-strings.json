@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T04:40:17.318Z",
- "count": 7269,
+ "generatedAt": "2026-12-29T16:31:05.647Z",
+ "count": 7271,
  "strings": [
   {
    "key": "ftarqz",
@@ -5830,6 +5830,14 @@
    ]
   },
   {
+   "key": "1xyrs9w",
+   "text": "FPO ने आपको सदस्य बना लिया है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1m0ojfg",
    "text": "FPO ने उपज खरीदी",
    "placeholders": 0,
@@ -10397,6 +10405,14 @@
    "placeholders": 0,
    "files": [
     "privacy.html"
+   ]
+  },
+  {
+   "key": "yjc4xw",
+   "text": "आपने मोबाइल नंबर लिखा है पर \"मेरा मोबाइल नंबर\" पर निशान नहीं है। FPO को दिखाना है तो निशान लगाएं, नहीं तो नंबर हटा दें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -48381,14 +48397,6 @@
    ]
   },
   {
-   "key": "1iu4iqt",
-   "text": "मोबाइल (अगर दिखाना चाहें)",
-   "placeholders": 0,
-   "files": [
-    "fpo.js"
-   ]
-  },
-  {
    "key": "1b7bf15",
    "text": "मोबाइल नंबर",
    "placeholders": 0,
@@ -48403,6 +48411,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "bbicq8",
+   "text": "मोबाइल नंबर (FPO को दिखेगा)",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
