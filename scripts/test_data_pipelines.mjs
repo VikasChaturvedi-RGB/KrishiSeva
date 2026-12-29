@@ -577,7 +577,7 @@ t('mandi pages: MSP only from the official table, for the right product and seas
 });
 t('mandi pages: every language has every sentence, with the same blanks to fill', () => {
   const blanks = (x) => [...new Set(x.match(/\{\w\}/g) || [])].sort().join();
-  const onlyAll = ['state', 'crops_n', 'nTitle', 'nH', 'nAns', 'nList', 'nQ', 'iTitle', 'iDesc', 'iH', 'iIntro', 'pickState', 'pickCrop', 'allPrices'], onlyHi = ['guide', 'guides'];
+  const onlyAll = ['state', 'crops_n', 'nTitle', 'nH', 'nAns', 'nList', 'nQ', 'nHigh', 'nQ2', 'nDays', 'nStates', 'nUp', 'nDown', 'nSame', 'iTitle', 'iDesc', 'iH', 'iIntro', 'pickState', 'pickCrop', 'allPrices'], onlyHi = ['guide', 'guides'];
   for (const [l, w] of Object.entries(LANG)) for (const [k, v] of Object.entries(LANG.hi)) {
     if (typeof v !== 'string' || onlyHi.includes(k) || (!w.all && onlyAll.includes(k))) continue;
     assert.ok(w[k], `${l}: ${k} is missing`);
@@ -589,6 +589,26 @@ t('mandi pages: every language has every sentence, with the same blanks to fill'
   assert.ok(files.get('/mandi/pa/punjab/wheat').includes('ਕਣਕ') && files.has('/mandi/en/punjab/wheat') && !files.has('/mandi/mr/punjab'));
   for (const u of ['/mandi/punjab/wheat', '/mandi/en/punjab/wheat', '/mandi/pa/punjab/wheat']) for (const x of ['hi', 'en', 'pa']) assert.ok(files.get(u).includes(`hreflang="${x}"`), u + x);
   assert.ok(!mandi.buildPages(store, catalog, { WHEAT: 'wheat' }, '2026-12-20').files.has('/mandi/pa/punjab'), 'no name for the crop: no page, never a wrong word');
+});
+
+t('all-India price pages: price card, chart, highest state only with 3+ markets, trend state by state', () => {
+  const catalog = [{ code: 'WHEAT', hi: 'गेहूँ', en: 'Wheat' }];
+  const m = (x, p, d) => ({ market: x, district: 'D', variety: '', commodity: 'Wheat', arrivalDate: d, minInrPerQtl: p - 100, modalInrPerQtl: p, maxInrPerQtl: p + 100 });
+  const pay = (p, n, d) => ({ crops: { WHEAT: { medianModalInrPerQtl: p, marketsReporting: n, markets: Array.from({ length: n }, (_, i) => m('m' + i, p, d)) } } });
+  let store = {};
+  const days = ['2026-12-20', '2026-12-21', '2026-12-22', '2026-12-23'];
+  days.forEach((d, i) => {
+    store = mandi.merge(store, 'Punjab', pay(2500 + i * 50, 3, d), d);     // +6%
+    store = mandi.merge(store, 'Haryana', pay(2600 + i * 50, 4, d), d);    // +5.8%
+    store = mandi.merge(store, 'Rajasthan', pay(2400 + i * 50, 3, d), d);  // +6.3%
+    store = mandi.merge(store, 'Karnataka', pay(4000, 1, d), d);           // one market only
+  });
+  const { files } = mandi.buildPages(store, catalog, { WHEAT: 'wheat' }, '2026-12-23');
+  const hi = files.get('/mandi/wheat'), en = files.get('/mandi/en/wheat');
+  for (const p of [hi, en]) assert.ok(p.includes('class="hero"') && p.includes('class="bars"') && p.includes('class="mk"') && p.includes('MSP ₹2,585'), 'card, chart, state bars, MSP');
+  assert.ok(hi.includes('सबसे ऊँचा बीच का भाव: हरियाणा') && !/सबसे ऊँचा[^<]*कर्नाटक/.test(hi), 'a one-market state is never "highest"');
+  assert.ok(/<b>▲ 6%<\/b>/.test(hi), 'trend compares each state with itself');
+  assert.ok(hi.includes('<title>आज का गेहूँ मंडी भाव') && en.includes('<title>Today’s Wheat Mandi Price,'), 'title');
 });
 
 t('regional crop guides: same doses, per acre, warnings kept, nothing left out', () => {

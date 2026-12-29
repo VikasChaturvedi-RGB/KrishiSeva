@@ -90,7 +90,7 @@ main{max-width:760px;margin:0 auto;padding:16px}nav{font-size:14px;color:#475569
 details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;color:#0f172a;cursor:pointer}.hero{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:14px;color:#14532d}.hero .big{font-size:34px;line-height:1.1}.hero .kg{display:inline-block;margin-top:4px;background:#fff;border:1px solid #bbf7d0;border-radius:99px;padding:2px 10px;font-weight:700}.hero .src{display:block;margin-top:10px;color:#475569}
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:12px}.chip{background:#fff;border-radius:12px;padding:8px 10px;border:1px solid #e2e8f0;border-top:4px solid #94a3b8}.chip b{display:block;font-size:15px;color:#0f172a}.chip small{color:#475569;font-size:12px}.chip.up{border-top-color:#16a34a}.chip.up b{color:#15803d}.chip.dn{border-top-color:#dc2626}.chip.dn b{color:#b91c1c}
 .bars{display:flex;align-items:flex-end;gap:6px;height:170px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 10px 8px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}.bars i{display:block;width:100%;max-width:38px;background:linear-gradient(#22c55e,#15803d);border-radius:6px 6px 2px 2px}.bars div:last-child i{background:linear-gradient(#f59e0b,#b45309)}.bars span{font-size:10px;color:#334155;white-space:nowrap}.bars small{font-size:10px;color:#64748b;white-space:nowrap;margin-top:4px}
-.mk{background:#fff;border:1px solid #e2e8f0;border-radius:12px}.mk div{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr) 96px;gap:8px;align-items:center;padding:9px 10px;border-top:1px solid #e2e8f0}.mk>div:first-child{border-top:0}.mk details{border:0;border-top:1px solid #e2e8f0;border-radius:0;margin:0;padding:0}.mk summary{padding:10px;text-align:center;color:#166534}.mk p{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.3}.mk small{display:block;color:#64748b;font-size:12px}.mk .n{text-align:right}.bar{display:block;height:10px;background:#f1f5f9;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e;border-radius:99px}
+.mk a.go{text-decoration:none;color:#0f172a}.mk a.go:active b,.mk a.go:hover b{color:#166534}.mk{background:#fff;border:1px solid #e2e8f0;border-radius:12px}.mk div{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr) 96px;gap:8px;align-items:center;padding:9px 10px;border-top:1px solid #e2e8f0}.mk>div:first-child{border-top:0}.mk details{border:0;border-top:1px solid #e2e8f0;border-radius:0;margin:0;padding:0}.mk summary{padding:10px;text-align:center;color:#166534}.mk p{margin:0;min-width:0;overflow-wrap:anywhere;line-height:1.3}.mk small{display:block;color:#64748b;font-size:12px}.mk .n{text-align:right}.bar{display:block;height:10px;background:#f1f5f9;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e;border-radius:99px}
 .tr{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #16a34a;border-radius:12px;padding:10px 12px;margin:12px 0}footer{max-width:760px;margin:24px auto 0;padding:16px;font-size:13px;color:#475569;border-top:1px solid #e2e8f0}`;
 const GTM = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:(function(){try{return localStorage.getItem('mridak_analytics_consent_v1')==='yes'?'granted':'denied'}catch(e){return 'denied'}})()});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBCCK936"></script>`;
@@ -221,15 +221,58 @@ ${others.length ? `<h2>${esc(fill(t.others, w))}</h2><div class="g">${others.map
 
     for (const code of national) {
       const n = nm(code), tail = '/' + n.slug, u = root0 + tail, list = byCrop[code].slice().sort((a, b) => b.c.count - a.c.count);
-      const date = list.reduce((a, x) => (x.c.date > a ? x.c.date : a), ''), recent = list.filter((x) => daysOld(x.c.date, date) <= 3);
-      const hi = recent.reduce((a, x) => (x.c.median > a.c.median ? x : a));
-      const w = { C: n.name, E: n.en, D: day(date), N: recent.length, P: rs(mid(recent.map((x) => x.c.median))), S: hi.name, H: rs(hi.c.median) };
-      const answer = recent.length > 1 ? fill(t.nAns, w) : fill(t.ans, { ...w, N: hi.c.count, P: rs(hi.c.median) });
-      add(u, date, html({ l, url: u, date, title: fill(t.nTitle, w), crumbs: [...top0, [n.name, u]], desc: answer.slice(0, 158), versions: versions(tail, (x) => x.national.has(code)), faq: [[fill(t.nQ, w), answer]],
-        body: `<h1>${n.icon} ${esc(fill(t.nH, w))}</h1><p class="ans">${esc(answer)}</p>${staleNote(date)}
+      const date = list.reduce((a, x) => (x.c.date > a ? x.c.date : a), '');
+      // One product only (dry and green chilli are one crop code): the product of the biggest state
+      const com = list[0].c.com, same = list.filter((x) => x.c.com === com), recent = same.filter((x) => daysOld(x.c.date, date) <= 3);
+      const P0 = mid(recent.map((x) => x.c.median));
+      // "Highest state" only among states with several markets: one market is not a state's price
+      const solid = recent.filter((x) => x.c.count >= MIN_MARKETS), hi = solid.length > 1 ? solid.reduce((a, x) => (x.c.median > a.c.median ? x : a)) : null;
+      const w = { C: n.name, E: n.en, D: day(date), N: recent.length, P: rs(P0) };
+      const answer = recent.length > 1 ? [fill(t.nAns, w), hi ? fill(t.nHigh, { S: hi.name, H: rs(hi.c.median), M: hi.c.count }) : ''].filter(Boolean).join(' ')
+        : fill(t.ans, { ...w, S: recent[0].name, N: recent[0].c.count, P: rs(recent[0].c.median) });
+      // All-India day by day: middle of the states that reported that day (at least 3)
+      const byDay = {};
+      for (const x of same) for (const [d, v] of x.c.days || []) (byDay[d] = byDay[d] || []).push(v);
+      // A day counts only when most states reported it: a half-reported day (often today) swings the middle
+      const most = Math.max(0, ...Object.values(byDay).map((v) => v.length));
+      const series = Object.keys(byDay).sort().filter((d) => byDay[d].length >= Math.max(3, Math.ceil(most / 2)) && daysOld(d, date) <= KEEP_DAYS).map((d) => [d, mid(byDay[d])]);
+      const last = series[series.length - 1], first = series.length > 2 && daysOld(series[0][0], last[0]) >= 2 ? series[0] : null;
+      // The trend compares each state with itself (first day against its latest day), then takes the middle
+      const moves = same.filter((x) => (x.c.days || []).length >= 3).map((x) => (x.c.days[x.c.days.length - 1][1] - x.c.days[0][1]) / x.c.days[0][1]);
+      const mv = first && moves.length >= 3 ? ((a) => (a.length % 2 ? a[a.length >> 1] : (a[(a.length >> 1) - 1] + a[a.length >> 1]) / 2))(moves.slice().sort((p, q) => p - q)) : null, change = mv || 0, pct = mv === null ? 0 : Math.round(Math.abs(mv) * 100);
+      const meds = series.map(([, v]) => v);
+      const trend = mv !== null ? `${fill(pct < 3 ? t.nSame : change > 0 ? t.nUp : t.nDown, { D: day(first[0]), N: moves.length, H: pct })} ${fill(t.tRange, { N: series.length, L: rs(Math.min(...meds)), H: rs(Math.max(...meds)) })}` : '';
+      const ms = recent.length > 1 ? mspOn(code, com, date) : null, mp = ms && ms.now.p, md = mp ? P0 - mp[0] : 0, mq = mp ? Math.abs(md) / mp[0] : 0;
+      const mspTxt = ms ? (mp.length > 1 ? fill(t.mspEq.split(/(?<=\{P\}[।.])/)[0], { Y: ms.now.label, P: mp.map(rs).join(' – ') })
+        : fill(mq < 0.02 ? t.mspEq : md > 0 ? t.mspUp : t.mspDown, { Y: ms.now.label, P: rs(mp[0]), H: `${rs(Math.abs(md))} (${Math.round(mq * 100)}%)` }))
+        + (ms.next ? ' ' + fill(t.mspNext, { D: day(ms.next.from), P: ms.next.p.map(rs).join(' – ') }) : '') : '';
+      const kg = NO_KG.has(code) ? '' : `<span class="kg">₹${(P0 / 100).toLocaleString('en-IN', { maximumFractionDigits: 1 })} ${esc(t.perKg)}</span>`;
+      const chip = (dir, top, sub) => `<span class="chip ${dir}"><b>${top}</b><small>${sub}</small></span>`;
+      const arrow = (d, p) => (p < 3 ? '≈' : d > 0 ? '▲' : '▼'), cls = (d, p) => (p < 3 ? 'eq' : d > 0 ? 'up' : 'dn');
+      const nMk = recent.reduce((a, x) => a + x.c.count, 0);
+      const chips = [
+        mv !== null ? chip(cls(change, pct), `${arrow(change, pct)} ${pct}%`, `${short(first[0])} → ${short(last[0])}`) : '',
+        ms ? (mp.length > 1 ? chip('eq', `MSP ${mp.map(rs).join('–')}`, ms.now.label)
+          : chip(cls(md, mq < 0.02 ? 0 : 9), `MSP ${rs(mp[0])}`, `${arrow(md, mq < 0.02 ? 0 : 9)} ${rs(Math.abs(md))} • ${ms.now.label}`)) : '',
+        recent.length > 1 ? chip('eq', `📍 ${esc(fill(t.nStates, { N: recent.length }))}`, esc(fill(t.markets, { N: nMk }))) : ''].filter(Boolean).join('');
+      const lo = meds.length ? Math.min(...meds) * 0.85 : 0, hiD = meds.length ? Math.max(...meds) : 0;
+      const chart = first ? `<div class="bars" aria-hidden="true">${series.map(([d, v]) => `<div><span>${Math.round(v).toLocaleString('en-IN')}</span><i style="height:${hiD > lo ? Math.round(15 + (85 * (v - lo)) / (hiD - lo)) : 60}%"></i><small>${short(d)}</small></div>`).join('')}</div>` : '';
+      // States as price bars, highest first: states with 3+ markets, then the ones with fewer, then other products of the crop
+      const byPrice = (a, b) => b.c.median - a.c.median, rowsSt = [...same.filter((x) => x.c.count >= MIN_MARKETS).sort(byPrice), ...same.filter((x) => x.c.count < MIN_MARKETS).sort(byPrice), ...list.filter((x) => x.c.com !== com)];
+      const top = Math.max(...rowsSt.map((x) => x.c.median)), floor = Math.min(...rowsSt.map((x) => x.c.median)) * 0.8;
+      const row = (x) => `<div><p><a class="go" href="${root0}/${x.slug}${x.c.page ? tail : ''}"><b>${esc(x.name)}</b> ›</a><small>${x.c.com && x.c.com !== com ? esc(x.c.com) + ' • ' : ''}${esc(fill(t.markets, { N: x.c.count }))} • ${short(x.c.date)}</small></p><span class="bar"><i style="width:${top > floor ? Math.max(6, Math.round(((x.c.median - floor) / (top - floor)) * 100)) : 60}%"></i></span><p class="n"><b>${rs(x.c.median)}</b><small>▲ ${rs(x.c.markets[0][4])}</small></p></div>`;
+      const guide = t.guide ? `<a href="/crops/${n.slug}">${esc(fill(t.guide, w))}</a>` : GUIDES[l] && GUIDES[l].crops.includes(code) ? `<a href="/crops/${l}/${n.slug}">${esc(fill(GUIDES[l].w.more, w))}</a>` : '';
+      add(u, date, html({ l, url: u, date, title: `${date === today ? t.todayW : t.latestW} ${fill(t.nTitle, w)}`, crumbs: [...top0, [n.name, u]], desc: answer.slice(0, 158), versions: versions(tail, (x) => x.national.has(code)),
+        faq: [[fill(t.nQ, w), answer],
+          ...(trend ? [[fill(t.q3, w), trend]] : []),
+          ...(ms ? [[fill(t.q4, w), `${mspTxt} ${t.mspNote}`]] : []),
+          ...(hi ? [[fill(t.nQ2, w), `${fill(t.nHigh, { S: hi.name, H: rs(hi.c.median), M: hi.c.count })} ${t.freight}`]] : [])],
+        body: `<h1>${n.icon} ${esc(fill(t.nH, w))}</h1>
+<div class="hero"><div><b class="big">${rs(recent.length > 1 ? P0 : recent[0].c.median)}</b> <span>${esc(t.unit)}</span></div>${kg}${chips ? `<div class="chips">${chips}</div>` : ''}<small class="src">${esc(t.kIndia)} • ${day(date)}${com ? ' • ' + esc(com) : ''}</small></div>${staleNote(date)}
+${chart ? `<h2>${esc(t.nDays)}</h2>${chart}` : ''}
+<h2>${esc(fill(t.nList, w))}</h2><div class="mk">${rowsSt.slice(0, 12).map(row).join('')}${rowsSt.length > 12 ? `<details><summary>+${rowsSt.length - 12}</summary>${rowsSt.slice(12).map(row).join('')}</details>` : ''}</div>
 ${share(answer, u)}
-<h2>${esc(fill(t.nList, w))}</h2><div class="t"><table><tr><th>${esc(t.state)}</th><th class="n">${esc(t.mid)}</th><th class="n">${esc(t.top)}</th></tr>${list.map((x) => `<tr><td><a href="${root0}/${x.slug}${x.c.page ? tail : ''}">${esc(x.name)}</a><small>${x.c.com && x.c.com !== n.en ? esc(x.c.com) + ' • ' : ''}${esc(fill(t.markets, { N: x.c.count }))} • ${day(x.c.date)}</small></td><td class="n"><b>${rs(x.c.median)}</b></td><td class="n">${rs(x.c.markets[0][4])}<small>${esc(x.c.markets[0][0])}</small></td></tr>`).join('')}</table></div>
-${t.guide ? `<p><a href="/crops/${n.slug}">${esc(fill(t.guide, w))}</a></p>` : ''}` }));
+${guide ? `<p>${guide}</p>` : ''}` }));
     }
 
     if (t.all && states.length) {
