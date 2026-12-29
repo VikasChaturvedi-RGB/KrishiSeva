@@ -42,7 +42,7 @@
   var UNIT = { q: 'क्विंटल', kg: 'किलो', t: 'टन', nos: 'नग' };
   var ERR = {
     NO_TOKEN: 'इंटरनेट देखकर फिर कोशिश करें।', NO_SUCH_CODE: 'यह कोड नहीं मिला। FPO से सही कोड पूछें।', ALREADY_IN: 'आप इस FPO से पहले से जुड़े हैं।',
-    CONSENT: 'आगे बढ़ने के लिए सहमति वाले बॉक्स पर निशान लगाएं।', BAD_NAME: 'नाम लिखें।', BAD_VILLAGE: 'गाँव का नाम लिखें।', MOB_UNTICKED: 'आपने मोबाइल नंबर लिखा है पर "मेरा मोबाइल नंबर" पर निशान नहीं है। FPO को दिखाना है तो निशान लगाएं, नहीं तो नंबर हटा दें।', BAD_MOBILE: 'सही 10 अंकों का मोबाइल नंबर डालें।',
+    CONSENT: 'आगे बढ़ने के लिए सहमति वाले बॉक्स पर निशान लगाएं।', BAD_NAME: 'नाम लिखें।', BAD_VILLAGE: 'गाँव का नाम लिखें।', MOB_UNTICKED: 'आपने मोबाइल नंबर लिखा है पर "मेरा मोबाइल नंबर" पर निशान नहीं है। FPO को दिखाना है तो निशान लगाएं, नहीं तो नंबर हटा दें।', BAD_PIN: 'FPO दफ़्तर का सही 6 अंकों का पिन कोड डालें।', BAD_MOBILE: 'सही 10 अंकों का मोबाइल नंबर डालें।',
     BAD_FPO_NAME: 'FPO का पूरा नाम लिखें।', BAD_PLACE: 'राज्य और ज़िला लिखें।', BAD_TITLE: 'शीर्षक लिखें।', BAD_URL: 'लिंक https:// से शुरू होना चाहिए।', BAD_DATE: 'सही तारीख चुनें। आने वाली तारीख नहीं चलेगी।',
     BAD_AMOUNT: 'रकम अंकों में लिखें, जैसे 1500। सीमा 1 करोड़ रुपये।', BAD_QTY: 'मात्रा अंकों में लिखें, जैसे 18.5', BAD_CROP: 'फसल चुनें।', FPO_FULL: 'इस FPO में और सदस्य या जानकारी की जगह नहीं है।',
     TOO_MANY_FPOS: 'इससे ज़्यादा FPO नहीं जोड़ सकते।', TOO_MANY_SCHEMES: '40 योजनाएं हो गई हैं। पहले कोई पुरानी हटाएं।', TOO_MANY_NEWS: '60 सूचनाएं हो गई हैं। पहले कोई पुरानी हटाएं।', TOO_MANY_DEALS: 'इस सदस्य का खाता भर गया है।',
@@ -143,11 +143,49 @@
     if (!l.bal) return t('हिसाब बराबर');
     return (l.bal > 0 ? t(forFpo ? 'सदस्य को देना है' : 'FPO से लेना है') : t(forFpo ? 'सदस्य से लेना है' : 'FPO को देना है')) + ': <b>' + inr(l.bal) + '</b>';
   }
+  function sharedPin() { try { return window.KrishiLocation && window.KrishiLocation.getPin(); } catch (e) { return null; } }
+  var pinCache = {};
+  function pinMsg(s) { var x = el('fpPinMsg'); if (x) x.textContent = s ? T(s) : ''; }
+  function fillPlace(l) {
+    var st = el('fpState'), d = el('fpDist'), po = el('fpPo');
+    if (!po) return;
+    if (st && l.state && st.querySelector('option[value="' + l.state.replace(/"/g, '') + '"]')) st.value = l.state;
+    if (d && l.district) d.value = l.district;
+    // India Post often gives the district itself as the "block": keep only a real block / taluka
+    var dist = String(l.district || '').trim().toLowerCase(), was = po.dataset.was || '';
+    var list = (l.offices || (l.postOffices || []).map(function (n) { return { name: n, block: '' }; })).map(function (x) {
+      var b = String(x.block || '').trim(); return { name: String(x.name || '').trim(), block: b.toLowerCase() === dist ? '' : b };
+    });
+    po.innerHTML = '<option value="">' + t('डाकघर चुनें') + '</option>' + list.map(function (x) { return '<option value="' + esc(x.name) + '" data-block="' + esc(x.block) + '"' + (x.name === was ? ' selected' : '') + ' data-no-i18n>' + esc(x.name) + (x.block && x.block !== x.name ? ' (' + esc(x.block) + ')' : '') + '</option>'; }).join('');
+    if (list.length === 1) po.value = list[0].name;
+    pinMsg(list.length ? '' : 'डाकघर की सूची नहीं मिली। राज्य और ज़िला देख लें।');
+  }
+  function pinLookup() {
+    var pin = val('fpPin').replace(/\D/g, ''), po = el('fpPo');
+    if (!po) return;
+    if (!/^[1-9]\d{5}$/.test(pin)) { po.innerHTML = '<option value="">' + t('पहले पिन कोड डालें') + '</option>'; pinMsg(''); return; }
+    if (pinCache[pin]) return fillPlace(pinCache[pin]);
+    pinMsg('पिन कोड से जगह ढूँढ रहे हैं…');
+    window.KrishiLocation.lookupPincode(pin).then(function (l) {
+      if (val('fpPin').replace(/\D/g, '') !== pin) return;
+      if (l && l.source === 'INDIA_POST') pinCache[pin] = l;
+      if (l) fillPlace(l);
+      if (!l || l.source !== 'INDIA_POST') pinMsg('इंटरनेट धीमा है: राज्य भर दिया है, ज़िला खुद लिखें।');
+    }).catch(function () { if (val('fpPin').replace(/\D/g, '') === pin) { pinMsg('यह पिन कोड नहीं मिला। दोबारा देखें।'); po.innerHTML = '<option value="">' + t('पहले पिन कोड डालें') + '</option>'; } });
+  }
   function stateOptions(sel) {
     var m = (window.KrishiLocation && window.KrishiLocation.STATE_HI) || {};
     return '<option value="">' + t('राज्य चुनें') + '</option>' + Object.keys(m).map(function (k) { return '<option value="' + esc(k) + '"' + (k === sel ? ' selected' : '') + '>' + t(m[k]) + '</option>'; }).join('');
   }
-  function place(o) { var m = (window.KrishiLocation && window.KrishiLocation.STATE_HI) || {}; return own(o.district) + ', ' + t(m[o.state] || o.state); }
+  function place(o) {
+    var m = (window.KrishiLocation && window.KrishiLocation.STATE_HI) || {}, bits = [];
+    if (o.po) bits.push(own(o.po));
+    if (o.block && o.block !== o.po && o.block.toLowerCase() !== String(o.district || '').toLowerCase()) bits.push(t('ब्लॉक') + ' ' + own(o.block));
+    bits.push(own(o.district), t(m[o.state] || o.state));
+    return bits.join(', ') + (o.pin ? ' – ' + own(o.pin) : '');
+  }
+  // The account's own name, not the automatic "किसान मित्र (+91-1234)" made at sign-up
+  function realName(n) { n = String(n || '').trim(); return /^किसान मित्र\b|\+91|\d{4}/.test(n) ? '' : n; }
   function callLink(m) { return m ? '<a class="fp-call" href="tel:+91' + esc(m) + '"><i class="fa-solid fa-phone" aria-hidden="true"></i> <span data-no-i18n>' + esc(m) + '</span></a>' : ''; }
 
   // ------------------------------------------------------------------ no FPO yet
@@ -164,9 +202,12 @@
     var c = ctx(), k = (o && o.contact) || {}, u = (session() || {}).user || {};
     return '<h5 class="mf-h">' + t(o ? 'FPO की जानकारी बदलें' : 'अपना FPO जोड़ें') + '</h5>' + form(o ? 'org' : 'create', '<div class="sd-grid">' +
       field('fpName', 'FPO का पूरा नाम', o && o.name, 'type="text" maxlength="90"', true) +
+      field('fpPin', 'FPO दफ़्तर का पिन कोड', o ? o.pin || '' : (sharedPin() || {}).pin || '', 'type="tel" inputmode="numeric" maxlength="6" autocomplete="postal-code"') +
+      '<label>' + t('डाकघर') + '<select id="fpPo" data-was="' + esc(o ? o.po || '' : '') + '" data-block="' + esc(o ? o.block || '' : '') + '">' + (o && o.po ? '<option value="' + esc(o.po) + '" data-block="' + esc(o.block || '') + '" selected data-no-i18n>' + esc(o.po) + '</option>' : '<option value="">' + t('पहले पिन कोड डालें') + '</option>') + '</select></label>' +
+      '<p class="sc-note sd-wide" id="fpPinMsg" aria-live="polite"></p>' +
       '<label>' + t('राज्य') + '<select id="fpState">' + stateOptions(o ? o.state : c.exactState) + '</select></label>' + field('fpDist', 'ज़िला', o ? o.district : c.district || '', 'type="text" maxlength="60"') +
       field('fpReg', 'पंजीकरण नंबर (अगर हो)', o && o.reg, 'type="text" maxlength="40"', true) +
-      field('fpCName', 'संपर्क व्यक्ति', o ? k.name : u.name || '', 'type="text" maxlength="60"') + field('fpCMob', 'संपर्क मोबाइल', k.mobile, 'type="tel" inputmode="numeric" maxlength="14"') + '</div>' +
+      field('fpCName', 'संपर्क व्यक्ति', o ? k.name : realName(u.name), 'type="text" maxlength="60"') + field('fpCMob', 'संपर्क मोबाइल', k.mobile, 'type="tel" inputmode="numeric" maxlength="14"') + '</div>' +
       note('संपर्क नाम और मोबाइल FPO के सभी सदस्यों को दिखेगा।') +
       (o ? '' : tick('fpAgree', 'मैं इस FPO की ओर से काम करने के लिए अधिकृत हूँ। सदस्यों की जानकारी केवल FPO के काम में लूँगा/लूँगी और किसी को नहीं दूँगा/दूँगी।')), o ? 'बदलाव सहेजें' : 'FPO जोड़ें');
   }
@@ -180,7 +221,7 @@
     var p = S.preview, u = (session() || {}).user || {};
     return '<div class="fp-org"><b data-no-i18n>' + esc(p.name) + '</b><p>' + place(p) + '</p><p>' + t('संपर्क व्यक्ति') + ': ' + own(p.contact.name) + '</p></div>' +
       '<p class="fp-warn">' + t('मृदक ने इस FPO की जाँच नहीं की है। जिन्हें आप जानते हैं, उसी FPO से जुड़ें। OTP, आधार नंबर या बैंक की जानकारी किसी को न दें।') + '</p>' +
-      form('join', '<div class="sd-grid">' + field('fpName', 'आपका नाम', u.name || '', 'type="text" maxlength="60"') + field('fpVill', 'गाँव', '', 'type="text" maxlength="60"') + field('fpMob', 'मोबाइल नंबर (FPO को दिखेगा)', '', 'type="tel" inputmode="numeric" maxlength="14"', true) + '</div>' +
+      form('join', '<div class="sd-grid">' + field('fpName', 'आपका नाम', realName(u.name), 'type="text" maxlength="60"') + field('fpVill', 'गाँव', '', 'type="text" maxlength="60"') + field('fpMob', 'मोबाइल नंबर (FPO को दिखेगा)', '', 'type="tel" inputmode="numeric" maxlength="14"', true) + '</div>' +
         shareTicks({}) + tick('fpAgree', 'मैं 18 वर्ष या उससे अधिक का/की हूँ, और ऊपर चुनी हुई जानकारी, नाम और गाँव इस FPO को दिखाने के लिए सहमत हूँ।', false, 'कभी भी बदल सकते हैं या FPO छोड़ सकते हैं। आपसे हुए लेन-देन का हिसाब FPO के खाते में रहेगा।'), 'जुड़ने का अनुरोध भेजें');
   }
 
@@ -379,7 +420,7 @@
     return top + '<nav class="fp-tabs" aria-label="' + t('FPO के हिस्से') + '">' + set.map(function (x) { return '<button type="button" data-fp="tab" data-arg="' + x[0] + '"' + (x[0] === S.tab ? ' class="on" aria-current="page"' : '') + '>' + t(x[1]) + '</button>'; }).join('') + '</nav>' + body[S.tab]();
   }
   function shown() { return pane && document.querySelector('#viewDiary [data-diary="fpo"].active'); }
-  function paint() { if (shown()) { pane.innerHTML = html(); var on = pane.querySelector('.fp-tabs .on'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = on.offsetLeft - 60; } }
+  function paint() { if (shown()) { pane.innerHTML = html(); if (el('fpPin') && val('fpPin')) pinLookup(); var on = pane.querySelector('.fp-tabs .on'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = on.offsetLeft - 60; } }
   // While a join request waits, look again (quietly) when the tab is opened or the app comes back,
   // at most once every 20 seconds, so the farmer sees the approval without tapping refresh.
   var checkedAt = 0;
@@ -448,8 +489,8 @@
   }
   var SAVE = {
     preview: function () { S.code = val('fpCode').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!S.code) return say('NO_SUCH_CODE', 'fpCode'); return go('preview', { code: S.code }, function (r) { if (r.joined) { S.err = ERR.ALREADY_IN; toast(S.err); } else { S.preview = r.org; } }); },
-    create: function () { if (!checked('fpAgree')) return say('CONSENT', 'fpAgree'); return go('create', Object.assign(orgBody(), { agree: true }), function (r) { track('fpo_created', {}); joined(r); }); },
-    org: function () { return go('org', orgBody(), done); },
+    create: function () { if (badPin()) return say('BAD_PIN', 'fpPin'); if (!checked('fpAgree')) return say('CONSENT', 'fpAgree'); return go('create', Object.assign(orgBody(), { agree: true }), function (r) { track('fpo_created', {}); joined(r); }); },
+    org: function () { if (val('fpPin') && badPin()) return say('BAD_PIN', 'fpPin'); return go('org', orgBody(), done); },
     join: function () {
       var b = shareBody(null);
       if (b.share.mobile && !b.snap.mobile) return say('BAD_MOBILE', 'fpMob');
@@ -474,7 +515,11 @@
     scheme: function () { return go('scheme-save', { itemId: S.form.row && S.form.row.id, title: val('fpTitle'), benefit: val('fpBen'), who: val('fpWho'), docs: val('fpDocs'), last: val('fpLast'), url: val('fpUrl').trim(), open: val('fpOpen') !== 'no' }, done); },
     news: function () { return go('news-save', { itemId: S.form.row && S.form.row.id, kind: val('fpKind'), on: val('fpOn'), title: val('fpTitle'), body: val('fpBody') }, done); }
   };
-  function orgBody() { return { name: val('fpName'), state: val('fpState'), district: val('fpDist'), reg: val('fpReg'), contactName: val('fpCName'), contactMobile: val('fpCMob') }; }
+  function orgBody() {
+    var po = el('fpPo'), opt = po && po.selectedOptions && po.selectedOptions[0];
+    return { name: val('fpName'), pin: val('fpPin').replace(/\D/g, ''), po: val('fpPo'), block: (opt && opt.dataset.block) || '', state: val('fpState'), district: val('fpDist'), reg: val('fpReg'), contactName: val('fpCName'), contactMobile: val('fpCMob') };
+  }
+  function badPin() { return !/^[1-9]\d{5}$/.test(val('fpPin').replace(/\D/g, '')); }
   function done() { S.form = null; toast('सहेज लिया गया।'); }
   function joined(r) { S.form = null; S.preview = null; S.adding = false; S.code = ''; S.tab = 'dash'; S.list = (S.list || []).concat({ id: r.org.id, name: r.org.name, owner: r.role === 'owner' }); remember(); }
   function onSubmit(e) { e.preventDefault(); var k = e.target.dataset.save; if (k && SAVE[k] && !S.busy) SAVE[k](); }
@@ -488,6 +533,7 @@
     }
   }
   function onInput(e) {
+    if (e.target.id === 'fpPin') { var d = e.target.value.replace(/\D/g, '').slice(0, 6); if (d !== e.target.value) e.target.value = d; pinLookup(); return; }
     if (e.target.id === 'fpMob') { var box = el('fpSMob'); if (box) box.checked = !!e.target.value.trim(); return; }
     if (e.target.id !== 'fpSearch') return; S.q = e.target.value; var at = e.target.selectionStart; paint(); var i = el('fpSearch'); if (i) { i.focus(); try { i.setSelectionRange(at, at); } catch (x) {} } }
 

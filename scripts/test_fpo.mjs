@@ -26,7 +26,12 @@ const person = { name: 'सीता', village: 'बुधनी', agree: true }
 // create, preview, join
 await no(go('own', 'create', { ...orgIn, agree: false }), 'CONSENT');
 await no(go('own', 'create', { ...orgIn, contactMobile: '123' }), 'BAD_MOBILE');
-let v = await go('own', 'create', orgIn);
+await no(go('own', 'create', { ...orgIn, pin: '12345' }), 'BAD_PIN');
+let v = await go('own', 'create', { ...orgIn, pin: '466001', po: 'Sehore<b>', block: 'Sehore' });
+assert.equal(v.org.pin, '466001'); assert.equal(v.org.block, 'Sehore'); assert.ok(!v.org.po.includes('<'), 'post office text is cleaned');
+await go('own', 'org', { id: v.org.id, ...orgIn });
+assert.equal((await go('own', 'get', { id: v.org.id })).org.pin, '466001', 'an older app that sends no PIN keeps the saved one');
+v = await go('own', 'get', { id: v.org.id });
 const id = v.org.id, code = v.org.code, ownerMid = v.me.mid;
 assert.equal(v.role, 'owner');
 let p = await go('sita', 'preview', { code: code.toLowerCase() });

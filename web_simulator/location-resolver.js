@@ -134,6 +134,8 @@
           stateHi: STATE_HI[state] || state,
           district: cleanDistrict(po[0].District),
           postOffices: po.map(function (p) { return p.Name; }).slice(0, 25),
+          // block = taluka / tehsil / mandal, as India Post gives it ('NA' when unknown)
+          offices: po.slice(0, 25).map(function (p) { var b = String(p.Block || '').trim(); return { name: p.Name, block: /^(na|n\.a\.?)$/i.test(b) ? '' : b }; }),
           source: 'INDIA_POST'
         };
       })

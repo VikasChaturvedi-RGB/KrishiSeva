@@ -88,7 +88,10 @@ export function totals(org) {
   ['owe', 'due', 'bought', 'boughtQ'].forEach((k) => { out[k] = round(out[k]); });
   return out;
 }
-const publicOrg = (o) => ({ id: o.id, name: o.name, state: o.state, district: o.district, reg: o.reg || '', contact: o.contact });
+const publicOrg = (o) => ({ id: o.id, name: o.name, state: o.state, district: o.district, pin: o.pin || '', po: o.po || '', block: o.block || '', reg: o.reg || '', contact: o.contact });
+// Office PIN code (6 digits, first digit 1–9) with the post office and block/taluka India Post gives for it
+const pinOf = (v) => (/^[1-9]\d{5}$/.test(String(v || '').trim()) ? String(v).trim() : '');
+const placeOf = (b) => { const pin = pinOf(b.pin); if (b.pin && !pin) fail(400, 'BAD_PIN'); return { pin, po: pin ? line(b.po, 60) : '', block: pin ? line(b.block, 60) : '' }; };
 const noUid = ({ uid, ...m }) => m;
 function view(org, me, deals) {
   const mine = noUid(me);
@@ -128,7 +131,7 @@ export async function run(tx, uid, body, ctx) {
     if (links.length >= MAX.links || links.filter((l) => l.owner).length >= MAX.owned) fail(409, 'TOO_MANY_FPOS');
     const contact = { name: need(b.contactName, 60, 2, 'BAD_NAME'), mobile: mobile(b.contactMobile) || fail(400, 'BAD_MOBILE') };
     const org = {
-      id: rid(), code: newCode(), name: need(b.name, 90, 3, 'BAD_FPO_NAME'), state: need(b.state, 40, 2, 'BAD_PLACE'), district: need(b.district, 60, 2, 'BAD_PLACE'), reg: line(b.reg, 40), contact,
+      id: rid(), code: newCode(), name: need(b.name, 90, 3, 'BAD_FPO_NAME'), state: need(b.state, 40, 2, 'BAD_PLACE'), district: need(b.district, 60, 2, 'BAD_PLACE'), ...placeOf(b), reg: line(b.reg, 40), contact,
       createdAt: now, agreedAt: now, schemes: [], news: [],
       members: [{ mid: rid(), uid, name: contact.name, village: '', role: 'owner', status: 'active', at: now, share: cleanShare(null), sch: {} }]
     };
@@ -220,7 +223,7 @@ export async function run(tx, uid, body, ctx) {
       const c = newCode(); if (await tx.get('fpoCodes', c)) fail(503, 'TRY_AGAIN');
       tx.del('fpoCodes', org.code); org.code = c; tx.set('fpoCodes', c, { id });
     } else {
-      org.name = need(b.name, 90, 3, 'BAD_FPO_NAME'); org.state = need(b.state, 40, 2, 'BAD_PLACE'); org.district = need(b.district, 60, 2, 'BAD_PLACE'); org.reg = line(b.reg, 40);
+      org.name = need(b.name, 90, 3, 'BAD_FPO_NAME'); org.state = need(b.state, 40, 2, 'BAD_PLACE'); org.district = need(b.district, 60, 2, 'BAD_PLACE'); if ('pin' in b) Object.assign(org, placeOf(b)); org.reg = line(b.reg, 40);
       org.contact = { name: need(b.contactName, 60, 2, 'BAD_NAME'), mobile: mobile(b.contactMobile) || fail(400, 'BAD_MOBILE') };
     }
     save(org);
