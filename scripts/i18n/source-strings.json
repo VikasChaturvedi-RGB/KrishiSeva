@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-28T07:39:46.353Z",
- "count": 6848,
+ "generatedAt": "2026-12-29T03:10:31.457Z",
+ "count": 7030,
  "strings": [
   {
    "key": "ftarqz",
@@ -152,6 +152,7 @@
    "text": "।",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "state-guide.js"
    ]
   },
@@ -169,6 +170,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "bvco6q",
+   "text": "› खाद की मात्रा कैलकुलेटर",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -292,11 +301,203 @@
    ]
   },
   {
+   "key": "zgz6f",
+   "text": "(1 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "eoudak",
    "text": "(1 नर : $1 मादा)",
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "1knult6",
+   "text": "(11 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1w78x9p",
+   "text": "(12 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "3uyir8",
+   "text": "(13 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "5uf6dt",
+   "text": "(16 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "169r39k",
+   "text": "(2 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1vjvqti",
+   "text": "(20 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "mywv74",
+   "text": "(22 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1xiqel5",
+   "text": "(23 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "davlyq",
+   "text": "(24 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "6x6mj",
+   "text": "(25 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "rvw6os",
+   "text": "(26 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "yb2sbt",
+   "text": "(30 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1ntk4zk",
+   "text": "(31 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1wce6pb",
+   "text": "(32 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "2bf0ie",
+   "text": "(33 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "eq3rc5",
+   "text": "(34 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1128pc2",
+   "text": "(37 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1ya8rk1",
+   "text": "(38 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1v6nciv",
+   "text": "(50 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "7657zu",
+   "text": "(55 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1hdong8",
+   "text": "(75 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1yki1d2",
+   "text": "(8 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "26xxfj",
+   "text": "(9 ज़िले)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -516,11 +717,27 @@
    ]
   },
   {
+   "key": "99v215",
+   "text": "(बिक्री 2023-24, सभी फसलें): 64 : 21 : 3 kg प्रति एकड़ — यानी पोटाश बहुत कम।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "se4p1u",
    "text": "(भाड़ा व हमाली घटाकर)",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "j5zm7p",
+   "text": "(मृदा स्वास्थ्य कार्ड 2025-26, 23,235 मिट्टी जाँचें): नाइट्रोजन 94% खेतों में कम; फॉस्फोरस 4% कम, 46% अधिक; पोटाश 77% कम; जिंक 75% खेतों में कम।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -569,6 +786,14 @@
    "placeholders": 0,
    "files": [
     "crop-text-hi.js"
+   ]
+  },
+  {
+   "key": "wjvpq1",
+   "text": "(लिया 2026-12-28) •",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -1393,6 +1618,14 @@
    ]
   },
   {
+   "key": "ltpc6h",
+   "text": "⚠️ ये ज़िले के औसत पर आधारित सामान्य सिफारिशें हैं (ICAR-IISS के अनुसार मिट्टी जाँच की सिफारिश की जगह नहीं लेतीं)। खाद डालने से पहले अपने खेत की मिट्टी जँचवाएँ या KVK से पूछें।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "11pig3o",
    "text": "⚠️ सलाह लोड नहीं हुई (",
    "placeholders": 0,
@@ -1450,6 +1683,14 @@
    ]
   },
   {
+   "key": "699pc9",
+   "text": "❓ आम सवाल",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "19vm3c4",
    "text": "❓ प्रश्न पूछें",
    "placeholders": 0,
@@ -1478,7 +1719,8 @@
    "text": "🌱 मृदक (Mridak)",
    "placeholders": 0,
    "files": [
-    "about.html"
+    "about.html",
+    "khad-calculator.html"
    ]
   },
   {
@@ -1495,6 +1737,14 @@
    "placeholders": 0,
    "files": [
     "download.html"
+   ]
+  },
+  {
+   "key": "1oojk83",
+   "text": "🌾 163 फसलों की जानकारी",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -1749,6 +1999,14 @@
    ]
   },
   {
+   "key": "e4jvvi",
+   "text": "📋 ज़िलेवार खाद की मात्रा (N : P₂O₅ : K₂O, kg प्रति एकड़)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "xouxmy",
    "text": "📋 तैयारी का समय (",
    "placeholders": 0,
@@ -1934,6 +2192,14 @@
    ]
   },
   {
+   "key": "1dq3rxj",
+   "text": "🧪 खाद की मात्रा कैलकुलेटर: ज़िले की मिट्टी जाँच से",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "174vr5s",
    "text": "🧪 नकली खाद-बीज परखें",
    "placeholders": 0,
@@ -1956,6 +2222,22 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1qluqzl",
+   "text": "🧮 उदाहरण: अलीगढ़ (उत्तर प्रदेश), गेहूँ",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1cr8m0g",
+   "text": "🧮 कैलकुलेटर खोलें",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -2481,6 +2763,14 @@
    ]
   },
   {
+   "key": "30nytb",
+   "text": "1 एकड़ गेहूँ के लिए लगभग: DAP 1.2 बोरी, यूरिया 1.4 बोरी, पोटाश (MOP) 0.7 बोरी।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "j3hp1u",
    "text": "1 किग्रा ZSB प्रति एकड़ 50 किग्रा सड़ी गोबर खाद (FYM) या 200L जीवामृत के साथ मृदा में दें।",
    "placeholders": 0,
@@ -2800,6 +3090,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "eu7aok",
+   "text": "¼ बोरी से कम",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -3161,6 +3459,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ytkdd6",
+   "text": "2–3 साल में एक बार",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -4288,6 +4594,14 @@
    ]
   },
   {
+   "key": "9ygt4k",
+   "text": "40 : 28 : 20 kg प्रति एकड़",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "1c4vxa9",
    "text": "40 : 32 : 48 (ड्रिप से)",
    "placeholders": 0,
@@ -4533,7 +4847,8 @@
    "placeholders": 0,
    "files": [
     "guest-mode.js",
-    "modern-agri.js"
+    "modern-agri.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -5499,6 +5814,38 @@
    ]
   },
   {
+   "key": "sw3ham",
+   "text": "ICAR-IISS 2026 की ज़िला सिफारिश",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1s7s9uw",
+   "text": "ICAR-IISS के अनुसार ये सामान्य सिफारिशें हैं; मिट्टी जाँच पर आधारित सिफारिश की जगह नहीं लेतीं।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1sl5s2k",
+   "text": "ICAR-IISS भोपाल (2026), District-wise general fertilizer recommendations for major crops in India",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1me6hvl",
+   "text": "ICAR-IISS भोपाल, 2026। अपना राज्य खोलें। उदाहरण: \"40 : 28 : 20\" यानी 40 kg नाइट्रोजन, 28 kg फॉस्फोरस और 20 kg पोटाश प्रति एकड़ (तत्व, बोरी नहीं)।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "1uxmk17",
    "text": "ICAR-IIWM भुवनेश्वर",
    "placeholders": 0,
@@ -5528,6 +5875,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "11seser",
+   "text": "ICAR-भारतीय मृदा विज्ञान संस्थान, भोपाल ने 2026 में 739 ज़िलों के लिए धान, गेहूँ, मक्का और गन्ने की नाइट्रोजन, फॉस्फोरस और पोटाश की मात्रा निकाली है। यह ज़िले की मिट्टी जाँच और ज़िले की औसत उपज पर आधारित है, इसलिए पुरानी राज्य-स्तर की एक जैसी सिफारिश से ज़्यादा सटीक है।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -6099,6 +6454,14 @@
    ]
   },
   {
+   "key": "1q76nw0",
+   "text": "PIB, खाद के भाव",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "1ai401y",
    "text": "PM फसल बीमा (PMFBY)",
    "placeholders": 0,
@@ -6626,7 +6989,8 @@
    "text": "अच्छा",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -6793,6 +7157,7 @@
     "area-intelligence.js",
     "crop-text-hi.js",
     "soil-card.js",
+    "soil-gap.js",
     "soil-zone-atlas.json"
    ]
   },
@@ -7338,6 +7703,14 @@
    ]
   },
   {
+   "key": "14c68i",
+   "text": "अपने खेत का सही हिसाब",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "ehpcjy",
    "text": "अपने खेत की जानकारी",
    "placeholders": 0,
@@ -7645,7 +8018,8 @@
    "text": "अम्लीय",
    "placeholders": 0,
    "files": [
-    "soil-card.js"
+    "soil-card.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -7952,6 +8326,7 @@
    "text": "अरुणाचल प्रदेश",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -8165,6 +8540,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -8318,6 +8694,14 @@
    "placeholders": 0,
    "files": [
     "variety-finder.js"
+   ]
+  },
+  {
+   "key": "2rj6d1",
+   "text": "आँकड़ा नहीं",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -8630,11 +9014,20 @@
    ]
   },
   {
+   "key": "1fyvmav",
+   "text": "आधी बोरी से कम",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1liuu5u",
    "text": "आधुनिक खेती",
    "placeholders": 0,
    "files": [
     "index.html",
+    "khad-calculator.html",
     "modern-agri.js"
    ]
   },
@@ -8661,6 +9054,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -8711,6 +9105,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "10h7jic",
+   "text": "आपका कार्ड ज़िले के आम स्तर जैसा है, इसलिए मात्रा वही रही।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -8839,7 +9241,8 @@
    "text": "आपका मृदा कार्ड जुड़ा है",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -9085,6 +9488,14 @@
    ]
   },
   {
+   "key": "7cb39l",
+   "text": "आपके",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1aqmpxc",
    "text": "आपके इलाके की मंडी का भाव अभी दर्ज नहीं। राज्य/देश के औसत भाव से योजना बनेगी।",
    "placeholders": 0,
@@ -9165,6 +9576,14 @@
    ]
   },
   {
+   "key": "1d1k1ex",
+   "text": "आपके खेत के एकड़ के हिसाब से DAP या SSP, यूरिया और पोटाश की बोरियाँ, कब डालें और सरकारी भाव से खर्च। मृदा कार्ड हो तो उसके अंक भी जुड़ते हैं।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "308chm",
    "text": "आपके खेत के लिए फसलें",
    "placeholders": 0,
@@ -9178,6 +9597,22 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "ic0p20",
+   "text": "आपके ज़िले की मिट्टी",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1s1j3k6",
+   "text": "आपके ज़िले की मिट्टी:",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -9285,11 +9720,27 @@
    ]
   },
   {
+   "key": "1o341eo",
+   "text": "आपके मृदा कार्ड के हिसाब से",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "k7r8vm",
    "text": "आपके मृदा कार्ड में जिंक पर्याप्त है। जिंक सल्फेट की ज़रूरत नहीं।",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "5ewfns",
+   "text": "आपके मृदा कार्ड से",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -9974,6 +10425,22 @@
    ]
   },
   {
+   "key": "ri98lk",
+   "text": "इतना घटाया",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "xj8qpy",
+   "text": "इतनी खाद डालें",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "4x6r0e",
    "text": "इत्र (कंक्रीट) उद्योग में माँग; बेल को सहारा दें।",
    "placeholders": 0,
@@ -10078,6 +10545,14 @@
    ]
   },
   {
+   "key": "8u3dov",
+   "text": "इलाका नहीं मिला। इंटरनेट जाँचकर दोबारा कोशिश करें।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1m9vrym",
    "text": "इलाज",
    "placeholders": 0,
@@ -10158,6 +10633,14 @@
    ]
   },
   {
+   "key": "1wa5z44",
+   "text": "इस ज़िले के मृदा स्वास्थ्य कार्ड के आँकड़े अभी हमारे पास नहीं हैं",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "5wg1uz",
    "text": "इस नंबर के खाते में ईमेल नहीं मिला, इसलिए कोड नहीं भेजा जा सका।",
    "placeholders": 0,
@@ -10222,6 +10705,14 @@
    ]
   },
   {
+   "key": "1m7voya",
+   "text": "इस फसल की मात्रा प्रति पेड़/पौधे में है, इसलिए बोरी का हिसाब नहीं बनाया। मिट्टी में जो तत्व कम हैं (ऊपर देखें), उन पर KVK से सलाह लें।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "18i7fpb",
    "text": "इस फसल की विस्तृत सलाह जल्द जुड़ेगी — KVK 1800-180-1551 से पूछें।",
    "placeholders": 0,
@@ -10251,6 +10742,22 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "rjje5b",
+   "text": "इस फसल में खाद प्रति पेड़/पौधा दी जाती है। मात्रा के लिए KVK से पूछें।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "sue340",
+   "text": "इस फसल में गोबर की सड़ी खाद (प्रति एकड़)",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -11000,6 +11507,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -11144,6 +11652,7 @@
    "text": "उत्तराखंड",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -11475,6 +11984,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "sduhft",
+   "text": "ऊपर की मात्रा आपके कार्ड के अंकों से बदली गई है। सरकार के अपने कैलकुलेटर पर भी कार्ड के अंक डालकर मात्रा मिला सकते हैं।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -11841,6 +12358,7 @@
     "locales22.js#hi",
     "modern-agri.js",
     "my-farm.js",
+    "soil-gap.js",
     "spray-diary.js"
    ]
   },
@@ -12233,6 +12751,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -12338,6 +12857,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "1wxt11g",
+   "text": "औसत बिक्री (सभी फसलें)",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -13130,6 +13657,7 @@
    "files": [
     "area-intelligence.js",
     "soil-card.js",
+    "soil-gap.js",
     "soil-zone-atlas.json"
    ]
   },
@@ -13334,7 +13862,16 @@
    "text": "कमी",
    "placeholders": 0,
    "files": [
-    "soil-card.js"
+    "soil-card.js",
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "h3dozz",
+   "text": "कमी — इतना ज़्यादा आँकड़ा जाँच की गड़बड़ी भी हो सकता है; KVK से पुष्टि करें",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -13351,6 +13888,30 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "19h1i2o",
+   "text": "कमी पूरी करने की मात्रा",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "ttwiq8",
+   "text": "कमी पूरी करने के लिए खाद",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "9rpwp6",
+   "text": "कमी वाले सूक्ष्म तत्व",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -13433,6 +13994,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -13604,6 +14166,22 @@
    "placeholders": 0,
    "files": [
     "variety-finder.js"
+   ]
+  },
+  {
+   "key": "jxzapm",
+   "text": "का खर्च लगभग",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "vt590g",
+   "text": "का दाम दुकान पर",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -14044,6 +14622,14 @@
    ]
   },
   {
+   "key": "1c915sd",
+   "text": "कितनी खाद:",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "574r3s",
    "text": "कितने एकड़ से",
    "placeholders": 0,
@@ -14145,6 +14731,14 @@
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "4tzwwb",
+   "text": "किसान असल में कितना खरीदते हैं",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -15164,6 +15758,7 @@
    "text": "केरल",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -15641,6 +16236,14 @@
    ]
   },
   {
+   "key": "1r8j972",
+   "text": "कैलकुलेटर खोलें",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "1fdvl9u",
    "text": "कैल्शियम (Ca)",
    "placeholders": 0,
@@ -15750,6 +16353,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "b8lyge",
+   "text": "कैसे डालें: पूरा फॉस्फोरस (DAP/SSP) और पोटाश बुवाई पर; नाइट्रोजन (यूरिया) आधा बुवाई पर और बाकी दो बार में।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -16183,6 +16794,14 @@
    ]
   },
   {
+   "key": "1jqe91q",
+   "text": "क्या गोबर की खाद डालने पर रासायनिक खाद कम कर सकते हैं?",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "11sjr4i",
    "text": "क्या मृदक (Mridak) मुफ़्त है?",
    "placeholders": 0,
@@ -16423,7 +17042,8 @@
    "text": "क्षारीय",
    "placeholders": 0,
    "files": [
-    "soil-card.js"
+    "soil-card.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -16688,7 +17308,8 @@
     "area-intelligence.js",
     "crop-text-hi.js",
     "modern-agri.js",
-    "personalise.js"
+    "personalise.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -17141,6 +17762,32 @@
    ]
   },
   {
+   "key": "klxuj",
+   "text": "खाद की कमी",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "7964q8",
+   "text": "खाद की कमी कैलकुलेटर",
+   "placeholders": 0,
+   "files": [
+    "fertilizer-guide.js",
+    "index.html",
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "obhp3m",
+   "text": "खाद की कमी कैलकुलेटर — मृदक",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "q4yapm",
    "text": "खाद की किस्तें",
    "placeholders": 0,
@@ -17170,7 +17817,16 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "mitra.js"
+    "mitra.js",
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "m9swds",
+   "text": "खाद की मात्रा (ज़िले की मिट्टी से)",
+   "placeholders": 0,
+   "files": [
+    "modern-agri.js"
    ]
   },
   {
@@ -17179,6 +17835,46 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1x3zyh8",
+   "text": "खाद की मात्रा कैलकुलेटर",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1n3lupr",
+   "text": "खाद की मात्रा कैलकुलेटर: ज़िले की मिट्टी जाँच से — गेहूँ, धान, मक्का, गन्ना (ज़िलेवार 2026) | मृदक",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "yjxjt",
+   "text": "खाद की सही मात्रा कैसे पता करें?",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "8vk2dh",
+   "text": "खाद के भाव",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "9lxj2u",
+   "text": "खाद कैलकुलेटर",
+   "placeholders": 0,
+   "files": [
+    "index.html"
    ]
   },
   {
@@ -17531,6 +18227,14 @@
    ]
   },
   {
+   "key": "15ebodj",
+   "text": "खेत का पिन कोड",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1c84p85",
    "text": "खेत का राज्य, ज़िला, पिन कोड, फसलें और रकबा",
    "placeholders": 0,
@@ -17552,6 +18256,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "yqjm2d",
+   "text": "खेत कितने एकड़ का है?",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -17616,6 +18328,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "1abva6a",
+   "text": "खेत के लिए",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -17845,6 +18565,38 @@
    ]
   },
   {
+   "key": "1b1nv3o",
+   "text": "खेतों में अधिक",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "12egzlz",
+   "text": "खेतों में कम",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1s87uv9",
+   "text": "खेतों में कमी",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1e49ay3",
+   "text": "खेतों में मध्यम",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "btw6it",
    "text": "खैरा",
    "placeholders": 0,
@@ -18031,7 +18783,9 @@
     "crop-variety-almanac.json",
     "google-cloud-client.js",
     "index.html",
-    "personalise.js"
+    "khad-calculator.html",
+    "personalise.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -18770,6 +19524,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -19144,7 +19899,9 @@
     "crop-variety-almanac.json",
     "google-cloud-client.js",
     "index.html",
-    "personalise.js"
+    "khad-calculator.html",
+    "personalise.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -19461,6 +20218,14 @@
    ]
   },
   {
+   "key": "1tjgnta",
+   "text": "गोपनीयता",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "1wduguf",
    "text": "गोपनीयता नीति",
    "placeholders": 0,
@@ -19717,6 +20482,7 @@
    "text": "गोवा",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -21677,6 +22443,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -22371,6 +23138,7 @@
    "text": "जम्मू-कश्मीर",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -22413,6 +23181,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "2dp5cr",
+   "text": "ज़रूरत (इस फसल में)",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -22744,6 +23520,14 @@
    ]
   },
   {
+   "key": "14ustan",
+   "text": "जहाँ आपके कार्ड का स्तर ज़िले के आम स्तर से कम है वहाँ 25% ज़्यादा, जहाँ अधिक है वहाँ 25% कम (मिट्टी जाँच का आम नियम)।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1cagoo1",
    "text": "जहाँ घास बहुत हो, पहले घास का इलाज करें।",
    "placeholders": 0,
@@ -22832,6 +23616,14 @@
    ]
   },
   {
+   "key": "408e9x",
+   "text": "जाँचें",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "et2q1o",
    "text": "जान को खतरा हो तो 112 या 108 पर कॉल करें।",
    "placeholders": 0,
@@ -22868,7 +23660,8 @@
    "text": "जानकारी नहीं खुली। इंटरनेट जाँचकर दोबारा खोलें।",
    "placeholders": 0,
    "files": [
-    "modern-agri.js"
+    "modern-agri.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -22884,7 +23677,8 @@
    "text": "जानकारी लोड हो रही है…",
    "placeholders": 0,
    "files": [
-    "modern-agri.js"
+    "modern-agri.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -23023,7 +23817,8 @@
    "text": "जिंक",
    "placeholders": 0,
    "files": [
-    "mitra.js"
+    "mitra.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -23099,6 +23894,14 @@
    ]
   },
   {
+   "key": "1vmuqf8",
+   "text": "जिंक की कमी: जिंक सल्फेट (21%) 10 kg प्रति एकड़ मिट्टी में, 2–3 साल में एक बार।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "jaqrdf",
    "text": "जिंक न्यून (0.51 ppm)",
    "placeholders": 0,
@@ -23152,6 +23955,14 @@
    "placeholders": 0,
    "files": [
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "82enuf",
+   "text": "जिंक सल्फेट",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -23681,11 +24492,75 @@
    ]
   },
   {
+   "key": "u5ese",
+   "text": "ज़िला",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "1ycu4xn",
    "text": "ज़िला कृषि कार्यालय या नज़दीकी CSC से पूछें कि योजना अभी चालू है या नहीं।",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "z3kc6m",
+   "text": "ज़िले की मिट्टी • सही मात्रा",
+   "placeholders": 0,
+   "files": [
+    "index.html"
+   ]
+  },
+  {
+   "key": "13riwg9",
+   "text": "ज़िले की मिट्टी के साथ खाद की कमी देखें",
+   "placeholders": 0,
+   "files": [
+    "soil-card.js"
+   ]
+  },
+  {
+   "key": "1m43lch",
+   "text": "ज़िले की सरकारी मात्रा वाली फसलें",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1k1wiyq",
+   "text": "ज़िले के औसत हिसाब से",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1i5qy2m",
+   "text": "ज़िले में",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "bpudm3",
+   "text": "ज़िले में किसान असल में कितना डालते हैं",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "w1mpki",
+   "text": "ज़िलेवार खाद सिफारिश (GFR) क्या है?",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -24193,7 +25068,8 @@
    "text": "जैविक कार्बन",
    "placeholders": 0,
    "files": [
-    "area-intelligence.js"
+    "area-intelligence.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -24298,6 +25174,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1sw8laf",
+   "text": "जैसे 202001",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -24517,6 +25401,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -24670,7 +25555,8 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js",
-    "my-farm.js"
+    "my-farm.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -24679,6 +25565,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "14nny1r",
+   "text": "टन गोबर खाद से इस फसल में मिलेगा",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -25329,6 +26223,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "1vrr2t0",
+   "text": "ठीक-ठाक",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -26433,6 +27335,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -26543,6 +27446,22 @@
    ]
   },
   {
+   "key": "1c5x4u1",
+   "text": "तरीका 1: DAP + यूरिया + MOP",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "3wxyk1",
+   "text": "तरीका 2: SSP + यूरिया + MOP",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "tva400",
    "text": "तली में गोबर खाद 6 टन + DAP 35 kg प्रति एकड़।",
    "placeholders": 0,
@@ -26564,6 +27483,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "t1x285",
+   "text": "तांबा",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -27011,6 +27938,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -27075,6 +28003,7 @@
    "text": "त्रिपुरा",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -27993,6 +28922,14 @@
    ]
   },
   {
+   "key": "2y0d2x",
+   "text": "दायरे का बीच का अंक लिया",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1l5jrka",
    "text": "दाल से धूल, छिलका और कंकड़ पहचानकर निकालने के लिए।",
    "placeholders": 0,
@@ -28105,6 +29042,7 @@
    "text": "दिल्ली",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -28786,12 +29724,28 @@
    ]
   },
   {
+   "key": "nsge9a",
+   "text": "धान (खरीफ)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "5mplde",
    "text": "धान (चावल)",
    "placeholders": 0,
    "files": [
     "crop-catalog-data.js",
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "3k72uf",
+   "text": "धान (रबी)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -28987,6 +29941,14 @@
    ]
   },
   {
+   "key": "17ae6kr",
+   "text": "धान खरीफ",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "uyp8aq",
    "text": "धान गर्दन तोड़ झुलसा (Blast) व खैरा रोग",
    "placeholders": 0,
@@ -29064,6 +30026,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "17rfr98",
+   "text": "धान रबी",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -29336,6 +30306,14 @@
    "placeholders": 0,
    "files": [
     "state-guide.js"
+   ]
+  },
+  {
+   "key": "166vq07",
+   "text": "धान, गेहूँ, मक्का, गन्ने के लिए ICAR-IISS 2026 की ज़िलेवार सिफारिश; बाकी फसलों के लिए मृदक फसल गाइड की सामान्य मात्रा।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -29960,7 +30938,8 @@
    "text": "नमूने",
    "placeholders": 0,
    "files": [
-    "app.js"
+    "app.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -29976,7 +30955,8 @@
    "text": "नया",
    "placeholders": 0,
    "files": [
-    "modern-agri.js"
+    "modern-agri.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -30247,7 +31227,8 @@
    "text": "नहीं",
    "placeholders": 0,
    "files": [
-    "privacy-center.js"
+    "privacy-center.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -30291,6 +31272,7 @@
    "files": [
     "fertilizer-guide.js",
     "soil-card.js",
+    "soil-gap.js",
     "soil-zone-atlas.json"
    ]
   },
@@ -30371,6 +31353,7 @@
    "text": "नागालैंड",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -31434,6 +32417,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -32441,7 +33425,8 @@
    "placeholders": 0,
    "files": [
     "about.html",
-    "index.html"
+    "index.html",
+    "khad-calculator.html"
    ]
   },
   {
@@ -32467,6 +33452,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -33210,6 +34196,14 @@
    ]
   },
   {
+   "key": "mzcumz",
+   "text": "पास का ज़िला",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1f98uv",
    "text": "पास की मंडियों में भाव दर्ज नहीं — बेचने की जगह पहले तय करें",
    "placeholders": 0,
@@ -33394,12 +34388,28 @@
    ]
   },
   {
+   "key": "u7b3de",
+   "text": "पिन कोड • फसल • एकड़ • गोबर खाद → कितनी बोरी, कब डालें, कितना खर्च",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "1tvd0od",
    "text": "पिन कोड 6 अंकों का होना चाहिए और 0 से शुरू नहीं होता।",
    "placeholders": 0,
    "files": [
     "auth-hub.js",
     "google-cloud-client.js"
+   ]
+  },
+  {
+   "key": "3jo7kq",
+   "text": "पिन कोड और फसल बताइए — सरकारी मिट्टी जाँच रिकॉर्ड से आपके ज़िले की मिट्टी में क्या कम है, और यूरिया, DAP, पोटाश की कितनी बोरी डालनी है, यह तुरंत देखिए। मुफ़्त।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -33432,6 +34442,22 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "11lfwpc",
+   "text": "पिन से ज़िला खोज रहे हैं…",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1xz7obw",
+   "text": "पिन से ज़िला नहीं मिला (इंटरनेट नहीं है?)। दोबारा कोशिश करें।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -33811,6 +34837,14 @@
    ]
   },
   {
+   "key": "h5y3ql",
+   "text": "पुडुचेरी",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "16uk3jh",
    "text": "पुणे (पुरंदर अंजीर — GI), कर्नाटक, गुजरात, राजस्थान; छँटाई से बहार नियंत्रण।",
    "placeholders": 0,
@@ -34073,6 +35107,14 @@
    "placeholders": 0,
    "files": [
     "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1bsuqp4",
+   "text": "पूरी जानकारी और हिसाब देखें",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -34670,7 +35712,8 @@
     "app.js",
     "fertilizer-guide.js",
     "mitra.js",
-    "personalise.js"
+    "personalise.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -34680,6 +35723,7 @@
    "files": [
     "fertilizer-guide.js",
     "soil-card.js",
+    "soil-gap.js",
     "soil-zone-atlas.json"
    ]
   },
@@ -34689,6 +35733,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "1k2w5gg",
+   "text": "पोटाश (MOP)",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -34708,11 +35760,27 @@
    ]
   },
   {
+   "key": "ies6yn",
+   "text": "पोटाश की असली कमी: ज़िले में पोटाश बहुत कम खरीदा जाता है। ज़्यादातर ज़िलों में यही हाल है (ICAR-IISS: 92% ज़िले)।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1bdmeuh",
    "text": "पोटाश की कमी",
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "bgg1ez",
+   "text": "पोटाश पूरा",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -36774,6 +37842,7 @@
    "files": [
     "app.js",
     "my-farm.js",
+    "soil-gap.js",
     "spray-diary.js"
    ]
   },
@@ -36912,6 +37981,22 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1sz1x2d",
+   "text": "फसल गाइड की सामान्य सिफारिश",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "q4ule",
+   "text": "फसल गाइड की सामान्य सिफारिश (पूरे देश के लिए, ज़िले की नहीं)",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -37137,7 +38222,8 @@
    "text": "फसलें",
    "placeholders": 0,
    "files": [
-    "about.html"
+    "about.html",
+    "khad-calculator.html"
    ]
   },
   {
@@ -37615,6 +38701,7 @@
    "files": [
     "fertilizer-guide.js",
     "soil-card.js",
+    "soil-gap.js",
     "soil-zone-atlas.json"
    ]
   },
@@ -38048,6 +39135,38 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "1k1924r",
+   "text": "बचा यूरिया दो बार में — कल्ले निकलते समय और बाली बनने से पहले",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "wbrgh1",
+   "text": "बचा यूरिया दो बार में — घुटने भर ऊँचाई पर और झंडा (नर फूल) निकलने से पहले",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1no43lk",
+   "text": "बचा यूरिया दो बार में — पहली और दूसरी सिंचाई पर",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "og3h1t",
+   "text": "बचा यूरिया दो बार में, फसल बढ़ते समय — समय KVK से पूछें",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -38650,7 +39769,8 @@
    "text": "बाकी",
    "placeholders": 0,
    "files": [
-    "modern-agri.js"
+    "modern-agri.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -38861,6 +39981,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "14cdjx0",
+   "text": "बाद में",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -39098,6 +40226,14 @@
    ]
   },
   {
+   "key": "1tq5wgu",
+   "text": "बिक्री के आँकड़े 2023-24, kg प्रति एकड़ बोया गया क्षेत्र (सभी फसलें मिलाकर)। मंडी वाले ज़िलों में आस-पास के ज़िलों की खरीद भी जुड़ जाती है।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "vsqlqr",
    "text": "बिक्री लिखने पर बचत या घाटा दिखेगा।",
    "placeholders": 0,
@@ -39281,6 +40417,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -40262,6 +41399,14 @@
    ]
   },
   {
+   "key": "1efbpwy",
+   "text": "बुवाई के समय",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "10zginz",
    "text": "बुवाई पर",
    "placeholders": 0,
@@ -41221,11 +42366,27 @@
    ]
   },
   {
+   "key": "1gp3yls",
+   "text": "बोरी",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "3e58u9",
    "text": "बोरी गणक • स्प्रे समय",
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "xu46ip",
+   "text": "बोरी में हिसाब:",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
    ]
   },
   {
@@ -41333,6 +42494,14 @@
    ]
   },
   {
+   "key": "oxxg09",
+   "text": "बोरॉन",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "kdldko",
    "text": "बोरॉन (B)",
    "placeholders": 0,
@@ -41427,6 +42596,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1tp95ce",
+   "text": "बोरॉन की कमी: बोरॉन थोड़ा ही लगता है और ज़्यादा होने पर नुकसान करता है — मात्रा KVK से पूछें।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -41920,6 +43097,14 @@
    ]
   },
   {
+   "key": "1k3un5c",
+   "text": "भारत सरकार के मृदा स्वास्थ्य कार्ड पोर्टल से — कितने खेतों में नाइट्रोजन, फॉस्फोरस, पोटाश, सल्फर, जिंक कम हैं (हर महीने ताज़ा)।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "19php8h",
    "text": "भारी बारिश",
    "placeholders": 0,
@@ -41965,7 +43150,8 @@
    "placeholders": 0,
    "files": [
     "mitra.js",
-    "modern-agri.js"
+    "modern-agri.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -42190,6 +43376,14 @@
    ]
   },
   {
+   "key": "f6lhax",
+   "text": "भोपाल, ज़िलेवार खाद सिफारिश 2026",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "bxgc1d",
    "text": "म",
    "placeholders": 0,
@@ -42288,6 +43482,22 @@
    ]
   },
   {
+   "key": "69nihu",
+   "text": "मक्का (खरीफ)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "6v8fs3",
+   "text": "मक्का (रबी)",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "d5wcre",
    "text": "मक्का (सीमांचल रबी हाइब्रिड)",
    "placeholders": 0,
@@ -42312,6 +43522,14 @@
    ]
   },
   {
+   "key": "dliee7",
+   "text": "मक्का खरीफ",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "606mkl",
    "text": "मक्का छीलने की मशीन",
    "placeholders": 0,
@@ -42325,6 +43543,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js"
+   ]
+  },
+  {
+   "key": "3autmg",
+   "text": "मक्का रबी",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -42473,6 +43699,7 @@
     "about.html",
     "app.js",
     "index.html",
+    "khad-calculator.html",
     "mitra.js"
    ]
   },
@@ -42545,6 +43772,7 @@
    "text": "मणिपुर",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -42621,6 +43849,7 @@
     "area-intelligence-engine.js",
     "area-intelligence.js",
     "google-cloud-client.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -42727,6 +43956,7 @@
    "files": [
     "area-intelligence.js",
     "soil-card.js",
+    "soil-gap.js",
     "soil-zone-atlas.json"
    ]
   },
@@ -43004,6 +44234,7 @@
     "area-intelligence-engine.js",
     "area-intelligence.js",
     "google-cloud-client.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -43393,6 +44624,7 @@
    "text": "मिज़ोरम",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -43434,6 +44666,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "avt1h7",
+   "text": "मिट्टी की कमी और खाद की मात्रा देखें",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -43533,6 +44773,14 @@
    ]
   },
   {
+   "key": "amtmvf",
+   "text": "मिट्टी जाँच का आम नियम: कम हो तो 25% ज़्यादा, अधिक हो तो 25% कम।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "14eam59",
    "text": "मिट्टी जांच की P व K सिफारिश के अनुसार; बाकी नाइट्रोजन यूरिया से पूरी करें।",
    "placeholders": 0,
@@ -43546,6 +44794,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "18qgpw3",
+   "text": "मिट्टी जाँचें",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -44448,7 +45704,8 @@
    "files": [
     "about.html",
     "app.js",
-    "index.html"
+    "index.html",
+    "khad-calculator.html"
    ]
   },
   {
@@ -44532,7 +45789,8 @@
    "text": "मृदक ऐप",
    "placeholders": 0,
    "files": [
-    "about.html"
+    "about.html",
+    "khad-calculator.html"
    ]
   },
   {
@@ -44617,6 +45875,14 @@
    ]
   },
   {
+   "key": "1rhkjjz",
+   "text": "मृदा कार्ड के अंक लिखें",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1ucgymi",
    "text": "मृदा कार्ड जोड़ें",
    "placeholders": 0,
@@ -44658,6 +45924,14 @@
    ]
   },
   {
+   "key": "qdguvv",
+   "text": "मृदा स्वास्थ्य कार्ड",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1uptr5b",
    "text": "मृदा स्वास्थ्य कार्ड (निःशुल्क) कैसे बनवाएं",
    "placeholders": 0,
@@ -44666,11 +45940,36 @@
    ]
   },
   {
+   "key": "13u3il2",
+   "text": "मृदा स्वास्थ्य कार्ड के अंक लिखें, तो मात्रा आपके खेत के हिसाब से बनेगी। कार्ड नहीं है तो KVK या मृदा परीक्षण प्रयोगशाला में मिट्टी जँचवाएँ।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1lkqdi3",
    "text": "मृदा स्वास्थ्य कार्ड के हिसाब से ही खाद डालें।",
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "c6soy3",
+   "text": "मृदा स्वास्थ्य कार्ड पोर्टल (भारत सरकार) पर हर ज़िले की लाखों मिट्टी जाँचों का हिसाब है — कितने खेतों में नाइट्रोजन, फॉस्फोरस, पोटाश कम हैं और कितनों में सल्फर, जिंक, बोरॉन की कमी है। मृदक का कैलकुलेटर पिन कोड डालते ही यह दिखाता है।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1in9iou",
+   "text": "मृदा स्वास्थ्य कार्ड पोर्टल, भारत सरकार",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html",
+    "soil-gap.js"
    ]
   },
   {
@@ -44698,6 +45997,14 @@
    ]
   },
   {
+   "key": "1b38g3k",
+   "text": "में",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "lu6b6c",
    "text": "में मे का की के को से है हैं हो हूं था थी और या पर पे कब कैसे कितना कितनी कितने क्या कौन कौनसी सा सी लग गया गई गए रहा रही रहे पड देना दें करना करें करे डालें डाले वाली वाला दवा दवाई रोकथाम इलाज उपाय बचाव कमी in of the for and a",
    "placeholders": 0,
@@ -44718,6 +46025,7 @@
    "text": "मेघालय",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -45044,6 +46352,14 @@
    ]
   },
   {
+   "key": "12h6rtb",
+   "text": "मेरे ज़िले की मिट्टी में क्या कमी है?",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "14eovb3",
    "text": "मेरे लिए",
    "placeholders": 0,
@@ -45172,6 +46488,14 @@
    ]
   },
   {
+   "key": "1167r1s",
+   "text": "मैंगनीज",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "19aghmm",
    "text": "मैंगनीज (Mn)",
    "placeholders": 0,
@@ -45194,6 +46518,14 @@
    "placeholders": 0,
    "files": [
     "leaf-vision-engine.js"
+   ]
+  },
+  {
+   "key": "14k3bob",
+   "text": "मैंगनीज की कमी: लक्षण दिखने पर मैंगनीज सल्फेट 0.5% का छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -46136,6 +47468,14 @@
    ]
   },
   {
+   "key": "1i2clr8",
+   "text": "यह कैसे काम करता है",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "jbfomw",
    "text": "यह जवाब आपकी चुनी फसल के लिए है। दूसरी फसल हो तो उसका नाम लिखकर पूछें।",
    "placeholders": 0,
@@ -46173,6 +47513,22 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "w43sv4",
+   "text": "यह ज़िले का औसत है, आपके खेत का नहीं। आपके खेत की असली हालत सिर्फ़ मिट्टी जाँच से पता चलती है — KVK या मृदा परीक्षण प्रयोगशाला में जाँच मुफ़्त या बहुत सस्ती है।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "mlhtas",
+   "text": "यह ज़िले की मिट्टी के औसत से है। अपने खेत की मिट्टी जँचवाएँ तो और सही मात्रा मिलेगी।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -46244,7 +47600,8 @@
    "text": "यह पिन कोड नहीं मिला। दोबारा जाँचें।",
    "placeholders": 0,
    "files": [
-    "modern-agri.js"
+    "modern-agri.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -46502,7 +47859,8 @@
    "placeholders": 0,
    "files": [
     "app.js",
-    "mitra.js"
+    "mitra.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -46511,6 +47869,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "12d9gdo",
+   "text": "यूरिया + DAP का सरकारी भाव",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -46527,6 +47893,30 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "7tfh8f",
+   "text": "यूरिया आधा",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "x4doig",
+   "text": "यूरिया और DAP की बोरी का दाम कितना है?",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "1wgkifx",
+   "text": "यूरिया का भाव",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -46895,7 +48285,8 @@
    "files": [
     "area-intelligence.js",
     "modern-agri.js",
-    "personalise.js"
+    "personalise.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -47157,6 +48548,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -48761,6 +50153,14 @@
    ]
   },
   {
+   "key": "nqutgu",
+   "text": "लवणीय (नमक ज़्यादा)",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1x1zucs",
    "text": "लवणीय / क्षारीय (ऊसर) मिट्टी",
    "placeholders": 0,
@@ -49205,6 +50605,14 @@
    ]
   },
   {
+   "key": "qyirjb",
+   "text": "लिया",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "fssyxo",
    "text": "लिलियम (लिली)",
    "placeholders": 0,
@@ -49521,6 +50929,14 @@
    ]
   },
   {
+   "key": "1dt670l",
+   "text": "लोहा",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1uxcst3",
    "text": "लोहा (Fe)",
    "placeholders": 0,
@@ -49535,6 +50951,14 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "1euipfb",
+   "text": "लोहे की कमी: गोबर की खाद डालें; नई पत्तियाँ पीली दिखें तो फेरस सल्फेट 0.5% का छिड़काव।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -51174,6 +52598,14 @@
    ]
   },
   {
+   "key": "1b06glt",
+   "text": "सबसे सही तरीका अपने खेत की मिट्टी की जाँच है — KVK या मृदा परीक्षण प्रयोगशाला में यह मुफ़्त या बहुत सस्ती है। जाँच न हुई हो तो ICAR-IISS की 2026 की ज़िलेवार सिफारिश और सरकारी मृदा स्वास्थ्य कार्ड के ज़िले के आँकड़े एक अच्छा अंदाज़ा देते हैं। मृदक का कैलकुलेटर यही दोनों जोड़कर बोरी में मात्रा बताता है।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "tglfq7",
    "text": "सब्ज़ियाँ",
    "placeholders": 0,
@@ -51337,7 +52769,8 @@
    "text": "सभी फसलें",
    "placeholders": 0,
    "files": [
-    "index.html"
+    "index.html",
+    "soil-gap.js"
    ]
   },
   {
@@ -51503,6 +52936,14 @@
    ]
   },
   {
+   "key": "69w5j6",
+   "text": "सरकार के अनुसार यूरिया ₹266.50 प्रति 45 kg बोरी और DAP ₹1,350 प्रति 50 kg बोरी पर मिलती है। पोटाश (MOP) और SSP का दाम कंपनी व दुकान के हिसाब से अलग होता है।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "1cxgfns",
    "text": "सरकारी Agmarknet आँकड़े",
    "placeholders": 0,
@@ -51572,6 +53013,30 @@
    "placeholders": 0,
    "files": [
     "alerts.js"
+   ]
+  },
+  {
+   "key": "v671zq",
+   "text": "सरकारी मिट्टी जाँच रिकॉर्ड से: आपके ज़िले की मिट्टी में क्या कम है, और कितनी खाद डालनी है",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1kwaerg",
+   "text": "सरकारी मृदा स्वास्थ्य कार्ड",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1sxwem9",
+   "text": "सरकारी मृदा स्वास्थ्य कार्ड पोर्टल",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -51678,6 +53143,23 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "wdcilx",
+   "text": "सरकारी रिकॉर्ड",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1ckkto3",
+   "text": "सरकारी रिकॉर्ड बताते हैं",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html",
+    "soil-gap.js"
    ]
   },
   {
@@ -52015,6 +53497,14 @@
    ]
   },
   {
+   "key": "182tvc5",
+   "text": "सल्फर",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "1hdbytd",
    "text": "सल्फर (S)",
    "placeholders": 0,
@@ -52032,11 +53522,27 @@
    ]
   },
   {
+   "key": "1disxbq",
+   "text": "सल्फर की कमी: SSP वाला तरीका 2 लें, या जिप्सम / बेंटोनाइट सल्फर (8–10 kg/एकड़) डालें।",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "15v9btc",
    "text": "सल्फर ज़रूरी — SSP न हो तो जिप्सम 100 kg/एकड़। बोरॉन कमी पर बोरेक्स 4 kg/एकड़ बुवाई पर।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "npen2v",
+   "text": "सल्फर भी मिलेगा",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
    ]
   },
   {
@@ -52365,7 +53871,8 @@
    "text": "सामान्य",
    "placeholders": 0,
    "files": [
-    "soil-card.js"
+    "soil-card.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -53318,6 +54825,14 @@
    ]
   },
   {
+   "key": "1eevak0",
+   "text": "सूक्ष्म तत्व व सल्फर",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "9gf6uo",
    "text": "सूक्ष्म पोषक",
    "placeholders": 0,
@@ -54139,7 +55654,8 @@
    "placeholders": 0,
    "files": [
     "alerts-rules.js",
-    "modern-agri.js"
+    "modern-agri.js",
+    "soil-gap.js"
    ]
   },
   {
@@ -54171,6 +55687,7 @@
    "text": "स्रोत:",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "modern-agri.js"
    ]
   },
@@ -54325,7 +55842,8 @@
    "text": "हमारे बारे में",
    "placeholders": 0,
    "files": [
-    "about.html"
+    "about.html",
+    "khad-calculator.html"
    ]
   },
   {
@@ -54489,6 +56007,14 @@
    ]
   },
   {
+   "key": "1phh0ja",
+   "text": "हर महीने",
+   "placeholders": 0,
+   "files": [
+    "soil-gap.js"
+   ]
+  },
+  {
    "key": "cd64v8",
    "text": "हर साल",
    "placeholders": 0,
@@ -54607,6 +56133,7 @@
    "files": [
     "area-intelligence-engine.js",
     "area-intelligence.js",
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
@@ -54925,6 +56452,14 @@
    ]
   },
   {
+   "key": "1c8njpl",
+   "text": "हाँ। ICAR-IISS के अनुसार अच्छी सड़ी गोबर की खाद में लगभग 0.5% नाइट्रोजन, 0.2% फॉस्फोरस और 0.5% पोटाश होता है, और पहली फसल में इसका कुछ हिस्सा ही मिलता है। कैलकुलेटर में गोबर खाद की मात्रा डालें, वह उतना घटा देता है।",
+   "placeholders": 0,
+   "files": [
+    "khad-calculator.html"
+   ]
+  },
+  {
    "key": "19im21o",
    "text": "हाइब्रिड",
    "placeholders": 0,
@@ -55083,6 +56618,7 @@
    "text": "हिमाचल प्रदेश",
    "placeholders": 0,
    "files": [
+    "khad-calculator.html",
     "location-resolver.js"
    ]
   },
