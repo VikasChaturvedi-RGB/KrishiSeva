@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T16:31:05.647Z",
- "count": 7271,
+ "generatedAt": "2026-12-29T17:06:38.547Z",
+ "count": 7281,
  "strings": [
   {
    "key": "ftarqz",
@@ -5822,6 +5822,22 @@
    ]
   },
   {
+   "key": "1ocwgxl",
+   "text": "FPO दफ़्तर का पिन कोड",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "87bl02",
+   "text": "FPO दफ़्तर का सही 6 अंकों का पिन कोड डालें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "chiev8",
    "text": "FPO ने अभी कोई योजना नहीं जोड़ी।",
    "placeholders": 0,
@@ -10960,6 +10976,14 @@
    "files": [
     "fpo.js",
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "11jh4oj",
+   "text": "इंटरनेट धीमा है: राज्य भर दिया है, ज़िला खुद लिखें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -27316,6 +27340,30 @@
    ]
   },
   {
+   "key": "1et6cxl",
+   "text": "डाकघर",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "6c8gz5",
+   "text": "डाकघर की सूची नहीं मिली। राज्य और ज़िला देख लें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "8vafsv",
+   "text": "डाकघर चुनें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "19fi4by",
    "text": "डायनथस (स्वीट विलियम)",
    "placeholders": 0,
@@ -34853,6 +34901,14 @@
    ]
   },
   {
+   "key": "yc2xwn",
+   "text": "पहले पिन कोड डालें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "py688l",
    "text": "पहले फफूंद की दवा, फिर कीट की दवा, सबसे बाद में जैविक टीका लगाएँ।",
    "placeholders": 0,
@@ -35606,6 +35662,14 @@
    "placeholders": 0,
    "files": [
     "guest-mode.js"
+   ]
+  },
+  {
+   "key": "1jlt1i6",
+   "text": "पिन कोड से जगह ढूँढ रहे हैं…",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -44189,6 +44253,14 @@
    ]
   },
   {
+   "key": "1sc2opm",
+   "text": "ब्लॉक",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "b3hiyg",
    "text": "भ",
    "placeholders": 0,
@@ -49049,6 +49121,14 @@
    "files": [
     "modern-agri.js",
     "soil-gap.js"
+   ]
+  },
+  {
+   "key": "pxm90a",
+   "text": "यह पिन कोड नहीं मिला। दोबारा देखें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
