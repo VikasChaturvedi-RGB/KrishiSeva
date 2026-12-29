@@ -42,7 +42,7 @@
   var UNIT = { q: 'क्विंटल', kg: 'किलो', t: 'टन', nos: 'नग' };
   var ERR = {
     NO_TOKEN: 'इंटरनेट देखकर फिर कोशिश करें।', NO_SUCH_CODE: 'यह कोड नहीं मिला। FPO से सही कोड पूछें।', ALREADY_IN: 'आप इस FPO से पहले से जुड़े हैं।',
-    CONSENT: 'आगे बढ़ने के लिए सहमति वाले बॉक्स पर निशान लगाएं।', BAD_NAME: 'नाम लिखें।', BAD_VILLAGE: 'गाँव का नाम लिखें।', BAD_MOBILE: 'सही 10 अंकों का मोबाइल नंबर डालें।',
+    CONSENT: 'आगे बढ़ने के लिए सहमति वाले बॉक्स पर निशान लगाएं।', BAD_NAME: 'नाम लिखें।', BAD_VILLAGE: 'गाँव का नाम लिखें।', MOB_UNTICKED: 'आपने मोबाइल नंबर लिखा है पर "मेरा मोबाइल नंबर" पर निशान नहीं है। FPO को दिखाना है तो निशान लगाएं, नहीं तो नंबर हटा दें।', BAD_MOBILE: 'सही 10 अंकों का मोबाइल नंबर डालें।',
     BAD_FPO_NAME: 'FPO का पूरा नाम लिखें।', BAD_PLACE: 'राज्य और ज़िला लिखें।', BAD_TITLE: 'शीर्षक लिखें।', BAD_URL: 'लिंक https:// से शुरू होना चाहिए।', BAD_DATE: 'सही तारीख चुनें। आने वाली तारीख नहीं चलेगी।',
     BAD_AMOUNT: 'रकम अंकों में लिखें, जैसे 1500। सीमा 1 करोड़ रुपये।', BAD_QTY: 'मात्रा अंकों में लिखें, जैसे 18.5', BAD_CROP: 'फसल चुनें।', FPO_FULL: 'इस FPO में और सदस्य या जानकारी की जगह नहीं है।',
     TOO_MANY_FPOS: 'इससे ज़्यादा FPO नहीं जोड़ सकते।', TOO_MANY_SCHEMES: '40 योजनाएं हो गई हैं। पहले कोई पुरानी हटाएं।', TOO_MANY_NEWS: '60 सूचनाएं हो गई हैं। पहले कोई पुरानी हटाएं।', TOO_MANY_DEALS: 'इस सदस्य का खाता भर गया है।',
@@ -180,7 +180,7 @@
     var p = S.preview, u = (session() || {}).user || {};
     return '<div class="fp-org"><b data-no-i18n>' + esc(p.name) + '</b><p>' + place(p) + '</p><p>' + t('संपर्क व्यक्ति') + ': ' + own(p.contact.name) + '</p></div>' +
       '<p class="fp-warn">' + t('मृदक ने इस FPO की जाँच नहीं की है। जिन्हें आप जानते हैं, उसी FPO से जुड़ें। OTP, आधार नंबर या बैंक की जानकारी किसी को न दें।') + '</p>' +
-      form('join', '<div class="sd-grid">' + field('fpName', 'आपका नाम', u.name || '', 'type="text" maxlength="60"') + field('fpVill', 'गाँव', '', 'type="text" maxlength="60"') + field('fpMob', 'मोबाइल (अगर दिखाना चाहें)', '', 'type="tel" inputmode="numeric" maxlength="14"', true) + '</div>' +
+      form('join', '<div class="sd-grid">' + field('fpName', 'आपका नाम', u.name || '', 'type="text" maxlength="60"') + field('fpVill', 'गाँव', '', 'type="text" maxlength="60"') + field('fpMob', 'मोबाइल नंबर (FPO को दिखेगा)', '', 'type="tel" inputmode="numeric" maxlength="14"', true) + '</div>' +
         shareTicks({}) + tick('fpAgree', 'मैं 18 वर्ष या उससे अधिक का/की हूँ, और ऊपर चुनी हुई जानकारी, नाम और गाँव इस FPO को दिखाने के लिए सहमत हूँ।', false, 'कभी भी बदल सकते हैं या FPO छोड़ सकते हैं। आपसे हुए लेन-देन का हिसाब FPO के खाते में रहेगा।'), 'जुड़ने का अनुरोध भेजें');
   }
 
@@ -354,7 +354,7 @@
   function planRow(p, i) { return '<div class="sd-grid fp-plan">' + '<label class="sd-wide">' + t('फसल') + '<select id="fpP' + i + 'c"><option value="">' + t('फसल चुनें') + '</option>' + window.KrishiSprayDiary.cropOptions(p.crop || '') + '</select></label>' + field('fpP' + i + 'q', 'अंदाज़न उपज (क्विंटल)', p.q, 'type="text" inputmode="decimal" maxlength="10"') + field('fpP' + i + 'd', 'कटाई कब', p.when, 'type="date" min="' + U().today() + '"') + '</div>'; }
   function shareForm(m) {
     var plan = (m.plan || []).slice(0, 3); while (plan.length < 3) plan.push({});
-    return form('share', '<div class="sd-grid">' + field('fpName', 'आपका नाम', m.name, 'type="text" maxlength="60"') + field('fpVill', 'गाँव', m.village, 'type="text" maxlength="60"') + field('fpMob', 'मोबाइल (अगर दिखाना चाहें)', m.mobile, 'type="tel" inputmode="numeric" maxlength="14"', true) + '</div>' + shareTicks(m.share || {}) +
+    return form('share', '<div class="sd-grid">' + field('fpName', 'आपका नाम', m.name, 'type="text" maxlength="60"') + field('fpVill', 'गाँव', m.village, 'type="text" maxlength="60"') + field('fpMob', 'मोबाइल नंबर (FPO को दिखेगा)', m.mobile, 'type="tel" inputmode="numeric" maxlength="14"', true) + '</div>' + shareTicks(m.share || {}) +
       '<div class="sd-grid"><label class="sd-wide">' + t('किसान आईडी (Farmer ID) की स्थिति') + '<select id="fpFid"><option value="">' + t('चुनें') + '</option>' + Object.keys(FID).map(function (k) { return '<option value="' + k + '"' + (m.fid === k ? ' selected' : '') + '>' + t(FID[k]) + '</option>'; }).join('') + '</select></label></div>' +
       '<details class="mf-data"' + ((m.plan || []).length ? ' open' : '') + '><summary>' + t('आने वाली उपज बताएं') + '</summary>' + plan.map(planRow).join('') + '</details>');
   }
@@ -380,12 +380,27 @@
   }
   function shown() { return pane && document.querySelector('#viewDiary [data-diary="fpo"].active'); }
   function paint() { if (shown()) { pane.innerHTML = html(); var on = pane.querySelector('.fp-tabs .on'); if (on && on.parentNode.scrollWidth > on.parentNode.clientWidth) on.parentNode.scrollLeft = on.offsetLeft - 60; } }
+  // While a join request waits, look again (quietly) when the tab is opened or the app comes back,
+  // at most once every 20 seconds, so the farmer sees the approval without tapping refresh.
+  var checkedAt = 0;
+  function recheck() {
+    if (!S.v || S.v.role !== 'pending' || S.busy || S.wait || !shown() || Date.now() - checkedAt < 20000) return;
+    checkedAt = Date.now();
+    var mine = S;
+    call('get', { id: S.id }).then(function (r) {
+      if (S !== mine || !r) return;
+      if (r.gone) { left(); return; }
+      var was = S.v.role; take(r);
+      if (S.v.role !== was && S.v.role !== 'pending') { S.tab = 'dash'; paint(); toast('FPO ने आपको सदस्य बना लिया है।'); }
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') recheck(); });
   // Called by my-farm.js whenever the tab is drawn
   function render(p) {
     if (pane !== p) { pane = p; p.addEventListener('click', onClick); p.addEventListener('submit', onSubmit); p.addEventListener('change', onChange); p.addEventListener('input', onInput); }
     if (S.uid !== uid()) S = fresh(uid());
-    if (S.uid && !S.list && !S.wait && window.KrishiBackup.status() !== 'local') return load();
-    paint();
+    if (S.uid && !S.list && !S.wait && window.KrishiBackup.status() !== 'local') { checkedAt = Date.now(); return load(); }
+    paint(); recheck();
   }
   function toForm() { var f = pane.querySelector('.fp-form'); if (f) { f.scrollIntoView({ block: 'start' }); var i = f.querySelector('input:not([type=checkbox]):not([type=date]),select'); if (i) i.focus({ preventScroll: true }); } }
   function show(f) { S.form = f; S.err = ''; paint(); toForm(); }
@@ -438,11 +453,13 @@
     join: function () {
       var b = shareBody(null);
       if (b.share.mobile && !b.snap.mobile) return say('BAD_MOBILE', 'fpMob');
+      if (!b.share.mobile && b.snap.mobile) return say('MOB_UNTICKED', 'fpSMob');
       if (!checked('fpAgree')) return say('CONSENT', 'fpAgree');
       return go('join', Object.assign(b, { code: S.code, agree: true, version: window.KrishiPrivacy ? window.KrishiPrivacy.VERSION : '' }), function (r) { track('fpo_join_requested', {}); joined(r); });
     },
     share: function () {
       var b = shareBody(S.v.me), half = b.snap.plan.filter(function (p) { return !p.crop || !(p.q > 0) || !p.when; })[0];
+      if (!b.share.mobile && b.snap.mobile) return say('MOB_UNTICKED', 'fpSMob');
       if (b.share.harvest && half) return say(!half.crop ? 'BAD_CROP' : !(half.q > 0) ? 'BAD_QTY' : 'BAD_DATE', '');
       if (S.v.role !== 'member' && !b.village) delete b.village;
       return go('share', b, done);
@@ -470,7 +487,9 @@
       paint();
     }
   }
-  function onInput(e) { if (e.target.id !== 'fpSearch') return; S.q = e.target.value; var at = e.target.selectionStart; paint(); var i = el('fpSearch'); if (i) { i.focus(); try { i.setSelectionRange(at, at); } catch (x) {} } }
+  function onInput(e) {
+    if (e.target.id === 'fpMob') { var box = el('fpSMob'); if (box) box.checked = !!e.target.value.trim(); return; }
+    if (e.target.id !== 'fpSearch') return; S.q = e.target.value; var at = e.target.selectionStart; paint(); var i = el('fpSearch'); if (i) { i.focus(); try { i.setSelectionRange(at, at); } catch (x) {} } }
 
   // Invite link: mridak.com/#fpo=CODE
   function openCode(code) { S.code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); S.adding = !!S.code; window.openDiaryTab('fpo'); }
