@@ -7,7 +7,7 @@ Most duties apply from **13 May 2027**. Mridak is the "Data Fiduciary"; Vikas Ch
 
 | Duty | Where |
 |---|---|
-| Notice in plain language, itemised data and purposes | `web_simulator/privacy.html` (version 2026-12-23) |
+| Notice in plain language, itemised data and purposes | `web_simulator/privacy.html` (version 2026-12-28) |
 | Consent before an account: 18+ tick box | Sign-up screen (`authSignupConsent`), recorded by `privacy-set` in `mandi-api/api/auth.js` with time and notice version |
 | Consent asked only while registering | Sign-up tick box; a new account made with Google or an email code gets the same question once. Ordinary sign-ins are never asked |
 | Usage statistics only after "yes"; switch off any time | First-run question and "गोपनीयता विकल्प"; Google consent mode is `denied` until then on every page |
@@ -15,6 +15,7 @@ Most duties apply from **13 May 2027**. Mridak is the "Data Fiduciary"; Vikas Ch
 | Correction | "खेत बदलें"; diary entries can be edited or deleted |
 | Erasure and withdrawal of consent | "खाता हमेशा के लिए हटाएं" → `account-delete` (also deletes `privacy/{uid}`) |
 | Nominee | "नॉमिनी" → `privacy-set` |
+| Sharing with an FPO | Separate consent when joining ("मेरा FPO"), item by item; time and notice version kept in the member record; un-ticking or leaving erases it. Rules in `mandi-api/lib/fpo-core.js`, tested by `scripts/test_fpo.mjs` |
 | Grievance, reply within 90 days | Feedback type `privacy` ("शिकायत / मेरा डेटा"); reference number shown; must include contact |
 
 ## What only you can do

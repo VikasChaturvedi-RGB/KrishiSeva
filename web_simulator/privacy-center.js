@@ -12,7 +12,7 @@
 // ============================================================================
 (function () {
   'use strict';
-  var VERSION = '2026-12-23';              // privacy notice version (privacy.html)
+  var VERSION = '2026-12-28';              // privacy notice version (privacy.html)
   var ANALYTICS = 'mridak_analytics_consent_v1';   // 'yes' | 'no'
   var ACCOUNT = 'mridak_privacy_consent_v1_';      // + uid → VERSION
   var PENDING = 'mridak_privacy_signup_ok';         // ticked on the sign-up screen

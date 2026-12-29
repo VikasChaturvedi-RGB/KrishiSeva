@@ -820,14 +820,15 @@ t('DPDP: consent before statistics and accounts, rights, grievance and notice', 
   for (const a of ["'privacy-get'", "'privacy-set'", "'account-data'", 'ADULT_REQUIRED', 'BAD_NOMINEE']) assert.ok(auth.includes(a), a);
   const del = auth.slice(auth.indexOf("async 'account-delete'"));
   assert.ok(del.includes("collection('privacy').doc(uid)"), 'deleting the account keeps the consent record');
+  assert.ok(del.includes('forgetPerson('), 'deleting the account keeps the person in their FPO');
   // grievance requests are accepted by the server
   assert.equal(validateFeedback({ type: 'privacy', message: 'मेरा डेटा हटाएं कृपया' }).doc.type, 'privacy');
   assert.ok(read('web_simulator/feedback.js').includes("id: 'privacy'"));
   // the notice names the rights, the grievance time, the Board and breach reporting
   const notice = read('web_simulator/privacy.html');
-  for (const w of ['90 दिन', 'डेटा संरक्षण बोर्ड', '72 घंटे', 'नॉमिनी', '18 वर्ष', 'सहमति वापस', 'version 2026-12-23']) assert.ok(notice.includes(w), 'notice lacks ' + w);
+  for (const w of ['90 दिन', 'डेटा संरक्षण बोर्ड', '72 घंटे', 'नॉमिनी', '18 वर्ष', 'सहमति वापस', 'version 2026-12-28', 'मेरा FPO']) assert.ok(notice.includes(w), 'notice lacks ' + w);
   const pc = read('web_simulator/privacy-center.js');
-  assert.ok(pc.includes("VERSION = '2026-12-23'"), 'consent version differs from the notice');
+  assert.ok(pc.includes("VERSION = '2026-12-28'"), 'consent version differs from the notice');
   // asked only while an account is being made, never on an ordinary sign-in or on opening the app
   assert.ok(!/addEventListener\('load'[^\n]*afterSignIn/.test(pc), 'consent asked when the app opens');
   assert.ok(/if \(isNew === true\) askAccountConsent\(\)/.test(pc) && hub.includes('afterSignIn(!!isNewUser)'), 'consent asked of existing accounts');

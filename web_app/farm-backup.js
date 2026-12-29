@@ -159,6 +159,7 @@
     var T = function (t) { return window.KrishiI18n ? window.KrishiI18n.t(t) : t; };
     if (!navigator.onLine) { alert(T('खाता हटाने के लिए इंटरनेट चाहिए।')); return; }
     if (!window.confirm(T('खाता हमेशा के लिए हटाएं? लॉगिन, खेत का विवरण और बैकअप मिट जाएगा। यह वापस नहीं आ सकता।'))) return;
+    if (window.KrishiFpo && window.KrishiFpo.ownsAny() && !window.confirm(T('आप एक FPO के मुख्य प्रबंधक हैं। कोई दूसरा प्रबंधक है तो FPO उन्हें मिल जाएगा, नहीं तो FPO और उसका सारा हिसाब भी मिट जाएगा। आगे बढ़ें?'))) return;
     if (!window.confirm(T('पक्का हटाना है? इस फ़ोन का डेटा भी मिट जाएगा।'))) return;
     var btn = document.getElementById('cloudDeleteBtn'); if (btn) btn.disabled = true;
     call('account-delete', { confirm: 'DELETE' }).then(function () {
@@ -166,6 +167,7 @@
       window.KrishiB2C.eraseThisPhone();
     }, function (e) {
       if (btn) btn.disabled = false;
+      if (e.code === 'FPO_UNSETTLED') { alert(T('आप एक FPO के अकेले प्रबंधक हैं और कुछ सदस्यों का हिसाब बाकी है। पहले हिसाब बराबर करें या किसी सदस्य को प्रबंधक बनाएं, फिर खाता हटाएं।')); return; }
       alert(T('खाता नहीं हट सका। थोड़ी देर बाद फिर कोशिश करें।') + (e.code ? ' (' + e.code + ')' : ''));
     });
   }

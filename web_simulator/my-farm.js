@@ -4,6 +4,7 @@
 //   डायरी  — sprays & fertiliser (spray-diary.js, never leaves the phone)
 //   खर्च   — farm costs
 //   उपज    — harvest and sale records
+//   मेरा FPO — the farmer's organisation (fpo.js), only with an account
 // Costs, harvests and sales live on the phone under the farmer's id and are copied to
 // the account when signed in (farm-backup.js). Everything works without an account.
 // ============================================================================
@@ -43,6 +44,7 @@
       return false;
     }
     if (window.KrishiBackup) window.KrishiBackup.touch();
+    if (window.KrishiFpo) window.KrishiFpo.changed();
     return true;
   }
   function costs() { return load(EXP); }
@@ -408,10 +410,11 @@
     paintAccount(acc);
     pane.hidden = tab === 'spray';
     if (tab === 'spray') return;
+    if (tab === 'fpo') { window.KrishiFpo.render(pane); return; }
     pane.innerHTML = tab === 'cost' ? costHtml() : tab === 'yield' ? yieldHtml() : sumHtml();
   }
   // Re-drawing must not wipe a half-filled form (language files and backups arrive at any moment)
-  function refresh() { if ($('myFarmPane') && !document.querySelector('#myFarmPane .sd-form')) render(); else if ($('myFarmAccount')) paintAccount($('myFarmAccount')); }
+  function refresh() { if ($('myFarmPane') && !document.querySelector('#myFarmPane .sd-form') && !(tab === 'fpo' && window.KrishiFpo.busyForm())) render(); else if ($('myFarmAccount')) paintAccount($('myFarmAccount')); }
 
   window.KrishiMyFarm = {
     mail: openMail, mailSend: mailSend, mailVerify: mailVerify, setTab: setTab, render: render, refresh: refresh, add: add, edit: edit, remove: remove, calc: calc, saveCost: saveCost, saveYield: saveYield, share: share,

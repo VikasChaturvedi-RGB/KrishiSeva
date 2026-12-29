@@ -17,12 +17,14 @@
 //   backup-sync                 → store and return the farmer's expenses, scans, soil card (needs Firebase ID token)
 //   account-delete              → erase the account and everything stored for it (needs Firebase ID token)
 //   privacy-get / privacy-set   → DPDP consent record (version, time, 18+), its withdrawal log, and the farmer's nominee (needs Firebase ID token)
+//   fpo                         → FPO area of मेरी खेती, body.op says what (lib/fpo-core.js holds the rules; needs Firebase ID token)
 //   account-data                → DPDP right of access: everything stored for this account, in one file (needs Firebase ID token)
 //
 // Env: FIREBASE_SERVICE_ACCOUNT (JSON key), AUTH_SECRET (random, ≥32 chars),
 //      BREVO_API_KEY or RESEND_API_KEY, EMAIL_FROM ("Mridak <otp@mridak.com>").
 // Data lives in admin-only Firestore collections (client rules deny them):
-//   authMpin/{uid}, authIds/{hmac(id)}, authPasskeys/{credentialId}, authEmailOtps/{hmac(email)}, farmBackup/{uid}, privacy/{uid}
+//   authMpin/{uid}, authIds/{hmac(id)}, authPasskeys/{credentialId}, authEmailOtps/{hmac(email)}, farmBackup/{uid}, privacy/{uid},
+//   fpo/{id}, fpoCodes/{code}, fpoLinks/{uid}, fpoLedger/{id}_{mid}
 // ============================================================================
 import crypto from 'node:crypto';
 import { initializeApp, cert, getApps } from 'firebase-admin/app';
@@ -33,6 +35,7 @@ import {
   generateAuthenticationOptions, verifyAuthenticationResponse
 } from '@simplewebauthn/server';
 import { mergeBackup } from '../lib/backup-core.js';
+import { run as fpoRun, forgetPerson, personData, FpoError } from '../lib/fpo-core.js';
 
 const ALLOWED_ORIGINS = [
   'https://mridak.com', 'https://www.mridak.com', 'https://kris-seva.web.app', 'https://kris-seva.firebaseapp.com',
@@ -45,6 +48,7 @@ const OTP_MAX_TRIES = 5;
 const OTP_RESEND_MS = 30 * 1000;
 const OTP_PER_HOUR = 5;
 const BACKUP_PER_HOUR = 40; // per farmer
+const FPO_PER_HOUR = { read: 240, write: 200, code: 20 }; // per person; "code" = trying invite codes, joining, creating
 
 // ---------- setup ----------
 let adminReady = null;
@@ -108,6 +112,32 @@ function idKey(input) {
   if (s.includes('@')) { const e = normEmail(s); if (!isEmail(e)) fail(400, 'BAD_ID'); return 'e:' + hmac('email:' + e); }
   const m = normMobile(s); if (!isMobile(m)) fail(400, 'BAD_ID'); return 'm:' + hmac('mobile:' + m);
 }
+
+// ---------- FPO ----------
+const fpoTx = (a, t) => ({
+  get: async (c, id) => (await t.get(a.db.collection(c).doc(id))).data(),
+  set: (c, id, d) => t.set(a.db.collection(c).doc(id), d),
+  del: (c, id) => t.delete(a.db.collection(c).doc(id))
+});
+// Reads are counted in memory only: a stored counter would cost more than the read itself
+const fpoReads = new Map();
+async function fpoLimit(a, uid, op) {
+  const hour = Math.floor(Date.now() / 3600000);
+  if (['list', 'get', 'deals'].includes(op)) {
+    const k = `${uid}_${hour}`, n = (fpoReads.get(k) || 0) + 1;
+    if (fpoReads.size > 5000) fpoReads.clear();
+    fpoReads.set(k, n);
+    if (n > FPO_PER_HOUR.read) fail(429, 'TOO_MANY_REQUESTS');
+    return;
+  }
+  const kind = ['preview', 'join', 'create'].includes(op) ? 'code' : 'write', ref = a.db.collection('authRate').doc(`fpo_${kind}_${uid}_${hour}`);
+  await a.db.runTransaction(async (t) => {
+    const n = ((await t.get(ref)).data() || {}).n || 0;
+    if (n >= FPO_PER_HOUR[kind]) fail(429, 'TOO_MANY_REQUESTS');
+    t.set(ref, { n: n + 1, expiresAt: (hour + 2) * 3600000 });
+  });
+}
+const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no I, L, O, 0, 1: codes are read out on the phone
 
 async function requireUser(req, a, strict = false) { // strict: also refuses tokens of a deleted or revoked account
   const h = req.headers.authorization || '';
@@ -445,6 +475,15 @@ const actions = {
     return { ok: true, data };
   },
 
+  async fpo(req, a) {
+    const u = await requireUser(req, a, true);
+    await fpoLimit(a, u.uid, String(req.body.op || ''));
+    return a.db.runTransaction((t) => fpoRun(fpoTx(a, t), u.uid, req.body, {
+      now: Date.now(), rid: () => crypto.randomBytes(9).toString('hex'),
+      code: () => Array.from({ length: 7 }, () => CODE_CHARS[crypto.randomInt(CODE_CHARS.length)]).join('')
+    }));
+  },
+
   // ---- DPDP Act 2023: consent record, nominee, right of access ----
   async 'privacy-get'(req, a) {
     const u = await requireUser(req, a, true);
@@ -494,7 +533,7 @@ const actions = {
     return {
       exportedAt: new Date().toISOString(), account: authUser,
       profile: farmer.data() || null, profileRecords: children, farmBackup: backup.data() || null,
-      privacy: privacy.data() || null,
+      privacy: privacy.data() || null, fpo: await db.runTransaction((t) => personData(fpoTx(a, t), uid)),
       signIn: { mpinSet: mpin.exists, passkeys: keys.size },
       messagesToMridak: notes.docs.map((d) => { const x = d.data(); return { type: x.type, message: x.message, at: x.createdAt && x.createdAt.toDate ? x.createdAt.toDate().toISOString() : null }; })
     };
@@ -507,6 +546,7 @@ const actions = {
     const uid = u.uid, db = a.db;
     const mpin = (await db.collection('authMpin').doc(uid).get()).data() || {};
     const keys = await db.collection('authPasskeys').where('uid', '==', uid).get();
+    await db.runTransaction((t) => forgetPerson(fpoTx(a, t), uid));
     // Messages the farmer sent us stay, but nobody can tell any more who sent them
     const notes = await db.collection('feedback').where('uid', '==', uid).limit(400).get();
     if (!notes.empty) { const nb = db.batch(); notes.docs.forEach((d) => nb.update(d.ref, { uid: null, contact: null })); await nb.commit(); }
@@ -545,10 +585,11 @@ export default async function handler(req, res) {
     const a = admin();
     if (name !== 'status' && (!a || secret().length < 32)) fail(503, 'AUTH_NOT_CONFIGURED');
     req.body = req.body && typeof req.body === 'object' ? req.body : {};
-    // Backups have their own limit per farmer: many farmers share one mobile-network IP
-    if (name !== 'status' && name !== 'backup-sync') await ipLimit(a, req, name);
+    // Backups and the FPO area have their own limit per person: many farmers share one mobile-network IP
+    if (!['status', 'backup-sync', 'fpo'].includes(name)) await ipLimit(a, req, name);
     return res.status(200).json(await fn(req, a));
   } catch (e) {
+    if (e instanceof FpoError) return res.status(e.status).json({ error: e.code });
     if (e instanceof HttpError) return res.status(e.status).json({ error: e.code, ...(e.extra || {}) });
     console.error(name, e);
     return res.status(500).json({ error: 'SERVER_ERROR' });
