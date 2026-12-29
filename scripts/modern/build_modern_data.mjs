@@ -91,7 +91,7 @@ export function build() {
   const soils = Object.fromEntries(Object.entries(soilAtlas).map(([k, v]) => [k, [String(v.nameHi || k).replace(/\s*\(.*\)$/, ''), String(v.nameEn || k).replace(/\s*\(.*\)$/, '')]]));
   return {
     soils,
-    meta: { builtAt: new Date().toISOString().slice(0, 10), almanac: alm.meta && alm.meta.almanacVersion, acresPerHa: 2.471, refresh: 'monthly' },
+    meta: { almanac: alm.meta && alm.meta.almanacVersion, acresPerHa: 2.471, refresh: 'monthly' },
     groups, cats: CATS, techniques: TECHNIQUES, sources, crops, fit: fitOut, states: stateInfo
   };
 }
