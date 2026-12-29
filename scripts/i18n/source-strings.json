@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T03:10:31.457Z",
- "count": 7030,
+ "generatedAt": "2026-12-29T04:40:17.318Z",
+ "count": 7269,
  "strings": [
   {
    "key": "ftarqz",
@@ -247,6 +247,14 @@
   {
    "key": "4fg5ox",
    "text": "\"नॉमिनी\" बटन से एक व्यक्ति जोड़ें, बदलें या हटाएं।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "1jgy4ue",
+   "text": "\"मेरी खेती\" → \"मेरा FPO\" → \"मेरी जानकारी\" में किसी भी बात का निशान हटाएं, वह तुरंत मिट जाती है; या \"FPO छोड़ें\" दबाएं। लेन-देन हुआ हो तो आपका नाम और वह हिसाब FPO के खाते में रहता है। खाता हटाने पर उस हिसाब से आपका नाम और नोट भी हट जाते हैं; केवल तारीख, रकम, फसल और मात्रा बचती है। मुख्य प्रबंधक खाता हटाए, तो FPO दूसरे प्रबंधक को मिलता है; कोई और न हो तो FPO मिट जाता है।",
    "placeholders": 0,
    "files": [
     "privacy.html"
@@ -1543,6 +1551,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "5c3sa9",
+   "text": "+ लेन-देन लिखें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -4618,6 +4634,14 @@
    ]
   },
   {
+   "key": "138bvkc",
+   "text": "40 योजनाएं हो गई हैं। पहले कोई पुरानी हटाएं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1c4f003",
    "text": "40–45 दिन में तुड़ाई शुरू — कम समय की नकदी फसल।",
    "placeholders": 0,
@@ -4905,6 +4929,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "ft0rjo",
+   "text": "60 सूचनाएं हो गई हैं। पहले कोई पुरानी हटाएं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -5598,8 +5630,8 @@
    ]
   },
   {
-   "key": "l5e6ex",
-   "text": "Effective Date / प्रभावी तिथि: 23 December 2026 (version 2026-12-23) • DPDP Act 2023 (India) & Google Play Data Safety Compliant",
+   "key": "61ire5",
+   "text": "Effective Date / प्रभावी तिथि: 28 December 2026 (version 2026-12-28) • DPDP Act 2023 (India) & Google Play Data Safety Compliant",
    "placeholders": 0,
    "files": [
     "privacy.html"
@@ -5611,6 +5643,270 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "rhc7er",
+   "text": "FPO और उसका सारा हिसाब हमेशा के लिए मिटाएं? यह वापस नहीं आ सकता।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1qty1ow",
+   "text": "FPO और सदस्य एक-दूसरे की जानकारी देख सकें, इसके लिए मुफ़्त खाता चाहिए।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "skki9v",
+   "text": "FPO का कुल जोड़ 5 किसान होने पर दिखेगा, ताकि किसी एक की जानकारी पता न चले।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "dc1l1y",
+   "text": "FPO का नाम, स्थान, पंजीकरण नंबर, संपर्क नाम और मोबाइल — सदस्यों को दिखाने के लिए।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "1vru4lv",
+   "text": "FPO का पूरा नाम",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1f9piu7",
+   "text": "FPO का पूरा नाम लिखें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1ap8oab",
+   "text": "FPO का पूरा नियंत्रण इन्हें मिल जाएगा और आप प्रबंधक रहेंगे। आगे बढ़ें?",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1mfzvi4",
+   "text": "FPO की जानकारी",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "k8viax",
+   "text": "FPO की जानकारी खुल रही है…",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "ehoqst",
+   "text": "FPO की जानकारी बदलें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "nr0hy1",
+   "text": "FPO की मंज़ूरी के बाद योजनाएं और लेन-देन यहाँ दिखेंगे। तब तक FPO को केवल आपका नाम, गाँव और (अगर चुना) मोबाइल दिखता है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "tbxm6s",
+   "text": "FPO की योजनाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1krke17",
+   "text": "FPO के प्रबंधक आपके बारे में केवल यह देखते हैं:",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1dyxp9f",
+   "text": "FPO के साथ मेरा लेन-देन",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "11dkcdk",
+   "text": "FPO के साथ मेरा हिसाब",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "ytelr2",
+   "text": "FPO के हिस्से",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1f9gmhm",
+   "text": "FPO को देना है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1d1nvz3",
+   "text": "FPO को बताएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "krju8d",
+   "text": "FPO क्या देख सके? आप चुनें:",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "usebpt",
+   "text": "FPO चलाने वाले:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "4ovtm6",
+   "text": "FPO छोड़ें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "13z57y1",
+   "text": "FPO जोड़ें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "chiev8",
+   "text": "FPO ने अभी कोई योजना नहीं जोड़ी।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1m0ojfg",
+   "text": "FPO ने उपज खरीदी",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1l9cam0",
+   "text": "FPO ने खाद/बीज उधार दिया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "th75ec",
+   "text": "FPO ने पैसे दिए",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1tcs15p",
+   "text": "FPO बदलें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1fbnp5r",
+   "text": "FPO से मिला कोड",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "9c10sj",
+   "text": "FPO से लेना है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1cptyh1",
+   "text": "FPO से सहमति वापस लेना:",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
+   "key": "1e86hxi",
+   "text": "FPO से हटाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1og3skv",
+   "text": "FPO हटाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1yoahu7",
+   "text": "FPO हमेशा के लिए हटाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -6607,6 +6903,14 @@
    ]
   },
   {
+   "key": "1tii6t6",
+   "text": "WhatsApp पर भेजें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "ckhb6h",
    "text": "WhatsApp पर साथी किसान को भेजें",
    "placeholders": 0,
@@ -7044,6 +7348,30 @@
    ]
   },
   {
+   "key": "dn30c6",
+   "text": "अटका है, मदद चाहिए",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1u6l4on",
+   "text": "अटकी हुई है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "4ysarg",
+   "text": "अटके हैं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "laexgp",
    "text": "अंडमान व निकोबार",
    "placeholders": 0,
@@ -7147,6 +7475,14 @@
    "placeholders": 0,
    "files": [
     "soil-zone-atlas.json"
+   ]
+  },
+  {
+   "key": "1agecir",
+   "text": "अंदाज़न उपज (क्विंटल)",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -7429,6 +7765,22 @@
    ]
   },
   {
+   "key": "79v76z",
+   "text": "अनुरोध",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1u1s667",
+   "text": "अनुरोध वापस लें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "19ggdli",
    "text": "अनुशंसित प्रयोग:",
    "placeholders": 0,
@@ -7515,6 +7867,14 @@
    "placeholders": 0,
    "files": [
     "agri-news.js"
+   ]
+  },
+  {
+   "key": "h8wf7g",
+   "text": "अपना FPO जोड़ें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -7671,6 +8031,14 @@
    ]
   },
   {
+   "key": "163roqw",
+   "text": "अपने FPO से जुड़ें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "19yagwp",
    "text": "अपने आप खुलने वाली सिंचाई",
    "placeholders": 0,
@@ -7795,6 +8163,22 @@
    ]
   },
   {
+   "key": "1nymmr7",
+   "text": "अब आप इस FPO में नहीं हैं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "gtzmdk",
+   "text": "अब तक सदस्यों से खरीदी उपज",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "tppuad",
    "text": "अबोली (कनकाम्बरम)",
    "placeholders": 0,
@@ -7860,6 +8244,46 @@
    ]
   },
   {
+   "key": "16mpyx",
+   "text": "अभी कोई योजना नहीं जोड़ी। पहली योजना जोड़ें, सभी सदस्यों को दिखेगी।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "ivsze5",
+   "text": "अभी कोई लेन-देन नहीं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1l631a0",
+   "text": "अभी कोई लेन-देन नहीं लिखा गया।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1y57tp0",
+   "text": "अभी कोई सूचना नहीं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1am10np",
+   "text": "अभी चालू है?",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1fbzk8h",
    "text": "अभी जवाब नहीं मिल सका। थोड़ी देर बाद पूछें।",
    "placeholders": 0,
@@ -7889,6 +8313,14 @@
    "placeholders": 0,
    "files": [
     "alerts.js"
+   ]
+  },
+  {
+   "key": "1wdzt49",
+   "text": "अभी ध्यान दें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -8697,6 +9129,14 @@
    ]
   },
   {
+   "key": "fo2ifj",
+   "text": "आईडी अटकी",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "2rj6d1",
    "text": "आँकड़ा नहीं",
    "placeholders": 0,
@@ -8710,6 +9150,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "2xo8xi",
+   "text": "आखिरी तारीख",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -8734,6 +9182,14 @@
    "placeholders": 0,
    "files": [
     "privacy-center.js"
+   ]
+  },
+  {
+   "key": "nil5b0",
+   "text": "आगे बढ़ने के लिए सहमति वाले बॉक्स पर निशान लगाएं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -9076,6 +9532,22 @@
    ]
   },
   {
+   "key": "1msjrg4",
+   "text": "आने वाली उपज",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "nbxl0r",
+   "text": "आने वाली उपज बताएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1hixmo9",
    "text": "आने वाले मौसम में बुवाई का समय",
    "placeholders": 0,
@@ -9092,6 +9564,30 @@
    ]
   },
   {
+   "key": "1evpzpr",
+   "text": "आप इस FPO से पहले से जुड़े हैं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "ozu2b",
+   "text": "आप एक FPO के अकेले प्रबंधक हैं और कुछ सदस्यों का हिसाब बाकी है। पहले हिसाब बराबर करें या किसी सदस्य को प्रबंधक बनाएं, फिर खाता हटाएं।",
+   "placeholders": 0,
+   "files": [
+    "farm-backup.js"
+   ]
+  },
+  {
+   "key": "71sr6a",
+   "text": "आप एक FPO के मुख्य प्रबंधक हैं। कोई दूसरा प्रबंधक है तो FPO उन्हें मिल जाएगा, नहीं तो FPO और उसका सारा हिसाब भी मिट जाएगा। आगे बढ़ें?",
+   "placeholders": 0,
+   "files": [
+    "farm-backup.js"
+   ]
+  },
+  {
    "key": "ur0k80",
    "text": "आप सफलतापूर्वक लॉगआउट हो गए हैं। कृपया MPIN से दोबारा लॉगिन करें।",
    "placeholders": 0,
@@ -9105,6 +9601,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "50v8iv",
+   "text": "आपका अनुरोध भेज दिया गया है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -9186,6 +9690,14 @@
    "placeholders": 0,
    "files": [
     "privacy-center.js"
+   ]
+  },
+  {
+   "key": "15xbp0i",
+   "text": "आपका नाम",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -9307,6 +9819,14 @@
    "placeholders": 0,
    "files": [
     "alerts.js"
+   ]
+  },
+  {
+   "key": "nb8wvv",
+   "text": "आपकी दिखाई हुई जानकारी तुरंत हट जाएगी। अगर FPO से लेन-देन हुआ है, तो आपका नाम और वह हिसाब FPO के खाते में रहेगा।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -10296,11 +10816,35 @@
    ]
   },
   {
+   "key": "16vt5wq",
+   "text": "आवेदन कर दिया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "12mtws2",
    "text": "आवेदन कहाँ करें",
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1uotg4w",
+   "text": "आवेदन किया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1kfutuh",
+   "text": "आवेदन किया है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -10340,6 +10884,7 @@
    "text": "इकाई",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -10397,6 +10942,7 @@
    "text": "इंटरनेट देखकर फिर कोशिश करें।",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -10598,6 +11144,14 @@
    "placeholders": 0,
    "files": [
     "guidance-modules.js"
+   ]
+  },
+  {
+   "key": "11lv2kt",
+   "text": "इस FPO में और सदस्य या जानकारी की जगह नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -10937,6 +11491,38 @@
    ]
   },
   {
+   "key": "1f4xwsn",
+   "text": "इस सदस्य का खाता भर गया है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1e325wv",
+   "text": "इस सदस्य का हिसाब बाकी है। पहले हिसाब बराबर करें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "madt2a",
+   "text": "इस सदस्य को हटाएं? उनकी दिखाई हुई जानकारी मिट जाएगी।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "cxhk1v",
+   "text": "इस सदस्य ने नाम और गाँव के अलावा कुछ नहीं दिखाया है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "101z8i8",
    "text": "इस सवाल का भरोसेमंद जवाब मेरे पास नहीं है।",
    "placeholders": 0,
@@ -11002,6 +11588,14 @@
    ]
   },
   {
+   "key": "mfvqg4",
+   "text": "इसमें कोई सदस्य नहीं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "u43k7r",
    "text": "इसमें छिड़काव डायरी में लिखा खर्च भी है",
    "placeholders": 0,
@@ -11015,6 +11609,14 @@
    "placeholders": 0,
    "files": [
     "modern-agri.js"
+   ]
+  },
+  {
+   "key": "5y0gpn",
+   "text": "इससे ज़्यादा FPO नहीं जोड़ सकते।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -11731,6 +12333,14 @@
    ]
   },
   {
+   "key": "kdgu1t",
+   "text": "उपज की मात्रा और बिकना बाकी",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "15w4eic",
    "text": "उपज व बिक्री",
    "placeholders": 0,
@@ -12352,6 +12962,7 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js",
+    "fpo.js",
     "google-cloud-client.js",
     "guidance-modules.js",
     "index.html",
@@ -13000,6 +13611,14 @@
    ]
   },
   {
+   "key": "zvwzso",
+   "text": "कटाई कब",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "uqs16k",
    "text": "कटाई देर से होगी और चारा कम मिलेगा।",
    "placeholders": 0,
@@ -13061,6 +13680,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "hxew4s",
+   "text": "कटी हुई उपज",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -13648,6 +14275,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "yfb3qj",
+   "text": "कभी भी बदल सकते हैं या FPO छोड़ सकते हैं। आपसे हुए लेन-देन का हिसाब FPO के खाते में रहेगा।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -14682,6 +15317,7 @@
    "text": "किलो",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -14718,11 +15354,27 @@
    ]
   },
   {
+   "key": "k4zqx1",
+   "text": "किस दिन (अगर हो)",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1fbx320",
    "text": "किस फसल साल का?",
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "80bxv5",
+   "text": "किस बारे में",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -14734,11 +15386,43 @@
    ]
   },
   {
+   "key": "1j59mht",
+   "text": "किसान",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "4tzwwb",
    "text": "किसान असल में कितना खरीदते हैं",
    "placeholders": 0,
    "files": [
     "khad-calculator.html"
+   ]
+  },
+  {
+   "key": "pmvgn8",
+   "text": "किसान आईडी",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "71qi1e",
+   "text": "किसान आईडी (Farmer ID) की स्थिति",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "16se5y5",
+   "text": "किसान आईडी की स्थिति",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -14788,6 +15472,14 @@
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "1tyi983",
+   "text": "किसान उत्पादक संगठन (FPO) की योजनाएं, सूचनाएं और आपके साथ हुआ लेन-देन यहीं दिखेगा।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -14966,6 +15658,14 @@
    ]
   },
   {
+   "key": "1cgg14j",
+   "text": "किसान सदस्य",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "vugtna",
    "text": "किसान सूर्योदय दिन-बिजली (गुजरात) एवं तारबंदी/डिग्गी अनुदान (राजस्थान)",
    "placeholders": 0,
@@ -15083,6 +15783,14 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js"
+   ]
+  },
+  {
+   "key": "1m1d1fo",
+   "text": "किसी सदस्य को प्रबंधक बनाने के लिए \"सदस्य\" में उनका नाम खोलें। प्रबंधक सब कुछ देख और बदल सकते हैं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -15299,6 +16007,14 @@
    ]
   },
   {
+   "key": "a7k00s",
+   "text": "कुछ सदस्यों का हिसाब बाकी है। FPO हटाने से पहले सबका हिसाब बराबर करें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "ysqcf9",
    "text": "कुछ ही दिनों में पूरा खेत सूख सकता है। आलू छोटे रहेंगे और सड़ेंगे।",
    "placeholders": 0,
@@ -15404,6 +16120,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "1ykd3z4",
+   "text": "कुल रकबा (एकड़)",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -15746,6 +16470,14 @@
    ]
   },
   {
+   "key": "166bxx",
+   "text": "केंद्र और राज्य की सरकारी योजनाएं देखें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "10a9h2",
    "text": "केंद्रीय विश्वविद्यालय",
    "placeholders": 0,
@@ -16079,6 +16811,14 @@
    "placeholders": 0,
    "files": [
     "ai-diagnosis-pipeline.js"
+   ]
+  },
+  {
+   "key": "1i4m1hl",
+   "text": "केवल बनी है या अटकी है, नंबर नहीं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -16614,6 +17354,22 @@
    ]
   },
   {
+   "key": "1vq5pog",
+   "text": "कोड",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "kl1tiu",
+   "text": "कोड WhatsApp पर भेजें। किसान कोड डालकर अनुरोध भेजेंगे और आप मंज़ूरी देंगे।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1qx5me2",
    "text": "कोड की समय-सीमा खत्म हो गई। \"दोबारा भेजें\" दबाएं।",
    "placeholders": 0,
@@ -16637,6 +17393,14 @@
     "auth-hub.js",
     "index.html",
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "1t8x7zg",
+   "text": "कोड से केवल अनुरोध आता है। मंज़ूरी आप देते हैं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -16745,6 +17509,14 @@
    ]
   },
   {
+   "key": "16qpt",
+   "text": "कौन ले सकता है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "19yowzy",
    "text": "कौन-सी नई सुविधा या जानकारी चाहिए? जितना विस्तार से लिखेंगे, उतना अच्छा।",
    "placeholders": 0,
@@ -16759,6 +17531,22 @@
    "files": [
     "alerts.js",
     "index.html"
+   ]
+  },
+  {
+   "key": "u8dzj4",
+   "text": "क्या आप FPO चलाते हैं?",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "m5qzny",
+   "text": "क्या आप यह FPO छोड़ना चाहते हैं?",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -16791,6 +17579,14 @@
    "placeholders": 0,
    "files": [
     "b2c-consumer.js"
+   ]
+  },
+  {
+   "key": "1gsscwj",
+   "text": "क्या गलत है?",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -16831,6 +17627,22 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "1eyr5jy",
+   "text": "क्या लाभ मिलेगा",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1el4qsr",
+   "text": "क्या हुआ?",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -17017,6 +17829,7 @@
    "files": [
     "app.js",
     "crop-text-hi.js",
+    "fpo.js",
     "modern-agri.js",
     "my-farm.js"
    ]
@@ -17285,11 +18098,27 @@
    ]
   },
   {
+   "key": "1x6vaa1",
+   "text": "खरीद की रकम",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1bhrlpq",
    "text": "खरीद में सावधानी",
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "ird8k8",
+   "text": "खरीद शुरू",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -17547,6 +18376,14 @@
    ]
   },
   {
+   "key": "3ps7br",
+   "text": "खर्च, बिक्री की रकम और छिड़काव डायरी FPO को कभी नहीं दिखती।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1y1lyhy",
    "text": "खर्रा (पाउडरी मिल्ड्यू)",
    "placeholders": 0,
@@ -17615,6 +18452,7 @@
    "text": "खाता बनाएं",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "google-cloud-client.js",
     "guest-mode.js",
     "index.html",
@@ -17675,6 +18513,14 @@
    "placeholders": 0,
    "files": [
     "farm-backup.js"
+   ]
+  },
+  {
+   "key": "1ykjt7s",
+   "text": "खाता हटाया गया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -17973,6 +18819,22 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1lopq2f",
+   "text": "खाद-बीज आया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "58sg8s",
+   "text": "खाद-बीज की ज़रूरत निकालने के लिए",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -19317,11 +20179,27 @@
    ]
   },
   {
+   "key": "1ec2jvf",
+   "text": "गलत बताया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "yg8nn0",
    "text": "गलत मौसम में गलत समूह की किस्म लगाने से फूल नहीं बनता या फूल बिखर जाता है।",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "ol4uvl",
+   "text": "गलत है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -19438,11 +20316,27 @@
    ]
   },
   {
+   "key": "rcebwq",
+   "text": "गाँव",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1en0w6r",
    "text": "गाँव और फसल चुनें",
    "placeholders": 0,
    "files": [
     "alerts.js"
+   ]
+  },
+  {
+   "key": "hqe28x",
+   "text": "गाँव का नाम लिखें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -21865,6 +22759,14 @@
    ]
   },
   {
+   "key": "ixy9hk",
+   "text": "चलाने वाले",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "swpiyn",
    "text": "चश्मा और मज़बूत जूते पहनें।",
    "placeholders": 0,
@@ -22015,6 +22917,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "19luddg",
+   "text": "चालू योजनाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -22186,6 +23096,14 @@
    "placeholders": 0,
    "files": [
     "ai-diagnosis-pipeline.js"
+   ]
+  },
+  {
+   "key": "1mc5pc1",
+   "text": "चुनें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -22809,6 +23727,14 @@
    ]
   },
   {
+   "key": "19f2rz3",
+   "text": "छोड़ चुके",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "6xnhjv",
    "text": "ज",
    "placeholders": 0,
@@ -23208,6 +24134,14 @@
    ]
   },
   {
+   "key": "1qnrd4f",
+   "text": "ज़रूरी कागज़",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "6y4046",
    "text": "ज़रूरी व हानिकारक मात्रा में बहुत कम अंतर है — तय मात्रा से अधिक बिल्कुल न डालें।",
    "placeholders": 0,
@@ -23600,6 +24534,14 @@
    ]
   },
   {
+   "key": "rjvdz2",
+   "text": "जाँचने के लिए लेन-देन",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "a8q0ey",
    "text": "जाँचा",
    "placeholders": 0,
@@ -23670,6 +24612,14 @@
    "placeholders": 0,
    "files": [
     "privacy.html"
+   ]
+  },
+  {
+   "key": "ntvxoz",
+   "text": "जानकारी बदलें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -24496,6 +25446,7 @@
    "text": "ज़िला",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "khad-calculator.html"
    ]
   },
@@ -24722,6 +25673,30 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "1qzj344",
+   "text": "जुड़ने का अनुरोध भेजें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "7tckto",
+   "text": "जुड़ने के अनुरोध",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1nelkhj",
+   "text": "जुड़े हुए",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -25555,6 +26530,7 @@
    "placeholders": 0,
    "files": [
     "area-intelligence-engine.js",
+    "fpo.js",
     "my-farm.js",
     "soil-gap.js"
    ]
@@ -26454,8 +27430,8 @@
    ]
   },
   {
-   "key": "1bjlapr",
-   "text": "डेटा HTTPS/TLS से भेजा जाता है, सर्वर पर एन्क्रिप्टेड रहता है, और हर खाते का डेटा केवल उसी खाते से खुलता है। अगर कभी डेटा लीक होता है, तो हम प्रभावित लोगों को बिना देर किए ऐप में और (अगर दिया) ईमेल से बताएंगे, और 72 घंटे के भीतर डेटा संरक्षण बोर्ड को पूरी रिपोर्ट देंगे।",
+   "key": "nkkash",
+   "text": "डेटा HTTPS/TLS से भेजा जाता है, सर्वर पर एन्क्रिप्टेड रहता है, और हर खाते का डेटा केवल उसी खाते से खुलता है। केवल FPO से जुड़ने पर, आपकी चुनी हुई जानकारी उस FPO के प्रबंधक भी देखते हैं। अगर कभी डेटा लीक होता है, तो हम प्रभावित लोगों को बिना देर किए ऐप में और (अगर दिया) ईमेल से बताएंगे, और 72 घंटे के भीतर डेटा संरक्षण बोर्ड को पूरी रिपोर्ट देंगे।",
    "placeholders": 0,
    "files": [
     "privacy.html"
@@ -26564,6 +27540,14 @@
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "1j4hg0r",
+   "text": "डैशबोर्ड",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -27470,6 +28454,22 @@
    ]
   },
   {
+   "key": "160u2lt",
+   "text": "ताकि FPO फ़ोन कर सके",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1nvw4r5",
+   "text": "ताज़ा करें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "or59eu",
    "text": "ताज़ा कृषि समाचार लोड हो रहे हैं...",
    "placeholders": 0,
@@ -27540,6 +28540,7 @@
    "text": "तारीख",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js",
     "spray-diary.js"
    ]
@@ -29179,6 +30180,14 @@
    ]
   },
   {
+   "key": "9g0joi",
+   "text": "दूसरा FPO",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1gdy4no",
    "text": "दूसरी फसल जांचें (Retake)",
    "placeholders": 0,
@@ -29192,6 +30201,22 @@
    "placeholders": 0,
    "files": [
     "privacy.html"
+   ]
+  },
+  {
+   "key": "o5u3q9",
+   "text": "देखें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "hkgylt",
+   "text": "देना है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -30638,6 +31663,14 @@
    ]
   },
   {
+   "key": "wrfsc1",
+   "text": "नई योजना",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "s1p1s8",
    "text": "नई योजनाएं",
    "placeholders": 0,
@@ -30678,11 +31711,27 @@
    ]
   },
   {
+   "key": "v6196j",
+   "text": "नई सूचना",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "5koimi",
    "text": "नए पौधों के पहले 1–2 साल",
    "placeholders": 0,
    "files": [
     "crop-variety-almanac.json"
+   ]
+  },
+  {
+   "key": "q8sa1g",
+   "text": "नए सदस्य को बुलाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -30714,6 +31763,7 @@
    "text": "नग",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -30993,6 +32043,22 @@
    ]
   },
   {
+   "key": "1dbmf0e",
+   "text": "नया कोड बनाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "v2notm",
+   "text": "नया कोड बनाएं? पुराना कोड काम नहीं करेगा।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "t6z0bu",
    "text": "नया कोड भेज दिया गया है।",
    "placeholders": 0,
@@ -31232,11 +32298,43 @@
    ]
   },
   {
+   "key": "g8w0e",
+   "text": "नहीं दिखाया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1rd7mnj",
+   "text": "नहीं बताया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1gxbdvc",
+   "text": "नहीं बनी",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1yc78wk",
    "text": "नहीं मिला। कृपया दोबारा जांचें।",
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "5y8w5x",
+   "text": "नहीं, बंद है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -31370,7 +32468,16 @@
    "text": "नाम",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "privacy-center.js"
+   ]
+  },
+  {
+   "key": "w7bxy3",
+   "text": "नाम और गाँव, और आपकी चुनी हुई बातें: मोबाइल, फसलें और रकबा, उपज की मात्रा और बिकना बाकी, आने वाली उपज का अंदाज़ा, किसान आईडी की स्थिति (नंबर नहीं)। यह आपके FPO के प्रबंधकों को दिखता है, दूसरे सदस्यों को नहीं। FPO के साथ हुआ लेन-देन और योजनाओं की स्थिति आप और FPO के प्रबंधक, दोनों देखते हैं। खर्च, बिक्री की रकम और छिड़काव डायरी FPO को नहीं दिखती। मृदक FPO की जाँच नहीं करता, इसलिए जाने-पहचाने FPO से ही जुड़ें।",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
    ]
   },
   {
@@ -31382,11 +32489,27 @@
    ]
   },
   {
+   "key": "1e94lcs",
+   "text": "नाम या गाँव से खोजें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1yzyy19",
    "text": "नाम लिखकर पूछें तो इलाज बताऊँगा।",
    "placeholders": 0,
    "files": [
     "mitra.js"
+   ]
+  },
+  {
+   "key": "15akgab",
+   "text": "नाम लिखें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -32205,6 +33328,7 @@
    "text": "नोट",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js",
     "spray-diary.js"
    ]
@@ -32303,6 +33427,14 @@
    "placeholders": 0,
    "files": [
     "variety-finder.js"
+   ]
+  },
+  {
+   "key": "1ld1c7q",
+   "text": "पक्का हटाना है?",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -32467,6 +33599,22 @@
    "placeholders": 0,
    "files": [
     "state-guide.js"
+   ]
+  },
+  {
+   "key": "5856rt",
+   "text": "पंजीकरण नंबर",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "17cy1s",
+   "text": "पंजीकरण नंबर (अगर हो)",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -33545,6 +34693,14 @@
    ]
   },
   {
+   "key": "d66p15",
+   "text": "पहला कदम: सदस्यों को जोड़ें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "lutfil",
    "text": "पहली 2 कटाई तक",
    "placeholders": 0,
@@ -33726,6 +34882,14 @@
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "h433cl",
+   "text": "पहले लिखा था",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -35115,6 +36279,14 @@
    "placeholders": 0,
    "files": [
     "soil-gap.js"
+   ]
+  },
+  {
+   "key": "1s6pbz7",
+   "text": "पूरी बात",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -37054,6 +38226,38 @@
    ]
   },
   {
+   "key": "152xmvi",
+   "text": "प्रबंधक",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "ycuddp",
+   "text": "प्रबंधक बनाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "11bp3t0",
+   "text": "प्रबंधक सभी सदस्यों की जानकारी देख और बदल सकेंगे। प्रबंधक बनाएं?",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "oyn5kg",
+   "text": "प्रबंधक से हटाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "18ppsh9",
    "text": "प्रभावित टहनियाँ काटें; नीम तेल 1500 ppm 3–5 ml/लीटर पानी (थोड़ा साबुन मिलाकर), शाम को।",
    "placeholders": 0,
@@ -37841,6 +39045,7 @@
    "placeholders": 0,
    "files": [
     "app.js",
+    "fpo.js",
     "my-farm.js",
     "soil-gap.js",
     "spray-diary.js"
@@ -38012,6 +39217,7 @@
    "text": "फसल चुनें",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -38020,6 +39226,7 @@
    "text": "फसल चुनें।",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -38223,6 +39430,7 @@
    "placeholders": 0,
    "files": [
     "about.html",
+    "fpo.js",
     "khad-calculator.html"
    ]
   },
@@ -38232,6 +39440,14 @@
    "placeholders": 0,
    "files": [
     "modern-agri.js"
+   ]
+  },
+  {
+   "key": "bblx6w",
+   "text": "फसलें और रकबा",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -38343,7 +39559,8 @@
    "text": "फिर कोशिश करें",
    "placeholders": 0,
    "files": [
-    "farm-tech.js"
+    "farm-tech.js",
+    "fpo.js"
    ]
   },
   {
@@ -39402,6 +40619,14 @@
    ]
   },
   {
+   "key": "12phjcn",
+   "text": "बंद",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1jl6jp1",
    "text": "बंद करें",
    "placeholders": 0,
@@ -39431,6 +40656,7 @@
    "text": "बदलाव सहेजें",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js",
     "spray-diary.js"
    ]
@@ -39441,11 +40667,28 @@
    "placeholders": 0,
    "files": [
     "area-intelligence.js",
+    "fpo.js",
     "guest-mode.js",
     "index.html",
     "my-farm.js",
     "soil-card.js",
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "19g1vun",
+   "text": "बदलें कि क्या दिखे",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "12lc7ol",
+   "text": "बन गई है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -39722,6 +40965,14 @@
    "placeholders": 0,
    "files": [
     "modern-agri.js"
+   ]
+  },
+  {
+   "key": "10o9itm",
+   "text": "बहुत बार कोशिश हुई। एक घंटे बाद फिर करें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -40214,6 +41465,7 @@
    "text": "बिकना बाकी",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -42213,6 +43465,14 @@
    ]
   },
   {
+   "key": "jy0zpm",
+   "text": "बैठक",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1064qcb",
    "text": "बैठकर चलाने वाला नारियल छिलका यंत्र",
    "placeholders": 0,
@@ -43650,6 +44910,14 @@
    ]
   },
   {
+   "key": "1my74mh",
+   "text": "मंज़ूर करें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1tkvucu",
    "text": "मटर",
    "placeholders": 0,
@@ -44010,6 +45278,14 @@
    ]
   },
   {
+   "key": "1k7g9wt",
+   "text": "मना करें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "jvlgl8",
    "text": "मप्र",
    "placeholders": 0,
@@ -44299,6 +45575,7 @@
    "text": "मात्रा",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "spray-diary.js"
    ]
   },
@@ -44315,6 +45592,7 @@
    "text": "मात्रा अंकों में लिखें, जैसे 18.5",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -45325,6 +46603,22 @@
    ]
   },
   {
+   "key": "1p7cm3v",
+   "text": "मुख्य प्रबंधक",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "zqpcg0",
+   "text": "मुख्य प्रबंधक बनाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1orvf0l",
    "text": "मुख्य फसल (खाली छोड़ें तो क्षेत्र की प्रमुख फसल चुनी जाएगी):",
    "placeholders": 0,
@@ -45362,6 +46656,14 @@
    "placeholders": 0,
    "files": [
     "index.html"
+   ]
+  },
+  {
+   "key": "13rt77k",
+   "text": "मुख्य फसलें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -45810,6 +47112,14 @@
    ]
   },
   {
+   "key": "5161o",
+   "text": "मृदक ने इस FPO की जाँच नहीं की है। जिन्हें आप जानते हैं, उसी FPO से जुड़ें। OTP, आधार नंबर या बैंक की जानकारी किसी को न दें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1tww4rk",
    "text": "मृदक परियोजना रिपोर्ट:",
    "placeholders": 0,
@@ -46176,6 +47486,23 @@
    ]
   },
   {
+   "key": "8sfh03",
+   "text": "मेरा FPO",
+   "placeholders": 0,
+   "files": [
+    "fpo.js",
+    "index.html"
+   ]
+  },
+  {
+   "key": "15whk9j",
+   "text": "मेरा FPO (केवल अगर आप किसी FPO से जुड़ें, अलग सहमति से):",
+   "placeholders": 0,
+   "files": [
+    "privacy.html"
+   ]
+  },
+  {
    "key": "tksus3",
    "text": "मेरा खाता एवं खेत प्रोफाइल",
    "placeholders": 0,
@@ -46256,6 +47583,14 @@
    ]
   },
   {
+   "key": "dzvlhu",
+   "text": "मेरा मोबाइल नंबर",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "11so79n",
    "text": "मेरा स्थान पता करें (GPS)",
    "placeholders": 0,
@@ -46301,6 +47636,14 @@
    "placeholders": 0,
    "files": [
     "spray-diary.js"
+   ]
+  },
+  {
+   "key": "aap4v7",
+   "text": "मेरी जानकारी",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -46352,6 +47695,22 @@
    ]
   },
   {
+   "key": "1dtrk5o",
+   "text": "मेरी स्थिति",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "11gfp7c",
+   "text": "मेरे FPO की जानकारी",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "12h6rtb",
    "text": "मेरे ज़िले की मिट्टी में क्या कमी है?",
    "placeholders": 0,
@@ -46365,6 +47724,22 @@
    "placeholders": 0,
    "files": [
     "agri-news.js"
+   ]
+  },
+  {
+   "key": "1todk4z",
+   "text": "मैं 18 वर्ष या उससे अधिक का/की हूँ, और ऊपर चुनी हुई जानकारी, नाम और गाँव इस FPO को दिखाने के लिए सहमत हूँ।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "tmts56",
+   "text": "मैं इस FPO की ओर से काम करने के लिए अधिकृत हूँ। सदस्यों की जानकारी केवल FPO के काम में लूँगा/लूँगी और किसी को नहीं दूँगा/दूँगी।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -46998,6 +48373,22 @@
    ]
   },
   {
+   "key": "v9p1ct",
+   "text": "मोबाइल",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1iu4iqt",
+   "text": "मोबाइल (अगर दिखाना चाहें)",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1b7bf15",
    "text": "मोबाइल नंबर",
    "placeholders": 0,
@@ -47436,11 +48827,27 @@
    ]
   },
   {
+   "key": "1kcdvdc",
+   "text": "यह काम करने की अनुमति नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "beoutz",
    "text": "यह काम गाँव मिलकर या पंचायत से कराएँ।",
    "placeholders": 0,
    "files": [
     "farm-tech-data.js"
+   ]
+  },
+  {
+   "key": "m9jxlx",
+   "text": "यह काम नहीं हो सका। थोड़ी देर बाद फिर कोशिश करें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -47476,6 +48883,14 @@
    ]
   },
   {
+   "key": "1xu4dbg",
+   "text": "यह कोड नहीं मिला। FPO से सही कोड पूछें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "jbfomw",
    "text": "यह जवाब आपकी चुनी फसल के लिए है। दूसरी फसल हो तो उसका नाम लिखकर पूछें।",
    "placeholders": 0,
@@ -47497,6 +48912,14 @@
    "placeholders": 0,
    "files": [
     "alerts.js"
+   ]
+  },
+  {
+   "key": "ncet5z",
+   "text": "यह जानकारी अब मौजूद नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -47529,6 +48952,14 @@
    "placeholders": 0,
    "files": [
     "soil-gap.js"
+   ]
+  },
+  {
+   "key": "4mq1pz",
+   "text": "यह जोड़ केवल उन सदस्यों का है जिन्होंने अपनी जानकारी दिखाई है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -47701,6 +49132,14 @@
    ]
   },
   {
+   "key": "18j9v17",
+   "text": "यह योजना हटाएं? सदस्यों की लिखी स्थिति भी मिट जाएगी।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "f6as6f",
    "text": "यह रडार किसानों की फोटो जाँच से बनता है: जब आपके ज़िले के 2 या अधिक किसानों की फोटो में एक ही रोग/कीट मिलता है, तो वह यहाँ दिखता है (पिछले 14 दिन)। नाम, फ़ोन या फोटो साझा नहीं होते।",
    "placeholders": 0,
@@ -47730,6 +49169,30 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "eno7c5",
+   "text": "यह लेन-देन रद्द करें? यह \"रद्द\" लिखकर दोनों को दिखता रहेगा।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "134tn44",
+   "text": "यह लेन-देन रद्द हो चुका है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1t0x8t",
+   "text": "यह लॉगिन केवल इस फ़ोन पर है। FPO के लिए इंटरनेट चालू करके फिर से लॉगिन करें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -47774,6 +49237,22 @@
    ]
   },
   {
+   "key": "dhxjtc",
+   "text": "यह सदस्य अब मौजूद नहीं है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1mp4e0p",
+   "text": "यह सदस्य को भी दिखेगा, और वह इसे सही या गलत बता सकेगा।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "10o0rjj",
    "text": "यह सरकारी मानकों और मंडी भाव पर आधारित अनुमान है, मुनाफ़े की गारंटी नहीं। पैसा लगाने या कर्ज़ लेने से पहले KVK, बागवानी/कृषि विभाग और बैंक से जाँच करें।",
    "placeholders": 0,
@@ -47803,6 +49282,30 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "11u6ylp",
+   "text": "यह सूचना हटाएं?",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1pi1fw3",
+   "text": "यह स्थिति FPO ने लिखी है।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "bwal0m",
+   "text": "यह हिसाब FPO लिखता है। हर एंट्री देखकर \"सही है\" या \"गलत है\" दबाएं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -48024,6 +49527,14 @@
    ]
   },
   {
+   "key": "r7rseq",
+   "text": "ये योजनाएं आपके FPO ने लिखी हैं, मृदक ने नहीं जाँची। आवेदन से पहले सरकारी दफ़्तर या वेबसाइट से पक्का करें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "utsh46",
    "text": "ये सीमाएँ भारत सरकार के मृदा स्वास्थ्य कार्ड की हैं। कार्ड पर आपकी फसल की सिफारिश छपी हो तो उसी को मानें।",
    "placeholders": 0,
@@ -48040,6 +49551,22 @@
    ]
   },
   {
+   "key": "1e4r5ge",
+   "text": "योजना का नाम",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1abc36s",
+   "text": "योजना जोड़ें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "7jwzm4",
    "text": "योजना पात्रता सुनें",
    "placeholders": 0,
@@ -48053,6 +49580,14 @@
    "placeholders": 0,
    "files": [
     "modern-agri.js"
+   ]
+  },
+  {
+   "key": "1o80827",
+   "text": "योजना में मदद चाहिए",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -48077,6 +49612,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "111wg72",
+   "text": "योजनाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -48126,6 +49669,7 @@
    "text": "रकम (₹)",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -48134,6 +49678,7 @@
    "text": "रकम अंकों में लिखें, जैसे 1500। सीमा 1 करोड़ रुपये।",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -48228,10 +49773,19 @@
    ]
   },
   {
+   "key": "k93u8s",
+   "text": "रद्द",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "3gc288",
    "text": "रद्द करें",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js",
     "soil-card.js",
     "spray-diary.js"
@@ -48581,6 +50135,7 @@
    "text": "राज्य",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "mandi-daily.js"
    ]
   },
@@ -48598,6 +50153,14 @@
    "placeholders": 0,
    "files": [
     "alerts-rules.js"
+   ]
+  },
+  {
+   "key": "ayjsk0",
+   "text": "राज्य और ज़िला लिखें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -48661,6 +50224,7 @@
    "text": "राज्य चुनें",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "index.html"
    ]
   },
@@ -48890,6 +50454,14 @@
    "placeholders": 0,
    "files": [
     "fertilizer-guide.js"
+   ]
+  },
+  {
+   "key": "x84c6z",
+   "text": "रिकॉर्ड हटाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -50315,6 +51887,22 @@
    ]
   },
   {
+   "key": "8h8vgr",
+   "text": "लाभ मिल गया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "9qea67",
+   "text": "लाभ मिला",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "y5fbg8",
    "text": "लाभकारी फफूंद जो जड़ों के साथ जाल बनाती है।",
    "placeholders": 0,
@@ -50579,6 +52167,14 @@
    ]
   },
   {
+   "key": "o9pr9n",
+   "text": "लिंक https:// से शुरू होना चाहिए।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "watbvm",
    "text": "लिख लिया गया।",
    "placeholders": 0,
@@ -50592,6 +52188,7 @@
    "placeholders": 0,
    "files": [
     "b2c-consumer.js",
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -50711,6 +52308,54 @@
    ]
   },
   {
+   "key": "f1ky86",
+   "text": "लेन-देन",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "3v38dd",
+   "text": "लेन-देन खुल रहा है…",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "jtuna3",
+   "text": "लेन-देन पर सदस्य ने गलत बताया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "17t68nr",
+   "text": "लेना चाहता/चाहती हूँ",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "ks35on",
+   "text": "लेना चाहते हैं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "18qqy4d",
+   "text": "लेना है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1vud282",
    "text": "लैटेराइट मिट्टी, अम्लीय",
    "placeholders": 0,
@@ -50757,6 +52402,7 @@
    "text": "लॉगिन करें",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "google-cloud-client.js",
     "index.html",
     "my-farm.js"
@@ -51385,6 +53031,7 @@
    "text": "वापस",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "index.html"
    ]
   },
@@ -51938,6 +53585,22 @@
    ]
   },
   {
+   "key": "21a3ck",
+   "text": "शीर्षक",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1n48ocy",
+   "text": "शीर्षक लिखें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1t9zjzz",
    "text": "शुद्ध बचत (अनुमान)",
    "placeholders": 0,
@@ -52318,11 +53981,195 @@
    ]
   },
   {
+   "key": "ueu0dd",
+   "text": "सदस्य",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "13nia31",
+   "text": "सदस्य को देना है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "cw0uao",
+   "text": "सदस्य छिपाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "7nc1ez",
+   "text": "सदस्य जुड़ गया।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1rnil4u",
+   "text": "सदस्य जोड़ने का कोड",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1oqtf8c",
+   "text": "सदस्य ने अभी नहीं जाँचा",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "93b85i",
+   "text": "सदस्य ने गलत बताया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "11job91",
+   "text": "सदस्य ने जानकारी भेजी",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "l95s2t",
+   "text": "सदस्य ने पैसे दिए",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1qriozt",
+   "text": "सदस्य ने लिखा",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1ocg9hc",
+   "text": "सदस्य ने सही बताया",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "gaz54c",
+   "text": "सदस्य से लेना है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "tnx0sg",
+   "text": "सदस्यों की किसान आईडी अटकी है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "vvvprn",
+   "text": "सदस्यों की फसलें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1398qel",
+   "text": "सदस्यों की स्थिति",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "v4mmf2",
+   "text": "सदस्यों को दिखाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1dpfk3m",
+   "text": "सदस्यों को देना है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "fhr0id",
+   "text": "सदस्यों से खरीदी (क्विंटल)",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "8k3kx7",
+   "text": "सदस्यों से लेना है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "6brwt5",
+   "text": "सदस्यों, उपज, लेन-देन और योजनाओं का हिसाब एक जगह रखें।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "18zg2yp",
    "text": "संदेश भेजे जाने की प्रतीक्षा में — इंटरनेट आते ही अपने आप जाएंगे।",
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "nwrrv1",
+   "text": "संपर्क नाम और मोबाइल FPO के सभी सदस्यों को दिखेगा।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1pv0wj9",
+   "text": "संपर्क मोबाइल",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "d22ij",
+   "text": "संपर्क व्यक्ति",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -52574,6 +54421,14 @@
    ]
   },
   {
+   "key": "1rpcyt6",
+   "text": "सबसे पहले",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "1wihuy7",
    "text": "सबसे प्रचलित लाल सेब।",
    "placeholders": 0,
@@ -52710,6 +54565,7 @@
     "agri-news.js",
     "alerts.js",
     "fertilizer-guide.js",
+    "fpo.js",
     "modern-agri.js"
    ]
   },
@@ -52811,6 +54667,14 @@
    "placeholders": 0,
    "files": [
     "state-guide.js"
+   ]
+  },
+  {
+   "key": "13th3sl",
+   "text": "सभी सदस्य, लेन-देन, योजनाएं और सूचनाएं हमेशा के लिए मिट जाएंगी। FPO किसी और को देना हो तो पहले उन्हें मुख्य प्रबंधक बनाएं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -53168,6 +55032,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "13ms1b9",
+   "text": "सरकारी वेबसाइट का लिंक",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -53711,6 +55583,7 @@
    "text": "सही 10 अंकों का मोबाइल नंबर डालें।",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "privacy-center.js"
    ]
   },
@@ -53743,6 +55616,7 @@
    "text": "सही तारीख चुनें। आने वाली तारीख नहीं चलेगी।",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js"
    ]
   },
@@ -53755,6 +55629,14 @@
    ]
   },
   {
+   "key": "f142mr",
+   "text": "सही है",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "rsbg85",
    "text": "सहेज नहीं सके। इंटरनेट देखकर फिर कोशिश करें।",
    "placeholders": 0,
@@ -53763,10 +55645,19 @@
    ]
   },
   {
+   "key": "1p3jflj",
+   "text": "सहेज लिया गया।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "15rlrao",
    "text": "सहेजें",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "privacy-center.js"
    ]
   },
@@ -53792,6 +55683,14 @@
    "placeholders": 0,
    "files": [
     "app.js"
+   ]
+  },
+  {
+   "key": "oqt9vk",
+   "text": "साथ मिलकर बेचने के लिए",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -54945,6 +56844,30 @@
    ]
   },
   {
+   "key": "ejjj1t",
+   "text": "सूचना",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1msysdm",
+   "text": "सूचना सदस्य को ऐप खोलने पर दिखती है। ज़रूरी बात फ़ोन या WhatsApp पर भी बताएं।",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
+   "key": "1olxop4",
+   "text": "सूचनाएं",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
+   ]
+  },
+  {
    "key": "eiwmuv",
    "text": "सूचनाएं (Notifications — Optional):",
    "placeholders": 0,
@@ -54999,6 +56922,14 @@
    "placeholders": 0,
    "files": [
     "auth-hub.js"
+   ]
+  },
+  {
+   "key": "1412onl",
+   "text": "सेटिंग",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -55793,6 +57724,7 @@
    "text": "हटाएं",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "my-farm.js",
     "spray-diary.js"
    ]
@@ -55835,6 +57767,14 @@
    "placeholders": 0,
    "files": [
     "feedback.js"
+   ]
+  },
+  {
+   "key": "y4x4qq",
+   "text": "हमारे FPO से मृदक ऐप पर जुड़ें",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
@@ -56416,6 +58356,7 @@
    "text": "हाँ",
    "placeholders": 0,
    "files": [
+    "fpo.js",
     "index.html"
    ]
   },
@@ -56652,6 +58593,14 @@
    "placeholders": 0,
    "files": [
     "my-farm.js"
+   ]
+  },
+  {
+   "key": "1oo7dyf",
+   "text": "हिसाब बराबर",
+   "placeholders": 0,
+   "files": [
+    "fpo.js"
    ]
   },
   {
