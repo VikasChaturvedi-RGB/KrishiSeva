@@ -5,7 +5,7 @@
 // Either one is enough for an answer.
 // ============================================================================
 import { parseFeed, parseCap } from './warnings-core.js';
-import { parseDay, joinDays, keepStates } from './imd-core.js';
+import { parseImdFeed, joinDays, keepStates } from './imd-core.js';
 import { loadMap, saveMap } from './imd-store.js';
 
 const BASE = 'https://sachet.ndma.gov.in/cap_public_website/';
@@ -18,21 +18,25 @@ async function get(url, ms) {
   return r.text();
 }
 
-// IMD changes its map a few times a day: ask at most every 30 minutes, and after a failure every 10
-const IMD_PAGE = 'https://mausam.imd.gov.in/responsive/districtWiseWarning.php?day=Day_';
+// IMD changes its map a few times a day: ask at most every 30 minutes, and after a failure every 10.
+// Since Dec 2026 the old page (districtWiseWarning.php?day=Day_n) fails; IMD's own map page reads
+// all districts and five days in one answer from its map server.
+const IMD_FEED = 'https://reactjs.imd.gov.in/geoserver/ows?service=WFS&version=1.1.0&request=GetFeature&typename=imd:district_warnings_india&outputFormat=application/json'
+  + '&propertyName=Obj_id,District,Date,Day_1,Day_2,Day_3,Day_4,Day_5,Day1_Color,Day2_Color,Day3_Color,Day4_Color,Day5_Color';
 let imd = { at: 0, ok: false, warnings: [] }, imdBusy = null;
 const imdStates = new Map();
 let imdLoaded = null; // the last good map, saved outside: a new server instance starts without memory
-// IMD's site now and then answers with a broken page: ask once more before giving up on a day
-async function readDay(n) {
-  try { return parseDay(await get(IMD_PAGE + n, 8000)); } catch { await new Promise((ok) => setTimeout(ok, 1500)); return parseDay(await get(IMD_PAGE + n, 8000)); }
+// IMD's site now and then answers with a broken page: ask once more before giving up
+async function readDays() {
+  const once = async () => parseImdFeed(JSON.parse(await get(IMD_FEED, 8000)));
+  try { return await once(); } catch { await new Promise((ok) => setTimeout(ok, 1500)); return once(); }
 }
 function readImd(now) {
   if (now - imd.at < (imd.ok ? 30 : 10) * 60000) return Promise.resolve(imd);
   imdLoaded = imdLoaded || loadMap().then((m) => { for (const [s, v] of m) if (!imdStates.has(s)) imdStates.set(s, v); });
-  imdBusy = imdBusy || Promise.all([Promise.allSettled([1, 2, 3, 4, 5].map(readDay)), imdLoaded]).then(async ([r]) => {
-    const days = r.filter((x) => x.status === 'fulfilled').map((x) => x.value), bad = r.find((x) => x.status === 'rejected');
-    if (bad) console.error('imd', days.length + ' of 5 days read:', bad.reason && bad.reason.message);
+  imdBusy = imdBusy || Promise.all([readDays().then((d) => ({ d }), (e) => ({ d: [], e })), imdLoaded]).then(async ([r]) => {
+    const days = r.d, bad = r.e;
+    if (bad) console.error('imd feed not read:', bad.message);
     // Nothing read: the last map stays, its warnings end by themselves
     imd = { at: now, ok: !bad, warnings: joinDays([keepStates(imdStates, days, now)]), read: days.length, states: imdStates.size };
     if (days.length) await saveMap([...imdStates]);

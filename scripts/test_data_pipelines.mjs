@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { normaliseRecord, isoFromAgmarkDate, median } from './lib/agmarknet.mjs';
 import { groupByStateAndCrop, stateSlug } from './refresh_mandi_prices.mjs';
 import { CARDS, sharePage } from './share-pages.mjs';
-import { parseDay, joinDays, keepStates } from '../mandi-api/lib/imd-core.js';
+import { parseDay, parseImdFeed, joinDays, keepStates } from '../mandi-api/lib/imd-core.js';
 import IMD from '../mandi-api/lib/imd-districts.js';
 import { parseCap, kindsOf, kindsInText } from '../mandi-api/lib/warnings-core.js';
 import { planWarnings, planOutbreaks, isTopic } from '../mandi-api/lib/live-core.js';
@@ -250,6 +250,30 @@ t('IMD\'s district map becomes warnings for the right district and days', () => 
   assert.equal(Rules.build({ crops: ['POTATO'], district: 'Kandhamal', stateEn: 'Odisha' }, null, w, NOW).length, 0);
   assert.equal(parseDay(imdPage('2026-12-18', { 152: [Y, 'Fog'] }, { 152: 'SOMEWHERE ELSE' })).length, 0); // the number now means another district
   assert.throws(() => parseDay('<html>maintenance</html>'), /changed/);
+});
+
+// IMD's map server (since Dec 2026): every district in one answer, five days each
+const imdFeed = (date, set, extra = {}) => ({ type: 'FeatureCollection', features: Object.entries(IMD).map(([id, p]) => {
+  const x = set[id] || {};
+  const props = { Obj_id: Number(id), ID: 9000 + Number(id), District: extra[id] || p[0], Date: (x.date || date) };
+  for (let n = 1; n <= 5; n++) { props['Day_' + n] = (x.days || [])[n - 1] || '1'; props['Day' + n + '_Color'] = (x.colors || [])[n - 1] || 4; }
+  return { type: 'Feature', properties: props };
+}).concat([{ type: 'Feature', properties: { District: '', Day_1: '' } }]) });
+
+t('IMD\'s new map server becomes the same warnings, dated by each district\'s own date', () => {
+  const days = parseImdFeed(imdFeed('2026-12-18', { 152: { days: ['15', '15', '1', '15'], colors: [3, 3, 4, 3] }, 561: { days: ['12,13'], colors: [2] }, 300: { date: '2026-12-15', days: ['12'], colors: [1] } }));
+  const w = joinDays(days), fog = w.filter((x) => x.kinds[0] === 'fog');
+  assert.deepEqual(fog.map((x) => [x.from, x.to]), [['2026-12-18T03:00:00.000Z', '2026-12-20T03:00:00.000Z'], ['2026-12-21T03:00:00.000Z', '2026-12-22T03:00:00.000Z']]);
+  assert.deepEqual(fog[0].d, [['Koraput', 'Odisha']]);
+  assert.ok(fog.every((x) => x.watch), 'fog from the map is shown, not pushed');
+  const cold = w.filter((x) => x.kinds[0] === 'coldwave' || x.kinds[0] === 'coldday');
+  assert.deepEqual(cold.filter((x) => x.d.some((p) => p[0] === 'Hamirpur')).map((x) => [x.kinds[0], x.sev]).sort(), [['coldday', 'high'], ['coldwave', 'high']]); // orange cold wave + cold day
+  const stale = w.find((x) => x.d.some((p) => p.join('|') === IMD[300].slice(1).join('|')));
+  assert.equal(stale.from, '2026-12-15T03:00:00.000Z', 'a district IMD has not updated keeps its own (old) date');
+  assert.equal(days.find((x) => x.day === Date.parse('2026-12-18T08:30:00+05:30')).states.has('Odisha'), true, 'a state with no warning that day is still marked as read');
+  assert.equal(joinDays(parseImdFeed(imdFeed('2026-12-18', { 152: { days: ['15'], colors: [3] } }, { 152: 'SOMEWHERE ELSE' }))).length, 0); // the number now means another district
+  assert.throws(() => parseImdFeed({ features: [] }), /changed/);
+  assert.throws(() => parseImdFeed({ error: 'x' }), /changed/);
 });
 
 t('a yellow storm or rain, and fog, from IMD is shown but not pushed; orange is pushed', () => {

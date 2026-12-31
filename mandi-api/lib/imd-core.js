@@ -1,6 +1,8 @@
 // ============================================================================
 // IMD district warnings for the next days — parsing rules (used by lib/warnings-feed.js)
-// Source: the map data inside mausam.imd.gov.in/responsive/districtWiseWarning.php.
+// Source: IMD's district warning map. Until Dec 2026 its data sat inside
+// mausam.imd.gov.in/responsive/districtWiseWarning.php (parseDay); that page now fails, and
+// districtWiseWarningGIS.php reads the same warnings from IMD's map server (parseImdFeed).
 // No network here: pure functions.
 // ============================================================================
 import IMD from './imd-districts.js';
@@ -35,6 +37,38 @@ export function parseDay(html) {
   }
   if (known < 20 || known < listed * 0.9) throw new Error(`IMD page changed: ${known} of ${listed} districts known`);
   return Object.assign(out, { states });
+}
+
+// IMD's map server (reactjs.imd.gov.in/geoserver, layer imd:district_warnings_india): one answer
+// with every district and five days. Day_n is a list of warning numbers ('1' = none), Dayn_Color
+// the district's colour (1 red, 2 orange, 3 yellow, 4 green), Date the day Day_1 is for, Obj_id the number.
+// A district IMD has not updated keeps its old Date, so each row is dated by its own Date.
+// → the same day lists parseDay gives, one per date.
+export const IMD_CODES = { 2: 'Heavy Rain', 3: 'Heavy Snow', 4: 'Thunderstorm & Lightning', 5: 'Hailstorm', 6: 'Dust Storm', 7: 'Dust Raising Winds', 8: 'Strong Surface Winds', 9: 'Heat Wave', 91: 'Severe Heat Wave', 10: 'Hot Day', 11: 'Warm Night', 12: 'Cold Wave', 121: 'Severe Cold Wave', 13: 'Cold Day', 131: 'Severe Cold Day', 14: 'Ground Frost', 15: 'Fog', 151: 'Dense Fog', 152: 'Very Dense Fog', 16: 'Very Heavy Rain', 17: 'Extremely Heavy Rain', 18: 'Hot and Humid', 41: 'Thunderstorm & Lightning', 42: 'Thunderstorm & Lightning', 43: 'Thunderstorm & Lightning', 44: 'Thunderstorm & Lightning', 45: 'Thunderstorm & Lightning', 46: 'Thunderstorm & Lightning' };
+const LEVEL = { 1: 3, 2: 2, 3: 1 };
+export function parseImdFeed(json) {
+  const feats = json && Array.isArray(json.features) ? json.features : null;
+  if (!feats) throw new Error('IMD feed changed: no districts');
+  const byDay = new Map(), list = (ms) => { if (!byDay.has(ms)) byDay.set(ms, Object.assign([], { day: ms, states: new Set() })); return byDay.get(ms); };
+  let known = 0, listed = 0;
+  for (const f of feats) {
+    const p = (f && f.properties) || {};
+    if (!String(p.District || '').trim()) continue;
+    listed++;
+    const place = IMD[p.Obj_id]; // Obj_id is the district number of the old page (ID is another numbering)
+    const day1 = /^\d{4}-\d\d-\d\d$/.test(String(p.Date || '')) ? Date.parse(p.Date + 'T08:30:00+05:30') : NaN;
+    if (!place || place[0] !== String(p.District).trim().toUpperCase() || !Number.isFinite(day1)) continue;
+    known++;
+    for (let n = 1; n <= 5; n++) {
+      const from = day1 + (n - 1) * DAY, rows = list(from);
+      rows.states.add(place[2]);
+      const labels = String(p['Day_' + n] || '').split(',').map((c) => IMD_CODES[c.trim()]).filter(Boolean);
+      const kinds = [...new Set(labels.flatMap(kindOfLabel))], level = LEVEL[p['Day' + n + '_Color']];
+      if (kinds.length && level) rows.push({ d: [place[1], place[2]], kinds, level, from });
+    }
+  }
+  if (known < 20 || known < listed * 0.9) throw new Error(`IMD feed changed: ${known} of ${listed} districts known`);
+  return [...byDay.values()].sort((a, b) => a.day - b.day);
 }
 
 // The newest map of every state. A state that is not on the page now keeps its last map for up
