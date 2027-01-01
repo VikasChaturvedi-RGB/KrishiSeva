@@ -1,8 +1,8 @@
 {
   "meta": {
-    "almanacVersion": "2026.12",
+    "almanacVersion": "2027.01",
     "schemaVersion": 2,
-    "lastReviewedAt": "2026-12-01",
+    "lastReviewedAt": "2027-01-01",
     "refreshCadence": "MONTHLY",
     "refreshDayOfMonth": 1,
     "maintainerNote": "Varieties listed are public-sector notified/released material (ICAR institutes, State Agricultural Universities, Central/State Varietal Release Committee). No private brand is promoted. Refreshed monthly by scripts/refresh_crop_variety_almanac.mjs.",
@@ -34,6 +34,19 @@
       }
     ],
     "changelog": [
+      {
+        "version": "2027.01",
+        "reviewedAt": "2027-01-01",
+        "varietiesAdded": 0,
+        "varietiesUpdated": 0,
+        "varietiesRetired": 0,
+        "suitabilityChanged": 0,
+        "soilDeficienciesChanged": 0,
+        "marketSignals": 175,
+        "notes": [
+          "no curated or researched overrides this run"
+        ]
+      },
       {
         "version": "2026.12",
         "reviewedAt": "2026-12-01",
@@ -16045,6 +16058,917 @@
           "reasonHi": "सुनिश्चित सिंचाई व ड्रिप हो तो उच्च आय।"
         }
       ]
+    }
+  },
+  "marketSignals": {
+    "asOf": "2027-01-01",
+    "source": "data.gov.in / Agmarknet daily mandi prices (median modal price across reporting markets)",
+    "byState": {
+      "Tamil Nadu": {
+        "SOYBEAN": {
+          "modalInrPerQtl": 9000,
+          "marketsReporting": 15,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 5500,
+          "marketsReporting": 23,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 5600,
+          "marketsReporting": 26,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GROUNDNUT": {
+          "modalInrPerQtl": 7000,
+          "marketsReporting": 42,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 4000,
+          "marketsReporting": 138,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 5250,
+          "marketsReporting": 155,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 3150,
+          "marketsReporting": 157,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 5500,
+          "marketsReporting": 158,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 1800,
+          "marketsReporting": 155,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 5700,
+          "marketsReporting": 158,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 4100,
+          "marketsReporting": 156,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Telangana": {
+        "SOYBEAN": {
+          "modalInrPerQtl": 7811,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PADDY": {
+          "modalInrPerQtl": 2481,
+          "marketsReporting": 12,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "COTTON": {
+          "modalInrPerQtl": 8900,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 8585,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MAIZE": {
+          "modalInrPerQtl": 3150,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 8585,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GROUNDNUT": {
+          "modalInrPerQtl": 5000,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 1750,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 2500,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 4500,
+          "marketsReporting": 7,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 3700,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 1100,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 3700,
+          "marketsReporting": 7,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 3250,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Madhya Pradesh": {
+        "SOYBEAN": {
+          "modalInrPerQtl": 7541,
+          "marketsReporting": 23,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "WHEAT": {
+          "modalInrPerQtl": 2800,
+          "marketsReporting": 15,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PADDY": {
+          "modalInrPerQtl": 4950,
+          "marketsReporting": 14,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "COTTON": {
+          "modalInrPerQtl": 9150,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 7001,
+          "marketsReporting": 12,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MUSTARD": {
+          "modalInrPerQtl": 6850,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MAIZE": {
+          "modalInrPerQtl": 2625,
+          "marketsReporting": 12,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 7001,
+          "marketsReporting": 12,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GROUNDNUT": {
+          "modalInrPerQtl": 6401,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 1000,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 1271,
+          "marketsReporting": 8,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PEARL_MILLET": {
+          "modalInrPerQtl": 2533,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 2515,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 6500,
+          "marketsReporting": 17,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 668,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 2350,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 850,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Gujarat": {
+        "SOYBEAN": {
+          "modalInrPerQtl": 7125,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "WHEAT": {
+          "modalInrPerQtl": 2912,
+          "marketsReporting": 15,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PADDY": {
+          "modalInrPerQtl": 2120,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "COTTON": {
+          "modalInrPerQtl": 8895,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 8105,
+          "marketsReporting": 11,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MUSTARD": {
+          "modalInrPerQtl": 7849,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MAIZE": {
+          "modalInrPerQtl": 2693,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 7850,
+          "marketsReporting": 13,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GROUNDNUT": {
+          "modalInrPerQtl": 6915,
+          "marketsReporting": 13,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 1375,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 1500,
+          "marketsReporting": 8,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PEARL_MILLET": {
+          "modalInrPerQtl": 2693,
+          "marketsReporting": 7,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 2900,
+          "marketsReporting": 16,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 6940,
+          "marketsReporting": 21,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 1200,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 3325,
+          "marketsReporting": 15,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 1375,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Rajasthan": {
+        "SOYBEAN": {
+          "modalInrPerQtl": 7250,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "WHEAT": {
+          "modalInrPerQtl": 2865,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PADDY": {
+          "modalInrPerQtl": 4500,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "COTTON": {
+          "modalInrPerQtl": 9290,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 7211,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MUSTARD": {
+          "modalInrPerQtl": 7843,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MAIZE": {
+          "modalInrPerQtl": 2600,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 7211,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GROUNDNUT": {
+          "modalInrPerQtl": 7135,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 1225,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 2200,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PEARL_MILLET": {
+          "modalInrPerQtl": 2570,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 2660,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 5875,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 950,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 3650,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 1750,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Maharashtra": {
+        "SOYBEAN": {
+          "modalInrPerQtl": 7200,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "WHEAT": {
+          "modalInrPerQtl": 3300,
+          "marketsReporting": 7,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PADDY": {
+          "modalInrPerQtl": 3221,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 9250,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MAIZE": {
+          "modalInrPerQtl": 2700,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 9250,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 1350,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 1550,
+          "marketsReporting": 8,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PEARL_MILLET": {
+          "modalInrPerQtl": 4400,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 4400,
+          "marketsReporting": 13,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 5600,
+          "marketsReporting": 16,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 1200,
+          "marketsReporting": 13,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 4400,
+          "marketsReporting": 13,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 3150,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Uttar Pradesh": {
+        "WHEAT": {
+          "modalInrPerQtl": 2588,
+          "marketsReporting": 10,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PADDY": {
+          "modalInrPerQtl": 2225,
+          "marketsReporting": 24,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 7000,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MUSTARD": {
+          "modalInrPerQtl": 7500,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MAIZE": {
+          "modalInrPerQtl": 2832.3,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 7600,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GROUNDNUT": {
+          "modalInrPerQtl": 6292,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 800,
+          "marketsReporting": 16,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 1759,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PEARL_MILLET": {
+          "modalInrPerQtl": 2555,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 2228,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 2283,
+          "marketsReporting": 12,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 800,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 2000,
+          "marketsReporting": 11,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 1560,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Assam": {
+        "WHEAT": {
+          "modalInrPerQtl": 7600,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 10500,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MUSTARD": {
+          "modalInrPerQtl": 17333.3342,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 10500,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 1500,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 3000,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 7880,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 1500,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 7000,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Karnataka": {
+        "PADDY": {
+          "modalInrPerQtl": 3650,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 5600,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MAIZE": {
+          "modalInrPerQtl": 3000,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 5600,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 2500,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 3000,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PEARL_MILLET": {
+          "modalInrPerQtl": 3192,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 2750,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 3800,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 900,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 3700,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Andhra Pradesh": {
+        "PADDY": {
+          "modalInrPerQtl": 2451,
+          "marketsReporting": 66,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "COTTON": {
+          "modalInrPerQtl": 8500,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHICKPEA": {
+          "modalInrPerQtl": 7350,
+          "marketsReporting": 17,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "MAIZE": {
+          "modalInrPerQtl": 2415,
+          "marketsReporting": 25,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 7550,
+          "marketsReporting": 18,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GROUNDNUT": {
+          "modalInrPerQtl": 7700,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 2100,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PEARL_MILLET": {
+          "modalInrPerQtl": 5230,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 5230,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 7350,
+          "marketsReporting": 17,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 1000,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 19600,
+          "marketsReporting": 5,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 2500,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Haryana": {
+        "PADDY": {
+          "modalInrPerQtl": 2000,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 1150,
+          "marketsReporting": 12,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 2250,
+          "marketsReporting": 13,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 5250,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 3500,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 1300,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 3500,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 3300,
+          "marketsReporting": 7,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "West Bengal": {
+        "CHICKPEA": {
+          "modalInrPerQtl": 11400,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "PIGEONPEA": {
+          "modalInrPerQtl": 11400,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 1313,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 3150,
+          "marketsReporting": 2,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 6050,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 2550,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 4500,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 2200,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Odisha": {
+        "MAIZE": {
+          "modalInrPerQtl": 2200,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "POTATO": {
+          "modalInrPerQtl": 1800,
+          "marketsReporting": 10,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 3670,
+          "marketsReporting": 7,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 3400,
+          "marketsReporting": 13,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 5000,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 1725,
+          "marketsReporting": 24,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 5000,
+          "marketsReporting": 9,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 2000,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Punjab": {
+        "POTATO": {
+          "modalInrPerQtl": 800,
+          "marketsReporting": 22,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 2500,
+          "marketsReporting": 20,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 3900,
+          "marketsReporting": 4,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 3350,
+          "marketsReporting": 18,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 1800,
+          "marketsReporting": 20,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 3400,
+          "marketsReporting": 18,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "BANANA": {
+          "modalInrPerQtl": 3000,
+          "marketsReporting": 11,
+          "latestArrivalDate": "01/01/2027"
+        }
+      },
+      "Bihar": {
+        "POTATO": {
+          "modalInrPerQtl": 1325,
+          "marketsReporting": 6,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "ONION": {
+          "modalInrPerQtl": 2700,
+          "marketsReporting": 7,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "FINGER_MILLET": {
+          "modalInrPerQtl": 5100,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "GREENGRAM": {
+          "modalInrPerQtl": 4400,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "TOMATO": {
+          "modalInrPerQtl": 2200,
+          "marketsReporting": 3,
+          "latestArrivalDate": "01/01/2027"
+        },
+        "CHILLI": {
+          "modalInrPerQtl": 4400,
+          "marketsReporting": 1,
+          "latestArrivalDate": "01/01/2027"
+        }
+      }
     }
   }
 }

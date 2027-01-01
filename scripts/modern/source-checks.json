@@ -1,6 +1,6 @@
 {
   "MIDH": {
-    "date": "2026-12-28",
+    "date": "2027-01-01",
     "status": 200,
     "ok": true,
     "hash": "83df82799dca7217",
@@ -8,7 +8,7 @@
     "since": null
   },
   "PDMC": {
-    "date": "2026-12-28",
+    "date": "2027-01-01",
     "status": 200,
     "ok": true,
     "hash": "beac5dfcbf42e797",
@@ -16,23 +16,23 @@
     "since": null
   },
   "CACP_K": {
-    "date": "2026-12-28",
+    "date": "2027-01-01",
     "status": 200,
     "ok": true,
-    "hash": "a27752561dacb815",
+    "hash": "cfd5dbbd0ad06a00",
     "changed": false,
     "since": null
   },
   "CACP_R": {
-    "date": "2026-12-28",
+    "date": "2027-01-01",
     "status": 200,
     "ok": true,
-    "hash": "38235557aca9d622",
+    "hash": "a9219e74d03ba70f",
     "changed": false,
     "since": null
   },
   "PMMSY": {
-    "date": "2026-12-28",
+    "date": "2027-01-01",
     "status": 200,
     "ok": true,
     "hash": "405b065ed6207d4b",
@@ -40,26 +40,26 @@
     "since": null
   },
   "DRONE": {
-    "date": "2026-12-28",
+    "date": "2027-01-01",
     "status": 200,
     "ok": true,
-    "hash": "872b933f1390ef5d",
+    "hash": "8e8935daed34af48",
     "changed": false,
     "since": null
   },
   "KUSUM": {
-    "date": "2026-12-28",
+    "date": "2027-01-01",
     "status": 200,
     "ok": true,
-    "hash": "d69efca1b3aba44e",
+    "hash": "888c44bb67433939",
     "changed": false,
     "since": null
   },
   "GENOME": {
-    "date": "2026-12-28",
+    "date": "2027-01-01",
     "status": 200,
     "ok": true,
-    "hash": "a7bcf2a873083a12",
+    "hash": "159361497a633034",
     "changed": false,
     "since": null
   }
